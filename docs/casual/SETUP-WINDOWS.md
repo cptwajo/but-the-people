@@ -70,4 +70,4 @@ Die Logs landen dann unter `...\Logs\` (`PythonErr.log`, `XMLErr.log` usw.).
 
 ## 6. Claude Code starten
 
-In der Claude-Desktop-App eine Code-Sitzung im Ordner `Mods\ButThePeople` öffnen und den Start-Prompt aus `docs/casual/START-PROMPT.md` einfügen.
+Den Start-Prompt aus `docs/casual/START-PROMPT.md` in einer Claude-Code-Sitzung einfügen. Er erledigt diese Einrichtung selbst.
