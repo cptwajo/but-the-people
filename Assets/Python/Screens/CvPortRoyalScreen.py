@@ -189,13 +189,15 @@ class CvPortRoyalScreen:
 		#self.Yield_Window_Reduction_Percent = 80 - (self.XResolution-1000) / 50
 		self.Yield_Window_Reduction_Percent = 100
 		# Yield Window Reduction Percent. Larger screens should have a lower percent ! 80% for 1024*768 seems fine !
-		self.BOX_X = (self.XResolution - (self.XResolution / self.NUM_YIELDS_IN_A_ROW) * self.NUM_YIELDS_IN_A_ROW ) / 2 
+		# Colonization Casual: on screens wider than 16:9 keep the goods row at 16:9 width, centred
+		self.UI_W = min(self.XResolution, self.YResolution * 16 / 9)
+		self.BOX_X = (self.XResolution - (self.UI_W / self.NUM_YIELDS_IN_A_ROW) * self.NUM_YIELDS_IN_A_ROW ) / 2 
 		
 		#self.BOX_W = self.XResolution / self.NUM_YIELDS
-		self.BOX_W = (self.XResolution / self.NUM_YIELDS_IN_A_ROW) * self.Yield_Window_Reduction_Percent / 100
+		self.BOX_W = (self.UI_W / self.NUM_YIELDS_IN_A_ROW) * self.Yield_Window_Reduction_Percent / 100
 		##self.BOX_W = (self.XResolution / self.NUM_YIELDS_IN_A_ROW
 		#self.BOX_H = self.BOX_W * 6 / 5  
-		self.BOX_H = self.BOX_W * 6 / 5 - ((self.XResolution * 9) / (self.YResolution * 16) )* self.BOX_W / 10 
+		self.BOX_H = self.BOX_W * 6 / 5 - ((self.UI_W * 9) / (self.YResolution * 16) )* self.BOX_W / 10 
 		##self.BOX_X = (self.XResolution - self.BOX_W * self.NUM_YIELDS_IN_A_ROW ) / 2  
 		#self.BOX_X = (self.XResolution - self.BOX_W * self.NUM_YIELDS) / 2
 		self.BOX_Y = self.YResolution -3* self.BOX_H  -self.STANDARD_MARGIN + 25
@@ -215,7 +217,7 @@ class CvPortRoyalScreen:
 		self.OUTBOUND_W = self.XResolution  * 2 / 3
 		self.OUTBOUND_H = self.OUTBOUND_SHIP_H * 7 / 4
 		
-		self.CARGO_ICON_SIZE = self.XResolution / 26
+		self.CARGO_ICON_SIZE = self.UI_W / 26
 		self.CARGO_SPACING  = self.CARGO_ICON_SIZE + 2
 
 		self.INPORT_SHIP_W = self.YResolution / 3
@@ -641,7 +643,7 @@ class CvPortRoyalScreen:
 			#iY += (iX / (self.XResolution -5) ) * self.BOX_H
 			iY += (iX / (self.BOX_X + self.NUM_YIELDS_IN_A_ROW * self.BOX_W -1) ) * self.BOX_H
 			#iX =  max( iX  % (self.XResolution -5) , (self.XResolution - self.BOX_W * self.NUM_YIELDS_IN_A_ROW) / 2)
-			iX =  max( iX  % (self.BOX_X + self.NUM_YIELDS_IN_A_ROW * self.BOX_W -1) , (self.XResolution - (self.XResolution / self.NUM_YIELDS_IN_A_ROW) * self.NUM_YIELDS_IN_A_ROW) / 2)
+			iX =  max( iX  % (self.BOX_X + self.NUM_YIELDS_IN_A_ROW * self.BOX_W -1) , self.BOX_X)
 		## R&R, Robert Surcouf,  Multiple rows of Yields if necessary END
 	
 		#Immigration Bar
@@ -1128,7 +1130,7 @@ class CvPortRoyalScreen:
 			#iY += (iX / (self.XResolution -5) ) * self.BOX_H
 			iY += (iX / (self.BOX_X + self.NUM_YIELDS_IN_A_ROW * self.BOX_W -1) ) * self.BOX_H
 			#iX =  max( iX  % (self.XResolution -5) , (self.XResolution - self.BOX_W * self.NUM_YIELDS_IN_A_ROW) / 2)
-			iX =  max( iX  % (self.BOX_X + self.NUM_YIELDS_IN_A_ROW * self.BOX_W -1) , (self.XResolution - (self.XResolution / self.NUM_YIELDS_IN_A_ROW) * self.NUM_YIELDS_IN_A_ROW) / 2)
+			iX =  max( iX  % (self.BOX_X + self.NUM_YIELDS_IN_A_ROW * self.BOX_W -1) , self.BOX_X)
 			## R&R, Robert Surcouf,  Multiple rows of Yields if necessary END
 		screen.setLabelAt("DialogWarehouse", "DialogBackground", u"<font=4>" + localText.getText("TXT_KEY_EU_WAREHOUSE_INFO", (pCity.getName(), pCity.getMaxYieldCapacity())) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, self.BOX_X, self.BOX_Y - self.STANDARD_MARGIN, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1) 
 	
