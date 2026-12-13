@@ -55,3 +55,4 @@ Hinweise:
 | 09:21 | 0.1 Getrennte Märkte | fertig | (dieser Commit) |
 | 09:21 | 0.1 Kolonialexperten käuflich | fertig, 10 Einheiten, XML wohlgeformt | (dieser Commit) |
 | 09:22 | 0.1 Lernen durch Arbeit | fertig | (dieser Commit) |
+| 09:22 | 0.1 Texte | fertig: Casual-Geschwindigkeit, Casual-Schwierigkeit (DE/EN), Pilger umbenannt | (dieser Commit) |
