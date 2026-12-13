@@ -1,0 +1,68 @@
+# Was ist neu? Colonization Casual (wajo) im Vergleich zum Original
+
+Diese Mod besteht aus drei Schichten:
+
+1. **Original-Colonization** (Sid Meier's Civilization IV: Colonization, 2008, Patch 1.01f).
+2. **We the People (WTP)** und daraus **But the People (BTP)**: große Community-Mod mit mehr Waren, Gebäuden und Regeln; BTP ist die schlankere Fassung.
+3. **Colonization Casual** von wajo (dieser Zweig `casual`): kürzere Partien, Hilfen für Einsteiger, Ratgeber und Mehrspieler-Tauglichkeit.
+
+Im Spiel steht eine Kurzfassung in der Zivilopädie unter **Konzepte → Casual: Was in BTP anders ist**. Die vollständige Liste mit Dateien und alten/neuen Werten steht in `CHANGELOG.md`.
+
+## 1. Was BTP gegenüber dem Original ändert
+
+| Thema | Original | BTP |
+| --- | --- | --- |
+| Waren | 16 Handelswaren | rund 60; Rohstoffe werden in Gebäuden veredelt, oft in mehreren Stufen |
+| Ausrüstung | Siedler brauchen nichts, Pioniere Werkzeug | Siedlungsgründer brauchen Nahrung, Holz, Pferde und Werkzeug; Pioniere Proviant und Werkzeug |
+| Märkte | Europa, ein Preis für alle | jeder König eigene Preise; dazu Afrika, Port Royal und ein Binnenmarkt |
+| Kolonien | Nahrung, Glocken, Kreuze | dazu Gesundheit, Zufriedenheit, Kriminalität und Ordnung |
+| Experten | Schule, Ureinwohner, Europa | dazu Lernen durch Arbeit nach einigen Runden im Beruf |
+| Ereignisse | wenige | über tausend; abschaltbar mit der Spieloption **Keine Ereignisse** |
+| Karten | Kartenskripte des Originals | eigenes Skript **FaireWeatherTweakEx** mit vielen Einstellungen (Größe, Inseln, Landmasse, Flüsse) |
+
+## 2. Was Casual dazugibt
+
+### Kürzere, entspanntere Partien
+
+- **Spielgeschwindigkeit Casual S / M / L:** etwa 110 / 160 / 240 Runden (ungefähr 2–3, 3–4 und 4–6 Stunden zu viert). Bau, Ausbildung und Gründerväter sind entsprechend schneller. Kein hartes Zeitlimit.
+- **Schwierigkeit „Casual (am leichtesten)“:** rund 2000 Gold zu Beginn, dazu ein erfahrener Späher und ein erfahrener Pionier, die am Kai in Europa warten.
+- **Reduzierte Königsarmee** ist voreingestellt und halbiert auch die Startarmee des Königs.
+- **Fairer Start (Option):** jede Kolonialnation startet mit Schiff, Dragoner, Siedlungsgründer und einer Spezialeinheit ihrer Nation.
+- **Getrennte Märkte:** Was ein Spieler verkauft, drückt nur die Preise seines eigenen Königs.
+- **Kolonialexperten in Europa käuflich** (Tabak-, Baumwoll-, Zuckerpflanzer usw.), **Lernen durch Arbeit** schneller.
+- **Auswandererschiff:** Knopf im Europa-Bildschirm; alle Wartenden am Kai fahren gegen eine Gebühr (Casual 100 Gold je Person, 2 Runden) zur Hauptkolonie, ohne eigenes Schiff.
+- Weitere Spieloptionen: **Aufgedeckte Karte**, **Ureinwohner im Landesinneren**.
+
+### Hilfen auf der Karte
+
+- **Siedlungsplan:** grünes Feld = vorgeschlagene Hauptstadt, graue Kreise = Nebenkolonien; der Tooltip nennt den Grund. Grundlage ist die Platzbewertung der KI. Liegt noch kein Land mit KI-Wert im Blick (z. B. riesige Karte), bewertet der Plan das gesehene Küstenland nach Erträgen.
+- **Gute Gründungsplätze (gelbe Kreise):** In den ersten 5 Runden alle guten Plätze auf dem bisher gesehenen Land, unabhängig von der Entfernung. Gedacht zum fairen Aufteilen im Mehrspieler. Kein Vorschlag auf ungesundem Gelände (Sumpf).
+- Alles nur Anzeige; ausblenden unter **Optionen → Spiel → Keine Einheitenempfehlungen**.
+
+### Lagebild (Feld links oben)
+
+- **Unabhängigkeit:** Rebellenanteil und was noch fehlt; **Königsarmee** gegen die eigene Armee.
+- **Erste Schritte:** 7 Aufgaben für die ersten etwa 30 Runden, hakt sich selbst ab.
+- **Hinweise** nach Dringlichkeit (Kritisch, Warnung, Info), mit ✕ einzeln ausblendbar:
+  - Hunger, Wachstum, volles Lager, fehlende Rohstoffe, gehortete Waffen (lassen die Königsarmee wachsen), Einheiten ohne Befehl, Kolonisten am Kai in Europa, Feinde neben einer Kolonie.
+  - **Bauvorschlag** mit Knopf **„bauen“**, wenn eine Kolonie nichts baut oder der Auftrag gleich fertig ist.
+  - **Lieferung zur Hauptstadt** mit Knopf **„einrichten“**: Überschuss einer Nebenkolonie wird exportiert, die Hauptstadt importiert; ein automatisierter Wagenzug fährt.
+  - **Ratgeber** (so entscheiden KI und erfahrene Spieler): Experte arbeitet außerhalb seines Berufs; Bauauftrag ohne die nötigen Waren; Kolonie ohne Soldat (ab Runde 25); keine Freiheitsglocken (ab Runde 15); ein Dorf in der Nähe lehrt einen Beruf.
+- **Vergleich** der Kolonialmächte (Kolonien, Bevölkerung, Gold, Armee). Gold und Armee von Nationen, die man noch nicht getroffen hat, stehen als „?“.
+
+### Bedienung
+
+- **Tooltips:** Waren zeigen Verwendung und Preisentwicklung; die Kolonie-Bilanz zeigt eine Vorschau.
+- **Europa-Bildschirm:** „Alle Güter verkaufen“ zeigt den Erlös vorher.
+- **Große Bildschirme:** größere Knöpfe ab 1440 Pixel Höhe; 32:9-Bildschirme (5120x1440) bekommen einen sinnvollen Stadtausschnitt und Europa-Bildschirm.
+- Spickzettel für Tastenkürzel: `TASTENKUERZEL.md`.
+
+### Mehrspieler
+
+- Alle Casual-Hilfen sind reine Anzeige oder schicken normale Spielbefehle übers Netz; sie verursachen kein „Out of Sync“.
+- Jeder sieht nur seine eigenen Markierungen und nur Land, das er selbst gesehen hat.
+- Fertiges Paket für alle Mitspieler: siehe `INSTALLATION.md`.
+
+## 3. Was gleich bleibt
+
+Regeln, Einheiten, Gründerväter, KI und Unabhängigkeitskrieg sind die von BTP. Casual ändert vor allem Tempo, Startbedingungen und Bedienung, nicht das Spielprinzip.

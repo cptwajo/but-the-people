@@ -1,6 +1,6 @@
 # Mehrspieler: gleiche Version und Verbindung
 
-Kurzanleitung für eine Online-Partie mit Colonization Casual (Zweig `casual`).
+Kurzanleitung für eine Online-Partie mit Colonization Casual (Zweig `casual`). Schritt für Schritt für Mitspieler: `INSTALLATION.md`.
 
 ## 1. Alle brauchen dieselbe Version
 
@@ -21,7 +21,7 @@ Der Snapshot wird bei jedem Push auf `casual` neu gebaut und ersetzt den alten. 
 Die Internet-Lobby von 2008 (GameSpy) gibt es nicht mehr. Zwei Wege funktionieren:
 
 - **Virtuelles LAN (am einfachsten):** Beide installieren dasselbe Programm für ein virtuelles Netz, z. B. Radmin VPN oder ZeroTier, und treten demselben Netz bei. Dann im Spiel **Mehrspieler-Partie → LAN-Spiele**: einer erstellt, der andere sieht das Spiel in der Liste.
-- **Direkte IP:** Der Gastgeber gibt im Router den UDP-Port 2056 an seinen Rechner frei und nennt seine öffentliche IP. Der Mitspieler verbindet sich über **LAN-Spiele** mit der IP-Adresse.
+- **Direkte IP:** Der Gastgeber gibt im Router den UDP-Port 2056 an seinen Rechner frei und nennt seine öffentliche IP. Der Mitspieler verbindet sich über **Direkte IP-Verbindung** mit der IP-Adresse.
 
 Bei Problemen: Windows-Firewall für `Colonization.exe` erlauben (privates Netz).
 
