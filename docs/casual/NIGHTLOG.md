@@ -39,6 +39,7 @@ Hinweise:
 | 09:20 | LEAD_ANY_CIV ist in BTP unsichtbar | zusätzlich bVisible 1 | Die Spieler sollen die Option sehen und notfalls abschalten können; der C++-Code (CvGameCoreUtils.cpp) wertet sie normal aus |
 | 09:20 | Welche Spezialeinheit pro Nation, welche Ausrüstung für die zwei Kolonisten? | je eine der bisherigen BTP-Starteinheiten (Tabelle im CHANGELOG); Kolonisten: einer als Dragoner, einer als Siedler | Die meisten Nationen starten in BTP mit einem Dragoner-Kolonisten; so hat jede Nation dieselbe Verteidigung. Frankreich und Russland hatten beide einen Jäger, Russland bekommt deshalb den Handelsexperten. |
 | 09:21 | GlobalDefines im HARDCODED-Build | DLL nach XML-Änderungen immer neu bauen | Viele Defines werden beim Build als Konstanten in die DLL übernommen (AutoXmlEnum.h); eine alte DLL ignoriert den neuen XML-Wert |
+| 09:21 | Lehrbarkeit der Kolonialexperten (offene Frage aus PLAN.md) | geklärt, keine Änderung | Alle zehn haben iTeachLevel 2, sind also in Schulen ab Stufe 2 ausbildbar. Damit gibt es mit dem Europa-Kauf und Lernen durch Arbeit vier Wege. |
 
 ## Verlauf
 
@@ -51,3 +52,4 @@ Hinweise:
 | 09:20 | 0.1 Standardwerte der Optionen | fertig | (dieser Commit) |
 | 09:20 | 0.1 Fairer Start | fertig, XML wohlgeformt; nebenbei Portugals fehlerhafter Eintrag UNIT_FISHERMAN entfernt | (dieser Commit) |
 | 09:21 | 0.1 Getrennte Märkte | fertig | (dieser Commit) |
+| 09:21 | 0.1 Kolonialexperten käuflich | fertig, 10 Einheiten, XML wohlgeformt | (dieser Commit) |

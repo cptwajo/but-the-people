@@ -10837,8 +10837,8 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iEuropeCost>-1</iEuropeCost>
-			<iEuropeCostIncrease>0</iEuropeCostIncrease>
+			<iEuropeCost>1200</iEuropeCost>
+			<iEuropeCostIncrease>200</iEuropeCostIncrease>
 			<iPortRoyalCost>1500</iPortRoyalCost>
 			<iPortRoyalCostIncrease>100</iPortRoyalCostIncrease>
 			<iImmigrationWeight>0</iImmigrationWeight>
@@ -11911,8 +11911,8 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iEuropeCost>-1</iEuropeCost>
-			<iEuropeCostIncrease>0</iEuropeCostIncrease>
+			<iEuropeCost>1200</iEuropeCost>
+			<iEuropeCostIncrease>200</iEuropeCostIncrease>
 			<iAfricaCost>1500</iAfricaCost>
 			<iAfricaCostIncrease>100</iAfricaCostIncrease>
 			<iImmigrationWeight>0</iImmigrationWeight>
@@ -12454,8 +12454,8 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iEuropeCost>-1</iEuropeCost>
-			<iEuropeCostIncrease>0</iEuropeCostIncrease>
+			<iEuropeCost>1200</iEuropeCost>
+			<iEuropeCostIncrease>200</iEuropeCostIncrease>
 			<iAfricaCost>1500</iAfricaCost>
 			<iAfricaCostIncrease>100</iAfricaCostIncrease>
 			<iImmigrationWeight>0</iImmigrationWeight>
@@ -12997,8 +12997,8 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iEuropeCost>-1</iEuropeCost>
-			<iEuropeCostIncrease>0</iEuropeCostIncrease>
+			<iEuropeCost>1200</iEuropeCost>
+			<iEuropeCostIncrease>200</iEuropeCostIncrease>
 			<iPortRoyalCost>1500</iPortRoyalCost>
 			<iPortRoyalCostIncrease>100</iPortRoyalCostIncrease>
 			<iImmigrationWeight>0</iImmigrationWeight>
@@ -14068,8 +14068,8 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iEuropeCost>-1</iEuropeCost>
-			<iEuropeCostIncrease>0</iEuropeCostIncrease>
+			<iEuropeCost>1200</iEuropeCost>
+			<iEuropeCostIncrease>200</iEuropeCostIncrease>
 			<iPortRoyalCost>1500</iPortRoyalCost>
 			<iPortRoyalCostIncrease>100</iPortRoyalCostIncrease>
 			<iImmigrationWeight>0</iImmigrationWeight>
@@ -14601,8 +14601,8 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iEuropeCost>-1</iEuropeCost>
-			<iEuropeCostIncrease>0</iEuropeCostIncrease>
+			<iEuropeCost>1200</iEuropeCost>
+			<iEuropeCostIncrease>200</iEuropeCostIncrease>
 			<iAfricaCost>1500</iAfricaCost>
 			<iAfricaCostIncrease>100</iAfricaCostIncrease>
 			<iImmigrationWeight>0</iImmigrationWeight>
@@ -15134,8 +15134,8 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iEuropeCost>-1</iEuropeCost>
-			<iEuropeCostIncrease>0</iEuropeCostIncrease>
+			<iEuropeCost>1200</iEuropeCost>
+			<iEuropeCostIncrease>200</iEuropeCostIncrease>
 			<iAfricaCost>1500</iAfricaCost>
 			<iAfricaCostIncrease>100</iAfricaCostIncrease>
 			<iImmigrationWeight>0</iImmigrationWeight>
@@ -15667,8 +15667,8 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iEuropeCost>-1</iEuropeCost>
-			<iEuropeCostIncrease>0</iEuropeCostIncrease>
+			<iEuropeCost>1200</iEuropeCost>
+			<iEuropeCostIncrease>200</iEuropeCostIncrease>
 			<iPortRoyalCost>1500</iPortRoyalCost>
 			<iPortRoyalCostIncrease>100</iPortRoyalCostIncrease>
 			<iImmigrationWeight>0</iImmigrationWeight>
@@ -17793,8 +17793,8 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iEuropeCost>-1</iEuropeCost>
-			<iEuropeCostIncrease>0</iEuropeCostIncrease>
+			<iEuropeCost>1200</iEuropeCost>
+			<iEuropeCostIncrease>200</iEuropeCostIncrease>
 			<iAfricaCost>800</iAfricaCost>
 			<iAfricaCostIncrease>100</iAfricaCostIncrease>
 			<iImmigrationWeight>0</iImmigrationWeight>
@@ -18326,8 +18326,8 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iEuropeCost>-1</iEuropeCost>
-			<iEuropeCostIncrease>0</iEuropeCostIncrease>
+			<iEuropeCost>1200</iEuropeCost>
+			<iEuropeCostIncrease>200</iEuropeCostIncrease>
 			<iImmigrationWeight>0</iImmigrationWeight>
 			<iImmigrationWeightDecay>0</iImmigrationWeightDecay>
 			<iMinAreaSize>-1</iMinAreaSize>
