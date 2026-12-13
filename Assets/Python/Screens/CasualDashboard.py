@@ -18,6 +18,11 @@ DASH_KPI = 31004
 DASH_GUIDE = 31005
 DASH_GUIDE_HIDE = 31006
 DASH_ROUTE = 31007
+DASH_BUILD = 31008
+
+# build suggestion: first of these the colony can build (order of the Casual roadmap)
+SUGGEST_BUILDINGS = ["BUILDING_WAREHOUSE", "BUILDING_DOCK", "BUILDING_LUMBER_MILL", "BUILDING_PRINTING_PRESS",
+	"BUILDING_SCHOOLHOUSE", "BUILDING_STOCKADE", "BUILDING_WAREHOUSE_EXPANSION", "BUILDING_BLACKSMITH_SHOP", "BUILDING_NEWSPAPER"]
 
 SEV_CRITICAL = 0
 SEV_WARNING = 1
@@ -36,6 +41,7 @@ g_widgets = []		# names created by the last draw
 g_counts = [0, 0, 0]
 g_bGuideHidden = False
 g_routes = {}		# note key -> (supplying city id, capital id, [yields]) for the "set up" button
+g_builds = {}		# note key -> (city id, building) for the "build" button
 
 # guided start, in order; guideDone() checks each one against the game state
 GUIDE_STEPS = ["FOUND", "DOCKS", "NATIVES", "GROW", "SECOND", "THIRD", "FATHER"]
@@ -70,6 +76,7 @@ def collectItems(iPlayer):
 		items.append((SEV_INFO, "idle", text("TXT_KEY_CASUAL_HINT_IDLE", (iIdle,)), "TXT_KEY_CASUAL_HINT_IDLE_REC", -1))
 
 	g_routes.clear()
+	g_builds.clear()
 	capital = player.getCapitalCity()
 	if capital is not None and capital.isNone():
 		capital = None
@@ -139,14 +146,56 @@ def collectItems(iPlayer):
 					if iStored >= iLimit:
 						items.append((SEV_INFO, sKey + "arms" + str(iYield), text("TXT_KEY_CASUAL_HINT_ARMS", (szName, iStored, gc.getYieldInfo(iYield).getDescription())), "TXT_KEY_CASUAL_HINT_ARMS_REC", iCity))
 
-			# production
+			# enemies within two plots
+			bEnemy = False
+			for iDX in range(-2, 3):
+				for iDY in range(-2, 3):
+					plot = plotXY(city.getX(), city.getY(), iDX, iDY)
+					if plot and not plot.isNone() and plot.isVisibleEnemyUnit(iPlayer):
+						bEnemy = True
+			if bEnemy:
+				items.append((SEV_CRITICAL, sKey + "enemy", text("TXT_KEY_CASUAL_HINT_ENEMY", (szName,)), "TXT_KEY_CASUAL_HINT_ENEMY_REC", iCity))
+
+			# production, with a build suggestion when the queue runs empty
+			iSuggest = -1
+			if (not city.isProduction() or city.getProductionTurnsLeft() <= 1) and city.getOrderQueueLength() <= 1:
+				iSuggest = suggestBuilding(city)
 			if not city.isProduction():
-				items.append((SEV_WARNING, sKey + "noprod", text("TXT_KEY_CASUAL_HINT_NO_PRODUCTION", (szName,)), "TXT_KEY_CASUAL_HINT_NO_PRODUCTION_REC", iCity))
+				if iSuggest >= 0:
+					items.append((SEV_WARNING, sKey + "noprod", text("TXT_KEY_CASUAL_HINT_SUGGEST", (szName, gc.getBuildingInfo(iSuggest).getDescription())), "TXT_KEY_CASUAL_HINT_SUGGEST_REC", iCity))
+					g_builds[sKey + "noprod"] = (iCity, iSuggest)
+				else:
+					items.append((SEV_WARNING, sKey + "noprod", text("TXT_KEY_CASUAL_HINT_NO_PRODUCTION", (szName,)), "TXT_KEY_CASUAL_HINT_NO_PRODUCTION_REC", iCity))
 			elif city.getProductionTurnsLeft() == 1:
-				items.append((SEV_INFO, sKey + "built", text("TXT_KEY_CASUAL_HINT_BUILT", (szName, city.getProductionName())), "TXT_KEY_CASUAL_HINT_BUILT_REC", iCity))
+				if iSuggest >= 0:
+					items.append((SEV_INFO, sKey + "built", text("TXT_KEY_CASUAL_HINT_BUILT_SUGGEST", (szName, city.getProductionName(), gc.getBuildingInfo(iSuggest).getDescription())), "TXT_KEY_CASUAL_HINT_SUGGEST_REC", iCity))
+					g_builds[sKey + "built"] = (iCity, iSuggest)
+				else:
+					items.append((SEV_INFO, sKey + "built", text("TXT_KEY_CASUAL_HINT_BUILT", (szName, city.getProductionName())), "TXT_KEY_CASUAL_HINT_BUILT_REC", iCity))
 		(city, iter) = player.nextCity(iter, False)
 
 	return items
+
+
+def suggestBuilding(city):
+	iCurrent = city.getProductionBuilding()
+	for szType in SUGGEST_BUILDINGS:
+		iBuilding = gc.getInfoTypeForString(szType)
+		if iBuilding < 0 or iBuilding == iCurrent or city.isHasBuilding(iBuilding):
+			continue
+		if city.canConstruct(iBuilding, False, False, False):
+			return iBuilding
+	# otherwise the cheapest building the colony can start now
+	iBest = -1
+	iBestCost = 0
+	for iBuilding in range(gc.getNumBuildingInfos()):
+		if iBuilding == iCurrent or city.isHasBuilding(iBuilding) or not city.canConstruct(iBuilding, False, False, False):
+			continue
+		iCost = gc.getBuildingInfo(iBuilding).getYieldCost(YieldTypes.YIELD_HAMMERS)
+		if iCost > 0 and (iBest < 0 or iCost < iBestCost):
+			iBest = iBuilding
+			iBestCost = iCost
+	return iBest
 
 
 def guideDone(player, szStep):
@@ -339,6 +388,8 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		addText(screen, PREFIX + "X" + str(i), szFont + u"<color=200,200,200>x</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx, iCy, DASH_DISMISS, i)
 		if g_routes.has_key(shown[i][1]):
 			addText(screen, PREFIX + "Route" + str(i), szFont + u"<color=120,230,120>" + text("TXT_KEY_CASUAL_DASH_SETUP", ()) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx - 24, iCy, DASH_ROUTE, i)
+		if g_builds.has_key(shown[i][1]):
+			addText(screen, PREFIX + "Build" + str(i), szFont + u"<color=120,230,120>" + text("TXT_KEY_CASUAL_DASH_BUILD", ()) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx - 24, iCy, DASH_BUILD, i)
 		iCy += iLine
 		# recommendation right below, so nobody has to hover
 		addText(screen, PREFIX + "Rec" + str(i), u"<font=2><color=175,175,175>" + text(szRec, ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx + 18, iCy, DASH_ITEM, i)
@@ -382,6 +433,11 @@ def handleClick(iData1, iData2):
 			CyMessageControl().sendDoTask(iSupplier, TaskTypes.TASK_YIELD_EXPORT, iYield, 1, False, False, False, False)
 			CyMessageControl().sendDoTask(iCapital, TaskTypes.TASK_YIELD_IMPORT, iYield, 1, False, False, False, False)
 		return True
+	if iData1 == DASH_BUILD and 0 <= iData2 < len(g_items) and g_builds.has_key(g_items[iData2][1]):
+		(iCity, iBuilding) = g_builds[g_items[iData2][1]]
+		# appended to the build queue, the current order stays
+		CyMessageControl().sendPushOrder(iCity, OrderTypes.ORDER_CONSTRUCT, iBuilding, False, True, False)
+		return True
 	if iData1 == DASH_TOGGLE:
 		g_bExpanded = not g_bExpanded
 		return True
@@ -403,7 +459,7 @@ def handleClick(iData1, iData2):
 
 
 def isDashWidget(iData1):
-	return iData1 in (DASH_TOGGLE, DASH_CLEAR, DASH_DISMISS, DASH_ITEM, DASH_KPI, DASH_GUIDE, DASH_GUIDE_HIDE, DASH_ROUTE)
+	return iData1 in (DASH_TOGGLE, DASH_CLEAR, DASH_DISMISS, DASH_ITEM, DASH_KPI, DASH_GUIDE, DASH_GUIDE_HIDE, DASH_ROUTE, DASH_BUILD)
 
 
 def getHelp(iData1, iData2):

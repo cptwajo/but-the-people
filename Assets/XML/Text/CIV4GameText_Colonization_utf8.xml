@@ -6,6 +6,54 @@
 <!-- Game Text - New -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_BUILT_SUGGEST</Tag>
+		<English>%s1: %s2 done next turn, then %s3?</English>
+		<French>%s1: %s2 done next turn, then %s3?</French>
+		<German>%s1: %s2 fertig nächste Runde, danach %s3?</German>
+		<Italian>%s1: %s2 done next turn, then %s3?</Italian>
+		<Spanish>%s1: %s2 done next turn, then %s3?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_ENEMY_REC</Tag>
+		<English>Put a soldier in the colony or build a stockade; colonists on outer tiles are at risk.</English>
+		<French>Put a soldier in the colony or build a stockade; colonists on outer tiles are at risk.</French>
+		<German>Soldaten in die Kolonie stellen oder Palisade bauen; Kolonisten auf äußeren Feldern sind gefährdet.</German>
+		<Italian>Put a soldier in the colony or build a stockade; colonists on outer tiles are at risk.</Italian>
+		<Spanish>Put a soldier in the colony or build a stockade; colonists on outer tiles are at risk.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_ENEMY</Tag>
+		<English>%s1: enemies nearby</English>
+		<French>%s1: enemies nearby</French>
+		<German>%s1: Feinde in der Nähe</German>
+		<Italian>%s1: enemies nearby</Italian>
+		<Spanish>%s1: enemies nearby</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_SUGGEST_REC</Tag>
+		<English>Click "build" to add it to the end of the build queue.</English>
+		<French>Click "build" to add it to the end of the build queue.</French>
+		<German>„bauen“ hängt es hinten an die Bauliste an.</German>
+		<Italian>Click "build" to add it to the end of the build queue.</Italian>
+		<Spanish>Click "build" to add it to the end of the build queue.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_SUGGEST</Tag>
+		<English>%s1 builds nothing; suggestion: %s2</English>
+		<French>%s1 builds nothing; suggestion: %s2</French>
+		<German>%s1 baut nichts; Vorschlag: %s2</German>
+		<Italian>%s1 builds nothing; suggestion: %s2</Italian>
+		<Spanish>%s1 builds nothing; suggestion: %s2</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DASH_BUILD</Tag>
+		<English>build</English>
+		<French>build</French>
+		<German>bauen</German>
+		<Italian>build</Italian>
+		<Spanish>build</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CASUAL_SITE_GOOD_HELP</Tag>
 		<English>All good sites on the map, however far away, so you can share them out fairly. From turn 6 only your settlement plan stays.</English>
 		<French>All good sites on the map, however far away, so you can share them out fairly. From turn 6 only your settlement plan stays.</French>
