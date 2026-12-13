@@ -33,6 +33,12 @@
 
 #include "CvSavegame.h"
 
+// Colonization Casual: display-only settlement plan, defined further down
+namespace
+{
+	void casualResetSitePlan();
+}
+
 // Public Functions...
 
 CvGame::CvGame()
@@ -512,6 +518,9 @@ void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 #ifndef CHECK_GLOBAL_CONSTANTS
 	GAME_IS_STARTING_UP = true;
 #endif
+
+	// Colonization Casual: a new or loaded game must not show the plan of the previous one
+	casualResetSitePlan();
 
 	//--------------------------------
 	// Uninit class
@@ -1476,6 +1485,17 @@ namespace
 	int s_iCasualPlanTurn = -1;
 	int s_iCasualPlanKey = -1;
 
+	void casualResetSitePlan()
+	{
+		s_iCasualPlanTurn = -1;
+		s_iCasualPlanKey = -1;
+		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
+		{
+			s_aCasualSites[iPlayer].clear();
+			s_aCasualGoodSites[iPlayer].clear();
+		}
+	}
+
 	int casualPlanKey()
 	{
 		int iKey = GC.getMap().numPlotsINLINE();
@@ -1546,6 +1566,11 @@ namespace
 	bool casualCandidate(const CvPlot* pPlot, PlayerTypes ePlayer, bool bNeedFoundValue = true)
 	{
 		if (pPlot->isWater() || pPlot->isImpassable() || pPlot->isPeak() || pPlot->isCity())
+		{
+			return false;
+		}
+		// only land the player has seen, otherwise markers would show what lies under the fog
+		if (!pPlot->isRevealed(GET_PLAYER(ePlayer).getTeam(), false))
 		{
 			return false;
 		}
@@ -2141,7 +2166,8 @@ void CvGame::updateColoredPlots()
 							&& pHeadSelectedUnit->canFound(pSitePlot)
 							&& pSitePlot->isBestAdjacentFound(pHeadSelectedUnit->getOwnerINLINE()))
 						{
-							const int iValue = pSitePlot->getFoundValue(pHeadSelectedUnit->getOwnerINLINE());
+							// cached read only: display code must not write values the AI uses
+							const int iValue = pSitePlot->getFoundValueCached(pHeadSelectedUnit->getOwnerINLINE());
 							if (iValue > iCasualBestValue)
 							{
 								iCasualBestValue = iValue;

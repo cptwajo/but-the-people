@@ -10488,7 +10488,8 @@ void CvPlayer::bookEmigrantShip()
 	for (uint i = 0; i < m_aEuropeUnits.size(); ++i)
 	{
 		CvUnit* pUnit = m_aEuropeUnits[i];
-		if (pUnit == NULL || pUnit->getUnitTravelTimer() > 0 || pUnit->getTransportUnit() != NULL || pUnit->getDomainType() != DOMAIN_LAND)
+		// people only: artillery, wagon trains and the like are not passengers
+		if (pUnit == NULL || pUnit->getUnitTravelTimer() > 0 || pUnit->getTransportUnit() != NULL || pUnit->getDomainType() != DOMAIN_LAND || !pUnit->getUnitInfo().isFound())
 		{
 			continue;
 		}
