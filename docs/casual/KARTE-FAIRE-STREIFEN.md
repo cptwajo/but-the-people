@@ -27,10 +27,14 @@ Ein Kartenskript für faire Partien unter Freunden. Jede Partie ist neu gewürfe
 | Winzig | 3 | 6 | 3 Kolonialmächte, je 1 Stamm |
 | Klein | 4 | 8 (einen Platz schließen) | 4 Kolonialmächte, je 1 Stamm |
 | Klein | 4 | 6 | 2 Kolonialmächte, je 2 Stämme |
-| Groß | 9 | 12 | 3 Kolonialmächte, je 3 Stämme |
+| Groß | 9 | 12 (4 Menschen + 8 KI) | 4 Kolonialmächte, je 2 Stämme |
+| Groß | 9 | 12 (3 Menschen + 9 KI) | 3 Kolonialmächte, je 3 Stämme |
 | Riesig | 12 | 16 | 4 Kolonialmächte, je 3 Stämme |
 
-- Fair ist es, wenn die Zahl der Stämme durch die Zahl der Kolonialmächte teilbar ist. Für vier Spieler: **Größe Klein, 8 Plätze offen, Streifengröße Groß**.
+- Fair ist es, wenn die Zahl der Stämme durch die Zahl der Kolonialmächte teilbar ist. Für vier Spieler:
+  - mit 4 Stämmen: **Größe Klein, 8 Plätze offen, Streifengröße Groß**;
+  - mit 8 Stämmen: **Größe Groß, 12 Plätze offen, Streifengröße Groß oder Riesig**. Bei Streifengröße Klein bleiben für 2 Stämme je Streifen nur wenige Dorf-Felder.
+- Menschen sind immer Kolonialmächte. Im Einzelspieler zum Ausprobieren: einem KI-Platz eine Nation geben, dann wird er Kolonialmacht.
 - Die Kartenoption „Kolonialmächte (falls nicht erkannt)“ gilt nur, wenn das Spiel die Zahl beim Kartenbau nicht kennt.
 - Empfohlen dazu: Option **Ureinwohner im Landesinneren** und **Fairer Start**.
 
@@ -44,7 +48,21 @@ Ein Kartenskript für faire Partien unter Freunden. Jede Partie ist neu gewürfe
 
 - Klein mit 4 Kolonialmächten und 4 Stämmen, Streifen Groß: alle Streifen gleich, je 12 Dörfer an denselben Stellen, alle Schiffe 3 Felder vor dem mittleren Platz.
 - Winzig mit 3 + 3, Streifen Riesig: je 16 Dörfer, alle gleich.
+- Groß mit 4 Kolonialmächten und 8 Stämmen, Streifen Groß: je 10 Dörfer (2 Stämme) an denselben Stellen.
+- Ohne Spiel 200 Karten erzeugt (alle Streifengrößen, 4+4 und 4+8): jedes Mal alle Streifen gleich, auch die Felder für Dörfer.
 - Normal mit 5 Kolonialmächten und 7 Stämmen: Land gleich, Dörfer verschieden (7 lässt sich nicht auf 5 verteilen).
+
+## Nationen und Anführer bei friedlichem Spiel
+
+Bei Koop ohne Krieg bis zur Unabhängigkeit zählen Einwanderung, Wachstum, Produktion und Freiheitsglocken. Kampfboni zählen erst im Unabhängigkeitskrieg.
+
+- **Stark:** England (Einwanderung schneller, Kreuze +20 %), Niederlande (Handel, Lager +25 %), Frankreich (Lernen bei Ureinwohnern doppelt so schnell, Land halb so teuer: auf dieser Karte viel wert).
+- **Mittel:** Schweden (Nahrung +10 %), Dänemark (Schiffe +1 Bewegung).
+- **Schwach:** Spanien (Kampf gegen Ureinwohner), Russland (Verhältnis zum König, Festungen), Portugal (Kundschafter, nur am Anfang).
+- **Starke Anführer:** Penn (Glocken +25 %, Hämmer und Werkzeug +30 %), van der Donck (Glocken +25 %, Bildung +25 %), Stuyvesant, Rising, Egede und Printz.
+- **Schwache Anführer:** Cortés, Ermak, De Sá und Munk. Ihre Stärken liegen im Krieg und auf See.
+- „Entschlossen“ (Frontenac, Bolívar) hilft im Unabhängigkeitskrieg: +100 % Kampf als Rebellen.
+- Ist **Freie Wahl des Anführers** an, kann jeder Penn oder van der Donck nehmen. Für Gleichstand gibt es zwei Wege: alle wählen „Zufällig“, oder jeder nimmt eine starke Nation mit einem mittleren Anführer.
 
 ## Prüfen
 

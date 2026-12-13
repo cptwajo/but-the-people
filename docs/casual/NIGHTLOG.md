@@ -109,6 +109,7 @@ Hinweise:
 | 18:22 | Streifen statt Kleeblatt | Streifen mit Europa im Osten, Karte Nord-Süd verbunden | Europa Ost/West/Nord/Süd hat verschiedene Fahrzeiten; nur gleiche Richtung ist fair, und ohne Rand hat jeder zwei Nachbarn |
 | 18:22 | Dörfer nur auf sicherem Stammesgebiet | DLL fragt das Kartenskript, Skript erlaubt nur Felder mit sicherem Stamm | Das Spiel verteilt Stammesgebiet mit Würfel; nur so werden die Dörfer in allen Streifen gleich |
 | 19:04 | Würfel bei Dorfwahl | nur bei Kartenskript mit Dorf-Feldern weglassen | sonst ändert sich nichts an anderen Karten; gleiche Dörfer sind der Zweck der Karte |
+| 19:18 | 8 Stämme | Streifengröße Groß oder Riesig empfehlen | bei Klein wenig Platz für 2 Stämme je Streifen |
 
 ## Verlauf
 
@@ -161,3 +162,4 @@ Hinweise:
 | 18:03 | Lagebild schlanker | Auf Wunsch: durchscheinend, schmal, Vergleich und Unabhängigkeit unten und zuklappbar. Im Spiel geprüft: alle drei Hintergründe, Vergleich auf/zu, Zu- und Aufklappen, Tooltip mit Ratschlag, Rundenwechsel ohne Python-Fehler. Gefunden und behoben: die zugeklappte Zeile nahm keine Klicks an (nur Text ohne Feld dahinter). | CasualDashboard.py |
 | 18:22 | Karte Faire Streifen | Kartenskript gebaut und offline mit nachgebauten Spielobjekten geprüft: 7 Größen x 3 Würfe, jeweils 0 abweichende Felder zwischen den Streifen, Plätze mit 18-21 Nahrung im Umkreis, Dorf-Felder in allen Streifen gleich (bei Stämmen = Vielfaches der Nationen). Test im Spiel stand aus: Bildschirm gesperrt, keine Eingabe möglich. | PrivateMaps/Casual_Faire_Streifen.py |
 | 19:04 | Faire Streifen im Spiel getestet | Drei Partien gestartet. Gefunden: Dorfwahl würfelt 0-300 je Feld, daher Dörfer verschieden trotz gleichem Land; die Kartengröße legt die Stammeszahl fest (Winzig 3, Klein 4, Normal 7). Behoben: kein Würfel, wenn das Kartenskript die Dorf-Felder nennt; Streifengröße als eigene Option. Ergebnis: Klein 4+4 je 12 Dörfer, Winzig 3+3 je 16 Dörfer, jeweils in allen Streifen an denselben Stellen; PythonErr.log leer. | CvPlayerAI.cpp, Casual_Faire_Streifen.py |
+| 19:18 | Faire Streifen 4+8 getestet | Im Spiel Groß mit 4 Kolonialmächten und 8 Stämmen: je 10 Dörfer, in allen Streifen an denselben Stellen, PythonErr.log leer. Ohne Spiel 200 Karten (4 Streifengrößen, 4+4 und 4+8): immer 0 Abweichungen. Streifengröße Klein lässt bei 8 Stämmen nur 23 Dorf-Felder je Stamm. | KARTE-FAIRE-STREIFEN.md |

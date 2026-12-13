@@ -29,7 +29,7 @@ Bei Problemen: Windows-Firewall für `Colonization.exe` erlauben (privates Netz)
 
 - Gastgeber: **LAN-Spiele → Neues Spiel**. Plätze auf „Menschlich“ (offen für Mitspieler) oder „KI“ stellen.
 - Empfohlen: Spielgeschwindigkeit **Casual M** (oder S für einen Abend), Option **Reduzierte Königsarmee**. Siehe `TESTPARTIE.md`.
-- Für faire Bedingungen: Karte **Casual_Faire_Streifen**; zu viert Größe **Klein**, 8 Plätze offen, Streifengröße **Groß** (siehe `KARTE-FAIRE-STREIFEN.md`).
+- Für faire Bedingungen: Karte **Casual_Faire_Streifen**; zu viert mit 4 Stämmen Größe **Klein** und 8 Plätze offen, mit 8 Stämmen Größe **Groß** und 12 Plätze offen; Streifengröße **Groß** (siehe `KARTE-FAIRE-STREIFEN.md`).
 - Gleichzeitige Züge sind Standard. Wer fertig ist, beendet die Runde; die Runde endet, wenn alle fertig sind.
 
 ## 4. Was im Mehrspieler anders ist
