@@ -6,6 +6,22 @@
 <!-- Game Text - New -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SITE_GOOD_HELP</Tag>
+		<English>All good sites on the map, however far away, so you can share them out fairly. From turn 6 only your settlement plan stays.</English>
+		<French>All good sites on the map, however far away, so you can share them out fairly. From turn 6 only your settlement plan stays.</French>
+		<German>Alle guten Plätze der Karte, egal wie weit, damit ihr sie fair aufteilen könnt. Ab Runde 6 bleibt nur euer Siedlungsplan.</German>
+		<Italian>All good sites on the map, however far away, so you can share them out fairly. From turn 6 only your settlement plan stays.</Italian>
+		<Spanish>All good sites on the map, however far away, so you can share them out fairly. From turn 6 only your settlement plan stays.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SITE_GOOD</Tag>
+		<English>Good founding site (overview of the first 5 turns)</English>
+		<French>Good founding site (overview of the first 5 turns)</French>
+		<German>Guter Gründungsplatz (Übersicht der ersten 5 Runden)</German>
+		<Italian>Good founding site (overview of the first 5 turns)</Italian>
+		<Spanish>Good founding site (overview of the first 5 turns)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_ROUTE_REC</Tag>
 		<English>Click "set up": export here, import in the capital; a wagon train on Automate Transport carries it.</English>
 		<French>Click "set up": export here, import in the capital; a wagon train on Automate Transport carries it.</French>

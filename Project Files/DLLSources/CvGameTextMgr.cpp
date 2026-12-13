@@ -3233,8 +3233,8 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 		const int iRole = (eActive != NO_PLAYER && !GET_PLAYER(eActive).isOption(PLAYEROPTION_NO_UNIT_RECOMMENDATIONS)) ? GC.getGameINLINE().getCasualSiteRole(eActive, pPlot) : -1;
 		if (iRole >= 0)
 		{
-			static const char* aszTitle[] = { "TXT_KEY_CASUAL_SITE_CAPITAL", "TXT_KEY_CASUAL_SITE_WORKSHOP", "TXT_KEY_CASUAL_SITE_SUPPLY", "TXT_KEY_CASUAL_SITE_SUPPORT" };
-			static const char* aszHelp[] = { "TXT_KEY_CASUAL_SITE_CAPITAL_HELP", "TXT_KEY_CASUAL_SITE_WORKSHOP_HELP", "TXT_KEY_CASUAL_SITE_SUPPLY_HELP", "TXT_KEY_CASUAL_SITE_SUPPORT_HELP" };
+			static const char* aszTitle[] = { "TXT_KEY_CASUAL_SITE_CAPITAL", "TXT_KEY_CASUAL_SITE_WORKSHOP", "TXT_KEY_CASUAL_SITE_SUPPLY", "TXT_KEY_CASUAL_SITE_SUPPORT", "TXT_KEY_CASUAL_SITE_GOOD" };
+			static const char* aszHelp[] = { "TXT_KEY_CASUAL_SITE_CAPITAL_HELP", "TXT_KEY_CASUAL_SITE_WORKSHOP_HELP", "TXT_KEY_CASUAL_SITE_SUPPLY_HELP", "TXT_KEY_CASUAL_SITE_SUPPORT_HELP", "TXT_KEY_CASUAL_SITE_GOOD_HELP" };
 			szString.append(NEWLINE);
 			szString.append(CvWString::format(SETCOLR, TEXT_COLOR("COLOR_HIGHLIGHT_TEXT")));
 			szString.append(gDLL->getText(aszTitle[iRole]));

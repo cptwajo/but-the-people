@@ -1460,6 +1460,7 @@ namespace
 		CASUAL_SITE_WORKSHOP = 1,
 		CASUAL_SITE_SUPPLY = 2,
 		CASUAL_SITE_SUPPORT = 3,
+		CASUAL_SITE_GOOD = 4,	// early overview: any good site on the map
 	};
 
 	struct CasualSite
@@ -1469,6 +1470,9 @@ namespace
 	};
 
 	std::vector<CasualSite> s_aCasualSites[MAX_PLAYERS];
+	// early overview: all good sites on the revealed map, for the first CASUAL_OVERVIEW_TURNS turns (human players only)
+	std::vector<int> s_aCasualGoodSites[MAX_PLAYERS];
+	const int CASUAL_OVERVIEW_TURNS = 5;
 	int s_iCasualPlanTurn = -1;
 	int s_iCasualPlanKey = -1;
 
@@ -1545,6 +1549,11 @@ namespace
 		{
 			return false;
 		}
+		// BTP: colonies on such terrain (e.g. marsh) start with a health malus
+		if (GC.getTerrainInfo(pPlot->getTerrainType()).isBadCityLocation())
+		{
+			return false;
+		}
 		if (pPlot->getOwnerINLINE() != NO_PLAYER && pPlot->getOwnerINLINE() != ePlayer)
 		{
 			return false;
@@ -1586,6 +1595,11 @@ namespace
 			iValue += 10;
 		}
 		if (pPlot->isRiver())
+		{
+			iValue += 5;
+		}
+		// BTP: hills give the colony a health bonus (and defence)
+		if (pPlot->isHills())
 		{
 			iValue += 5;
 		}
@@ -1657,6 +1671,94 @@ namespace
 			}
 		}
 		return -1;
+	}
+
+	struct CasualRatedPlot
+	{
+		int iValue;
+		int iPlotIndex;
+		bool operator<(const CasualRatedPlot& kOther) const
+		{
+			// higher value first; ties by plot index so every computer gets the same list
+			return iValue != kOther.iValue ? iValue > kOther.iValue : iPlotIndex < kOther.iPlotIndex;
+		}
+	};
+
+	// All good founding sites on the revealed map, regardless of distance, so players can share them out fairly.
+	void casualUpdateGoodSites()
+	{
+		const bool bOverview = GC.getGameINLINE().getElapsedGameTurns() < CASUAL_OVERVIEW_TURNS;
+		int iColonial = 0;
+		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
+		{
+			const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+			if (kPlayer.isAlive() && !kPlayer.isNative() && kPlayer.getParent() != NO_PLAYER)
+			{
+				++iColonial;
+			}
+		}
+		const int iMaxSites = std::min(40, std::max(12, 6 * iColonial));
+
+		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
+		{
+			s_aCasualGoodSites[iPlayer].clear();
+			const PlayerTypes ePlayer = (PlayerTypes)iPlayer;
+			const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+			if (!bOverview || !kPlayer.isAlive() || !kPlayer.isHuman() || kPlayer.isNative() || kPlayer.getParent() == NO_PLAYER)
+			{
+				continue;
+			}
+			const TeamTypes eTeam = kPlayer.getTeam();
+			std::vector<CasualRatedPlot> aRated;
+			for (int iI = 0; iI < GC.getMap().numPlotsINLINE(); ++iI)
+			{
+				const CvPlot* pLoopPlot = GC.getMap().plotByIndexINLINE(iI);
+				if (!pLoopPlot->isRevealed(eTeam, false) || !casualCandidate(pLoopPlot, ePlayer, false))
+				{
+					continue;
+				}
+				CasualRatedPlot kRated = { casualSiteValue(pLoopPlot, eTeam), iI };
+				aRated.push_back(kRated);
+			}
+			std::sort(aRated.begin(), aRated.end());
+			if (aRated.empty())
+			{
+				continue;
+			}
+			// keep sites worth at least 60 percent of the best one, at least 4 plots apart
+			const int iMinValue = aRated[0].iValue * 60 / 100;
+			std::vector<int> aiPicked;
+			for (uint i = 0; i < aRated.size() && (int)aiPicked.size() < iMaxSites; ++i)
+			{
+				if (aRated[i].iValue < iMinValue)
+				{
+					break;
+				}
+				const CvPlot* pSitePlot = GC.getMap().plotByIndexINLINE(aRated[i].iPlotIndex);
+				if (casualNearAny(pSitePlot, aiPicked, 4))
+				{
+					continue;
+				}
+				aiPicked.push_back(aRated[i].iPlotIndex);
+			}
+			// the player's own plan is drawn already
+			for (uint i = 0; i < aiPicked.size(); ++i)
+			{
+				bool bOwnPlan = false;
+				for (uint j = 0; j < s_aCasualSites[iPlayer].size(); ++j)
+				{
+					if (s_aCasualSites[iPlayer][j].iPlotIndex == aiPicked[i])
+					{
+						bOwnPlan = true;
+						break;
+					}
+				}
+				if (!bOwnPlan)
+				{
+					s_aCasualGoodSites[iPlayer].push_back(aiPicked[i]);
+				}
+			}
+		}
 	}
 
 	void casualUpdateSitePlan()
@@ -1751,6 +1853,8 @@ namespace
 			}
 
 		}
+
+		casualUpdateGoodSites();
 	}
 }
 
@@ -1769,6 +1873,11 @@ int CvGame::getCasualSiteRole(PlayerTypes ePlayer, const CvPlot* pPlot) const
 		{
 			return aSites[i].iRole;
 		}
+	}
+	const std::vector<int>& aiGood = s_aCasualGoodSites[ePlayer];
+	if (std::find(aiGood.begin(), aiGood.end(), iPlotIndex) != aiGood.end())
+	{
+		return CASUAL_SITE_GOOD;
 	}
 	return -1;
 }
@@ -1921,6 +2030,19 @@ void CvGame::updateColoredPlots()
 			color.a = 0.5f;
 			gDLL->getEngineIFace()->addColoredPlot(pSitePlot->getX_INLINE(), pSitePlot->getY_INLINE(), color, PLOT_STYLE_BOX_FILL, PLOT_LANDSCAPE_LAYER_BASE);
 			gDLL->getEngineIFace()->addColoredPlot(pSitePlot->getX_INLINE(), pSitePlot->getY_INLINE(), GC.getColorInfo(eColor).getColor(), PLOT_STYLE_TARGET, PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS);
+		}
+
+		// first turns: every good site on the map as a yellow circle, so the players can share them out
+		ColorTypes eYellow = (ColorTypes)GC.getInfoTypeForString("COLOR_YELLOW");
+		if (eYellow == NO_COLOR)
+		{
+			eYellow = COLOR_WHITE;
+		}
+		const std::vector<int>& aiGood = s_aCasualGoodSites[getActivePlayer()];
+		for (uint i = 0; i < aiGood.size(); ++i)
+		{
+			const CvPlot* pSitePlot = GC.getMap().plotByIndexINLINE(aiGood[i]);
+			gDLL->getEngineIFace()->addColoredPlot(pSitePlot->getX_INLINE(), pSitePlot->getY_INLINE(), GC.getColorInfo(eYellow).getColor(), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS);
 		}
 	}
 

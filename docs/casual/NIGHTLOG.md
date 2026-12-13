@@ -100,6 +100,7 @@ Hinweise:
 | 14:31 | Wellen der Königsarmee bei L | Unverändert alle 5 Runden | Erst nach einer L-Partie entscheiden |
 | 14:50 | Kolonie-Schwerpunkt (M5) | Nicht neu gebaut | BTP hat schon Ertrags-Schwerpunkte im Kolonie-Bildschirm (EmphasizeTable, CIV4EmphasizeInfo) |
 | 14:50 | Handelsrouten-Vorlage über Spielbefehle | sendDoTask statt direkter Änderung | Läuft über das Netzwerk, damit mehrspielersicher |
+| 15:37 | Wie viele Runden? | 5 (Zählung ab Spielstart, getElapsedGameTurns) | obere Grenze des Wunsches; danach bleibt nur der eigene Plan, damit die Karte ruhig wird |
 
 ## Verlauf
 
@@ -141,3 +142,4 @@ Hinweise:
 | 14:31 | 0.6 Lagebild | Neue Partie: Königsarmee 17 gegen 1, Hinweis Einheiten ohne Befehl. Tipp lief über den Rand: Feld breiter, Texte kürzer | siehe Commit |
 | 14:31 | 0.6 Siedler-Kreise | Gebaut, im Spiel nicht gesehen: Startschiff lag mehr als 4 Felder vor der Küste, Ereignisfenster störten | siehe Commit |
 | 14:50 | 0.8 Vorlage | Gebaut; Python lädt fehlerfrei, im Spiel nicht ausgelöst: kein Spielstand mit zwei Kolonien, Testpartie durch Ereignisfenster blockiert | siehe Commit |
+| 15:37 | Übersicht guter Gründungsplätze | Wunsch: in den ersten 3–5 Runden alle guten Plätze zeigen, damit man sie fair aufteilen kann. Gelbe Kreise auf der ganzen aufgedeckten Karte bis Runde 5; im Spiel geprüft (Tooltip „Guter Gründungsplatz“). Beim Test lag ein Platz auf Sumpf, BTP warnt dort vor ungesundem Gelände; solche Plätze sind jetzt ausgeschlossen. | CvGame.cpp |
