@@ -41,14 +41,14 @@ Im Spiel steht eine Kurzfassung in der Zivilopädie unter **Konzepte → Casual:
 
 ### Lagebild (Feld links oben)
 
-- **Unabhängigkeit:** Rebellenanteil und was noch fehlt; **Königsarmee** gegen die eigene Armee.
+- **Bedienung:** `[-]` klappt es auf eine Zeile zu (die zählt weiter die Hinweise), `[+]` wieder auf. **„Hintergrund“** wechselt zwischen Pergament, durchscheinend und ohne.
 - **Erste Schritte:** 7 Aufgaben für die ersten etwa 30 Runden, hakt sich selbst ab.
 - **Hinweise** nach Dringlichkeit (Kritisch, Warnung, Info), mit ✕ einzeln ausblendbar:
   - Hunger, Wachstum, volles Lager, fehlende Rohstoffe, gehortete Waffen (lassen die Königsarmee wachsen), Einheiten ohne Befehl, Kolonisten am Kai in Europa, Feinde neben einer Kolonie.
   - **Bauvorschlag** mit Knopf **„bauen“**, wenn eine Kolonie nichts baut oder der Auftrag gleich fertig ist.
   - **Lieferung zur Hauptstadt** mit Knopf **„einrichten“**: Überschuss einer Nebenkolonie wird exportiert, die Hauptstadt importiert; ein automatisierter Wagenzug fährt.
   - **Ratgeber** (so entscheiden KI und erfahrene Spieler): Experte arbeitet außerhalb seines Berufs; Bauauftrag ohne die nötigen Waren; Kolonie ohne Soldat (ab Runde 25); keine Freiheitsglocken (ab Runde 15); ein Dorf in der Nähe lehrt einen Beruf.
-- **Vergleich** der Kolonialmächte (Kolonien, Bevölkerung, Gold, Armee). Gold und Armee von Nationen, die man noch nicht getroffen hat, stehen als „?“.
+- **Vergleich und Unabhängigkeit** ganz unten, anfangs zugeklappt: Kolonien, Bevölkerung, Rebellen, Gold und Armee der Kolonialmächte (Gold und Armee noch nicht getroffener Nationen als „?“), dazu Rebellenanteil, Glocken und Königsarmee gegen die eigene Armee. Zugeklappt ist das Lagebild schmal; den Ratschlag zu einem Hinweis zeigt dann der Tooltip.
 
 ### Bedienung
 

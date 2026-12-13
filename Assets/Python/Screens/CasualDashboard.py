@@ -19,6 +19,8 @@ DASH_GUIDE = 31005
 DASH_GUIDE_HIDE = 31006
 DASH_ROUTE = 31007
 DASH_BUILD = 31008
+DASH_BG = 31009
+DASH_KPI_TOGGLE = 31010
 
 ROUTE_SKIP_YIELDS = (YieldTypes.YIELD_FOOD, YieldTypes.YIELD_HORSES, YieldTypes.YIELD_LUMBER, YieldTypes.YIELD_STONE)
 ROUTE_KEEP = 20		# maintain level the supplier keeps when it had none, so its own workshops keep running
@@ -38,6 +40,10 @@ SEV_KEY = ["TXT_KEY_CASUAL_DASH_CRITICAL", "TXT_KEY_CASUAL_DASH_WARNING", "TXT_K
 PREFIX = "CasualDash"
 
 g_bExpanded = True
+g_bKpiExpanded = False	# comparison and independence fold away; then the panel is narrow and shows only notes
+g_iBackground = 1	# index into BACKGROUNDS
+BACKGROUNDS = [PanelStyles.PANEL_STYLE_MAIN, PanelStyles.PANEL_STYLE_HUD_HELP, PanelStyles.PANEL_STYLE_EMPTY]	# solid, see-through, none
+BACKGROUND_KEYS = ["TXT_KEY_CASUAL_DASH_BG_SOLID", "TXT_KEY_CASUAL_DASH_BG_GLASS", "TXT_KEY_CASUAL_DASH_BG_NONE"]
 g_dismissed = {}	# note key -> 1
 g_items = []		# shown notes: (severity, key, text, recommendation key, city id)
 g_widgets = []		# names created by the last draw
@@ -493,11 +499,16 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		g_counts[item[0]] += 1
 
 	iLine = max(20, iYRes / 55)
-	iWidth = max(380, min(640, iYRes * 44 / 100))
+	if g_bKpiExpanded:
+		iWidth = max(380, min(640, iYRes * 44 / 100))
+	else:
+		iWidth = max(320, min(460, iYRes * 30 / 100))
 	iX = 12
 	iY = iTop
 	iPad = 10
 	szFont = "<font=3>"
+	bCompact = not g_bKpiExpanded
+	iMaxChars = (iWidth - 2 * iPad - 120) / 8	# rough width of font 3; long notes are cut, the tooltip shows all
 
 	if not g_bExpanded:
 		szCounts = text("TXT_KEY_CASUAL_DASH_COLLAPSED", (g_counts[0], g_counts[1], g_counts[2]))
@@ -505,43 +516,47 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 			szCounts = SEV_COLOR[0] + szCounts + "</color>"
 		elif g_counts[1] > 0:
 			szCounts = SEV_COLOR[1] + szCounts + "</color>"
-		addText(screen, PREFIX + "Toggle", szFont + u"+ " + szCounts + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iX + 4, iY, DASH_TOGGLE, -1)
+		# the panel behind the line takes the click (a bare text line on the map does not)
+		iStyle = BACKGROUNDS[g_iBackground]
+		if iStyle == PanelStyles.PANEL_STYLE_EMPTY:
+			iStyle = PanelStyles.PANEL_STYLE_HUD_HELP
+		screen.addPanel(PREFIX + "BG", u"", u"", True, False, iX, iY, iWidth, iLine + 2 * iPad, iStyle, WidgetTypes.WIDGET_GENERAL, DASH_TOGGLE, -1)
+		g_widgets.append(PREFIX + "BG")
+		addText(screen, PREFIX + "Toggle", szFont + u"<color=255,220,120>[+]</color> " + szCounts + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iX + iPad, iY + iPad, DASH_TOGGLE, -1)
 		return
 
-	kpis = collectKpis(iPlayer)
 	guide = collectGuide(iPlayer)
+	kpis = []
+	if g_bKpiExpanded:
+		kpis = collectKpis(iPlayer)
 	iGuideLines = 0
 	if guide is not None:
 		iGuideLines = 3 + min(1, len(guide) - 1)	# header, next step, hint, following step
-	iFixedLines = 3 + iGuideLines + 2 + len(kpis)	# title, independence, army, guide, kpi title + header, kpi rows
-	iMaxItems = max(1, ((iBottom - iTop - 2 * iPad) / iLine - iFixedLines - 1) / 2)
+	iKpiLines = 1	# section header
+	if g_bKpiExpanded:
+		iKpiLines += 1 + len(kpis) + 2	# column header, rows, independence, army
+	iNoteLines = 2	# a note and its recommendation
+	if bCompact:
+		iNoteLines = 1	# recommendation only in the tooltip
+	iFixedLines = 1 + iGuideLines + iKpiLines
+	iMaxItems = max(1, ((iBottom - iTop - 2 * iPad) / iLine - iFixedLines - 1) / iNoteLines)
 	shown = g_items[:iMaxItems]
-	iLines = iFixedLines + max(1, 2 * len(shown)) + 1	# notes take two lines; + gap before the comparison
+	iLines = iFixedLines + max(1, iNoteLines * len(shown)) + 1	# + gap before the comparison
 	iHeight = iLines * iLine + 2 * iPad
 
-	screen.addPanel(PREFIX + "BG", u"", u"", True, False, iX, iY, iWidth, iHeight, PanelStyles.PANEL_STYLE_MAIN, WidgetTypes.WIDGET_GENERAL, DASH_TOGGLE, -1)
+	screen.addPanel(PREFIX + "BG", u"", u"", True, False, iX, iY, iWidth, iHeight, BACKGROUNDS[g_iBackground], WidgetTypes.WIDGET_GENERAL, -1, -1)
 	g_widgets.append(PREFIX + "BG")
 
 	iTx = iX + iPad
 	iRx = iX + iWidth - iPad
 	iCy = iY + iPad
 
-	# title row: fold and clear
-	addText(screen, PREFIX + "Toggle", szFont + u"<color=255,220,120>- " + text("TXT_KEY_CASUAL_DASH_TITLE", ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_TOGGLE, -1)
+	# title row: fold, background, clear
+	addText(screen, PREFIX + "Toggle", szFont + u"<color=255,220,120>" + text("TXT_KEY_CASUAL_DASH_TITLE", ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_TOGGLE, -1)
+	addText(screen, PREFIX + "Fold", szFont + u"<color=255,220,120>[-]</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx, iCy, DASH_TOGGLE, -1)
+	addText(screen, PREFIX + "Bg", u"<font=2><color=200,200,200>" + text("TXT_KEY_CASUAL_DASH_BG", ()) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx - 34, iCy + 2, DASH_BG, -1)
 	if len(g_items) > 0:
-		addText(screen, PREFIX + "Clear", szFont + u"<color=200,200,200>" + text("TXT_KEY_CASUAL_DASH_CLEAR", ()) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx, iCy, DASH_CLEAR, -1)
-	iCy += iLine
-
-	# independence
-	player = gc.getPlayer(iPlayer)
-	iRebels = gc.getTeam(player.getTeam()).getRebelPercent()
-	szIndep = text("TXT_KEY_CASUAL_DASH_INDEPENDENCE", (iRebels, player.getYieldRate(YieldTypes.YIELD_BELLS)))
-	if iRebels >= 50:
-		szIndep = "<color=120,230,120>" + szIndep + "</color>"
-	addText(screen, PREFIX + "Indep", szFont + szIndep + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, -1)
-	iCy += iLine
-	(iRoyal, iOwn) = armyStrength(player)
-	addText(screen, PREFIX + "Army", szFont + u"<color=200,200,200>" + text("TXT_KEY_CASUAL_DASH_ARMY", (iRoyal, iOwn)) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, -1)
+		addText(screen, PREFIX + "Clear", u"<font=2><color=200,200,200>" + text("TXT_KEY_CASUAL_DASH_CLEAR", ()) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx - 34 - iWidth * 28 / 100, iCy + 2, DASH_CLEAR, -1)
 	iCy += iLine
 
 	# guided start
@@ -558,27 +573,40 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 			addText(screen, PREFIX + "Guide1", szFont + u"<color=150,150,150>" + text("TXT_KEY_CASUAL_GUIDE_NEXT", ()) + " " + text("TXT_KEY_CASUAL_GUIDE_" + guide[1], ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_GUIDE, -1)
 			iCy += iLine
 
-	# notes
+	# notes, most urgent first
 	if len(shown) == 0:
 		addText(screen, PREFIX + "None", szFont + u"<color=170,170,170>" + text("TXT_KEY_CASUAL_DASH_NONE", ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, -1)
 		iCy += iLine
 	for i in range(len(shown)):
 		(iSev, sKey, szText, szRec, iCity) = shown[i]
+		bButton = g_routes.has_key(sKey) or g_builds.has_key(sKey)
+		if bCompact:
+			iLimit = iMaxChars
+			if bButton:
+				iLimit -= 8
+			if len(szText) > iLimit:
+				szText = szText[:max(8, iLimit - 2)] + u".."
 		addText(screen, PREFIX + "Item" + str(i), szFont + SEV_COLOR[iSev] + SEV_MARK[iSev] + "</color> " + szText + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_ITEM, i)
 		addText(screen, PREFIX + "X" + str(i), szFont + u"<color=200,200,200>x</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx, iCy, DASH_DISMISS, i)
-		if g_routes.has_key(shown[i][1]):
+		if g_routes.has_key(sKey):
 			addText(screen, PREFIX + "Route" + str(i), szFont + u"<color=120,230,120>" + text("TXT_KEY_CASUAL_DASH_SETUP", ()) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx - 24, iCy, DASH_ROUTE, i)
-		if g_builds.has_key(shown[i][1]):
+		if g_builds.has_key(sKey):
 			addText(screen, PREFIX + "Build" + str(i), szFont + u"<color=120,230,120>" + text("TXT_KEY_CASUAL_DASH_BUILD", ()) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx - 24, iCy, DASH_BUILD, i)
 		iCy += iLine
-		# recommendation right below, so nobody has to hover
-		addText(screen, PREFIX + "Rec" + str(i), u"<font=2><color=175,175,175>" + text(szRec, ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx + 18, iCy, DASH_ITEM, i)
-		iCy += iLine
+		if not bCompact:
+			# recommendation right below, so nobody has to hover
+			addText(screen, PREFIX + "Rec" + str(i), u"<font=2><color=175,175,175>" + text(szRec, ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx + 18, iCy, DASH_ITEM, i)
+			iCy += iLine
 
-	# comparison of the colonial powers
+	# comparison of the colonial powers and independence, folded by default (little use in the first 50 turns)
 	iCy += iLine / 2
-	addText(screen, PREFIX + "KpiTitle", szFont + u"<color=255,220,120>" + text("TXT_KEY_CASUAL_KPI_TITLE", ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, -1)
+	szFold = u"[+] "
+	if g_bKpiExpanded:
+		szFold = u"[-] "
+	addText(screen, PREFIX + "KpiTitle", szFont + u"<color=255,220,120>" + szFold + text("TXT_KEY_CASUAL_KPI_TITLE", ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI_TOGGLE, -1)
 	iCy += iLine
+	if not g_bKpiExpanded:
+		return
 	iInner = iWidth - 2 * iPad
 	columns = [iTx + iInner * 40 / 100, iTx + iInner * 50 / 100, iTx + iInner * 62 / 100, iTx + iInner * 75 / 100, iTx + iInner * 89 / 100, iRx]
 	headers = ["TXT_KEY_CASUAL_KPI_CITIES", "TXT_KEY_CASUAL_KPI_POP", "TXT_KEY_CASUAL_KPI_REBELS", "TXT_KEY_CASUAL_KPI_GOLD", "TXT_KEY_CASUAL_KPI_POWER"]
@@ -600,10 +628,28 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 			addText(screen, PREFIX + "Kpi" + str(r) + "v" + str(j), szFont + szColor + unicode(values[j]) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, columns[j + 1], iCy, DASH_KPI, -1)
 		iCy += iLine
 
+	# independence and the royal army at the very bottom
+	player = gc.getPlayer(iPlayer)
+	iRebels = gc.getTeam(player.getTeam()).getRebelPercent()
+	szIndep = text("TXT_KEY_CASUAL_DASH_INDEPENDENCE", (iRebels, player.getYieldRate(YieldTypes.YIELD_BELLS)))
+	if iRebels >= 50:
+		szIndep = "<color=120,230,120>" + szIndep + "</color>"
+	addText(screen, PREFIX + "Indep", szFont + szIndep + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, -1)
+	iCy += iLine
+	(iRoyal, iOwn) = armyStrength(player)
+	addText(screen, PREFIX + "Army", szFont + u"<color=200,200,200>" + text("TXT_KEY_CASUAL_DASH_ARMY", (iRoyal, iOwn)) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, -1)
+	iCy += iLine
+
 
 def handleClick(iData1, iData2):
 	"""Returns True when the panel must be redrawn."""
-	global g_bExpanded, g_bGuideHidden
+	global g_bExpanded, g_bGuideHidden, g_bKpiExpanded, g_iBackground
+	if iData1 == DASH_BG:
+		g_iBackground = (g_iBackground + 1) % len(BACKGROUNDS)
+		return True
+	if iData1 == DASH_KPI_TOGGLE:
+		g_bKpiExpanded = not g_bKpiExpanded
+		return True
 	if iData1 == DASH_GUIDE_HIDE:
 		g_bGuideHidden = True
 		return True
@@ -649,7 +695,7 @@ def handleClick(iData1, iData2):
 
 
 def isDashWidget(iData1):
-	return iData1 in (DASH_TOGGLE, DASH_CLEAR, DASH_DISMISS, DASH_ITEM, DASH_KPI, DASH_GUIDE, DASH_GUIDE_HIDE, DASH_ROUTE, DASH_BUILD)
+	return iData1 in (DASH_TOGGLE, DASH_CLEAR, DASH_DISMISS, DASH_ITEM, DASH_KPI, DASH_GUIDE, DASH_GUIDE_HIDE, DASH_ROUTE, DASH_BUILD, DASH_BG, DASH_KPI_TOGGLE)
 
 
 def getHelp(iData1, iData2):
@@ -657,6 +703,10 @@ def getHelp(iData1, iData2):
 		return text("TXT_KEY_CASUAL_DASH_TOGGLE_HELP", ())
 	if iData1 == DASH_CLEAR:
 		return text("TXT_KEY_CASUAL_DASH_CLEAR_HELP", ())
+	if iData1 == DASH_BG:
+		return text("TXT_KEY_CASUAL_DASH_BG_HELP", (text(BACKGROUND_KEYS[g_iBackground], ()),))
+	if iData1 == DASH_KPI_TOGGLE:
+		return text("TXT_KEY_CASUAL_KPI_TOGGLE_HELP", ())
 	if iData1 == DASH_DISMISS:
 		return text("TXT_KEY_CASUAL_DASH_DISMISS_HELP", ())
 	if iData1 == DASH_ITEM and 0 <= iData2 < len(g_items):

@@ -6,6 +6,54 @@
 <!-- Game Text - New -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_CASUAL_KPI_TOGGLE_HELP</Tag>
+		<English>Show or hide the comparison of the colonial powers, independence and the royal army. While hidden, the panel is narrow and shows each note in one line; the advice appears in the tooltip.</English>
+		<French>Show or hide the comparison of the colonial powers, independence and the royal army. While hidden, the panel is narrow and shows each note in one line; the advice appears in the tooltip.</French>
+		<German>Vergleich der Kolonialmächte, Unabhängigkeit und Königsarmee ein- oder ausblenden. Ausgeblendet ist das Lagebild schmal und zeigt jeden Hinweis in einer Zeile; der Ratschlag steht im Tooltip.</German>
+		<Italian>Show or hide the comparison of the colonial powers, independence and the royal army. While hidden, the panel is narrow and shows each note in one line; the advice appears in the tooltip.</Italian>
+		<Spanish>Show or hide the comparison of the colonial powers, independence and the royal army. While hidden, the panel is narrow and shows each note in one line; the advice appears in the tooltip.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DASH_BG_NONE</Tag>
+		<English>none</English>
+		<French>none</French>
+		<German>ohne</German>
+		<Italian>none</Italian>
+		<Spanish>none</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DASH_BG_GLASS</Tag>
+		<English>see-through</English>
+		<French>see-through</French>
+		<German>durchscheinend</German>
+		<Italian>see-through</Italian>
+		<Spanish>see-through</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DASH_BG_SOLID</Tag>
+		<English>solid</English>
+		<French>solid</French>
+		<German>Pergament</German>
+		<Italian>solid</Italian>
+		<Spanish>solid</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DASH_BG_HELP</Tag>
+		<English>Change the background (now: %s1). Order: solid, see-through, none.</English>
+		<French>Change the background (now: %s1). Order: solid, see-through, none.</French>
+		<German>Hintergrund wechseln (jetzt: %s1). Reihenfolge: Pergament, durchscheinend, ohne.</German>
+		<Italian>Change the background (now: %s1). Order: solid, see-through, none.</Italian>
+		<Spanish>Change the background (now: %s1). Order: solid, see-through, none.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DASH_BG</Tag>
+		<English>Background</English>
+		<French>Background</French>
+		<German>Hintergrund</German>
+		<Italian>Background</Italian>
+		<Spanish>Background</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_TEACH_REC</Tag>
 		<English>Natives train a free colonist to an expert. Send a free colonist (no criminal or servant) into the village; it takes a few turns.</English>
 		<French>Natives train a free colonist to an expert. Send a free colonist (no criminal or servant) into the village; it takes a few turns.</French>
@@ -391,11 +439,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_KPI_TITLE</Tag>
-		<English>Comparison</English>
-		<French>Comparison</French>
-		<German>Vergleich</German>
-		<Italian>Comparison</Italian>
-		<Spanish>Comparison</Spanish>
+		<English>Comparison and independence</English>
+		<French>Comparison and independence</French>
+		<German>Vergleich und Unabhängigkeit</German>
+		<Italian>Comparison and independence</Italian>
+		<Spanish>Comparison and independence</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_GROWTH_REC</Tag>
@@ -599,11 +647,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DASH_TOGGLE_HELP</Tag>
-		<English>Fold or unfold the situation panel.</English>
-		<French>Fold or unfold the situation panel.</French>
-		<German>Lagebild auf- oder zuklappen.</German>
-		<Italian>Fold or unfold the situation panel.</Italian>
-		<Spanish>Fold or unfold the situation panel.</Spanish>
+		<English>Fold the situation panel to one line or unfold it. Folded, the line still counts the notes by urgency.</English>
+		<French>Fold the situation panel to one line or unfold it. Folded, the line still counts the notes by urgency.</French>
+		<German>Lagebild auf eine Zeile zuklappen oder aufklappen. Zugeklappt zählt die Zeile weiter die Hinweise nach Dringlichkeit.</German>
+		<Italian>Fold the situation panel to one line or unfold it. Folded, the line still counts the notes by urgency.</Italian>
+		<Spanish>Fold the situation panel to one line or unfold it. Folded, the line still counts the notes by urgency.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DASH_CLEAR</Tag>

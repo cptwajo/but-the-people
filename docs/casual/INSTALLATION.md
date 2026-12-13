@@ -60,7 +60,7 @@ Alternative ohne Programm: Der Gastgeber gibt im Router UDP-Port **2056** frei; 
 
 ## 8. Im Spiel zurechtfinden
 
-- **Lagebild** links oben: nächste Schritte, Hinweise nach Dringlichkeit und Ratschläge. Knöpfe wie „bauen“ und „einrichten“ erledigen den Vorschlag direkt.
+- **Lagebild** links oben: nächste Schritte, Hinweise nach Dringlichkeit und Ratschläge. Knöpfe wie „bauen“ und „einrichten“ erledigen den Vorschlag direkt. `[-]` klappt es auf eine Zeile zu, `[+]` wieder auf; „Hintergrund“ macht es durchscheinend oder unsichtbar.
 - **Grünes Feld** = Vorschlag für die Hauptstadt, **graue Kreise** = weitere Kolonien, **gelbe Kreise** (erste 5 Runden) = alle guten Plätze. Sprecht kurz ab, wer wohin siedelt.
 - Was die Mod gegenüber dem Original ändert: `WAS-IST-NEU.md`.
 
