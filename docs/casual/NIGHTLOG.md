@@ -101,3 +101,4 @@ Hinweise:
 | 10:16 | 0.1/0.2 Startausstattung Casual | Fehler gefunden und behoben; im Spiel geprüft: Pionier und Späher stehen am Kai in Europa | (dieser Commit) |
 | 10:25 | CI rot seit Fairer Start | Ursache: neue Enum-Konstanten nur in der hartkodierten DLL bekannt; in HardcodedEnumSetup.h eingetragen, Debug-Build lokal erfolgreich | (dieser Commit) |
 | 10:28 | Abnahme im Spiel | Neue Partie (Casual/Casual, alle drei Optionen an): 11 Runden gespielt (1492–1512), gespeichert, geladen, weitergespielt; PythonErr.log leer, kein XMLErr.log | – |
+| 10:54 | 0.3 M10 Kurze Partie | schon durch 0.1 erfüllt, nur dokumentiert | (dieser Commit) |
