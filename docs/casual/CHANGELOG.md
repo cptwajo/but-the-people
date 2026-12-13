@@ -23,3 +23,9 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Kolonialexperten in Europa käuflich | `Assets/XML/Units/CIV4UnitInfos.xml`: Tabak-, Baumwoll-, Indigo-, Zucker-, Kaffee-, Roter-Pfeffer-Pflanzer, Koka- und Ahornsirup-Sammler, Robbenjäger, Fallensteller | `iEuropeCost` -1, `iEuropeCostIncrease` 0 (nur Port Royal, 1500) | `iEuropeCost` 1200, `iEuropeCostIncrease` 200 (wie Pelzhändler und andere Handwerker-Experten). Auf „Casual“ halbiert die Spielgeschwindigkeit den Preis auf 600. Einwanderungsgewicht bleibt 0. |
 | Lernen durch Arbeit | `Assets/XML/GlobalDefinesAlt.xml` `LBD_PRE_ROUNDS_EXPERT`, `LBD_PRE_ROUNDS_FREE` | 30, 30 | 20, 20. `CvCity::doLbD` multipliziert beide mit `iTrainPercent`; auf „Casual“ (50 %) sind es damit 10 Runden, auf Normal 20. |
 | Texte | `Assets/XML/Text/XML_AUTO_UTF8_HandicapInfo.xml` `TXT_KEY_HANDICAP_PILGRIM` | „Pilgrim (Easiest)“ / „Pilger (am leichtesten)“ | „Pilgrim (Very Easy)“ / „Pilger (sehr leicht)“, weil jetzt „Casual“ die leichteste Stufe ist. Texte für die Optionen „Freie Wahl des Anführers“ und „Kleineres Königliches Expeditionskorps“ waren in BTP schon vorhanden. |
+
+### Version 0.2
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Neue Spieloptionen | `Assets/XML/GameInfo/CIV4GameOptionInfos.xml`, Texte in `Assets/XML/Text/XML_AUTO_UTF8_GameOptionInfo.xml` | – | `GAMEOPTION_REVEAL_MAP` („Aufgedeckte Karte“), `GAMEOPTION_NATIVES_INLAND` („Ureinwohner im Landesinneren“), `GAMEOPTION_FAIR_START` („Fairer Start“) am Listenende, alle `bDefault` 1, `bVisible` 1. Die Wirkung steckt in der DLL (folgende Zeilen). |

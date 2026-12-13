@@ -197,5 +197,27 @@
 			<bDefault>0</bDefault>
 			<bVisible>1</bVisible>
 		</GameOptionInfo>
+		<!-- Colonization Casual options -->
+		<GameOptionInfo>
+			<Type>GAMEOPTION_REVEAL_MAP</Type>
+			<Description>TXT_KEY_GAMEOPTION_REVEAL_MAP</Description>
+			<Help>TXT_KEY_GAMEOPTION_REVEAL_MAP_HELP</Help>
+			<bDefault>1</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_NATIVES_INLAND</Type>
+			<Description>TXT_KEY_GAMEOPTION_NATIVES_INLAND</Description>
+			<Help>TXT_KEY_GAMEOPTION_NATIVES_INLAND_HELP</Help>
+			<bDefault>1</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_FAIR_START</Type>
+			<Description>TXT_KEY_GAMEOPTION_FAIR_START</Description>
+			<Help>TXT_KEY_GAMEOPTION_FAIR_START_HELP</Help>
+			<bDefault>1</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
 	</GameOptionInfos>
 </Civ4GameOptionInfos>

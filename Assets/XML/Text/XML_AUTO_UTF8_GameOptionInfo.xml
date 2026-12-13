@@ -1,6 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_REVEAL_MAP</Tag>
+		<English>Revealed Map</English>
+		<French>Revealed Map</French>
+		<German>Aufgedeckte Karte</German>
+		<Italian>Revealed Map</Italian>
+		<Spanish>Revealed Map</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_REVEAL_MAP_HELP</Tag>
+		<English>The whole map is visible for all colonial nations from the first turn, so you can plan your colonies together.</English>
+		<French>The whole map is visible for all colonial nations from the first turn, so you can plan your colonies together.</French>
+		<German>Die ganze Karte ist für alle Kolonialnationen ab der ersten Runde sichtbar; ihr plant eure Gründungsorte gemeinsam.</German>
+		<Italian>The whole map is visible for all colonial nations from the first turn, so you can plan your colonies together.</Italian>
+		<Spanish>The whole map is visible for all colonial nations from the first turn, so you can plan your colonies together.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_NATIVES_INLAND</Tag>
+		<English>Natives Inland</English>
+		<French>Natives Inland</French>
+		<German>Ureinwohner im Landesinneren</German>
+		<Italian>Natives Inland</Italian>
+		<Spanish>Natives Inland</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_NATIVES_INLAND_HELP</Tag>
+		<English>Native villages are not founded on the coast and rarely close to it, so the good coastal sites stay free for the colonists.</English>
+		<French>Native villages are not founded on the coast and rarely close to it, so the good coastal sites stay free for the colonists.</French>
+		<German>Ureinwohner gründen ihre Dörfer nicht an der Küste und selten in ihrer Nähe; die guten Küstenplätze bleiben für die Kolonisten frei.</German>
+		<Italian>Native villages are not founded on the coast and rarely close to it, so the good coastal sites stay free for the colonists.</Italian>
+		<Spanish>Native villages are not founded on the coast and rarely close to it, so the good coastal sites stay free for the colonists.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_FAIR_START</Tag>
+		<English>Fair Start</English>
+		<French>Fair Start</French>
+		<German>Fairer Start</German>
+		<Italian>Fair Start</Italian>
+		<Spanish>Fair Start</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_FAIR_START_HELP</Tag>
+		<English>Every colonial nation starts with the same ship (Caravela Redonda: 3 cargo, 5 moves), two colonists and its own special unit. Nation traits stay. Without this option each nation uses its original starting units.</English>
+		<French>Every colonial nation starts with the same ship (Caravela Redonda: 3 cargo, 5 moves), two colonists and its own special unit. Nation traits stay. Without this option each nation uses its original starting units.</French>
+		<German>Jede Kolonialnation startet mit demselben Schiff (Caravela Redonda: 3 Laderaum, 5 Züge), zwei Kolonisten und ihrer eigenen Spezialeinheit. Die Nationseigenschaften bleiben. Ohne diese Option gilt die ursprüngliche Startausstattung jeder Nation.</German>
+		<Italian>Every colonial nation starts with the same ship (Caravela Redonda: 3 cargo, 5 moves), two colonists and its own special unit. Nation traits stay. Without this option each nation uses its original starting units.</Italian>
+		<Spanish>Every colonial nation starts with the same ship (Caravela Redonda: 3 cargo, 5 moves), two colonists and its own special unit. Nation traits stay. Without this option each nation uses its original starting units.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_ADVANCED_START</Tag>
 		<English>Advanced Start</English>
 		<French>Démarrage avancé</French>

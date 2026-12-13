@@ -72,16 +72,12 @@
 			</Traits>
 			<FreeUnitClasses>
 				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_CARAVELA_REDONDA</UnitClassType>
+					<UnitClassType>UNITCLASS_CARAVEL</UnitClassType>
 					<FreeUnitProfession>NONE</FreeUnitProfession>
 				</FreeUnitClass>
 				<FreeUnitClass>
 					<UnitClassType>UNITCLASS_COLONIST</UnitClassType>
 					<FreeUnitProfession>PROFESSION_DRAGOON</FreeUnitProfession>
-				</FreeUnitClass>
-				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_COLONIST</UnitClassType>
-					<FreeUnitProfession>PROFESSION_SETTLER</FreeUnitProfession>
 				</FreeUnitClass>
 				<FreeUnitClass>
 					<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
@@ -191,20 +187,16 @@
 			</Traits>
 			<FreeUnitClasses>
 				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_CARAVELA_REDONDA</UnitClassType>
+					<UnitClassType>UNITCLASS_CARAVEL</UnitClassType>
 					<FreeUnitProfession>NONE</FreeUnitProfession>
-				</FreeUnitClass>
-				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_COLONIST</UnitClassType>
-					<FreeUnitProfession>PROFESSION_DRAGOON</FreeUnitProfession>
-				</FreeUnitClass>
-				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_COLONIST</UnitClassType>
-					<FreeUnitProfession>PROFESSION_SETTLER</FreeUnitProfession>
 				</FreeUnitClass>
 				<FreeUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<FreeUnitProfession>PROFESSION_SETTLER</FreeUnitProfession>
+				</FreeUnitClass>
+				<FreeUnitClass>
+					<UnitClassType>UNITCLASS_CHRISTIAN_MISSIONARY</UnitClassType>
+					<FreeUnitProfession>PROFESSION_MISSIONARY</FreeUnitProfession>
 				</FreeUnitClass>
 			</FreeUnitClasses>
 			<FreeBuildingClasses>
@@ -314,16 +306,16 @@
 					<FreeUnitProfession>NONE</FreeUnitProfession>
 				</FreeUnitClass>
 				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_COLONIST</UnitClassType>
-					<FreeUnitProfession>PROFESSION_DRAGOON</FreeUnitProfession>
+					<UnitClassType>UNITCLASS_MOUNTED_CONQUISTADOR</UnitClassType>
+					<FreeUnitProfession>NONE</FreeUnitProfession>
 				</FreeUnitClass>
 				<FreeUnitClass>
 					<UnitClassType>UNITCLASS_COLONIST</UnitClassType>
 					<FreeUnitProfession>PROFESSION_SETTLER</FreeUnitProfession>
 				</FreeUnitClass>
 				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_MOUNTED_CONQUISTADOR</UnitClassType>
-					<FreeUnitProfession>NONE</FreeUnitProfession>
+					<UnitClassType>UNITCLASS_CHRISTIAN_MISSIONARY</UnitClassType>
+					<FreeUnitProfession>PROFESSION_MISSIONARY</FreeUnitProfession>
 				</FreeUnitClass>
 			</FreeUnitClasses>
 			<FreeBuildingClasses>
@@ -429,20 +421,16 @@
 			</Traits>
 			<FreeUnitClasses>
 				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_CARAVELA_REDONDA</UnitClassType>
+					<UnitClassType>UNITCLASS_FLUYT</UnitClassType>
 					<FreeUnitProfession>NONE</FreeUnitProfession>
-				</FreeUnitClass>
-				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_COLONIST</UnitClassType>
-					<FreeUnitProfession>PROFESSION_DRAGOON</FreeUnitProfession>
-				</FreeUnitClass>
-				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_COLONIST</UnitClassType>
-					<FreeUnitProfession>PROFESSION_SETTLER</FreeUnitProfession>
 				</FreeUnitClass>
 				<FreeUnitClass>
 					<UnitClassType>UNITCLASS_CARPENTER</UnitClassType>
 					<FreeUnitProfession>PROFESSION_SETTLER</FreeUnitProfession>
+				</FreeUnitClass>
+				<FreeUnitClass>
+					<UnitClassType>UNITCLASS_COLONIST</UnitClassType>
+					<FreeUnitProfession>PROFESSION_DRAGOON</FreeUnitProfession>
 				</FreeUnitClass>
 			</FreeUnitClasses>
 			<FreeBuildingClasses>
@@ -548,20 +536,16 @@
 			</Traits>
 			<FreeUnitClasses>
 				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_CARAVELA_REDONDA</UnitClassType>
+					<UnitClassType>UNITCLASS_CARRACK</UnitClassType>
 					<FreeUnitProfession>NONE</FreeUnitProfession>
-				</FreeUnitClass>
-				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_COLONIST</UnitClassType>
-					<FreeUnitProfession>PROFESSION_DRAGOON</FreeUnitProfession>
-				</FreeUnitClass>
-				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_COLONIST</UnitClassType>
-					<FreeUnitProfession>PROFESSION_SETTLER</FreeUnitProfession>
 				</FreeUnitClass>
 				<FreeUnitClass>
 					<UnitClassType>UNITCLASS_SCOUT</UnitClassType>
 					<FreeUnitProfession>PROFESSION_SCOUT</FreeUnitProfession>
+				</FreeUnitClass>
+				<FreeUnitClass>
+					<UnitClassType>UNIT_FISHERMAN</UnitClassType>
+					<FreeUnitProfession>PROFESSION_SETTLER</FreeUnitProfession>
 				</FreeUnitClass>
 			</FreeUnitClasses>
 			<FreeBuildingClasses>
@@ -667,20 +651,16 @@
 			</Traits>
 			<FreeUnitClasses>
 				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_CARAVELA_REDONDA</UnitClassType>
+					<UnitClassType>UNITCLASS_CARAVEL</UnitClassType>
 					<FreeUnitProfession>NONE</FreeUnitProfession>
-				</FreeUnitClass>
-				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_COLONIST</UnitClassType>
-					<FreeUnitProfession>PROFESSION_DRAGOON</FreeUnitProfession>
-				</FreeUnitClass>
-				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_COLONIST</UnitClassType>
-					<FreeUnitProfession>PROFESSION_SETTLER</FreeUnitProfession>
 				</FreeUnitClass>
 				<FreeUnitClass>
 					<UnitClassType>UNITCLASS_FISHERMAN</UnitClassType>
 					<FreeUnitProfession>PROFESSION_SETTLER</FreeUnitProfession>
+				</FreeUnitClass>
+				<FreeUnitClass>
+					<UnitClassType>UNITCLASS_COLONIST</UnitClassType>
+					<FreeUnitProfession>PROFESSION_DRAGOON</FreeUnitProfession>
 				</FreeUnitClass>
 			</FreeUnitClasses>
 			<FreeBuildingClasses>
@@ -786,20 +766,16 @@
 			</Traits>
 			<FreeUnitClasses>
 				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_CARAVELA_REDONDA</UnitClassType>
+					<UnitClassType>UNITCLASS_CARAVEL</UnitClassType>
 					<FreeUnitProfession>NONE</FreeUnitProfession>
-				</FreeUnitClass>
-				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_COLONIST</UnitClassType>
-					<FreeUnitProfession>PROFESSION_DRAGOON</FreeUnitProfession>
-				</FreeUnitClass>
-				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_COLONIST</UnitClassType>
-					<FreeUnitProfession>PROFESSION_SETTLER</FreeUnitProfession>
 				</FreeUnitClass>
 				<FreeUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
 					<FreeUnitProfession>PROFESSION_SETTLER</FreeUnitProfession>
+				</FreeUnitClass>
+				<FreeUnitClass>
+					<UnitClassType>UNITCLASS_COLONIST</UnitClassType>
+					<FreeUnitProfession>PROFESSION_DRAGOON</FreeUnitProfession>
 				</FreeUnitClass>
 			</FreeUnitClasses>
 			<FreeBuildingClasses>
@@ -909,15 +885,11 @@
 			</Traits>
 			<FreeUnitClasses>
 				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_CARAVELA_REDONDA</UnitClassType>
+					<UnitClassType>UNITCLASS_CARAVEL</UnitClassType>
 					<FreeUnitProfession>NONE</FreeUnitProfession>
 				</FreeUnitClass>
 				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_COLONIST</UnitClassType>
-					<FreeUnitProfession>PROFESSION_DRAGOON</FreeUnitProfession>
-				</FreeUnitClass>
-				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_COLONIST</UnitClassType>
+					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<FreeUnitProfession>PROFESSION_SETTLER</FreeUnitProfession>
 				</FreeUnitClass>
 				<FreeUnitClass>
