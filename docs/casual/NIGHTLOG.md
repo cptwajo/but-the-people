@@ -31,9 +31,13 @@ Hinweise:
 | Uhrzeit | Frage | Entscheidung | Begründung |
 | --- | --- | --- | --- |
 | 09:15 | `setup.bat` endet mit `pause` | Die beiden Kopierbefehle direkt ausgeführt | gleiche Wirkung, kein hängender Prozess |
+| 09:17 | Neue Spielgeschwindigkeit oder GAMESPEED_TAC_QUICK umbauen? | Neue Stufe GAMESPEED_CASUAL am Listenende | Kein XML hat Listen pro Geschwindigkeit; die Enums werden beim DLL-Build aus dem XML erzeugt; ans Ende angehängt, damit sich die Indizes alter Spielstände nicht verschieben. Hinweis: Die DLL ist ein HARDCODED-Build, XML und DLL müssen zusammenpassen. |
+| 09:17 | Was heißt 160 Runden? | 160 Züge Rundenlimit, 40 Züge Verlängerung nach Erklärung der Unabhängigkeit (iRevolutionTurns) | In BTP ist das Rundenlimit die Summe von iTurnsPerIncrement (Schnell: 450), iRevolutionTurns (Schnell: 225) ist die Verlängerung nach der Revolution. RESEARCH.md nennt 225 irrtümlich als Rundenzahl. |
+| 09:17 | Ausbildung 50 % halbiert auch Europapreise | so belassen, im Hilfetext erwähnt | iTrainPercent skaliert Einheitenpreise in Europa und Schulkosten; Casual soll leichter sein |
 
 ## Verlauf
 
 | Uhrzeit | Punkt | Ergebnis | Commit |
 | --- | --- | --- | --- |
 | 09:15 | Einrichtung Teil A | fertig, Funktionstest bestanden | siehe nächster Commit |
+| 09:17 | 0.1 Spielgeschwindigkeit Casual | fertig, XML wohlgeformt | (dieser Commit) |

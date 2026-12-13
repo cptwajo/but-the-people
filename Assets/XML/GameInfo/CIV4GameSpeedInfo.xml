@@ -109,5 +109,24 @@
 				</GameTurnInfo>
 			</GameTurnInfos>
 		</GameSpeedInfo>
+		<!-- Colonization Casual: 160 turns, 2 years per turn, everything at 50 percent -->
+		<GameSpeedInfo>
+			<Type>GAMESPEED_CASUAL</Type>
+			<Description>TXT_KEY_GAMESPEED_CASUAL</Description>
+			<Help>TXT_KEY_GAMESPEED_CASUAL_HELP</Help>
+			<iGrowthPercent>50</iGrowthPercent>
+			<iStoragePercent>100</iStoragePercent>
+			<iTrainPercent>50</iTrainPercent>
+			<iConstructPercent>50</iConstructPercent>
+			<iFatherPercent>50</iFatherPercent>
+			<iGreatGeneralPercent>50</iGreatGeneralPercent>
+			<iRevolutionTurns>40</iRevolutionTurns>
+			<GameTurnInfos>
+				<GameTurnInfo>
+					<iMonthIncrement>24</iMonthIncrement>
+					<iTurnsPerIncrement>160</iTurnsPerIncrement>
+				</GameTurnInfo>
+			</GameTurnInfos>
+		</GameSpeedInfo>
 	</GameSpeedInfos>
 </Civ4GameSpeedInfo>
