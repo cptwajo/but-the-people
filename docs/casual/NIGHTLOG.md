@@ -90,6 +90,7 @@ Hinweise:
 | 11:13 | M3: Preisverlauf speichern? | Nein, nur im Speicher des Bildschirms (pro Sitzung) | Ein gespeicherter Verlauf bräuchte ein neues Spielstandfeld in C++; die Anzeige ist reine Oberfläche und darf im Mehrspieler auf jedem Rechner anders sein. Nach dem Laden sieht man die Farben erst ab der nächsten Runde. |
 | 11:13 | M3: Ab welchem Steuersatz nachfragen? | 30 % | darunter stört die Rückfrage mehr als sie nützt; Wert steht als SELL_ALL_CONFIRM_TAX oben in CvEuropeScreen.py |
 | 11:14 | M9: neue Tastenkürzel anlegen? | Nein, Spickzettel statt neuer Kürzel | Die drei Kürzel aus PLAN.md existieren schon; neue Belegungen würden mit vorhandenen kollidieren (U, L, Pos1 sind vergeben) |
+| 11:47 | Reihenfolge bis 1.0 | Vorschlag in ROADMAP-1.0 Abschnitt 8 (0.4 Bildschirme statt Warenset) | Wunsch des Teams nach Bildschirm-Optimierung; Neuling braucht lesbare Oberfläche; Entscheidung liegt beim Team |
 
 ## Verlauf
 
@@ -120,3 +121,4 @@ Hinweise:
 | 11:03 | 0.3 M1 Kolonie-Bilanz | gebaut; im Spiel nur teilweise geprüft (Tooltips erscheinen, die Testkolonie produziert aber nur Waren ohne Lagergrenze, die Lagerzeile selbst ist noch ungesehen) | (dieser Commit) |
 | 11:13 | 0.3 M3 Europa-Bildschirm | gebaut; im Spiel geprüft (Erlös-Tooltip 200 Gold für 100 Holz, Rückfrage-Dialog mit Testschwelle 0 %, Verkauf danach korrekt); Preisfarben nicht sichtbar geprüft, weil sich in der Testrunde kein Preis änderte. Hinweis: Ändert man Python-Dateien bei laufendem Spiel, lädt das Spiel sie neu und wirft Fehler, bis der Europa-Bildschirm neu geöffnet wird (BTP-Verhalten) | (dieser Commit) |
 | 11:14 | 0.3 M9 Hotkeys | schon vorhanden, Spickzettel TASTENKUERZEL.md geschrieben | (dieser Commit) |
+| 11:47 | Doku für neue Sessions | ENTWICKLUNG.md, ROADMAP-1.0.md, CLAUDE.md aktualisiert, Hilfsskripte im Repo | siehe Commits |

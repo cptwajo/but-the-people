@@ -4,10 +4,18 @@ Fork von **But The People (BTP)**, einer Mod für Civilization IV: Colonization.
 
 Arbeitszweig: `casual`. Remotes: `origin` = cptwajo/but-the-people (Fork), `upstream` = But-The-People/but-the-people.
 
+## Stand (13.12.2026)
+
+- **Beta 0.2 veröffentlicht:** Tag `v0.2.0-beta`, Release mit ZIP inklusive DLL. Enthält 0.1 (Spielgeschwindigkeit, Schwierigkeit Casual, fairer Start, getrennte Märkte, aufgedeckte Karte, Ureinwohner im Landesinneren) und 0.2 (Experten in Europa, Lernen durch Arbeit, Auswandererschiff, Kai-Starteinheiten).
+- **0.3 auf `casual`, noch ohne Release:** M10, M7 (Warenverwendung im Tooltip), M1 (Lagerprognose), M3 (Alles verkaufen mit Bestätigung, Preisfarben), M9 (Tastenkürzel). Im Spiel noch nicht gesehen: Lagerzeile M1, Preisfarben M3; Mehrspieler ungetestet.
+- **Nächster Schritt laut Team:** Bildschirme 2560x1440 und 5120x1440 (siehe `docs/casual/ROADMAP-1.0.md`, Abschnitt 7). Die vorgeschlagene Reihenfolge bis 1.0 steht dort in Abschnitt 8; sie weicht vom PLAN ab und ist noch nicht vom Team bestätigt.
+
 ## Zuerst lesen
 
 | Datei | Inhalt |
 | --- | --- |
+| `docs/casual/ENTWICKLUNG.md` | **Zuerst:** Pfade, Build, CI-Dauer, Testablauf im Spiel, alle Stolperfallen (Bildschirmschoner, Python-Neuladen, `Esc`+`Enter` gibt auf, CRLF, ZIP-Präfix) |
+| `docs/casual/ROADMAP-1.0.md` | Wirtschaftsrechnung bis zum Sieg, Prüfung der Maßnahmen, S/M/L, Siedlungsplan, Einstiegshilfe, Bildschirm-Plan, Reihenfolge bis 1.0 |
 | `docs/casual/PLAN.md` | Vision, alle Design-Entscheidungen, Versionen 0.1–0.4 |
 | `docs/casual/BETA.md` | Was „Beta“ heißt, Abnahme, Regeln für autonomes Arbeiten |
 | `docs/casual/RESEARCH.md` | Befunde im Code mit Dateien und Ist-Werten, Quellen |
@@ -15,6 +23,8 @@ Arbeitszweig: `casual`. Remotes: `origin` = cptwajo/but-the-people (Fork), `upst
 | `docs/casual/SETUP-WINDOWS.md` | Einrichtung, DLL-Build, Logging |
 | `docs/casual/NIGHTLOG.md` | Laufendes Arbeitsprotokoll |
 | `docs/casual/CHANGELOG.md` | Jede Änderung gegenüber BTP, alter → neuer Wert |
+| `docs/casual/TASTENKUERZEL.md` | Spickzettel Tastenkürzel für Spieler |
+| `Project Files/casual-tools/` | Hilfsskripte: XML prüfen, Texte EN/DE anlegen, CHANGELOG/NIGHTLOG-Zeilen |
 
 ## Feste Entscheidungen (nicht neu verhandeln)
 
@@ -32,6 +42,13 @@ Arbeitszweig: `casual`. Remotes: `origin` = cptwajo/but-the-people (Fork), `upst
 - `Assets/Python/` – Bildschirme und Ereignisse
 - `Project Files/DLLSources/` – C++-Spiellogik; Build mit `Project Files/Get Compiler.bat` und `perl compile.pl`, Ergebnis `Assets/CvGameCoreDLL.dll`. CI: `.github/workflows/build.yml`
 - Waren und Spieloptionen sind als Enums im C++-Code fest verankert (`CvEnums.h`); neue Optionen oder Waren erfordern einen DLL-Build.
+- Neue Enum-Konstanten im Code auch in `Project Files/DLLSources/HardcodedEnumSetup.h` eintragen, sonst scheitert die CI-Stufe `build-debug`.
+
+## Bauen und testen in Kürze
+
+- DLL: `perl compile.pl` in `Project Files` (≈ 3 Minuten; Spiel vorher beenden, es sperrt die DLL). CI pro Push 10–14 Minuten.
+- Erst mehrere Punkte umsetzen, einmal bauen, dann in einer Testpartie gemeinsam prüfen. Python-Änderungen brauchen keinen Build, aber einen Neustart des Spiels.
+- Bildschirmschoner nach 5 Minuten macht Bildschirmfotos leer und blockiert Klicks: Prozess `scrnsave.scr` beenden. Details in `ENTWICKLUNG.md`.
 
 ## Arbeitsregeln
 
@@ -39,4 +56,6 @@ Arbeitszweig: `casual`. Remotes: `origin` = cptwajo/but-the-people (Fork), `upst
 - Nur auf `casual` arbeiten. Kein Force-Push, keine Änderungen an `master`.
 - XML nach jeder Änderung auf Wohlgeformtheit prüfen. Die Dateien sind ISO-8859-1 oder UTF-8: die Kodierung beibehalten und Tabs als Einrückung belassen.
 - Mehrspieler-sicher programmieren: Zufall nur über `getSorenRandNum`, keine UI- oder zeitabhängige Spiellogik.
-- Sprache mit dem Nutzer und in der Doku: Deutsch. Commit-Nachrichten auf Englisch.
+- Sprache mit dem Nutzer und in der Doku: Deutsch. Commit-Nachrichten auf Englisch, mit `Co-Authored-By`-Zeile.
+- Jeder neue Spieltext auf Englisch und Deutsch (`casual-tools/addtext.py`).
+- Außerhalb des Repos nur: Installationen, Rechte auf `Mods`, DLLs neben `Colonization.exe`, Logging in der INI, Energieoptionen. Keine Merges von `upstream`. Fremde Dateien nie löschen.
