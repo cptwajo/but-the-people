@@ -6,6 +6,38 @@
 <!-- Game Text - New -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_CASUAL_STORAGE_RUNS_OUT</Tag>
+		<English>Stock lasts %d1 more turns</English>
+		<French>Stock lasts %d1 more turns</French>
+		<German>Vorrat reicht noch %d1 Runden</German>
+		<Italian>Stock lasts %d1 more turns</Italian>
+		<Spanish>Stock lasts %d1 more turns</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_STORAGE_OVERFULL</Tag>
+		<English>[COLOR_NEGATIVE_TEXT]Storage overfull (%d1/%d2): the surplus will be lost[COLOR_REVERT]</English>
+		<French>[COLOR_NEGATIVE_TEXT]Storage overfull (%d1/%d2): the surplus will be lost[COLOR_REVERT]</French>
+		<German>[COLOR_NEGATIVE_TEXT]Lager überfüllt (%d1/%d2): der Überschuss geht verloren[COLOR_REVERT]</German>
+		<Italian>[COLOR_NEGATIVE_TEXT]Storage overfull (%d1/%d2): the surplus will be lost[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_NEGATIVE_TEXT]Storage overfull (%d1/%d2): the surplus will be lost[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_STORAGE_FULL_SOON</Tag>
+		<English>[COLOR_WARNING_TEXT]Storage full in %d1 turns (%d2/%d3): sell or move goods[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]Storage full in %d1 turns (%d2/%d3): sell or move goods[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]Lager voll in %d1 Runden (%d2/%d3): verkaufen oder abtransportieren[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]Storage full in %d1 turns (%d2/%d3): sell or move goods[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]Storage full in %d1 turns (%d2/%d3): sell or move goods[COLOR_REVERT]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_STORAGE_FULL_IN</Tag>
+		<English>Storage full in %d1 turns (%d2/%d3)</English>
+		<French>Storage full in %d1 turns (%d2/%d3)</French>
+		<German>Lager voll in %d1 Runden (%d2/%d3)</German>
+		<Italian>Storage full in %d1 turns (%d2/%d3)</Italian>
+		<Spanish>Storage full in %d1 turns (%d2/%d3)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CASUAL_YIELD_USAGE_CONSTRUCTION_UNITS</Tag>
 		<English>Needed to build %d1 units (ships, wagons, artillery)</English>
 		<French>Needed to build %d1 units (ships, wagons, artillery)</French>

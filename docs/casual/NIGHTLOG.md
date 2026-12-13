@@ -77,6 +77,7 @@ Hinweise:
 | 10:04 | Wie wird das Auswandererschiff gebaut? | Ein Knopf im Europa-Bildschirm schickt alle Wartenden; Buchung im Reisezähler der Einheit, Abarbeitung in CvPlayer::doTurn | einfachster stabiler Weg: kein neues Speicherfeld, kein neuer Einheitentyp, kein Schiff auf der Karte; Gebühr und Dauer skalieren mit der Spielgeschwindigkeit |
 | 10:16 | Wo landen Späher und Arbeiter der Casual-Schwierigkeit? | Erfahrener Pionier und erfahrener Späher am Kai in Europa | BTP erzeugte sie nie (Fehler in addFreeUnitAI), und das Startschiff ist mit 3 Einheiten voll. Am Kai können sie mit dem eigenen Schiff oder dem Auswandererschiff (je 100 Gold) geholt werden. |
 | 10:54 | M7: 73 Waren-Texte von Hand schreiben? | Nein, Verwendung aus den XML-Daten erzeugen | passt automatisch zu jedem Warenset (auch 0.4), keine Pflege von 73 Texten in zwei Sprachen; reine Anzeige, kein Einfluss auf die Spiellogik oder den Mehrspieler |
+| 11:03 | M1: Netto-Ertrag je Ware anzeigen? | nicht nötig, BTP zeigt ihn schon unter jedem Warensymbol; ergänzt nur die Lager-Vorschau | keine doppelte Anzeige; Vorschau im Tooltip, Warnfarbe direkt am Ertrag |
 
 ## Verlauf
 
@@ -104,3 +105,4 @@ Hinweise:
 | 10:28 | Abnahme im Spiel | Neue Partie (Casual/Casual, alle drei Optionen an): 11 Runden gespielt (1492–1512), gespeichert, geladen, weitergespielt; PythonErr.log leer, kein XMLErr.log | – |
 | 10:54 | 0.3 M10 Kurze Partie | schon durch 0.1 erfüllt, nur dokumentiert | (dieser Commit) |
 | 10:54 | 0.3 M7 Kontext-Tooltips | gebaut, im Spiel geprüft (Nahrung: Proviant/Siedlungsgründer; Holz: Werkzeuge, Produktion, Schwarzpulver, Baumaterial; Olivenöl: Handelsware) | (dieser Commit) |
+| 11:03 | 0.3 M1 Kolonie-Bilanz | gebaut; im Spiel nur teilweise geprüft (Tooltips erscheinen, die Testkolonie produziert aber nur Waren ohne Lagergrenze, die Lagerzeile selbst ist noch ungesehen) | (dieser Commit) |

@@ -2954,7 +2954,11 @@ class CvMainInterface:
 						szStored = u"<color=0,255,255>%d</color>" %(iStored)
 				szRate = u"%d" %(iRate)
 				if(iRate > 0):
-					szRate = u"<color=0,255,0>+" + szRate + u"</color>"
+					# Colonization Casual: orange when the storage overflows within two turns
+					if not bIgnoredForStorageCapacity and gc.getYieldInfo(i).isCargo() and iStored + 2 * iRate > pCity.getMaxYieldCapacity():
+						szRate = u"<color=255,140,0>+" + szRate + u"</color>"
+					else:
+						szRate = u"<color=0,255,0>+" + szRate + u"</color>"
 				if(iRate == 0):
 					szRate = u""
 				if(iRate < 0):

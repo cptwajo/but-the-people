@@ -8736,6 +8736,30 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 
 	// R&R, ray, adjustment Domestic Markets - START
 
+	// Colonization Casual: storage forecast
+	if (info.isCargo() && !info.isIgnoredForStorageCapacity())
+	{
+		const int iStored = city.getYieldStored(eYieldType);
+		const int iCapacity = city.getMaxYieldCapacity();
+		const int iNet = city.calculateNetYield(eYieldType);
+		if (iStored > iCapacity)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_CASUAL_STORAGE_OVERFULL", iStored, iCapacity));
+		}
+		else if (iNet > 0)
+		{
+			const int iTurns = (iCapacity - iStored) / iNet + 1;
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText(iTurns <= 2 ? "TXT_KEY_CASUAL_STORAGE_FULL_SOON" : "TXT_KEY_CASUAL_STORAGE_FULL_IN", iTurns, iStored, iCapacity));
+		}
+		else if (iNet < 0 && iStored > 0)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText("TXT_KEY_CASUAL_STORAGE_RUNS_OUT", (iStored - iNet - 1) / -iNet));
+		}
+	}
+
 	if (city.isOccupation())
 	{
 		return;
