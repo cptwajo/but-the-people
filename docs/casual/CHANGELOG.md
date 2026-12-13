@@ -73,3 +73,4 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Punkt | Datei | Alt | Neu |
 | --- | --- | --- | --- |
 | Spiellänge S/M/L | `Assets/XML/GameInfo/CIV4GameSpeedInfo.xml` (neu `GAMESPEED_CASUAL_SHORT`, `_LONG` am Listenende); Texte EN/DE | eine Casual-Geschwindigkeit, 160 Züge | Casual S 110 Züge (Wachstum 50 %, sonst 35 %, Revolution 30), Casual M 160 (unverändert, heißt jetzt „Casual M“), Casual L 240 (alles 75 %, Revolution 60); alte Spielstände behalten ihre Geschwindigkeit |
+| Lagebild: Armee und Hinweise | `CasualDashboard.py` (`armyStrength`, Hinweise `idle`, `arms`), Breite 44 % der Höhe (max. 640); Texte `TXT_KEY_CASUAL_DASH_ARMY`, `_HINT_IDLE*`, `_HINT_ARMS*` (EN/DE) | – | Zeile „Königsarmee: n Einheiten, eigene Kampfeinheiten: m“; Info „Einheiten ohne Befehl“; Info je Kolonie ab 50 Musketen oder 100 Pferden im Lager (lässt die Königsarmee wachsen) |

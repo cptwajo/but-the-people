@@ -55,6 +55,18 @@ def collectItems(iPlayer):
 	if iDocks > 0:
 		items.append((SEV_WARNING, "docks", text("TXT_KEY_CASUAL_HINT_DOCKS", (iDocks,)), "TXT_KEY_CASUAL_HINT_DOCKS_REC", -1))
 
+	# units waiting for orders (one per group)
+	iIdle = 0
+	(unit, iter) = player.firstUnit()
+	while unit:
+		if not unit.isNone():
+			group = unit.getGroup()
+			if not group.isNone() and group.getHeadUnit().getID() == unit.getID() and group.readyToSelect(False):
+				iIdle += 1
+		(unit, iter) = player.nextUnit(iter)
+	if iIdle > 0:
+		items.append((SEV_INFO, "idle", text("TXT_KEY_CASUAL_HINT_IDLE", (iIdle,)), "TXT_KEY_CASUAL_HINT_IDLE_REC", -1))
+
 	(city, iter) = player.firstCity(False)
 	while city:
 		if not city.isNone():
@@ -93,6 +105,13 @@ def collectItems(iPlayer):
 				if iNet < 0 and iStored > 0 and iStored + 2 * iNet < 0:
 					iTurns = iStored / (-iNet)
 					items.append((SEV_WARNING, sKey + "low" + str(iYield), text("TXT_KEY_CASUAL_HINT_INPUT_LOW", (szName, szYield, iTurns)), "TXT_KEY_CASUAL_HINT_INPUT_REC", iCity))
+
+			# stored weapons make the royal army grow
+			if not player.isInRevolution():
+				for (iYield, iLimit) in ((YieldTypes.YIELD_MUSKETS, 50), (YieldTypes.YIELD_HORSES, 100)):
+					iStored = city.getYieldStored(iYield)
+					if iStored >= iLimit:
+						items.append((SEV_INFO, sKey + "arms" + str(iYield), text("TXT_KEY_CASUAL_HINT_ARMS", (szName, iStored, gc.getYieldInfo(iYield).getDescription())), "TXT_KEY_CASUAL_HINT_ARMS_REC", iCity))
 
 			# production
 			if not city.isProduction():
@@ -142,6 +161,30 @@ def collectGuide(iPlayer):
 	if len(openSteps) == 0:
 		return None
 	return openSteps
+
+
+def armyStrength(player):
+	"""(royal army units, own land combat units), counted like the revolution advisor."""
+	iRoyal = 0
+	iParent = player.getParent()
+	if iParent != PlayerTypes.NO_PLAYER and not player.isInRevolution():
+		for i in range(player.getNumRevolutionEuropeUnits()):
+			if gc.getUnitInfo(player.getRevolutionEuropeUnit(i)).getDomainType() == DomainTypes.DOMAIN_LAND:
+				iRoyal += 1
+	if iParent != PlayerTypes.NO_PLAYER:
+		parent = gc.getPlayer(iParent)
+		(unit, iter) = parent.firstUnit()
+		while unit:
+			if not unit.isNone() and unit.canAttack() and unit.getDomainType() == DomainTypes.DOMAIN_LAND:
+				iRoyal += 1
+			(unit, iter) = parent.nextUnit(iter)
+	iOwn = 0
+	(unit, iter) = player.firstUnit()
+	while unit:
+		if not unit.isNone() and unit.canAttack() and unit.getDomainType() == DomainTypes.DOMAIN_LAND:
+			iOwn += 1
+		(unit, iter) = player.nextUnit(iter)
+	return (iRoyal, iOwn)
 
 
 def collectKpis(iActivePlayer):
@@ -195,7 +238,7 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		g_counts[item[0]] += 1
 
 	iLine = max(20, iYRes / 55)
-	iWidth = max(360, min(600, iYRes * 38 / 100))
+	iWidth = max(380, min(640, iYRes * 44 / 100))
 	iX = 12
 	iY = iTop
 	iPad = 10
@@ -215,7 +258,7 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 	iGuideLines = 0
 	if guide is not None:
 		iGuideLines = 3 + min(1, len(guide) - 1)	# header, next step, hint, following step
-	iFixedLines = 2 + iGuideLines + 2 + len(kpis)	# title, independence, guide, kpi title + header, kpi rows
+	iFixedLines = 3 + iGuideLines + 2 + len(kpis)	# title, independence, army, guide, kpi title + header, kpi rows
 	iMaxItems = max(1, ((iBottom - iTop - 2 * iPad) / iLine - iFixedLines - 1) / 2)
 	shown = g_items[:iMaxItems]
 	iLines = iFixedLines + max(1, 2 * len(shown)) + 1	# notes take two lines; + gap before the comparison
@@ -241,6 +284,9 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 	if iRebels >= 50:
 		szIndep = "<color=120,230,120>" + szIndep + "</color>"
 	addText(screen, PREFIX + "Indep", szFont + szIndep + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, -1)
+	iCy += iLine
+	(iRoyal, iOwn) = armyStrength(player)
+	addText(screen, PREFIX + "Army", szFont + u"<color=200,200,200>" + text("TXT_KEY_CASUAL_DASH_ARMY", (iRoyal, iOwn)) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, -1)
 	iCy += iLine
 
 	# guided start

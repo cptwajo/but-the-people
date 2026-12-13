@@ -6,6 +6,46 @@
 <!-- Game Text - New -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_ARMS_REC</Tag>
+		<English>Stored muskets and horses make the royal army grow. Arm soldiers with them or make weapons shortly before independence.</English>
+		<French>Stored muskets and horses make the royal army grow. Arm soldiers with them or make weapons shortly before independence.</French>
+		<German>Gelagerte Musketen und Pferde lassen die Königsarmee wachsen. Damit Soldaten ausrüsten oder Waffen erst kurz vor der Unabhängigkeit herstellen.</German>
+		<Italian>Stored muskets and horses make the royal army grow. Arm soldiers with them or make weapons shortly before independence.</Italian>
+		<Spanish>Stored muskets and horses make the royal army grow. Arm soldiers with them or make weapons shortly before independence.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_ARMS</Tag>
+		<English>%s1: %d2 %s3 in storage</English>
+		<French>%s1: %d2 %s3 in storage</French>
+		<German>%s1: %d2 %s3 im Lager</German>
+		<Italian>%s1: %d2 %s3 in storage</Italian>
+		<Spanish>%s1: %d2 %s3 in storage</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_IDLE_REC</Tag>
+		<English>W jumps to the next idle unit; give it an order or let it sleep.</English>
+		<French>W jumps to the next idle unit; give it an order or let it sleep.</French>
+		<German>W springt zur nächsten untätigen Einheit; Befehl geben oder schlafen legen.</German>
+		<Italian>W jumps to the next idle unit; give it an order or let it sleep.</Italian>
+		<Spanish>W jumps to the next idle unit; give it an order or let it sleep.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_IDLE</Tag>
+		<English>Units without orders: %d1</English>
+		<French>%d1 units are waiting for orders</French>
+		<German>Einheiten ohne Befehl: %d1</German>
+		<Italian>%d1 units are waiting for orders</Italian>
+		<Spanish>%d1 units are waiting for orders</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DASH_ARMY</Tag>
+		<English>Royal army: %d1 units, your combat units: %d2</English>
+		<French>Royal army: %d1 units, your combat units: %d2</French>
+		<German>Königsarmee: %d1 Einheiten, eigene Kampfeinheiten: %d2</German>
+		<Italian>Royal army: %d1 units, your combat units: %d2</Italian>
+		<Spanish>Royal army: %d1 units, your combat units: %d2</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CASUAL_GUIDE_FATHER_REC</Tag>
 		<English>A statesman in the town hall makes bells; bells bring founding fathers (overview: F6).</English>
 		<French>A statesman in the town hall makes bells; bells bring founding fathers (overview: F6).</French>
@@ -103,11 +143,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_GUIDE_FOUND_REC</Tag>
-		<English>Move the colonists to the green square and press B. A coastal site keeps the way to Europe short.</English>
-		<French>Move the colonists to the green square and press B. A coastal site keeps the way to Europe short.</French>
-		<German>Kolonisten auf das grüne Feld ziehen und B drücken. Ein Küstenplatz hält den Weg nach Europa kurz.</German>
-		<Italian>Move the colonists to the green square and press B. A coastal site keeps the way to Europe short.</Italian>
-		<Spanish>Move the colonists to the green square and press B. A coastal site keeps the way to Europe short.</Spanish>
+		<English>Move the colonists to the green square, press B. Coast = short way to Europe.</English>
+		<French>Move the colonists to the green square, press B. Coast = short way to Europe.</French>
+		<German>Kolonisten aufs grüne Feld ziehen, B drücken. Küste = kurzer Weg nach Europa.</German>
+		<Italian>Move the colonists to the green square, press B. Coast = short way to Europe.</Italian>
+		<Spanish>Move the colonists to the green square, press B. Coast = short way to Europe.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_GUIDE_FOUND</Tag>

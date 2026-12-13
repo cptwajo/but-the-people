@@ -136,3 +136,4 @@ Hinweise:
 | 12:58 | 0.5 Erste Schritte | Neue Partie: 0 von 7, Tipp zur ersten Kolonie. Spielstand mit Kolonie: 2 von 7, nächste Aufgabe Ureinwohner. ✕ blendet die Liste aus | siehe Commit |
 | 12:58 | 0.5 BTP-Seite | Neues Konzept erhöht die Zahl der ConceptTypes; die DLL muss neu gebaut werden (Enum wird beim Build erzeugt), sonst Fehlermeldung beim Start. Mit neuer DLL startet das Spiel ohne Meldung. Seite im Fenstermodus nicht aufgerufen: Kategorie-Leiste liegt unter der Taskleiste | siehe Commit |
 | 14:31 | 0.6 S/M/L | Liste zeigt Casual M (mittel), S (kurz), L (lang); Partie auf S startet ohne Fehler, Europa-Bildschirm ok | siehe Commit |
+| 14:31 | 0.6 Lagebild | Neue Partie: Königsarmee 17 gegen 1, Hinweis Einheiten ohne Befehl. Tipp lief über den Rand: Feld breiter, Texte kürzer | siehe Commit |
