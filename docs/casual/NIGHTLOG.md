@@ -91,6 +91,11 @@ Hinweise:
 | 11:13 | M3: Ab welchem Steuersatz nachfragen? | 30 % | darunter stört die Rückfrage mehr als sie nützt; Wert steht als SELL_ALL_CONFIRM_TAX oben in CvEuropeScreen.py |
 | 11:14 | M9: neue Tastenkürzel anlegen? | Nein, Spickzettel statt neuer Kürzel | Die drei Kürzel aus PLAN.md existieren schon; neue Belegungen würden mit vorhandenen kollidieren (U, L, Pos1 sind vergeben) |
 | 11:47 | Reihenfolge bis 1.0 | Vorschlag in ROADMAP-1.0 Abschnitt 8 (0.4 Bildschirme statt Warenset) | Wunsch des Teams nach Bildschirm-Optimierung; Neuling braucht lesbare Oberfläche; Entscheidung liegt beim Team |
+| 12:30 | Lagebild und Siedlungsplan spielkritisch? | Nein: reine Anzeige, nichts gespeichert, mehrspielersicher | Vision des Teams umsetzen ohne Balance- oder Spielstand-Risiko |
+| 12:30 | Königsarmee kleiner | Mit Option Reduzierte Königsarmee startet der König mit der Hälfte (je Typ aufgerundet) | Balance, nicht spielkritisch; leicht rückgängig |
+| 12:30 | Rundenlimit | Kein Zeitsieg, Hilfetext sagt etwa 160 Züge | Partie soll nicht mitten im Krieg enden |
+| 12:30 | Lagebild-Ort | Linker Kartenrand unter der oberen Leiste | Rechts überdecken Ereignisfenster das Lagebild (im Test gesehen) |
+| 12:30 | Empfehlung per Tooltip? | Zweite Zeile unter jedem Hinweis | Tooltips auf Text-Widgets erscheinen im Hauptbildschirm nicht; ohne Hover ohnehin besser für Neulinge |
 
 ## Verlauf
 
