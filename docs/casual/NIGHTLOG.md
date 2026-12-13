@@ -44,6 +44,7 @@ Hinweise:
 | 09:34 | Wie wird die Karte aufgedeckt? | In C++ (CvGame::setInitialItems) statt Python | läuft beim Start deterministisch auf allen Rechnern; Erkundungspunkte für Gründerväter werden neutralisiert, sonst gäbe es in Runde 1 mehrere Gründerväter |
 | 09:35 | Frühere Unabhängigkeit: Schwelle senken? | Nein, bleibt 50 % | BETA.md verlangt 50 %; das ist bereits der Wert in allen Stufen (Vanilla-Define, in BTP fest einkompiliert). Ein eigener Casual-Wert müsste in C++ von der Schwierigkeit abhängen und brächte nichts. |
 | 10:04 | Wie wird das Auswandererschiff gebaut? | Ein Knopf im Europa-Bildschirm schickt alle Wartenden; Buchung im Reisezähler der Einheit, Abarbeitung in CvPlayer::doTurn | einfachster stabiler Weg: kein neues Speicherfeld, kein neuer Einheitentyp, kein Schiff auf der Karte; Gebühr und Dauer skalieren mit der Spielgeschwindigkeit |
+| 10:16 | Wo landen Späher und Arbeiter der Casual-Schwierigkeit? | Erfahrener Pionier und erfahrener Späher am Kai in Europa | BTP erzeugte sie nie (Fehler in addFreeUnitAI), und das Startschiff ist mit 3 Einheiten voll. Am Kai können sie mit dem eigenen Schiff oder dem Auswandererschiff (je 100 Gold) geholt werden. |
 
 ## Verlauf
 
@@ -66,3 +67,4 @@ Hinweise:
 | 09:35 | 0.2 Frühere Unabhängigkeit | geprüft: Schwelle ist schon 50 %, nur dokumentiert | (dieser Commit) |
 | 09:36 | CI-Prüfung | Kompilieren auf GitHub klappt; mehrere Läufe scheiterten nur beim Hochladen, weil parallele Läufe dasselbe Snapshot-Release löschten. Workflow läuft jetzt pro Zweig nacheinander, ältere Läufe werden abgebrochen. | (dieser Commit) |
 | 10:04 | 0.2 Auswandererschiff | gebaut, unabhängiges Review ohne Blocker (Verbesserungen übernommen); im Spiel getestet: Buchung kostet 100 Gold auf Casual, Meldung erscheint, Kolonist steht nach 2 Runden in der Hauptkolonie | (dieser Commit) |
+| 10:16 | 0.1/0.2 Startausstattung Casual | Fehler gefunden und behoben; im Spiel geprüft: Pionier und Späher stehen am Kai in Europa | (dieser Commit) |

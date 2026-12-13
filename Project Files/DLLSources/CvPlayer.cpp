@@ -496,6 +496,19 @@ void CvPlayer::initFreeUnits()
 		iFreeCount = GC.getEraInfo(GC.getGameINLINE().getStartEra()).getStartingWorkerUnits();
 		iFreeCount += GC.getHandicapInfo(getHandicapType()).getStartingWorkerUnits();
 
+		// Colonization Casual: addFreeUnitAI only finds units a colony can build, so colonial players never got
+		// the era/difficulty units. Give them the expert unit directly (it waits on the Europe docks if the ship is full).
+		// The extra AI units of the hard difficulties keep the old way.
+		const UnitTypes eFreeWorkerUnit = is(CIV_CATEGORY_COLONIAL) ? GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_PIONEER) : NO_UNIT;
+		if (eFreeWorkerUnit != NO_UNIT)
+		{
+			for (int iI = 0; iI < iFreeCount; ++iI)
+			{
+				addFreeUnit(eFreeWorkerUnit, GC.getUnitInfo(eFreeWorkerUnit).getDefaultProfession(), UNITAI_SETTLER);
+			}
+			iFreeCount = 0;
+		}
+
 		if (!isHuman())
 		{
 			iFreeCount += GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getAIStartingWorkerUnits();
@@ -508,6 +521,19 @@ void CvPlayer::initFreeUnits()
 
 		iFreeCount = GC.getEraInfo(GC.getGameINLINE().getStartEra()).getStartingExploreUnits();
 		iFreeCount += GC.getHandicapInfo(getHandicapType()).getStartingExploreUnits();
+
+		// Colonization Casual: addFreeUnitAI only finds units a colony can build, so colonial players never got
+		// the era/difficulty units. Give them the expert unit directly (it waits on the Europe docks if the ship is full).
+		// The extra AI units of the hard difficulties keep the old way.
+		const UnitTypes eFreeExploreUnit = is(CIV_CATEGORY_COLONIAL) ? GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_SCOUT) : NO_UNIT;
+		if (eFreeExploreUnit != NO_UNIT)
+		{
+			for (int iI = 0; iI < iFreeCount; ++iI)
+			{
+				addFreeUnit(eFreeExploreUnit, GC.getUnitInfo(eFreeExploreUnit).getDefaultProfession(), UNITAI_SCOUT);
+			}
+			iFreeCount = 0;
+		}
 
 		if (!isHuman())
 		{
@@ -609,6 +635,26 @@ CvUnit* CvPlayer::addFreeUnit(UnitTypes eUnit, ProfessionTypes eProfession, Unit
 	if (pStartingPlot != NULL)
 	{
 		pStartingPlot->setImprovementType(NO_IMPROVEMENT);//R&R, ray, bugfix for starting on Water Goody
+		// Colonization Casual: a land unit without room on a ship at a sea start waits on the Europe docks instead of being lost at sea
+		if (pStartingPlot->isWater() && GC.getUnitInfo(eUnit).getDomainType() == DOMAIN_LAND && getParent() != NO_PLAYER && is(CIV_CATEGORY_COLONIAL))
+		{
+			bool bRoom = false;
+			CLLNode<IDInfo>* pUnitNode = pStartingPlot->headUnitNode();
+			while (pUnitNode != NULL && !bRoom)
+			{
+				CvUnit* pLoopUnit = pStartingPlot->getUnitNodeLoop(pUnitNode);
+				if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getID() && pLoopUnit->cargoSpaceAvailable(NO_SPECIALUNIT, DOMAIN_LAND) > 0)
+				{
+					bRoom = true;
+				}
+			}
+			if (!bRoom)
+			{
+				CvUnit* pEuropeUnit = initUnit(eUnit, eProfession, Coordinates::invalidCoord(), eUnitAI);
+				unloadUnitToEurope(pEuropeUnit);
+				return pEuropeUnit;
+			}
+		}
 		CvUnit* pUnit = initUnit(eUnit, eProfession, pStartingPlot->coord(), eUnitAI);
 		return pUnit;
 	}
