@@ -11,6 +11,15 @@ Stand 13.12.2026 vormittags: **Beta `v0.2.0-beta` ist fertig**, getaggt und als 
 - **Nebenbei behoben:** Zusatzeinheiten der Schwierigkeit wurden in BTP nie erzeugt; CI-Debug-Build war seit „Fairer Start“ rot (fehlende Enum-Einträge); CI-Läufe überschrieben sich gegenseitig.
 - **Geprüft:** alle XML wohlgeformt; DLL baut lokal (Release und Debug) und auf GitHub; Abnahme im Spiel (11 Runden, Speichern, Laden, keine Python- oder XML-Fehler). Einzelheiten in den Tabellen unten und in `CHANGELOG.md`.
 
+### Danach: 0.3 (nicht Teil der Beta, nur auf dem Zweig `casual`, noch kein Release)
+
+- **M10** Kurze Partie: schon durch die Casual-Geschwindigkeit erfüllt.
+- **M7** Waren-Tooltips: Jede Ware sagt, wozu sie dient (verarbeitet zu, Ausrüstung für, Baumaterial, Handelsware). Im Spiel geprüft.
+- **M1** Kolonie-Bilanz: Tooltip „Lager voll in n Runden“ bzw. „Vorrat reicht noch n Runden“, Ertrag wird orange vor dem Überlaufen. Lagerzeile im Spiel noch nicht gesehen (Testkolonie hatte keine passende Ware).
+- **M3** Europa: Erlös-Vorschau bei „Alle Güter verkaufen“, Rückfrage ab 30 % Steuer, Preisfarben (grün gestiegen, orange gefallen). Vorschau und Rückfrage im Spiel geprüft.
+- **M9** Tastenkürzel: gab es schon; Spickzettel `docs/casual/TASTENKUERZEL.md`.
+- Für 0.3 gibt es noch keinen Tag. Vorschlag: nach einem Mehrspieler-Test `v0.3.0-beta` taggen.
+
 ### Nicht getestet
 
 - **Mehrspieler.** Alles läuft über synchronisierte Wege (Kartenaufdeckung beim Start in C++, Auswandererschiff als Spieleraktion, nur `getSorenRandNum`), aber kein echtes Netzwerkspiel.
@@ -80,6 +89,7 @@ Hinweise:
 | 11:03 | M1: Netto-Ertrag je Ware anzeigen? | nicht nötig, BTP zeigt ihn schon unter jedem Warensymbol; ergänzt nur die Lager-Vorschau | keine doppelte Anzeige; Vorschau im Tooltip, Warnfarbe direkt am Ertrag |
 | 11:13 | M3: Preisverlauf speichern? | Nein, nur im Speicher des Bildschirms (pro Sitzung) | Ein gespeicherter Verlauf bräuchte ein neues Spielstandfeld in C++; die Anzeige ist reine Oberfläche und darf im Mehrspieler auf jedem Rechner anders sein. Nach dem Laden sieht man die Farben erst ab der nächsten Runde. |
 | 11:13 | M3: Ab welchem Steuersatz nachfragen? | 30 % | darunter stört die Rückfrage mehr als sie nützt; Wert steht als SELL_ALL_CONFIRM_TAX oben in CvEuropeScreen.py |
+| 11:14 | M9: neue Tastenkürzel anlegen? | Nein, Spickzettel statt neuer Kürzel | Die drei Kürzel aus PLAN.md existieren schon; neue Belegungen würden mit vorhandenen kollidieren (U, L, Pos1 sind vergeben) |
 
 ## Verlauf
 
@@ -109,3 +119,4 @@ Hinweise:
 | 10:54 | 0.3 M7 Kontext-Tooltips | gebaut, im Spiel geprüft (Nahrung: Proviant/Siedlungsgründer; Holz: Werkzeuge, Produktion, Schwarzpulver, Baumaterial; Olivenöl: Handelsware) | (dieser Commit) |
 | 11:03 | 0.3 M1 Kolonie-Bilanz | gebaut; im Spiel nur teilweise geprüft (Tooltips erscheinen, die Testkolonie produziert aber nur Waren ohne Lagergrenze, die Lagerzeile selbst ist noch ungesehen) | (dieser Commit) |
 | 11:13 | 0.3 M3 Europa-Bildschirm | gebaut; im Spiel geprüft (Erlös-Tooltip 200 Gold für 100 Holz, Rückfrage-Dialog mit Testschwelle 0 %, Verkauf danach korrekt); Preisfarben nicht sichtbar geprüft, weil sich in der Testrunde kein Preis änderte. Hinweis: Ändert man Python-Dateien bei laufendem Spiel, lädt das Spiel sie neu und wirft Fehler, bis der Europa-Bildschirm neu geöffnet wird (BTP-Verhalten) | (dieser Commit) |
+| 11:14 | 0.3 M9 Hotkeys | schon vorhanden, Spickzettel TASTENKUERZEL.md geschrieben | (dieser Commit) |
