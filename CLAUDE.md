@@ -8,13 +8,15 @@ Arbeitszweig: `casual`. Remotes: `origin` = cptwajo/but-the-people (Fork), `upst
 
 - **Beta 0.2 veröffentlicht:** Tag `v0.2.0-beta`, Release mit ZIP inklusive DLL. Enthält 0.1 (Spielgeschwindigkeit, Schwierigkeit Casual, fairer Start, getrennte Märkte, aufgedeckte Karte, Ureinwohner im Landesinneren) und 0.2 (Experten in Europa, Lernen durch Arbeit, Auswandererschiff, Kai-Starteinheiten).
 - **0.3 auf `casual`, noch ohne Release:** M10, M7 (Warenverwendung im Tooltip), M1 (Lagerprognose), M3 (Alles verkaufen mit Bestätigung, Preisfarben), M9 (Tastenkürzel). Im Spiel noch nicht gesehen: Lagerzeile M1, Preisfarben M3; Mehrspieler ungetestet.
-- **Nächster Schritt laut Team:** Bildschirme 2560x1440 und 5120x1440 (siehe `docs/casual/ROADMAP-1.0.md`, Abschnitt 7). Die vorgeschlagene Reihenfolge bis 1.0 steht dort in Abschnitt 8; sie weicht vom PLAN ab und ist noch nicht vom Team bestätigt.
+- **0.4 auf `casual`, noch ohne Release** (`docs/casual/KONZEPT-0.4.md`): größere Knöpfe ab 1400 Pixel Höhe und 32:9-Begrenzung, Siedlungsplan (Hauptstadt grün, Nebenkolonien grau, Tooltip), Lagebild am linken Kartenrand (`Assets/Python/Screens/CasualDashboard.py`), halbe Start-Königsarmee mit „Reduzierte Königsarmee“, Hilfetext ohne Zeitlimit.
+- **Nächste Schritte (ROADMAP-1.0, Abschnitt 8):** 0.5 Einstiegshilfe für die ersten 10 Runden und „Was in BTP anders ist“, danach S/M/L, Rundenübersicht, Silber und Warenset.
 
 ## Zuerst lesen
 
 | Datei | Inhalt |
 | --- | --- |
 | `docs/casual/ENTWICKLUNG.md` | **Zuerst:** Pfade, Build, CI-Dauer, Testablauf im Spiel, alle Stolperfallen (Bildschirmschoner, Python-Neuladen, `Esc`+`Enter` gibt auf, CRLF, ZIP-Präfix) |
+| `docs/casual/KONZEPT-0.4.md` | Entscheidungen zu Siedlungsplan und Lagebild (reine Anzeige, nicht gespeichert) |
 | `docs/casual/ROADMAP-1.0.md` | Wirtschaftsrechnung bis zum Sieg, Prüfung der Maßnahmen, S/M/L, Siedlungsplan, Einstiegshilfe, Bildschirm-Plan, Reihenfolge bis 1.0 |
 | `docs/casual/PLAN.md` | Vision, alle Design-Entscheidungen, Versionen 0.1–0.4 |
 | `docs/casual/BETA.md` | Was „Beta“ heißt, Abnahme, Regeln für autonomes Arbeiten |

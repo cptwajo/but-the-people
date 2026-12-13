@@ -191,9 +191,9 @@ Testen auf beiden Auflösungen: 2560x1440 Vollbild und 5120x1440 Vollbild, jewei
 
 | Version | Inhalt | Warum jetzt |
 | --- | --- | --- |
-| 0.4 | Bildschirme 2560/5120 (Abschnitt 7), Casual-Königsarmee, Entscheidung Rundenlimit | Ohne lesbare Oberfläche ist jeder weitere Test mühsam; Wunsch des Teams |
+| 0.4 (umgesetzt) | Bildschirme 2560/5120, Casual-Königsarmee, Rundenlimit; vorgezogen: Siedlungsplan mit Tooltip und Lagebild (siehe `KONZEPT-0.4.md`) | Wunsch des Teams |
 | 0.5 | Einstiegshilfe 10 Runden, „Was in BTP anders ist“, Unabhängigkeits-Fortschritt | Neuling in der Runde |
-| 0.6 | Siedlungsplan (grün/grau), weniger Siedler-Kreise | Größter Gewinn für Planung und Tempo |
+| 0.6 | Feinschliff Siedlungsplan (weniger Siedler-Kreise, Rollen aus Hauptware), Lagebild-Hinweise erweitern (Schiffe untätig, Gründervater wählbar) | Rückmeldungen aus der ersten Partie |
 | 0.7 | Spiellänge S/M/L | Klein, sobald die Balance von M feststeht |
 | 0.8 | Rundenübersicht (M2), Handelsrouten-Vorlagen (M4), Kolonie-Schwerpunkt | Weniger Klicks pro Runde |
 | 0.9 | Silber zurück, Warenset Casual, Kronaufträge, Marktzyklen (bisher 0.4 im PLAN) | Große Umbauten erst, wenn die Grundlage stabil ist |
