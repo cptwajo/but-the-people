@@ -195,7 +195,7 @@ Testen auf beiden Auflösungen: 2560x1440 Vollbild und 5120x1440 Vollbild, jewei
 | 0.5 (umgesetzt) | Erste Schritte im Lagebild, „Was in BTP anders ist“ (Zivilopädie und `BTP-UNTERSCHIEDE.md`) | Neuling in der Runde |
 | 0.6 (umgesetzt) | Spiellänge S/M/L (vorgezogen), nur bester Siedler-Kreis, Lagebild: Königsarmee gegen eigene Armee, Einheiten ohne Befehl, gelagerte Waffen; Markt-Bildschirme auf 32:9. Offen: Rollen aus Hauptware | Rückmeldungen aus der ersten Partie |
 | 0.7 | Erste Koop-Partie zu viert auswerten: Balance M, Wellen der Königsarmee bei L, Rollen im Siedlungsplan | Erst spielen, dann nachschärfen |
-| 0.8 | Rundenübersicht (M2), Handelsrouten-Vorlagen (M4), Kolonie-Schwerpunkt | Weniger Klicks pro Runde |
+| 0.8 (teilweise) | Rundenübersicht: im Lagebild aufgegangen; Vorlage „Überschuss zur Hauptstadt“ (M4) umgesetzt; Kolonie-Schwerpunkt gibt es in BTP schon (Schwerpunkte im Kolonie-Bildschirm). Offen: Bauvorschlag, Sammelkauf in Europa | Weniger Klicks pro Runde |
 | 0.9 | Silber zurück, Warenset Casual, Kronaufträge, Marktzyklen (bisher 0.4 im PLAN) | Große Umbauten erst, wenn die Grundlage stabil ist |
 | 1.0 | Zwei vollständige Koop-Partien zu viert ohne Synchronisationsfehler, Balance aus den Partien, Release | Abnahme |
 

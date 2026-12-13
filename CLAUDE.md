@@ -11,6 +11,7 @@ Arbeitszweig: `casual`. Remotes: `origin` = cptwajo/but-the-people (Fork), `upst
 - **0.4 auf `casual`, noch ohne Release** (`docs/casual/KONZEPT-0.4.md`): größere Knöpfe ab 1400 Pixel Höhe und 32:9-Begrenzung, Siedlungsplan (Hauptstadt grün, Nebenkolonien grau, Tooltip), Lagebild am linken Kartenrand (`Assets/Python/Screens/CasualDashboard.py`), halbe Start-Königsarmee mit „Reduzierte Königsarmee“, Hilfetext ohne Zeitlimit.
 - **0.5 auf `casual`:** „Erste Schritte“ (7 Aufgaben) im Lagebild, Zivilopädie-Konzept „Casual: Was in BTP anders ist“ (`docs/casual/BTP-UNTERSCHIEDE.md`). Neue Zivilopädie-Konzepte ändern ein beim Build erzeugtes Enum: DLL neu bauen.
 - **0.6 auf `casual`:** Spiellängen Casual S/M/L (`GAMESPEED_CASUAL_SHORT`/`_LONG` am Listenende), Lagebild mit Königsarmee, untätigen Einheiten, gelagerten Waffen; nur bester Siedler-Kreis; Markt-Bildschirme auf 16:9 begrenzt.
+- **0.8 teilweise:** Lagebild-Hinweis „Überschuss geht nicht nach Hauptstadt“ mit „einrichten“ (Export/Import per `sendDoTask`). Im Spiel noch nicht ausgelöst.
 - **Nächste Schritte (ROADMAP-1.0, Abschnitt 8):** Koop-Partie auswerten (0.7); 0.8 Handelsrouten-Vorlagen und Kolonie-Schwerpunkt ändern Spielbefehle (Mehrspieler-Test nötig); 0.9 Silber und Warenset brechen Spielstände und Balance (Team-Entscheidung).
 
 ## Zuerst lesen

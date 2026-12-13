@@ -24,6 +24,10 @@ Colonization Casual baut auf **But the People (BTP)** auf, einer schlanken Fassu
 | Lagebild: Unabhängigkeit, Erste Schritte, Hinweise (Kritisch, Warnung, Info), Vergleich der Kolonialmächte | Karte oben links | Titel anklicken (zuklappen), ✕ je Hinweis, „Bereinigen“ |
 | Erste Schritte: 7 Aufgaben für die ersten etwa 30 Runden | im Lagebild | ✕ neben der Überschrift (bis zum nächsten Laden) |
 | Reduzierte Königsarmee halbiert auch die Startarmee | Spieloptionen | Option aus |
+| Lagebild: Zeile Königsarmee gegen eigene Kampfeinheiten; Hinweise zu Einheiten ohne Befehl und gelagerten Waffen | Karte oben links | wie Lagebild |
+| Lieferung zur Hauptstadt: „einrichten“ am Hinweis setzt Export in der Nebenkolonie und Import in der Hauptstadt; ein Wagenzug mit „Transporteinheit komplett automatisieren“ fährt | Lagebild | ✕ am Hinweis |
+
+Schon in BTP vorhanden und nützlich: **Schwerpunkte** im Kolonie-Bildschirm (welche Waren die Bürger-Automatik bevorzugt) und **Import/Export** je Ware im Handelsrouten-Berater.
 
 ## Erste Schritte im Lagebild
 
