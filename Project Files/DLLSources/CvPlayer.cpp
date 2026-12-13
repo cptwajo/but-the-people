@@ -2197,6 +2197,8 @@ void CvPlayer::doTurn()
 
 	EXTRA_POWER_CHECK
 
+	doEmigrantShip(); // Colonization Casual
+
 	doBells();
 
 	EXTRA_POWER_CHECK
@@ -10356,6 +10358,12 @@ void CvPlayer::loadUnitFromEurope(CvUnit* pUnit, CvUnit* pTransport)
 			else
 			{
 				m_aEuropeUnits.erase(it);
+				// Colonization Casual: loading a person booked on the emigrant ship cancels the passage
+				if (pUnit->getUnitTravelTimer() > 0)
+				{
+					pUnit->setUnitTravelTimer(0);
+					changeGold(getEmigrantShipFee());
+				}
 				addExistingUnit(pUnit);
 				FAssert(pUnit->getUnitTravelState() == UNIT_TRAVEL_STATE_IN_EUROPE);
 				pUnit->addToMap(pTransport->coord());
@@ -10379,6 +10387,110 @@ void CvPlayer::unloadUnitToEurope(CvUnit* pUnit)
 		m_aEuropeUnits.push_back(pTransferUnit);
 		pTransferUnit->AI_setUnitAIType(eUnitAI);
 		pTransferUnit->setUnitTravelState(UNIT_TRAVEL_STATE_IN_EUROPE, false);
+		pTransferUnit->setUnitTravelTimer(0); // Colonization Casual: a timer on the docks means an emigrant ship booking
+		gDLL->getInterfaceIFace()->setDirty(EuropeScreen_DIRTY_BIT, true);
+	}
+}
+
+// Colonization Casual: emigrant ship - people waiting on the docks in Europe can book a passage
+// to the main colony. The booking is stored in the unit's travel timer, which units on the docks
+// do not use otherwise (and which is saved with the unit).
+int CvPlayer::getEmigrantShipFee() const
+{
+	return std::max(1, 200 * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent() / 100);
+}
+
+int CvPlayer::getEmigrantShipTurns() const
+{
+	return std::max(2, 4 * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent() / 100);
+}
+
+CvCity* CvPlayer::getEmigrantShipCity() const
+{
+	if (getParent() == NO_PLAYER || !canTradeWithEurope())
+	{
+		return NULL;
+	}
+	return getPrimaryCity();
+}
+
+void CvPlayer::bookEmigrantShip()
+{
+	CvCity* pCity = getEmigrantShipCity();
+	if (pCity == NULL)
+	{
+		return;
+	}
+
+	const int iFee = getEmigrantShipFee();
+	const int iTurns = getEmigrantShipTurns();
+	int iBooked = 0;
+	for (uint i = 0; i < m_aEuropeUnits.size(); ++i)
+	{
+		CvUnit* pUnit = m_aEuropeUnits[i];
+		if (pUnit == NULL || pUnit->getUnitTravelTimer() > 0 || pUnit->getTransportUnit() != NULL || pUnit->getDomainType() != DOMAIN_LAND)
+		{
+			continue;
+		}
+		if (getGold() < iFee)
+		{
+			break;
+		}
+		changeGold(-iFee);
+		pUnit->setUnitTravelTimer(iTurns);
+		++iBooked;
+	}
+	if (iBooked > 0 && isHuman())
+	{
+		CvWString szBuffer = gDLL->getText("TXT_KEY_EU_EMIGRANT_SHIP_BOOKED", iBooked, pCity->getNameKey(), iTurns, iBooked * iFee);
+		gDLL->UI().addPlayerMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, pCity, "AS2D_BUILD_BANK", MESSAGE_TYPE_MINOR_EVENT, ARTFILEMGR.getInterfaceArtInfo("INTERFACE_EUROPE_SAIL")->getPath(), COLOR_WHITE, true, true);
+	}
+	gDLL->getInterfaceIFace()->setDirty(EuropeScreen_DIRTY_BIT, true);
+}
+
+void CvPlayer::doEmigrantShip()
+{
+	std::vector<CvUnit*> aArrived;
+	for (uint i = 0; i < m_aEuropeUnits.size(); ++i)
+	{
+		CvUnit* pUnit = m_aEuropeUnits[i];
+		if (pUnit != NULL && pUnit->getUnitTravelTimer() > 0)
+		{
+			pUnit->setUnitTravelTimer(pUnit->getUnitTravelTimer() - 1);
+			if (pUnit->getUnitTravelTimer() == 0)
+			{
+				aArrived.push_back(pUnit);
+			}
+		}
+	}
+
+	for (uint i = 0; i < aArrived.size(); ++i)
+	{
+		CvUnit* pUnit = aArrived[i];
+		CvCity* pCity = getPrimaryCity();
+		if (pCity == NULL)
+		{
+			// no colony left: keep waiting on the docks
+			pUnit->setUnitTravelTimer(1);
+			continue;
+		}
+		std::vector<CvUnit*>::iterator it = std::find(m_aEuropeUnits.begin(), m_aEuropeUnits.end(), pUnit);
+		if (it == m_aEuropeUnits.end())
+		{
+			continue;
+		}
+		m_aEuropeUnits.erase(it);
+		addExistingUnit(pUnit);
+		pUnit->addToMap(pCity->coord());
+		pUnit->setUnitTravelState(NO_UNIT_TRAVEL_STATE, false);
+		if (isHuman())
+		{
+			CvWString szBuffer = gDLL->getText("TXT_KEY_EMIGRANT_SHIP_ARRIVED", pUnit->getNameOrProfessionKey(), pCity->getNameKey());
+			gDLL->UI().addPlayerMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, pUnit, "AS2D_UNIT_BUILD_UNIT", MESSAGE_TYPE_MINOR_EVENT, pUnit->getButton(), COLOR_WHITE, true, true);
+		}
+	}
+	if (!aArrived.empty())
+	{
 		gDLL->getInterfaceIFace()->setDirty(EuropeScreen_DIRTY_BIT, true);
 	}
 }
@@ -18626,6 +18738,9 @@ void CvPlayer::doAction(PlayerActionTypes eAction, int iData1, int iData2, int i
 	case PLAYER_ACTION_UPDATE_NATIVE_BARGAIN_EFFECT:
 		applyBargainOutcome((PlayerTypes)iData1, iData2, iData3);
 		break;
+	case PLAYER_ACTION_EMIGRANT_SHIP:
+		bookEmigrantShip();
+		break;
 	default:
 		FAssertMsg(false, "Unknown action");
 		break;
@@ -20338,6 +20453,15 @@ void CvPlayer::interceptEuropeUnits()
 {
 	if (!canTradeWithEurope())
 	{
+		// Colonization Casual: refund emigrant ship passages that can no longer happen
+		for (uint i = 0; i < m_aEuropeUnits.size(); ++i)
+		{
+			if (m_aEuropeUnits[i] != NULL && m_aEuropeUnits[i]->getUnitTravelTimer() > 0)
+			{
+				m_aEuropeUnits[i]->setUnitTravelTimer(0);
+				changeGold(getEmigrantShipFee());
+			}
+		}
 		std::vector<CvUnit*> apEuropeUnits;
 		int iLoop;
 		for (CvUnit* pUnit = firstUnit(&iLoop); pUnit != NULL; pUnit = nextUnit(&iLoop))

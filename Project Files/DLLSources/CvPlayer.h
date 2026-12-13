@@ -606,6 +606,12 @@ public:
 	void loadUnitFromEurope(CvUnit* pUnit, CvUnit* pTransport);
 	void unloadUnitToEurope(CvUnit* pUnit);
 	void transferUnitInEurope(CvUnit* pUnit, CvUnit* pTransport);
+	// Colonization Casual: emigrant ship
+	int getEmigrantShipFee() const;
+	int getEmigrantShipTurns() const;
+	CvCity* getEmigrantShipCity() const;
+	void bookEmigrantShip();
+	void doEmigrantShip();
 	/*** TRIANGLETRADE 10/23/08 by DPII ***/
 	int getNumAfricaUnits() const;
 	CvUnit* getAfricaUnit(int iIndex) const;

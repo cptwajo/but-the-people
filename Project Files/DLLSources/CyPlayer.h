@@ -157,6 +157,10 @@ public:
 	bool getExpInBorderModifier();
 	int getLevelExperienceModifier() const;
 	CyCity* getCapitalCity();
+	// Colonization Casual: emigrant ship
+	int getEmigrantShipFee();
+	int getEmigrantShipTurns();
+	CyCity* getEmigrantShipCity();
 	int getCitiesLost();
 	int getAssets();
 	void changeAssets(int iChange);

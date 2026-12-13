@@ -506,6 +506,21 @@ int CyPlayer::getLevelExperienceModifier() const
 {
 	return m_pPlayer ? m_pPlayer->getLevelExperienceModifier() : -1;
 }
+int CyPlayer::getEmigrantShipFee()
+{
+	return m_pPlayer ? m_pPlayer->getEmigrantShipFee() : 0;
+}
+
+int CyPlayer::getEmigrantShipTurns()
+{
+	return m_pPlayer ? m_pPlayer->getEmigrantShipTurns() : 0;
+}
+
+CyCity* CyPlayer::getEmigrantShipCity()
+{
+	return m_pPlayer ? new CyCity(m_pPlayer->getEmigrantShipCity()) : NULL;
+}
+
 CyCity* CyPlayer::getCapitalCity()
 {
 	return m_pPlayer ? new CyCity(m_pPlayer->getCapitalCity()) : NULL;

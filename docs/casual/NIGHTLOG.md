@@ -43,6 +43,7 @@ Hinweise:
 | 09:22 | LBD: BETA.md nennt LBD_PRE_ROUNDS_FREE = 10 | LBD_PRE_ROUNDS_EXPERT und LBD_PRE_ROUNDS_FREE je 20 | Der Kolonist-zum-Experten-Vorlauf ist LBD_PRE_ROUNDS_EXPERT (FREE gilt für Diener/Kriminelle zum freien Kolonisten). Beide werden mit iTrainPercent skaliert; 20 ergibt auf Casual die gewünschten 10 Runden. Nebenbefund: chance_increase_* wird in BTP durch eine Ganzzahl-Division zu 0 (Ausdruck x / train_percent / 100), die Chance steigt also nicht mit der Zeit; nicht geändert. |
 | 09:34 | Wie wird die Karte aufgedeckt? | In C++ (CvGame::setInitialItems) statt Python | läuft beim Start deterministisch auf allen Rechnern; Erkundungspunkte für Gründerväter werden neutralisiert, sonst gäbe es in Runde 1 mehrere Gründerväter |
 | 09:35 | Frühere Unabhängigkeit: Schwelle senken? | Nein, bleibt 50 % | BETA.md verlangt 50 %; das ist bereits der Wert in allen Stufen (Vanilla-Define, in BTP fest einkompiliert). Ein eigener Casual-Wert müsste in C++ von der Schwierigkeit abhängen und brächte nichts. |
+| 10:04 | Wie wird das Auswandererschiff gebaut? | Ein Knopf im Europa-Bildschirm schickt alle Wartenden; Buchung im Reisezähler der Einheit, Abarbeitung in CvPlayer::doTurn | einfachster stabiler Weg: kein neues Speicherfeld, kein neuer Einheitentyp, kein Schiff auf der Karte; Gebühr und Dauer skalieren mit der Spielgeschwindigkeit |
 
 ## Verlauf
 
@@ -64,3 +65,4 @@ Hinweise:
 | 09:34 | 0.2 Fairer Start als Option | C++ fertig, XML zurück auf BTP plus zwei Korrekturen | (dieser Commit) |
 | 09:35 | 0.2 Frühere Unabhängigkeit | geprüft: Schwelle ist schon 50 %, nur dokumentiert | (dieser Commit) |
 | 09:36 | CI-Prüfung | Kompilieren auf GitHub klappt; mehrere Läufe scheiterten nur beim Hochladen, weil parallele Läufe dasselbe Snapshot-Release löschten. Workflow läuft jetzt pro Zweig nacheinander, ältere Läufe werden abgebrochen. | (dieser Commit) |
+| 10:04 | 0.2 Auswandererschiff | gebaut, unabhängiges Review ohne Blocker (Verbesserungen übernommen); im Spiel getestet: Buchung kostet 100 Gold auf Casual, Meldung erscheint, Kolonist steht nach 2 Runden in der Hauptkolonie | (dieser Commit) |

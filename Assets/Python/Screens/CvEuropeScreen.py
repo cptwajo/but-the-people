@@ -76,6 +76,7 @@ class CvEuropeScreen:
 		self.SAIL_WEST_STropic = 34
 		self.SAIL_WEST_STemperate = 35
 		self.SAIL_WEST_SFrigid = 36
+		self.EMIGRANT_SHIP = 37 # Colonization Casual: emigrant ship
 		self.SectorNames = dict([(0, 'NFrigid'), (1, 'NTemperate'), (2, 'NTropic'), (3, 'STropic'), (4, 'STemperate'), (5, 'SFrigid')])		
 		# R&R, vetiarvind, Navigation Sectors - END
 		self.bBookIntro, self.bBookOutro = False, False
@@ -336,6 +337,8 @@ class CvEuropeScreen:
 		if (gc.getPlayer(gc.getGame().getActivePlayer()).canTradeWithEurope()):
 			# screen.addUnitGraphicGFC("PurchaseButton", gc.getInfoTypeForString("UNIT_GREAT_GENERAL"), -1, self.XResolution - self.RECRUIT_W - self.STANDARD_MARGIN, self.RECRUIT_Y, self.RECRUIT_W, self.RECRUIT_H, WidgetTypes.WIDGET_GENERAL, self.BUY_UNIT_BUTTON_ID, -1, 0, 0, 1.0, False)
 			screen.setImageButton("PurchaseButton",  "Art/Interface/Screens/Europe/Great_General_Dollar.dds",  self.XResolution - self.RECRUIT_W - self.STANDARD_MARGIN,  self.RECRUIT_Y, self.RECRUIT_W,self.RECRUIT_H,  WidgetTypes.WIDGET_GENERAL, self.BUY_UNIT_BUTTON_ID, -1)
+			# Colonization Casual: emigrant ship - sends everyone waiting on the docks to the main colony
+			screen.setImageButton("EmigrantShipButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_SAIL").getPath(), self.XResolution - self.RECRUIT_W * 2 - self.STANDARD_MARGIN * 2, self.RECRUIT_Y + self.RECRUIT_H - self.RECRUIT_W, self.RECRUIT_W, self.RECRUIT_W, WidgetTypes.WIDGET_GENERAL, self.EMIGRANT_SHIP, -1)
 		
 		# draw the contents
 		self.drawContents()
@@ -540,6 +543,11 @@ class CvEuropeScreen:
 			iProfession = loopUnit.getProfession()
 			iUnitArtStyle = gc.getCivilizationInfo(player.getCivilizationType()).getUnitArtStyleType()
 			screen.addDragableButtonAt("DockList", self.getNextWidgetName(), UnitInfo.getUnitArtStylesArtInfo(0, iProfession, iUnitArtStyle).getFullLengthIcon(), "", iX, iY, iW, self.DOCK_UNIT_H, WidgetTypes.WIDGET_DOCK, loopUnit.getID(), -1, ButtonStyles.BUTTON_STYLE_LABEL )
+			# Colonization Casual: mark people booked on the emigrant ship
+			if loopUnit.getUnitTravelTimer() > 0:
+				szBooked = self.getNextWidgetName()
+				screen.addDDSGFCAt(szBooked, "DockList", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_SAIL").getPath(), iX, iY, self.CARGO_ICON_SIZE / 2, self.CARGO_ICON_SIZE / 2, WidgetTypes.WIDGET_GENERAL, -1, -1, False)
+				screen.setHitTest(szBooked, HitTestTypes.HITTEST_NOHIT)
 			iX += self.DOCK_UNIT_W * 6 / iNumDocks
 		
 		screen.addDDSGFC("DockOverlay", "Art/Interface/Screens/Europe/DockOverlay.dds", 0, 0, self.XResolution, self.YResolution, WidgetTypes.WIDGET_GENERAL, -1, -1)
@@ -709,6 +717,11 @@ class CvEuropeScreen:
 				if inputClass.getFunctionName() == self.szTradeTable:
 					self.toggleTradeLog()
 					
+				elif (inputClass.getData1() == self.EMIGRANT_SHIP) :
+					if player.getEmigrantShipCity() != None and not player.getEmigrantShipCity().isNone():
+						CyMessageControl().sendPlayerAction(player.getID(), PlayerActionTypes.PLAYER_ACTION_EMIGRANT_SHIP, -1, -1, -1)
+						self.setSound(UNIT_SOUND_ORDER)
+
 				elif (inputClass.getData1() == self.BUY_UNIT_BUTTON_ID) :
 					popupInfo = CyPopupInfo()
 					popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_PURCHASE_EUROPE_UNIT)
@@ -911,6 +924,11 @@ class CvEuropeScreen:
 				return localText.getText("TXT_KEY_LOAD_ALL_EUROPE", ())
 			elif iData1 == self.BUY_UNIT_BUTTON_ID:
 				return localText.getText("TXT_KEY_PURCHASE_EUROPE", ())
+			elif iData1 == self.EMIGRANT_SHIP:
+				pCity = player.getEmigrantShipCity()
+				if pCity == None or pCity.isNone():
+					return localText.getText("TXT_KEY_EU_EMIGRANT_SHIP_NO_CITY", ())
+				return localText.getText("TXT_KEY_EU_EMIGRANT_SHIP_HELP", (player.getEmigrantShipFee(), player.getEmigrantShipTurns(), pCity.getName()))
 			elif iData1 == self.TREASURY_ID:
 				return localText.getText("TXT_KEY_ECON_GOLD_RESERVE" , ())
 			elif iData1 == self.HELP_CROSS_RATE:

@@ -6,6 +6,38 @@
 <!-- Game Text - New -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_EMIGRANT_SHIP_ARRIVED</Tag>
+		<English>%s1 arrived in %s2 on the emigrant ship.</English>
+		<French>%s1 arrived in %s2 on the emigrant ship.</French>
+		<German>%s1 ist mit dem Auswandererschiff in %s2 angekommen.</German>
+		<Italian>%s1 arrived in %s2 on the emigrant ship.</Italian>
+		<Spanish>%s1 arrived in %s2 on the emigrant ship.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EU_EMIGRANT_SHIP_BOOKED</Tag>
+		<English>%d1 people booked passage on the emigrant ship to %s2 for %d4[ICON_GOLD]. They arrive in %d3 turns.</English>
+		<French>%d1 people booked passage on the emigrant ship to %s2 for %d4[ICON_GOLD]. They arrive in %d3 turns.</French>
+		<German>%d1 Personen fahren für %d4[ICON_GOLD] mit dem Auswandererschiff nach %s2. Ankunft in %d3 Runden.</German>
+		<Italian>%d1 people booked passage on the emigrant ship to %s2 for %d4[ICON_GOLD]. They arrive in %d3 turns.</Italian>
+		<Spanish>%d1 people booked passage on the emigrant ship to %s2 for %d4[ICON_GOLD]. They arrive in %d3 turns.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EU_EMIGRANT_SHIP_NO_CITY</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Emigrant ship[COLOR_REVERT]: available once you have founded a colony.</English>
+		<French>[COLOR_HIGHLIGHT_TEXT]Emigrant ship[COLOR_REVERT]: available once you have founded a colony.</French>
+		<German>[COLOR_HIGHLIGHT_TEXT]Auswandererschiff[COLOR_REVERT]: verfügbar, sobald du eine Kolonie gegründet hast.</German>
+		<Italian>[COLOR_HIGHLIGHT_TEXT]Emigrant ship[COLOR_REVERT]: available once you have founded a colony.</Italian>
+		<Spanish>[COLOR_HIGHLIGHT_TEXT]Emigrant ship[COLOR_REVERT]: available once you have founded a colony.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_EU_EMIGRANT_SHIP_HELP</Tag>
+		<English>[COLOR_HIGHLIGHT_TEXT]Emigrant ship[COLOR_REVERT]: send all people waiting on the docks to %s3 for %d1[ICON_GOLD] each. They arrive after %d2 turns. Loading a booked person onto your own ship cancels the passage and refunds the fee.</English>
+		<French>[COLOR_HIGHLIGHT_TEXT]Emigrant ship[COLOR_REVERT]: send all people waiting on the docks to %s3 for %d1[ICON_GOLD] each. They arrive after %d2 turns. Loading a booked person onto your own ship cancels the passage and refunds the fee.</French>
+		<German>[COLOR_HIGHLIGHT_TEXT]Auswandererschiff[COLOR_REVERT]: alle Wartenden am Kai für je %d1[ICON_GOLD] nach %s3 schicken. Sie kommen nach %d2 Runden an. Wer gebucht ist und doch auf ein eigenes Schiff geladen wird, bekommt die Gebühr zurück.</German>
+		<Italian>[COLOR_HIGHLIGHT_TEXT]Emigrant ship[COLOR_REVERT]: send all people waiting on the docks to %s3 for %d1[ICON_GOLD] each. They arrive after %d2 turns. Loading a booked person onto your own ship cancels the passage and refunds the fee.</Italian>
+		<Spanish>[COLOR_HIGHLIGHT_TEXT]Emigrant ship[COLOR_REVERT]: send all people waiting on the docks to %s3 for %d1[ICON_GOLD] each. They arrive after %d2 turns. Loading a booked person onto your own ship cancels the passage and refunds the fee.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CIV_SELECT_RANDOM_CIV</Tag>
 		<English>The Nation and Leader will be chosen randomly.</English>
 		<French>La nation et son chef seront choisis aléatoirement.</French>
