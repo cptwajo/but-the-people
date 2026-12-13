@@ -40,6 +40,7 @@ Hinweise:
 | 09:20 | Welche Spezialeinheit pro Nation, welche Ausrüstung für die zwei Kolonisten? | je eine der bisherigen BTP-Starteinheiten (Tabelle im CHANGELOG); Kolonisten: einer als Dragoner, einer als Siedler | Die meisten Nationen starten in BTP mit einem Dragoner-Kolonisten; so hat jede Nation dieselbe Verteidigung. Frankreich und Russland hatten beide einen Jäger, Russland bekommt deshalb den Handelsexperten. |
 | 09:21 | GlobalDefines im HARDCODED-Build | DLL nach XML-Änderungen immer neu bauen | Viele Defines werden beim Build als Konstanten in die DLL übernommen (AutoXmlEnum.h); eine alte DLL ignoriert den neuen XML-Wert |
 | 09:21 | Lehrbarkeit der Kolonialexperten (offene Frage aus PLAN.md) | geklärt, keine Änderung | Alle zehn haben iTeachLevel 2, sind also in Schulen ab Stufe 2 ausbildbar. Damit gibt es mit dem Europa-Kauf und Lernen durch Arbeit vier Wege. |
+| 09:22 | LBD: BETA.md nennt LBD_PRE_ROUNDS_FREE = 10 | LBD_PRE_ROUNDS_EXPERT und LBD_PRE_ROUNDS_FREE je 20 | Der Kolonist-zum-Experten-Vorlauf ist LBD_PRE_ROUNDS_EXPERT (FREE gilt für Diener/Kriminelle zum freien Kolonisten). Beide werden mit iTrainPercent skaliert; 20 ergibt auf Casual die gewünschten 10 Runden. Nebenbefund: chance_increase_* wird in BTP durch eine Ganzzahl-Division zu 0 (Ausdruck x / train_percent / 100), die Chance steigt also nicht mit der Zeit; nicht geändert. |
 
 ## Verlauf
 
@@ -53,3 +54,4 @@ Hinweise:
 | 09:20 | 0.1 Fairer Start | fertig, XML wohlgeformt; nebenbei Portugals fehlerhafter Eintrag UNIT_FISHERMAN entfernt | (dieser Commit) |
 | 09:21 | 0.1 Getrennte Märkte | fertig | (dieser Commit) |
 | 09:21 | 0.1 Kolonialexperten käuflich | fertig, 10 Einheiten, XML wohlgeformt | (dieser Commit) |
+| 09:22 | 0.1 Lernen durch Arbeit | fertig | (dieser Commit) |
