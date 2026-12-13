@@ -84,17 +84,18 @@ def collectItems(iPlayer):
 	if capital is not None and capital.isNone():
 		capital = None
 
+	iBells = 0
 	(city, iter) = player.firstCity(False)
 	while city:
 		if not city.isNone():
 			iCity = city.getID()
 			szName = city.getName()
 			sKey = str(iCity) + ":"
+			netList = list(city.calculateNetYieldList())
 
 			# surplus of a colony that is not yet sent to the capital (template "supply the capital")
 			if capital is not None and iCity != capital.getID():
 				surplus = []
-				netList = list(city.calculateNetYieldList())
 				for iYield in range(YieldTypes.NUM_YIELD_TYPES):
 					# food and horses feed growth, lumber and stone feed the colony's own building
 					if iYield in ROUTE_SKIP_YIELDS:
@@ -157,6 +158,24 @@ def collectItems(iPlayer):
 			if enemyNear(city, iPlayer, 2):
 				items.append((SEV_CRITICAL, sKey + "enemy", text("TXT_KEY_CASUAL_HINT_ENEMY", (szName,)), "TXT_KEY_CASUAL_HINT_ENEMY_REC", iCity))
 
+			# advisor: an expert doing another job (experts produce clearly more in their own trade)
+			expertNote = misplacedExpert(city)
+			if expertNote is not None:
+				items.append((SEV_INFO, sKey + "expert", text("TXT_KEY_CASUAL_HINT_EXPERT", (szName, expertNote[0], expertNote[1])), "TXT_KEY_CASUAL_HINT_EXPERT_REC", iCity))
+
+			# advisor: the current order lacks materials (tools and the like)
+			szMissing = missingMaterials(city)
+			if szMissing:
+				iSev = SEV_INFO
+				if city.getProductionTurnsLeft() <= 2:
+					iSev = SEV_WARNING
+				items.append((iSev, sKey + "material", text("TXT_KEY_CASUAL_HINT_MATERIAL", (szName, city.getProductionName(), szMissing)), "TXT_KEY_CASUAL_HINT_MATERIAL_REC", iCity))
+
+			# advisor: the AI never leaves a colony without a soldier
+			if gc.getGame().getElapsedGameTurns() >= ADVICE_DEFENCE_TURN and not hasDefender(city, iPlayer):
+				items.append((SEV_INFO, sKey + "defence", text("TXT_KEY_CASUAL_HINT_DEFENCE", (szName,)), "TXT_KEY_CASUAL_HINT_DEFENCE_REC", iCity))
+			iBells += netList[YieldTypes.YIELD_BELLS]
+
 			# production, with a build suggestion when the queue runs empty
 			iSuggest = -1
 			if (not city.isProduction() or city.getProductionTurnsLeft() <= 1) and city.getOrderQueueLength() <= 1:
@@ -175,7 +194,130 @@ def collectItems(iPlayer):
 					items.append((SEV_INFO, sKey + "built", text("TXT_KEY_CASUAL_HINT_BUILT", (szName, city.getProductionName())), "TXT_KEY_CASUAL_HINT_BUILT_REC", iCity))
 		(city, iter) = player.nextCity(iter, False)
 
+	# advisor: no liberty bells at all (founding fathers and the production bonus at 50 % rebels need them)
+	if player.getNumCities() > 0 and iBells <= 0 and not player.isInRevolution() and gc.getGame().getElapsedGameTurns() >= ADVICE_BELLS_TURN:
+		items.append((SEV_INFO, "bells", text("TXT_KEY_CASUAL_HINT_BELLS", ()), "TXT_KEY_CASUAL_HINT_BELLS_REC", -1))
+
+	# advisor: a native village nearby teaches a profession for free (only while a free colonist could go there)
+	teacher = None
+	if hasFreeColonistOnMap(player):
+		teacher = nearestTeacher(player)
+	if teacher is not None:
+		items.append((SEV_INFO, "teach", text("TXT_KEY_CASUAL_HINT_TEACH", teacher), "TXT_KEY_CASUAL_HINT_TEACH_REC", -1))
+
 	return items
+
+
+ADVICE_DEFENCE_TURN = 25	# early colonies are rarely attacked; afterwards natives and rivals look for empty colonies
+ADVICE_BELLS_TURN = 15
+ADVICE_TEACH_RANGE = 10
+g_expertProfessions = None	# expert unit class -> professions it is expert for
+
+
+def expertProfessions():
+	global g_expertProfessions
+	if g_expertProfessions is None:
+		g_expertProfessions = {}
+		iColonist = UnitClassTypes.UNITCLASS_COLONIST
+		for iProfession in range(gc.getNumProfessionInfos()):
+			info = gc.getProfessionInfo(iProfession)
+			iExpert = info.LbD_getExpert()
+			if not info.isCitizen() or iExpert < 0 or iExpert == iColonist:
+				continue
+			if not g_expertProfessions.has_key(iExpert):
+				g_expertProfessions[iExpert] = []
+			g_expertProfessions[iExpert].append(iProfession)
+	return g_expertProfessions
+
+
+def misplacedExpert(city):
+	"""(unit description, profession description) of the first expert working outside his trade, or None."""
+	experts = expertProfessions()
+	for i in range(city.getPopulation()):
+		unit = city.getPopulationUnitByIndex(i)
+		if not unit or unit.isNone():
+			continue
+		iClass = gc.getUnitInfo(unit.getUnitType()).getUnitClassType()
+		if experts.has_key(iClass) and unit.getProfession() not in experts[iClass]:
+			iProfession = unit.getProfession()
+			if iProfession < 0:
+				continue
+			return (gc.getUnitInfo(unit.getUnitType()).getDescription(), gc.getProfessionInfo(iProfession).getDescription())
+	return None
+
+
+def missingMaterials(city):
+	"""Text like '20 Tools' for goods the current order needs but the colony lacks, or an empty string."""
+	if city.isProductionBuilding():
+		info = gc.getBuildingInfo(city.getProductionBuilding())
+	elif city.isProductionUnit():
+		info = gc.getUnitInfo(city.getProductionUnit())
+	else:
+		return u""
+	missing = []
+	for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+		if iYield == YieldTypes.YIELD_HAMMERS or not gc.getYieldInfo(iYield).isCargo():
+			continue
+		iLack = info.getYieldCost(iYield) - city.getYieldStored(iYield)
+		if iLack > 0:
+			missing.append(u"%d %s" % (iLack, gc.getYieldInfo(iYield).getDescription()))
+	return u", ".join(missing)
+
+
+def hasDefender(city, iPlayer):
+	plot = city.plot()
+	for i in range(plot.getNumUnits()):
+		unit = plot.getUnit(i)
+		if unit and not unit.isNone() and unit.getOwner() == iPlayer and unit.canAttack():
+			return True
+	return False
+
+
+def hasFreeColonistOnMap(player):
+	iColonist = UnitClassTypes.UNITCLASS_COLONIST
+	(unit, iter) = player.firstUnit()
+	while unit:
+		# units in Europe, on the way there or inside colonies have no map coordinates
+		if not unit.isNone() and unit.getUnitClassType() == iColonist and unit.getX() >= 0:
+			return True
+		(unit, iter) = player.nextUnit(iter)
+	return False
+
+
+def nearestTeacher(player):
+	"""(village, skill, distance, colony) for the nearest visited native village that teaches, or None."""
+	eTeam = player.getTeam()
+	best = None
+	iBest = ADVICE_TEACH_RANGE + 1
+	for iNative in range(gc.getMAX_PLAYERS()):
+		native = gc.getPlayer(iNative)
+		if not native.isAlive() or not native.isNative():
+			continue
+		(village, iter) = native.firstCity(False)
+		while village:
+			if not village.isNone() and village.isScoutVisited(eTeam) and village.plot().isRevealed(eTeam, False):
+				iClass = village.getTeachUnitClass()
+				if iClass >= 0:
+					(colony, iDist) = nearestColony(player, village.getX(), village.getY())
+					if colony is not None and iDist < iBest:
+						iBest = iDist
+						best = (village.getName(), gc.getUnitClassInfo(iClass).getDescription(), iDist, colony.getName())
+			(village, iter) = native.nextCity(iter, False)
+	return best
+
+
+def nearestColony(player, iX, iY):
+	best = None
+	iBest = 10000
+	(city, iter) = player.firstCity(False)
+	while city:
+		if not city.isNone():
+			iDist = plotDistance(iX, iY, city.getX(), city.getY())
+			if iDist < iBest:
+				iBest = iDist
+				best = city
+		(city, iter) = player.nextCity(iter, False)
+	return (best, iBest)
 
 
 def waitingOnDocks(player):

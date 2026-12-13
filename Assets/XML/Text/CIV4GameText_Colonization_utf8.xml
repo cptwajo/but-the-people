@@ -6,6 +6,86 @@
 <!-- Game Text - New -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_TEACH_REC</Tag>
+		<English>Natives train a free colonist to an expert. Send a free colonist (no criminal or servant) into the village; it takes a few turns.</English>
+		<French>Natives train a free colonist to an expert. Send a free colonist (no criminal or servant) into the village; it takes a few turns.</French>
+		<German>Ureinwohner bilden einen freien Kolonisten kostenlos zum Experten aus. Einen freien Kolonisten (keinen Sträfling oder Knecht) ins Dorf schicken; das dauert einige Runden.</German>
+		<Italian>Natives train a free colonist to an expert. Send a free colonist (no criminal or servant) into the village; it takes a few turns.</Italian>
+		<Spanish>Natives train a free colonist to an expert. Send a free colonist (no criminal or servant) into the village; it takes a few turns.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_TEACH</Tag>
+		<English>%s1 teaches %s2 (%d3 plots from %s4)</English>
+		<French>%s1 teaches %s2 (%d3 plots from %s4)</French>
+		<German>%s1 lehrt %s2 (%d3 Felder von %s4)</German>
+		<Italian>%s1 teaches %s2 (%d3 plots from %s4)</Italian>
+		<Spanish>%s1 teaches %s2 (%d3 plots from %s4)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_BELLS_REC</Tag>
+		<English>Bells bring founding fathers and, from 50 % rebels, more production in the colony. Experienced players put one statesman in the town hall early.</English>
+		<French>Bells bring founding fathers and, from 50 % rebels, more production in the colony. Experienced players put one statesman in the town hall early.</French>
+		<German>Glocken bringen Gründerväter und ab 50 % Rebellen mehr Produktion in der Kolonie. Erfahrene Spieler setzen früh einen Staatsmann ins Rathaus.</German>
+		<Italian>Bells bring founding fathers and, from 50 % rebels, more production in the colony. Experienced players put one statesman in the town hall early.</Italian>
+		<Spanish>Bells bring founding fathers and, from 50 % rebels, more production in the colony. Experienced players put one statesman in the town hall early.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_BELLS</Tag>
+		<English>No liberty bells are produced</English>
+		<French>No liberty bells are produced</French>
+		<German>Es werden keine Freiheitsglocken erzeugt</German>
+		<Italian>No liberty bells are produced</Italian>
+		<Spanish>No liberty bells are produced</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_DEFENCE_REC</Tag>
+		<English>The AI never leaves a colony empty: natives and rivals raid unguarded colonies first. One colonist with muskets is enough at first; a stockade makes him much stronger.</English>
+		<French>The AI never leaves a colony empty: natives and rivals raid unguarded colonies first. One colonist with muskets is enough at first; a stockade makes him much stronger.</French>
+		<German>Die KI lässt keine Kolonie leer: Ureinwohner und Rivalen plündern unbewachte Kolonien zuerst. Anfangs genügt ein Kolonist mit Musketen; eine Palisade macht ihn deutlich stärker.</German>
+		<Italian>The AI never leaves a colony empty: natives and rivals raid unguarded colonies first. One colonist with muskets is enough at first; a stockade makes him much stronger.</Italian>
+		<Spanish>The AI never leaves a colony empty: natives and rivals raid unguarded colonies first. One colonist with muskets is enough at first; a stockade makes him much stronger.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_DEFENCE</Tag>
+		<English>%s1 has no soldier</English>
+		<French>%s1 has no soldier</French>
+		<German>%s1 hat keinen Soldaten</German>
+		<Italian>%s1 has no soldier</Italian>
+		<Spanish>%s1 has no soldier</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_MATERIAL_REC</Tag>
+		<English>Without the goods the order stops at full hammers. Buy them in Europe, bring them by wagon or build something else first.</English>
+		<French>Without the goods the order stops at full hammers. Buy them in Europe, bring them by wagon or build something else first.</French>
+		<German>Ohne die Waren bleibt der Auftrag bei vollen Hämmern stehen. In Europa kaufen, per Wagenzug bringen oder erst etwas anderes bauen.</German>
+		<Italian>Without the goods the order stops at full hammers. Buy them in Europe, bring them by wagon or build something else first.</Italian>
+		<Spanish>Without the goods the order stops at full hammers. Buy them in Europe, bring them by wagon or build something else first.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_MATERIAL</Tag>
+		<English>%s1: %s2 lacks %s3</English>
+		<French>%s1: %s2 lacks %s3</French>
+		<German>%s1: für %s2 fehlen %s3</German>
+		<Italian>%s1: %s2 lacks %s3</Italian>
+		<Spanish>%s1: %s2 lacks %s3</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_EXPERT_REC</Tag>
+		<English>Experts produce clearly more in their own trade. Swap jobs in the colony screen or move the expert to a colony that needs his trade.</English>
+		<French>Experts produce clearly more in their own trade. Swap jobs in the colony screen or move the expert to a colony that needs his trade.</French>
+		<German>Experten erzeugen in ihrem Beruf deutlich mehr. Im Koloniebildschirm tauschen oder den Experten in eine Kolonie bringen, die seinen Beruf braucht.</German>
+		<Italian>Experts produce clearly more in their own trade. Swap jobs in the colony screen or move the expert to a colony that needs his trade.</Italian>
+		<Spanish>Experts produce clearly more in their own trade. Swap jobs in the colony screen or move the expert to a colony that needs his trade.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_EXPERT</Tag>
+		<English>%s1: %s2 works as %s3</English>
+		<French>%s1: %s2 works as %s3</French>
+		<German>%s1: %s2 arbeitet als %s3</German>
+		<Italian>%s1: %s2 works as %s3</Italian>
+		<Spanish>%s1: %s2 works as %s3</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_BUILT_SUGGEST</Tag>
 		<English>%s1: %s2 done next turn, then %s3?</English>
 		<French>%s1: %s2 done next turn, then %s3?</French>
