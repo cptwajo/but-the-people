@@ -1,12 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_CASUAL_LONG_HELP</Tag>
+		<English>Colonization Casual, long: about 240 turns, 16 months per turn, 4–6 hours with four players. Everything at 75 percent. No time limit.</English>
+		<French>Colonization Casual, long: about 240 turns, 16 months per turn, 4–6 hours with four players. Everything at 75 percent. No time limit.</French>
+		<German>Colonization Casual, lang: etwa 240 Züge, 16 Monate pro Zug, 4–6 Stunden zu viert. Alles 75 Prozent. Kein Zeitlimit.</German>
+		<Italian>Colonization Casual, long: about 240 turns, 16 months per turn, 4–6 hours with four players. Everything at 75 percent. No time limit.</Italian>
+		<Spanish>Colonization Casual, long: about 240 turns, 16 months per turn, 4–6 hours with four players. Everything at 75 percent. No time limit.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_CASUAL_LONG</Tag>
+		<English>Casual L (long)</English>
+		<French>Casual L (long)</French>
+		<German>Casual L (lang)</German>
+		<Italian>Casual L (long)</Italian>
+		<Spanish>Casual L (long)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_CASUAL_SHORT_HELP</Tag>
+		<English>Colonization Casual, short: about 110 turns, 3 years per turn, 2–3 hours with four players. Training, buildings and founding fathers at 35 percent, growth at 50 percent. No time limit.</English>
+		<French>Colonization Casual, short: about 110 turns, 3 years per turn, 2–3 hours with four players. Training, buildings and founding fathers at 35 percent, growth at 50 percent. No time limit.</French>
+		<German>Colonization Casual, kurz: etwa 110 Züge, 3 Jahre pro Zug, 2–3 Stunden zu viert. Ausbildung, Gebäude und Gründerväter 35 Prozent, Wachstum 50 Prozent. Kein Zeitlimit.</German>
+		<Italian>Colonization Casual, short: about 110 turns, 3 years per turn, 2–3 hours with four players. Training, buildings and founding fathers at 35 percent, growth at 50 percent. No time limit.</Italian>
+		<Spanish>Colonization Casual, short: about 110 turns, 3 years per turn, 2–3 hours with four players. Training, buildings and founding fathers at 35 percent, growth at 50 percent. No time limit.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMESPEED_CASUAL_SHORT</Tag>
+		<English>Casual S (short)</English>
+		<French>Casual S (short)</French>
+		<German>Casual S (kurz)</German>
+		<Italian>Casual S (short)</Italian>
+		<Spanish>Casual S (short)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_CASUAL</Tag>
-		<English>Casual</English>
-		<French>Casual</French>
-		<German>Casual</German>
-		<Italian>Casual</Italian>
-		<Spanish>Casual</Spanish>
+		<English>Casual M (medium)</English>
+		<French>Casual M (medium)</French>
+		<German>Casual M (mittel)</German>
+		<Italian>Casual M (medium)</Italian>
+		<Spanish>Casual M (medium)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_CASUAL_HELP</Tag>

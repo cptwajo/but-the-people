@@ -19,7 +19,7 @@ Colonization Casual baut auf **But the People (BTP)** auf, einer schlanken Fassu
 
 | Funktion | Wo | Ausblenden |
 | --- | --- | --- |
-| Spielgeschwindigkeit Casual: etwa 160 Züge, kein Zeitlimit | Spieleinstellungen | andere Geschwindigkeit wählen |
+| Spielgeschwindigkeit Casual S/M/L: etwa 110/160/240 Züge (2–3, 3–4, 4–6 Stunden zu viert), kein Zeitlimit | Spieleinstellungen | andere Geschwindigkeit wählen |
 | Siedlungsplan: grün Hauptstadt, grau Nebenkolonien, Tooltip mit Grund | Karte | Optionen → Spiel → Keine Einheitenempfehlungen |
 | Lagebild: Unabhängigkeit, Erste Schritte, Hinweise (Kritisch, Warnung, Info), Vergleich der Kolonialmächte | Karte oben links | Titel anklicken (zuklappen), ✕ je Hinweis, „Bereinigen“ |
 | Erste Schritte: 7 Aufgaben für die ersten etwa 30 Runden | im Lagebild | ✕ neben der Überschrift (bis zum nächsten Laden) |

@@ -67,3 +67,9 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | --- | --- | --- | --- |
 | Erste Schritte | `Assets/Python/Screens/CasualDashboard.py` (`GUIDE_STEPS`, `guideDone`); Texte `TXT_KEY_CASUAL_GUIDE_*` (EN/DE) | – | Abschnitt im Lagebild: 7 Aufgaben (Kolonie, Kai, Ureinwohner, 4 Kolonisten, 2. und 3. Kolonie, Gründervater), nächste mit Tipp, hakt sich nach Spielstand ab, ✕ blendet aus; reine Anzeige |
 | Was in BTP anders ist | `Assets/XML/BasicInfos/CIV4BasicInfos.xml` (`CONCEPT_CASUAL_BTP`), `XML_AUTO_UTF8_ConceptInfo.xml` (EN/DE); neu `docs/casual/BTP-UNTERSCHIEDE.md` | – | Zivilopädie-Seite unter Konzepte und Dokument: Waren, Ausrüstung, Märkte, Gesundheit, Lernen durch Arbeit, Ereignisse, was Casual dazugibt |
+
+### Version 0.6
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Spiellänge S/M/L | `Assets/XML/GameInfo/CIV4GameSpeedInfo.xml` (neu `GAMESPEED_CASUAL_SHORT`, `_LONG` am Listenende); Texte EN/DE | eine Casual-Geschwindigkeit, 160 Züge | Casual S 110 Züge (Wachstum 50 %, sonst 35 %, Revolution 30), Casual M 160 (unverändert, heißt jetzt „Casual M“), Casual L 240 (alles 75 %, Revolution 60); alte Spielstände behalten ihre Geschwindigkeit |

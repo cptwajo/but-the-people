@@ -128,5 +128,43 @@
 				</GameTurnInfo>
 			</GameTurnInfos>
 		</GameSpeedInfo>
+		<!-- Colonization Casual S: 110 turns, 3 years per turn; growth stays at 50 percent so the Europe crossing keeps at least 1 turn -->
+		<GameSpeedInfo>
+			<Type>GAMESPEED_CASUAL_SHORT</Type>
+			<Description>TXT_KEY_GAMESPEED_CASUAL_SHORT</Description>
+			<Help>TXT_KEY_GAMESPEED_CASUAL_SHORT_HELP</Help>
+			<iGrowthPercent>50</iGrowthPercent>
+			<iStoragePercent>100</iStoragePercent>
+			<iTrainPercent>35</iTrainPercent>
+			<iConstructPercent>35</iConstructPercent>
+			<iFatherPercent>35</iFatherPercent>
+			<iGreatGeneralPercent>35</iGreatGeneralPercent>
+			<iRevolutionTurns>30</iRevolutionTurns>
+			<GameTurnInfos>
+				<GameTurnInfo>
+					<iMonthIncrement>36</iMonthIncrement>
+					<iTurnsPerIncrement>110</iTurnsPerIncrement>
+				</GameTurnInfo>
+			</GameTurnInfos>
+		</GameSpeedInfo>
+		<!-- Colonization Casual L: 240 turns, 16 months per turn, everything at 75 percent -->
+		<GameSpeedInfo>
+			<Type>GAMESPEED_CASUAL_LONG</Type>
+			<Description>TXT_KEY_GAMESPEED_CASUAL_LONG</Description>
+			<Help>TXT_KEY_GAMESPEED_CASUAL_LONG_HELP</Help>
+			<iGrowthPercent>75</iGrowthPercent>
+			<iStoragePercent>100</iStoragePercent>
+			<iTrainPercent>75</iTrainPercent>
+			<iConstructPercent>75</iConstructPercent>
+			<iFatherPercent>75</iFatherPercent>
+			<iGreatGeneralPercent>75</iGreatGeneralPercent>
+			<iRevolutionTurns>60</iRevolutionTurns>
+			<GameTurnInfos>
+				<GameTurnInfo>
+					<iMonthIncrement>16</iMonthIncrement>
+					<iTurnsPerIncrement>240</iTurnsPerIncrement>
+				</GameTurnInfo>
+			</GameTurnInfos>
+		</GameSpeedInfo>
 	</GameSpeedInfos>
 </Civ4GameSpeedInfo>

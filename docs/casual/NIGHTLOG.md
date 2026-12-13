@@ -96,6 +96,8 @@ Hinweise:
 | 12:30 | Rundenlimit | Kein Zeitsieg, Hilfetext sagt etwa 160 Züge | Partie soll nicht mitten im Krieg enden |
 | 12:30 | Lagebild-Ort | Linker Kartenrand unter der oberen Leiste | Rechts überdecken Ereignisfenster das Lagebild (im Test gesehen) |
 | 12:30 | Empfehlung per Tooltip? | Zweite Zeile unter jedem Hinweis | Tooltips auf Text-Widgets erscheinen im Hauptbildschirm nicht; ohne Hover ohnehin besser für Neulinge |
+| 14:31 | Casual S kürzer ohne Wachstum unter 50 % | Wachstum bleibt 50, nur Ausbildung/Bau/Gründerväter 35 | Sonst Europafahrt 0 Runden (Falle aus ROADMAP Abschnitt 3) |
+| 14:31 | Wellen der Königsarmee bei L | Unverändert alle 5 Runden | Erst nach einer L-Partie entscheiden |
 
 ## Verlauf
 
@@ -133,3 +135,4 @@ Hinweise:
 | 12:30 | 0.4 Lagebild | Im Spiel geprüft: Hinweis Kai, ✕, Zuklappen, Aufklappen, Bau-fertig-Hinweis nach Kauf, Klick springt zur Kolonie, im Kolonie-Bildschirm ausgeblendet; keine Python-Fehler. Nicht gesehen: Hunger, Lager, Rohstoff, Unabhängigkeit | siehe Commit |
 | 12:58 | 0.5 Erste Schritte | Neue Partie: 0 von 7, Tipp zur ersten Kolonie. Spielstand mit Kolonie: 2 von 7, nächste Aufgabe Ureinwohner. ✕ blendet die Liste aus | siehe Commit |
 | 12:58 | 0.5 BTP-Seite | Neues Konzept erhöht die Zahl der ConceptTypes; die DLL muss neu gebaut werden (Enum wird beim Build erzeugt), sonst Fehlermeldung beim Start. Mit neuer DLL startet das Spiel ohne Meldung. Seite im Fenstermodus nicht aufgerufen: Kategorie-Leiste liegt unter der Taskleiste | siehe Commit |
+| 14:31 | 0.6 S/M/L | Liste zeigt Casual M (mittel), S (kurz), L (lang); Partie auf S startet ohne Fehler, Europa-Bildschirm ok | siehe Commit |
