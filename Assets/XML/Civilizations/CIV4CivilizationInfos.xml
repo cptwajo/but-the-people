@@ -544,7 +544,7 @@
 					<FreeUnitProfession>PROFESSION_SCOUT</FreeUnitProfession>
 				</FreeUnitClass>
 				<FreeUnitClass>
-					<UnitClassType>UNIT_FISHERMAN</UnitClassType>
+					<UnitClassType>UNITCLASS_FISHERMAN</UnitClassType>
 					<FreeUnitProfession>PROFESSION_SETTLER</FreeUnitProfession>
 				</FreeUnitClass>
 			</FreeUnitClasses>
@@ -889,12 +889,12 @@
 					<FreeUnitProfession>NONE</FreeUnitProfession>
 				</FreeUnitClass>
 				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
-					<FreeUnitProfession>PROFESSION_SETTLER</FreeUnitProfession>
-				</FreeUnitClass>
-				<FreeUnitClass>
 					<UnitClassType>UNITCLASS_EXPERT_TRADER</UnitClassType>
 					<FreeUnitProfession>PROFESSION_NATIVE_TRADER</FreeUnitProfession>
+				</FreeUnitClass>
+				<FreeUnitClass>
+					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
+					<FreeUnitProfession>PROFESSION_SETTLER</FreeUnitProfession>
 				</FreeUnitClass>
 			</FreeUnitClasses>
 			<FreeBuildingClasses>

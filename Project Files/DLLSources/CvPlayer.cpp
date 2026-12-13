@@ -374,10 +374,46 @@ void CvPlayer::initFreeUnits()
 	else
 	{
 		CvCivilizationInfo& kCivilizationInfo = GC.getCivilizationInfo(getCivilizationType());
-		for (int iI = 0; iI < kCivilizationInfo.getNumCivilizationFreeUnits(); iI++)
+
+		// Colonization Casual: fair start - every colonial nation gets the same ship and two colonists,
+		// plus its first special land unit from the XML list. Without the option the XML list is used as is.
+		std::vector<std::pair<int, int> > aFreeUnits;
+		if (GC.getGameINLINE().isOption(GAMEOPTION_FAIR_START) && is(CIV_CATEGORY_COLONIAL))
 		{
-			UnitClassTypes eLoopUnitClass = kCivilizationInfo.getCivilizationFreeUnitsClass(iI);
-			ProfessionTypes eLoopUnitProfession = (ProfessionTypes) kCivilizationInfo.getCivilizationFreeUnitsProfession(iI);
+			aFreeUnits.push_back(std::make_pair((int)UNITCLASS_CARAVELA_REDONDA, (int)NO_PROFESSION));
+			aFreeUnits.push_back(std::make_pair((int)UNITCLASS_COLONIST, (int)PROFESSION_DRAGOON));
+			aFreeUnits.push_back(std::make_pair((int)UNITCLASS_COLONIST, (int)PROFESSION_SETTLER));
+			for (int iI = 0; iI < kCivilizationInfo.getNumCivilizationFreeUnits(); iI++)
+			{
+				const UnitClassTypes eSpecialClass = kCivilizationInfo.getCivilizationFreeUnitsClass(iI);
+				if (eSpecialClass == NO_UNITCLASS || eSpecialClass == UNITCLASS_COLONIST)
+				{
+					continue;
+				}
+				const UnitTypes eSpecialUnit = kCivilizationInfo.getCivilizationUnits(eSpecialClass);
+				if (eSpecialUnit != NO_UNIT && GC.getUnitInfo(eSpecialUnit).getDomainType() == DOMAIN_LAND)
+				{
+					aFreeUnits.push_back(std::make_pair((int)eSpecialClass, kCivilizationInfo.getCivilizationFreeUnitsProfession(iI)));
+					break;
+				}
+			}
+		}
+		else
+		{
+			for (int iI = 0; iI < kCivilizationInfo.getNumCivilizationFreeUnits(); iI++)
+			{
+				aFreeUnits.push_back(std::make_pair((int)kCivilizationInfo.getCivilizationFreeUnitsClass(iI), kCivilizationInfo.getCivilizationFreeUnitsProfession(iI)));
+			}
+		}
+
+		for (uint iI = 0; iI < aFreeUnits.size(); iI++)
+		{
+			UnitClassTypes eLoopUnitClass = (UnitClassTypes) aFreeUnits[iI].first;
+			ProfessionTypes eLoopUnitProfession = (ProfessionTypes) aFreeUnits[iI].second;
+			if (eLoopUnitClass == NO_UNITCLASS)
+			{
+				continue;
+			}
 			UnitTypes eLoopUnit = kCivilizationInfo.getCivilizationUnits(eLoopUnitClass);
 
 			if (eLoopUnit != NO_UNIT)

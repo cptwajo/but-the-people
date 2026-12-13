@@ -60,3 +60,4 @@ Hinweise:
 | 09:29 | 0.2 Spieloptionen (XML) | drei Optionen und Texte angelegt, XML wohlgeformt | (dieser Commit) |
 | 09:34 | 0.2 Aufgedeckte Karte | C++ fertig, lokal gebaut; Review-Fund (Gründerväter-Punkte durch Aufdecken) behoben | (dieser Commit) |
 | 09:34 | 0.2 Ureinwohner im Landesinneren | C++ fertig, lokal gebaut; Review: Rückfall eingebaut, falls ein Volk sonst kein Dorf bekäme | (dieser Commit) |
+| 09:34 | 0.2 Fairer Start als Option | C++ fertig, XML zurück auf BTP plus zwei Korrekturen | (dieser Commit) |
