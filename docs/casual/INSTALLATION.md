@@ -10,9 +10,10 @@ Diese Anleitung ist für alle, die mit wajo eine Partie **Colonization Casual** 
 
 ## 1. Paket herunterladen
 
-1. Seite öffnen: <https://github.com/cptwajo/but-the-people/releases/tag/casual-snapshot>
-2. Unter **Assets** die Datei `ButThePeople-casual-snapshot-<Nummer>.zip` herunterladen (etwa 1,3 GB). **Nicht** „Source code“.
-3. Die `<Nummer>` mit wajo vergleichen: Sie muss bei allen gleich sein, sonst klappt die Partie nicht.
+1. wajo nennt dir die Version, zum Beispiel `casual-v0.8`.
+2. Seite öffnen: <https://github.com/cptwajo/but-the-people/releases> und den Eintrag **„Colonization Casual casual-v0.8“** suchen (direkt: `https://github.com/cptwajo/but-the-people/releases/tag/casual-v0.8`).
+3. Unter **Assets** die Datei `ButThePeople-casual-v0.8.zip` herunterladen (etwa 1,3 GB). **Nicht** „Source code“.
+4. Alle spielen mit derselben Version, sonst klappt die Partie nicht. Ältere Versionen bleiben auf der Seite, eine laufende Partie kann also bei ihrer Version bleiben.
 
 ## 2. Spielordner finden
 
@@ -66,7 +67,11 @@ Alternative ohne Programm: Der Gastgeber gibt im Router UDP-Port **2056** frei; 
 
 ## 9. Neue Version
 
-wajo sagt Bescheid, wenn es eine neue Version gibt. Dann: Spiel beenden, alten Ordner `Mods\ButThePeople` löschen, Schritte 1 bis 4 wiederholen. Spielstände einer älteren Version lassen sich meist weiter laden, aber nur, wenn **alle** dieselbe neue Version haben.
+wajo sagt Bescheid, wenn es eine neue Version gibt (zum Beispiel `casual-v0.9`). Dann: Spiel beenden, alten Ordner `Mods\ButThePeople` löschen oder umbenennen (z. B. `ButThePeople-0.8`), Schritte 1 bis 4 mit der neuen Version wiederholen.
+
+- Alle wechseln zusammen, am besten zwischen zwei Spielabenden.
+- Spielstände einer älteren Version lassen sich meist weiter laden, aber nur, wenn **alle** dieselbe neue Version haben. wajo sagt dazu, ob ein Spielstand mitkommt.
+- Zurück zur alten Version: deren Zip liegt weiter auf der Seite.
 
 ## Wenn etwas nicht klappt
 
@@ -75,7 +80,7 @@ wajo sagt Bescheid, wenn es eine neue Version gibt. Dann: Spiel beenden, alten O
 | Mod fehlt in „Mod laden“ | Ordner prüfen: `Mods\ButThePeople\Assets\CvGameCoreDLL.dll` muss existieren. |
 | Fehler über fehlende DLL beim Start | `setup.bat` (Schritt 4) noch einmal ausführen. |
 | Spiel von wajo nicht in der LAN-Liste | Radmin VPN: beide grün im selben Netz? Firewall für `Colonization.exe` erlaubt? Ein Neustart des Spiels hilft oft. |
-| Beitritt abgelehnt oder „Out of Sync“ | Paket-Nummer vergleichen, gleiches Zip neu entpacken. Bei „Out of Sync“ mitten im Spiel: speichern, neu laden. |
+| Beitritt abgelehnt oder „Out of Sync“ | Version vergleichen, gleiches Zip neu entpacken. Bei „Out of Sync“ mitten im Spiel: speichern, neu laden. |
 | Etwas anderes | Ordner `Dokumente\My Games\Civilization IV Colonization\Logs` (vor allem `PythonErr.log`) an wajo schicken. |
 
 Weitere Details für den Gastgeber: `MEHRSPIELER.md`.

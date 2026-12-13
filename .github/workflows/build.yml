@@ -47,9 +47,11 @@ jobs:
           cd ..
           Add-Content -Path .gitattributes -Value '"Project Files" export-ignore'
           Add-Content -Path .gitattributes -Value '.* export-ignore'
-          git archive --format=zip --prefix=Assets/ --add-file=Assets/CvGameCoreDLL.dll --prefix= --worktree-attributes -9 head --output ../ButThePeople-${env:GITHUB_REF_NAME}-${env:build_type}-${env:GITHUB_SHA}.zip
+          if ($env:build_type -eq "version") { $zip = "ButThePeople-${env:GITHUB_REF_NAME}.zip" } else { $zip = "ButThePeople-${env:GITHUB_REF_NAME}-${env:build_type}-${env:GITHUB_SHA}.zip" }
+          git archive --format=zip --prefix=Assets/ --add-file=Assets/CvGameCoreDLL.dll --prefix= --worktree-attributes -9 head --output ../$zip
           ls ..
       - name: release
+        if: inputs.build_type != 'version'
         uses: "marvinpinto/action-automatic-releases@v1.2.1"
         with:
           repo_token: "${{ secrets.GITHUB_TOKEN }}"
@@ -57,3 +59,12 @@ jobs:
           automatic_release_tag: "${{ github.ref_name }}-${{ inputs.build_type }}"
           prerelease: true
           title: "${{ inputs.build_type }} build of branch ${{ github.ref_name }}, revision ${{ github.sha }}"
+      # Colonization Casual: a fixed version on its own tag, kept for later download.
+      - name: version release
+        if: inputs.build_type == 'version'
+        uses: "softprops/action-gh-release@v2"
+        with:
+          files: "ButThePeople-${{ github.ref_name }}.zip"
+          name: "Colonization Casual ${{ github.ref_name }}"
+          prerelease: false
+          make_latest: false

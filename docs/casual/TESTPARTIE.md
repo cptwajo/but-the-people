@@ -10,7 +10,7 @@ Kurzanleitung für eine Testpartie, allein oder zu mehreren. Ziel: sehen, ob die
    - **Spielgeschwindigkeit:** Casual M (etwa 160 Züge). Für einen Abend Casual S (etwa 110 Züge), für ein langes Spiel Casual L (etwa 240).
    - **Spieloptionen:** Reduzierte Königsarmee an (halbiert auch die Startarmee). Wer weniger Text will: Keine Ereignisse.
    - **Karte:** klein oder Standard, 2–4 Kolonialmächte.
-4. Im Mehrspieler: alle mit demselben Paket `casual-snapshot` aus den Releases, Anleitung für Mitspieler: `INSTALLATION.md`, Details: `MEHRSPIELER.md`.
+4. Im Mehrspieler: alle mit derselben festen Version `casual-v<Version>` aus den Releases, Anleitung für Mitspieler: `INSTALLATION.md`, Details: `MEHRSPIELER.md`.
 
 ## Worauf achten
 

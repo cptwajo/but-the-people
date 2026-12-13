@@ -2,7 +2,10 @@ permissions:
   contents: write
 
 on:
-  push: {}
+  push:
+    branches: ['**']
+    # Colonization Casual: a tag casual-v<version> builds a release that stays.
+    tags: ['casual-v*']
 
 # Colonization Casual: only one run per branch at a time; the snapshot and debug
 # releases share one tag each, so parallel runs delete each other's release.
@@ -12,6 +15,7 @@ concurrency:
 
 jobs:
   build-debug:
+    if: github.ref_type == 'branch'
     uses: ./.github/workflows/build.yml
     with:
       debug: 1
@@ -22,3 +26,9 @@ jobs:
     with:
       debug: 0
       build_type: snapshot
+  build-version:
+    if: startsWith(github.ref, 'refs/tags/casual-v')
+    uses: ./.github/workflows/build.yml
+    with:
+      debug: 0
+      build_type: version

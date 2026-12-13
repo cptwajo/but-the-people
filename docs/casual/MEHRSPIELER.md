@@ -6,13 +6,13 @@ Kurzanleitung für eine Online-Partie mit Colonization Casual (Zweig `casual`). 
 
 Colonization prüft im Mehrspieler die Spieldateien. Schon kleine Unterschiede (andere DLL, andere Python-Datei) führen zu „Out of Sync“ oder verhindern den Beitritt. Deshalb nutzen **alle**, auch der Gastgeber, dasselbe Paket:
 
-1. GitHub-Seite des Projekts → **Releases** → Eintrag **„snapshot build of branch casual“** (Tag `casual-snapshot`).
-2. Die Datei `ButThePeople-casual-snapshot-<Nummer>.zip` herunterladen. Die `<Nummer>` (Commit) muss bei allen gleich sein; einfach im Chat vergleichen.
+1. GitHub-Seite des Projekts → **Releases** → Eintrag **„Colonization Casual casual-v<Version>“** (Tag `casual-v<Version>`, z. B. `casual-v0.8`).
+2. Die Datei `ButThePeople-casual-v<Version>.zip` herunterladen. Die Version muss bei allen gleich sein.
 3. Spiel beenden. Im Ordner `…\Sid Meier's Civilization IV Colonization\Mods\` einen vorhandenen Ordner `ButThePeople` umbenennen (z. B. in `ButThePeople-alt`). Das Zip dort entpacken, sodass `Mods\ButThePeople\Assets\CvGameCoreDLL.dll` existiert.
 4. Einmal `setup.bat` im Mod-Ordner ausführen, falls das Spiel beim Start fehlende DLLs meldet.
 5. Spiel starten, Mod **But the People** laden.
 
-Der Snapshot wird bei jedem Push auf `casual` neu gebaut und ersetzt den alten. Vor jeder Partie also kurz die Nummer vergleichen und gegebenenfalls neu laden.
+Feste Versionen bleiben erhalten. Daneben gibt es den Snapshot `casual-snapshot`: Er wird bei jedem Push auf `casual` neu gebaut und ersetzt den alten. Er ist nur zum Ausprobieren gedacht, für Partien die feste Version nehmen.
 
 **Für den Entwickler-Rechner (Git-Ordner):** Der selbst gebaute Stand ist nicht byte-gleich mit dem Paket (eigene DLL, Zeilenenden). Für die Partie den Git-Ordner umbenennen (`ButThePeople` → `ButThePeople-dev`), das Paket wie oben entpacken, danach zurücktauschen.
 

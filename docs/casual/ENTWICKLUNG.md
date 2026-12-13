@@ -63,6 +63,7 @@ DEBUGBUILD=1 perl compile.pl   # dynamische Assert-DLL wie in der CI-Stufe build
 - Workflow `.github/workflows/main.yml` ruft `build.yml` zweimal auf: `build-debug` (dynamische Assert-DLL, ca. 7 Minuten) und `build-snapshot` (Release-DLL plus ZIP, ca. 12–13 Minuten). Ein Lauf dauert also **10–14 Minuten**.
 - `concurrency` pro Zweig mit `cancel-in-progress`: Ein neuer Push bricht den laufenden Lauf ab. Abgebrochene Läufe („cancelled“) sind normal; entscheidend ist der letzte Lauf.
 - Jeder erfolgreiche Lauf legt ein Vorab-Release `casual-…` mit ZIP an (automatisch, nicht das Beta-Release).
+- **Feste Version:** Tag `casual-v<Version>` setzen und pushen, z. B. `git tag casual-v0.9` und `git push origin casual-v0.9`. Der Job `build-version` baut `ButThePeople-casual-v0.9.zip` und legt ein Release mit diesem Namen an, das bestehen bleibt. Debug- und Snapshot-Build laufen für Tags nicht. Die Version im CHANGELOG vorher abschließen.
 - Prüfen: `gh run list -R cptwajo/but-the-people -b casual -L 5`, Fehler: `gh run view <id> --log-failed`.
 
 ## Testen im Spiel
