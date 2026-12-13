@@ -13,3 +13,4 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | --- | --- | --- | --- |
 | Spielgeschwindigkeit „Casual“ | `Assets/XML/GameInfo/CIV4GameSpeedInfo.xml` | – (schnellste Stufe `GAMESPEED_TAC_QUICK`: 450 Züge à 16 Monate, 75 %) | neue Stufe `GAMESPEED_CASUAL` am Listenende: 160 Züge à 24 Monate, Wachstum/Ausbildung/Bau/Gründerväter/Generäle 50 %, Lager 100 %, `iRevolutionTurns` 40 |
 | Texte Spielgeschwindigkeit | `Assets/XML/Text/XML_AUTO_UTF8_GameSpeedInfo.xml` | – | `TXT_KEY_GAMESPEED_CASUAL`, `TXT_KEY_GAMESPEED_CASUAL_HELP` (Deutsch, Englisch; andere Sprachen Englisch) |
+| Europa-Überfahrt Osten 1, Westen 2 | `Assets/XML/GameInfo/CIV4EuropeInfo.xml` | Osten 2, Westen 4, Norden 2, Süden 4 | unverändert. `CvPlayer::calculateEuropeTravelTime` multipliziert die Fahrtdauer mit `iGrowthPercent` der Spielgeschwindigkeit; auf „Casual“ (50 %) ergibt das Osten 1, Westen 2, Norden 1, Süden 2. |
