@@ -98,6 +98,8 @@ Hinweise:
 | 12:30 | Empfehlung per Tooltip? | Zweite Zeile unter jedem Hinweis | Tooltips auf Text-Widgets erscheinen im Hauptbildschirm nicht; ohne Hover ohnehin besser für Neulinge |
 | 14:31 | Casual S kürzer ohne Wachstum unter 50 % | Wachstum bleibt 50, nur Ausbildung/Bau/Gründerväter 35 | Sonst Europafahrt 0 Runden (Falle aus ROADMAP Abschnitt 3) |
 | 14:31 | Wellen der Königsarmee bei L | Unverändert alle 5 Runden | Erst nach einer L-Partie entscheiden |
+| 14:50 | Kolonie-Schwerpunkt (M5) | Nicht neu gebaut | BTP hat schon Ertrags-Schwerpunkte im Kolonie-Bildschirm (EmphasizeTable, CIV4EmphasizeInfo) |
+| 14:50 | Handelsrouten-Vorlage über Spielbefehle | sendDoTask statt direkter Änderung | Läuft über das Netzwerk, damit mehrspielersicher |
 
 ## Verlauf
 
@@ -138,3 +140,4 @@ Hinweise:
 | 14:31 | 0.6 S/M/L | Liste zeigt Casual M (mittel), S (kurz), L (lang); Partie auf S startet ohne Fehler, Europa-Bildschirm ok | siehe Commit |
 | 14:31 | 0.6 Lagebild | Neue Partie: Königsarmee 17 gegen 1, Hinweis Einheiten ohne Befehl. Tipp lief über den Rand: Feld breiter, Texte kürzer | siehe Commit |
 | 14:31 | 0.6 Siedler-Kreise | Gebaut, im Spiel nicht gesehen: Startschiff lag mehr als 4 Felder vor der Küste, Ereignisfenster störten | siehe Commit |
+| 14:50 | 0.8 Vorlage | Gebaut; Python lädt fehlerfrei, im Spiel nicht ausgelöst: kein Spielstand mit zwei Kolonien, Testpartie durch Ereignisfenster blockiert | siehe Commit |

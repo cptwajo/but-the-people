@@ -6,6 +6,30 @@
 <!-- Game Text - New -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_ROUTE_REC</Tag>
+		<English>Click "set up": export here, import in the capital; a wagon train on Automate Transport carries it.</English>
+		<French>Click "set up": export here, import in the capital; a wagon train on Automate Transport carries it.</French>
+		<German>„einrichten“ klicken: hier Export, in der Hauptstadt Import; ein Wagenzug mit „Transporteinheit komplett automatisieren“ fährt dann.</German>
+		<Italian>Click "set up": export here, import in the capital; a wagon train on Automate Transport carries it.</Italian>
+		<Spanish>Click "set up": export here, import in the capital; a wagon train on Automate Transport carries it.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_ROUTE</Tag>
+		<English>%s1: surplus %s2 not delivered to %s3</English>
+		<French>%s1: surplus %s2 not delivered to %s3</French>
+		<German>%s1: Überschuss %s2 geht nicht nach %s3</German>
+		<Italian>%s1: surplus %s2 not delivered to %s3</Italian>
+		<Spanish>%s1: surplus %s2 not delivered to %s3</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DASH_SETUP</Tag>
+		<English>set up</English>
+		<French>set up</French>
+		<German>einrichten</German>
+		<Italian>set up</Italian>
+		<Spanish>set up</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_ARMS_REC</Tag>
 		<English>Stored muskets and horses make the royal army grow. Arm soldiers with them or make weapons shortly before independence.</English>
 		<French>Stored muskets and horses make the royal army grow. Arm soldiers with them or make weapons shortly before independence.</French>

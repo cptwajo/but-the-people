@@ -76,3 +76,9 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Lagebild: Armee und Hinweise | `CasualDashboard.py` (`armyStrength`, Hinweise `idle`, `arms`), Breite 44 % der Höhe (max. 640); Texte `TXT_KEY_CASUAL_DASH_ARMY`, `_HINT_IDLE*`, `_HINT_ARMS*` (EN/DE) | – | Zeile „Königsarmee: n Einheiten, eigene Kampfeinheiten: m“; Info „Einheiten ohne Befehl“; Info je Kolonie ab 50 Musketen oder 100 Pferden im Lager (lässt die Königsarmee wachsen) |
 | Siedler-Kreise | `CvGame.cpp` `updateColoredPlots` | Kreis auf jedem lokal besten Gründungsplatz in Reichweite 4 | nur der beste Platz in Reichweite (solange Empfehlungen an sind) |
 | Europa, Afrika, Port Royal auf 32:9 | `CvEuropeScreen.py`, `CvAfricaScreen.py`, `CvPortRoyalScreen.py` (`UI_W`) | Warenkästen und Ladesymbole aus voller Breite (5120 → riesig) | aus höchstens 16:9-Breite, Warenreihe mittig; auf 16:9 unverändert |
+
+### Version 0.8
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Vorlage „Überschuss zur Hauptstadt“ (M4) | `CasualDashboard.py` (`g_routes`, `DASH_ROUTE`); Texte `TXT_KEY_CASUAL_HINT_ROUTE*`, `TXT_KEY_CASUAL_DASH_SETUP` (EN/DE) | Import/Export nur über Handelsrouten-Berater je Ware und Kolonie | Info je Nebenkolonie mit bis zu 3 Überschusswaren (ohne Nahrung, Pferde), die nicht exportiert werden; „einrichten“ setzt Export dort und Import in der Hauptstadt über die normalen Spielbefehle (`TASK_YIELD_EXPORT`/`_IMPORT`) |

@@ -17,6 +17,7 @@ DASH_ITEM = 31003
 DASH_KPI = 31004
 DASH_GUIDE = 31005
 DASH_GUIDE_HIDE = 31006
+DASH_ROUTE = 31007
 
 SEV_CRITICAL = 0
 SEV_WARNING = 1
@@ -34,6 +35,7 @@ g_items = []		# shown notes: (severity, key, text, recommendation key, city id)
 g_widgets = []		# names created by the last draw
 g_counts = [0, 0, 0]
 g_bGuideHidden = False
+g_routes = {}		# note key -> (supplying city id, capital id, [yields]) for the "set up" button
 
 # guided start, in order; guideDone() checks each one against the game state
 GUIDE_STEPS = ["FOUND", "DOCKS", "NATIVES", "GROW", "SECOND", "THIRD", "FATHER"]
@@ -67,12 +69,36 @@ def collectItems(iPlayer):
 	if iIdle > 0:
 		items.append((SEV_INFO, "idle", text("TXT_KEY_CASUAL_HINT_IDLE", (iIdle,)), "TXT_KEY_CASUAL_HINT_IDLE_REC", -1))
 
+	g_routes.clear()
+	capital = player.getCapitalCity()
+	if capital is not None and capital.isNone():
+		capital = None
+
 	(city, iter) = player.firstCity(False)
 	while city:
 		if not city.isNone():
 			iCity = city.getID()
 			szName = city.getName()
 			sKey = str(iCity) + ":"
+
+			# surplus of a colony that is not yet sent to the capital (template "supply the capital")
+			if capital is not None and iCity != capital.getID():
+				surplus = []
+				netList = list(city.calculateNetYieldList())
+				for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+					if iYield in (YieldTypes.YIELD_FOOD, YieldTypes.YIELD_HORSES):
+						continue
+					if not gc.getYieldInfo(iYield).isCargo() or city.isExport(iYield):
+						continue
+					if netList[iYield] > 0:
+						surplus.append((netList[iYield], iYield))
+				surplus.sort()
+				surplus.reverse()
+				surplus = [iYield for (iNet, iYield) in surplus[:3]]
+				if len(surplus) > 0:
+					szGoods = u", ".join([gc.getYieldInfo(iYield).getDescription() for iYield in surplus])
+					items.append((SEV_INFO, sKey + "route", text("TXT_KEY_CASUAL_HINT_ROUTE", (szName, szGoods, capital.getName())), "TXT_KEY_CASUAL_HINT_ROUTE_REC", iCity))
+					g_routes[sKey + "route"] = (iCity, capital.getID(), surplus)
 
 			# food
 			iFoodDiff = city.foodDifference()
@@ -311,6 +337,8 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		(iSev, sKey, szText, szRec, iCity) = shown[i]
 		addText(screen, PREFIX + "Item" + str(i), szFont + SEV_COLOR[iSev] + SEV_MARK[iSev] + "</color> " + szText + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_ITEM, i)
 		addText(screen, PREFIX + "X" + str(i), szFont + u"<color=200,200,200>x</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx, iCy, DASH_DISMISS, i)
+		if g_routes.has_key(shown[i][1]):
+			addText(screen, PREFIX + "Route" + str(i), szFont + u"<color=120,230,120>" + text("TXT_KEY_CASUAL_DASH_SETUP", ()) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx - 24, iCy, DASH_ROUTE, i)
 		iCy += iLine
 		# recommendation right below, so nobody has to hover
 		addText(screen, PREFIX + "Rec" + str(i), u"<font=2><color=175,175,175>" + text(szRec, ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx + 18, iCy, DASH_ITEM, i)
@@ -348,6 +376,12 @@ def handleClick(iData1, iData2):
 	if iData1 == DASH_GUIDE_HIDE:
 		g_bGuideHidden = True
 		return True
+	if iData1 == DASH_ROUTE and 0 <= iData2 < len(g_items) and g_routes.has_key(g_items[iData2][1]):
+		(iSupplier, iCapital, yields) = g_routes[g_items[iData2][1]]
+		for iYield in yields:
+			CyMessageControl().sendDoTask(iSupplier, TaskTypes.TASK_YIELD_EXPORT, iYield, 1, False, False, False, False)
+			CyMessageControl().sendDoTask(iCapital, TaskTypes.TASK_YIELD_IMPORT, iYield, 1, False, False, False, False)
+		return True
 	if iData1 == DASH_TOGGLE:
 		g_bExpanded = not g_bExpanded
 		return True
@@ -369,7 +403,7 @@ def handleClick(iData1, iData2):
 
 
 def isDashWidget(iData1):
-	return iData1 in (DASH_TOGGLE, DASH_CLEAR, DASH_DISMISS, DASH_ITEM, DASH_KPI, DASH_GUIDE, DASH_GUIDE_HIDE)
+	return iData1 in (DASH_TOGGLE, DASH_CLEAR, DASH_DISMISS, DASH_ITEM, DASH_KPI, DASH_GUIDE, DASH_GUIDE_HIDE, DASH_ROUTE)
 
 
 def getHelp(iData1, iData2):
