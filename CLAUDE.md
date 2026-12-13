@@ -9,7 +9,8 @@ Arbeitszweig: `casual`. Remotes: `origin` = cptwajo/but-the-people (Fork), `upst
 - **Beta 0.2 veröffentlicht:** Tag `v0.2.0-beta`, Release mit ZIP inklusive DLL. Enthält 0.1 (Spielgeschwindigkeit, Schwierigkeit Casual, fairer Start, getrennte Märkte, aufgedeckte Karte, Ureinwohner im Landesinneren) und 0.2 (Experten in Europa, Lernen durch Arbeit, Auswandererschiff, Kai-Starteinheiten).
 - **0.3 auf `casual`, noch ohne Release:** M10, M7 (Warenverwendung im Tooltip), M1 (Lagerprognose), M3 (Alles verkaufen mit Bestätigung, Preisfarben), M9 (Tastenkürzel). Im Spiel noch nicht gesehen: Lagerzeile M1, Preisfarben M3; Mehrspieler ungetestet.
 - **0.4 auf `casual`, noch ohne Release** (`docs/casual/KONZEPT-0.4.md`): größere Knöpfe ab 1400 Pixel Höhe und 32:9-Begrenzung, Siedlungsplan (Hauptstadt grün, Nebenkolonien grau, Tooltip), Lagebild am linken Kartenrand (`Assets/Python/Screens/CasualDashboard.py`), halbe Start-Königsarmee mit „Reduzierte Königsarmee“, Hilfetext ohne Zeitlimit.
-- **Nächste Schritte (ROADMAP-1.0, Abschnitt 8):** 0.5 Einstiegshilfe für die ersten 10 Runden und „Was in BTP anders ist“, danach S/M/L, Rundenübersicht, Silber und Warenset.
+- **0.5 auf `casual`:** „Erste Schritte“ (7 Aufgaben) im Lagebild, Zivilopädie-Konzept „Casual: Was in BTP anders ist“ (`docs/casual/BTP-UNTERSCHIEDE.md`). Neue Zivilopädie-Konzepte ändern ein beim Build erzeugtes Enum: DLL neu bauen.
+- **Nächste Schritte (ROADMAP-1.0, Abschnitt 8):** S/M/L, Rundenübersicht, Silber und Warenset.
 
 ## Zuerst lesen
 
