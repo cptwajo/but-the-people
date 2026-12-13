@@ -446,6 +446,8 @@ public:
 	int getBuyCultureAmount(PlayerTypes ePlayer) const;
 	int getBuyPrice(PlayerTypes ePlayer) const;
 	int getFoundValue(PlayerTypes eIndex);
+	// Colonization Casual: cached value only, never computes (safe for display code)
+	int getFoundValueCached(PlayerTypes eIndex) const { return m_em_iFoundValue.get(eIndex); }
 	bool isBestAdjacentFound(PlayerTypes eIndex) const;
 	void setFoundValue(PlayerTypes eIndex, int iNewValue);
 	int getPlayerCityRadiusCount(PlayerTypes eIndex) const;

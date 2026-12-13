@@ -129,3 +129,4 @@ Hinweise:
 | 11:47 | Doku für neue Sessions | ENTWICKLUNG.md, ROADMAP-1.0.md, CLAUDE.md aktualisiert, Hilfsskripte im Repo | siehe Commits |
 | 12:30 | 0.4 Bildschirm | Größere Knöpfe ab 1400 Pixel, 32:9 begrenzt; Kolonie-Bildschirm auf 2560x1440 geprüft | siehe Commit |
 | 12:30 | 0.4 Königsarmee | Neue Partie: Revolutionsberater zeigt 2 Hessen, 5 Linien-, 2 leichte Infanterie, 2 Kavallerie, 1 Dragoner, 3 Artillerie | siehe Commit |
+| 12:30 | 0.4 Siedlungsplan | Im Spiel gesehen: grünes Hauptstadtfeld, zwei graue Nebenkolonien, Tooltip Hauptstadt und Werkstatt. Fehler gefunden und behoben: Spielwert ist im Landesinneren vor der ersten Kolonie 0, Nebenkolonien jetzt nach Erträgen; Kreise waren mit Goody-Kreisen verwechselbar, jetzt Feldfüllung | siehe Commit |

@@ -56,6 +56,9 @@ public:
 		bool bExponential, bool bFinal, bool bVictory) const; // </advc.003y>
 
 	DllExport void updateColoredPlots();
+	// Colonization Casual: settlement plan (display only, not saved)
+	int getCasualSiteRole(PlayerTypes ePlayer, const CvPlot* pPlot) const;
+	int getCasualSiteYields(const CvPlot* pPlot, PlayerTypes ePlayer, YieldTypes eYield) const;
 
 	void updateCitySight(bool bIncrement);
 

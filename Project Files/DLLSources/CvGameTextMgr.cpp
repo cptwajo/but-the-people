@@ -3227,6 +3227,60 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 	}
 	// R&R, Robert Surcouf, Damage on Storm plots, End
 
+	// Colonization Casual: settlement plan explanation
+	{
+		const PlayerTypes eActive = GC.getGameINLINE().getActivePlayer();
+		const int iRole = (eActive != NO_PLAYER && !GET_PLAYER(eActive).isOption(PLAYEROPTION_NO_UNIT_RECOMMENDATIONS)) ? GC.getGameINLINE().getCasualSiteRole(eActive, pPlot) : -1;
+		if (iRole >= 0)
+		{
+			static const char* aszTitle[] = { "TXT_KEY_CASUAL_SITE_CAPITAL", "TXT_KEY_CASUAL_SITE_WORKSHOP", "TXT_KEY_CASUAL_SITE_SUPPLY", "TXT_KEY_CASUAL_SITE_SUPPORT" };
+			static const char* aszHelp[] = { "TXT_KEY_CASUAL_SITE_CAPITAL_HELP", "TXT_KEY_CASUAL_SITE_WORKSHOP_HELP", "TXT_KEY_CASUAL_SITE_SUPPLY_HELP", "TXT_KEY_CASUAL_SITE_SUPPORT_HELP" };
+			szString.append(NEWLINE);
+			szString.append(CvWString::format(SETCOLR, TEXT_COLOR("COLOR_HIGHLIGHT_TEXT")));
+			szString.append(gDLL->getText(aszTitle[iRole]));
+			szString.append(CvWString::format(ENDCOLR));
+			szString.append(NEWLINE);
+			szString.append(gDLL->getText(aszHelp[iRole]));
+
+			// the three strongest yields around the site
+			int aiBest[3] = { -1, -1, -1 };
+			int aiAmount[3] = { 0, 0, 0 };
+			for (int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)
+			{
+				const int iAmount = GC.getGameINLINE().getCasualSiteYields(pPlot, eActive, (YieldTypes)iYield);
+				for (int iSlot = 0; iSlot < 3; ++iSlot)
+				{
+					if (iAmount > aiAmount[iSlot])
+					{
+						for (int iMove = 2; iMove > iSlot; --iMove)
+						{
+							aiBest[iMove] = aiBest[iMove - 1];
+							aiAmount[iMove] = aiAmount[iMove - 1];
+						}
+						aiBest[iSlot] = iYield;
+						aiAmount[iSlot] = iAmount;
+						break;
+					}
+				}
+			}
+			CvWString szYields;
+			for (int iSlot = 0; iSlot < 3; ++iSlot)
+			{
+				if (aiBest[iSlot] != -1)
+				{
+					szYields += CvWString::format(L" %d%c", aiAmount[iSlot], GC.getYieldInfo((YieldTypes)aiBest[iSlot]).getChar());
+				}
+			}
+			if (!szYields.empty())
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_CASUAL_SITE_YIELDS", szYields.GetCString()));
+			}
+			szString.append(NEWLINE);
+			szString.append(gDLL->getText(pPlot->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()) ? "TXT_KEY_CASUAL_SITE_COASTAL" : "TXT_KEY_CASUAL_SITE_INLAND"));
+		}
+	}
+
 }
 
 // city plot mouse over help - inaiwae - START

@@ -6,6 +6,94 @@
 <!-- Game Text - New -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SITE_INLAND</Tag>
+		<English>Inland site, reach it by road or wagon train; to hide the plan: Options, Game, No unit recommendations.</English>
+		<French>Inland site, reach it by road or wagon train; to hide the plan: Options, Game, No unit recommendations.</French>
+		<German>Im Landesinneren, Anbindung über Straße oder Wagenzug; Plan ausblenden: Optionen, Spiel, Keine Einheitenempfehlungen.</German>
+		<Italian>Inland site, reach it by road or wagon train; to hide the plan: Options, Game, No unit recommendations.</Italian>
+		<Spanish>Inland site, reach it by road or wagon train; to hide the plan: Options, Game, No unit recommendations.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SITE_COASTAL</Tag>
+		<English>Coastal site; to hide the plan: Options, Game, No unit recommendations.</English>
+		<French>Coastal site; to hide the plan: Options, Game, No unit recommendations.</French>
+		<German>Küstenplatz; Plan ausblenden: Optionen, Spiel, Keine Einheitenempfehlungen.</German>
+		<Italian>Coastal site; to hide the plan: Options, Game, No unit recommendations.</Italian>
+		<Spanish>Coastal site; to hide the plan: Options, Game, No unit recommendations.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SITE_YIELDS</Tag>
+		<English>Surroundings without improvements:%s1</English>
+		<French>Surroundings without improvements:%s1</French>
+		<German>Umland ohne Ausbau:%s1</German>
+		<Italian>Surroundings without improvements:%s1</Italian>
+		<Spanish>Surroundings without improvements:%s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SITE_SUPPORT_HELP</Tag>
+		<English>Good site near the capital that adds to its yields.</English>
+		<French>Good site near the capital that adds to its yields.</French>
+		<German>Guter Platz nahe der Hauptstadt, der ihre Erträge ergänzt.</German>
+		<Italian>Good site near the capital that adds to its yields.</Italian>
+		<Spanish>Good site near the capital that adds to its yields.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SITE_SUPPORT</Tag>
+		<English>Settlement plan: colony</English>
+		<French>Settlement plan: colony</French>
+		<German>Siedlungsplan: Nebenkolonie</German>
+		<Italian>Settlement plan: colony</Italian>
+		<Spanish>Settlement plan: colony</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SITE_SUPPLY_HELP</Tag>
+		<English>Much food: grows fast and sends colonists, food and raw materials to the capital.</English>
+		<French>Much food: grows fast and sends colonists, food and raw materials to the capital.</French>
+		<German>Viel Nahrung: wächst schnell und schickt Kolonisten, Nahrung und Rohstoffe zur Hauptstadt.</German>
+		<Italian>Much food: grows fast and sends colonists, food and raw materials to the capital.</Italian>
+		<Spanish>Much food: grows fast and sends colonists, food and raw materials to the capital.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SITE_SUPPLY</Tag>
+		<English>Settlement plan: colony (supply)</English>
+		<French>Settlement plan: colony (supply)</French>
+		<German>Siedlungsplan: Nebenkolonie (Versorgung)</German>
+		<Italian>Settlement plan: colony (supply)</Italian>
+		<Spanish>Settlement plan: colony (supply)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SITE_WORKSHOP_HELP</Tag>
+		<English>Much lumber, ore or stone: supplies tools, muskets and building material to the capital.</English>
+		<French>Much lumber, ore or stone: supplies tools, muskets and building material to the capital.</French>
+		<German>Viel Holz, Erz oder Stein: liefert Werkzeug, Musketen und Baumaterial an die Hauptstadt.</German>
+		<Italian>Much lumber, ore or stone: supplies tools, muskets and building material to the capital.</Italian>
+		<Spanish>Much lumber, ore or stone: supplies tools, muskets and building material to the capital.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SITE_WORKSHOP</Tag>
+		<English>Settlement plan: colony (workshop)</English>
+		<French>Settlement plan: colony (workshop)</French>
+		<German>Siedlungsplan: Nebenkolonie (Werkstatt)</German>
+		<Italian>Settlement plan: colony (workshop)</Italian>
+		<Spanish>Settlement plan: colony (workshop)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SITE_CAPITAL_HELP</Tag>
+		<English>Coast with access to Europe: harbour, processing of your main good, bells and school.</English>
+		<French>Coast with access to Europe: harbour, processing of your main good, bells and school.</French>
+		<German>Küste mit Zugang nach Europa: Hafen, Verarbeitung Ihrer Hauptware, Glocken und Schule.</German>
+		<Italian>Coast with access to Europe: harbour, processing of your main good, bells and school.</Italian>
+		<Spanish>Coast with access to Europe: harbour, processing of your main good, bells and school.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SITE_CAPITAL</Tag>
+		<English>Settlement plan: capital</English>
+		<French>Settlement plan: capital</French>
+		<German>Siedlungsplan: Hauptstadt</German>
+		<Italian>Settlement plan: capital</Italian>
+		<Spanish>Settlement plan: capital</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CASUAL_SELL_ALL_CONFIRM_ACCEPT</Tag>
 		<English>Sell</English>
 		<French>Sell</French>
