@@ -4,6 +4,12 @@ permissions:
 on:
   push: {}
 
+# Colonization Casual: only one run per branch at a time; the snapshot and debug
+# releases share one tag each, so parallel runs delete each other's release.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-debug:
     uses: ./.github/workflows/build.yml

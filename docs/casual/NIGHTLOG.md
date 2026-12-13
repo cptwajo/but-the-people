@@ -63,3 +63,4 @@ Hinweise:
 | 09:34 | 0.2 Ureinwohner im Landesinneren | C++ fertig, lokal gebaut; Review: Rückfall eingebaut, falls ein Volk sonst kein Dorf bekäme | (dieser Commit) |
 | 09:34 | 0.2 Fairer Start als Option | C++ fertig, XML zurück auf BTP plus zwei Korrekturen | (dieser Commit) |
 | 09:35 | 0.2 Frühere Unabhängigkeit | geprüft: Schwelle ist schon 50 %, nur dokumentiert | (dieser Commit) |
+| 09:36 | CI-Prüfung | Kompilieren auf GitHub klappt; mehrere Läufe scheiterten nur beim Hochladen, weil parallele Läufe dasselbe Snapshot-Release löschten. Workflow läuft jetzt pro Zweig nacheinander, ältere Läufe werden abgebrochen. | (dieser Commit) |
