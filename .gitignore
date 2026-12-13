@@ -29,3 +29,5 @@ Thumbs.db
 .idea
 /Assets/EditorCache.xml
 /Assets/EditorSettings.xml
+# Colonization Casual: written by CI into the package
+casual-version.txt

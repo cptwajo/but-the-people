@@ -48,7 +48,9 @@ jobs:
           Add-Content -Path .gitattributes -Value '"Project Files" export-ignore'
           Add-Content -Path .gitattributes -Value '.* export-ignore'
           if ($env:build_type -eq "version") { $zip = "ButThePeople-${env:GITHUB_REF_NAME}.zip" } else { $zip = "ButThePeople-${env:GITHUB_REF_NAME}-${env:build_type}-${env:GITHUB_SHA}.zip" }
-          git archive --format=zip --prefix=Assets/ --add-file=Assets/CvGameCoreDLL.dll --prefix= --worktree-attributes -9 head --output ../$zip
+          if ($env:build_type -eq "version") { $ver = "${env:GITHUB_REF_NAME}" } else { $ver = "${env:GITHUB_REF_NAME}-${env:build_type}-${env:GITHUB_SHA}" }
+          Set-Content -Path casual-version.txt -Value $ver -Encoding ascii
+          git archive --format=zip --prefix=Assets/ --add-file=Assets/CvGameCoreDLL.dll --prefix= --add-file=casual-version.txt --worktree-attributes -9 head --output ../$zip
           ls ..
       - name: release
         if: inputs.build_type != 'version'

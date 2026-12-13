@@ -67,7 +67,15 @@ Alternative ohne Programm: Der Gastgeber gibt im Router UDP-Port **2056** frei; 
 
 ## 9. Neue Version
 
-wajo sagt Bescheid, wenn es eine neue Version gibt (zum Beispiel `casual-v0.9`). Dann: Spiel beenden, alten Ordner `Mods\ButThePeople` löschen oder umbenennen (z. B. `ButThePeople-0.8`), Schritte 1 bis 4 mit der neuen Version wiederholen.
+wajo sagt Bescheid, wenn es eine neue Version gibt (zum Beispiel `casual-v0.9`).
+
+**Automatisch (ab Version 0.8.1):** Spiel beenden, im Ordner `Mods\ButThePeople` doppelt auf **`Casual-Update.bat`** klicken. Das Fenster zeigt die installierte und die neueste Version und fragt, ob es aktualisieren soll. Es lädt das Paket, sichert die alte Version als `Mods\ButThePeople-v0.8` (nur die letzte Sicherung bleibt), entpackt die neue, kopiert die Hilfs-DLLs wie `setup.bat` und kann danach das Spiel starten.
+
+- Eine bestimmte Version, z. B. zurück zu 0.8.1: Eingabeaufforderung im Mod-Ordner öffnen und `Casual-Update.bat -Version 0.8.1` eingeben.
+- Startet das Spiel danach ohne Mod: im Hauptmenü **Erweitert → Mod laden → ButThePeople**.
+- Der Updater braucht etwa 4 GB freien Platz, solange er arbeitet.
+
+**Von Hand:** Spiel beenden, alten Ordner `Mods\ButThePeople` löschen oder umbenennen (z. B. `ButThePeople-0.8`), Schritte 1 bis 4 mit der neuen Version wiederholen. Version 0.8 hat noch keinen Updater: Von 0.8 auf 0.8.1 also einmal von Hand.
 
 - Alle wechseln zusammen, am besten zwischen zwei Spielabenden.
 - Spielstände einer älteren Version lassen sich meist weiter laden, aber nur, wenn **alle** dieselbe neue Version haben. wajo sagt dazu, ob ein Spielstand mitkommt.

@@ -111,6 +111,7 @@ Hinweise:
 | 19:04 | Würfel bei Dorfwahl | nur bei Kartenskript mit Dorf-Feldern weglassen | sonst ändert sich nichts an anderen Karten; gleiche Dörfer sind der Zweck der Karte |
 | 19:18 | 8 Stämme | Streifengröße Groß oder Riesig empfehlen | bei Klein wenig Platz für 2 Stämme je Streifen |
 | 19:53 | Release-Aktion für Versionen | softprops/action-gh-release statt automatic-releases | die alte Aktion legt einen eigenen Tag an und überschreibt; softprops hängt das Zip an den vorhandenen Tag |
+| 20:07 | Adresse des Gastgebers | nicht im Paket | das Repo ist öffentlich; die Auflösung der Adresse bleibt privat |
 
 ## Verlauf
 
@@ -165,3 +166,4 @@ Hinweise:
 | 19:04 | Faire Streifen im Spiel getestet | Drei Partien gestartet. Gefunden: Dorfwahl würfelt 0-300 je Feld, daher Dörfer verschieden trotz gleichem Land; die Kartengröße legt die Stammeszahl fest (Winzig 3, Klein 4, Normal 7). Behoben: kein Würfel, wenn das Kartenskript die Dorf-Felder nennt; Streifengröße als eigene Option. Ergebnis: Klein 4+4 je 12 Dörfer, Winzig 3+3 je 16 Dörfer, jeweils in allen Streifen an denselben Stellen; PythonErr.log leer. | CvPlayerAI.cpp, Casual_Faire_Streifen.py |
 | 19:18 | Faire Streifen 4+8 getestet | Im Spiel Groß mit 4 Kolonialmächten und 8 Stämmen: je 10 Dörfer, in allen Streifen an denselben Stellen, PythonErr.log leer. Ohne Spiel 200 Karten (4 Streifengrößen, 4+4 und 4+8): immer 0 Abweichungen. Streifengröße Klein lässt bei 8 Stämmen nur 23 Dorf-Felder je Stamm. | KARTE-FAIRE-STREIFEN.md |
 | 19:53 | Feste Versionsnummern | Tags casual-v* bauen ein bleibendes Release mit eigenem Zip-Namen. Snapshot bleibt zum Ausprobieren. Erste feste Version casual-v0.8. | main.yml, build.yml, INSTALLATION.md |
+| 20:07 | Updater im Paket | Casual-Update.bat/.ps1 getestet in einem Testordner: echter Download von casual-v0.8 (1,2 GB), Ordnertausch mit Sicherung ButThePeople-v0.7, Hilfs-DLLs kopiert; danach 'kein Update nötig'; Git-Ordner und unbekannte Version werden abgelehnt. Erste Version mit Updater: casual-v0.8.1. | Casual-Update.ps1, build.yml |
