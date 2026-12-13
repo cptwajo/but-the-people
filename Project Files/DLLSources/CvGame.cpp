@@ -1843,6 +1843,39 @@ namespace
 						iBestPlot = iI;
 					}
 				}
+				// BTP's found values can still be 0 at the start (e.g. huge maps, land far from the ship):
+				// then rate revealed coastal land with the yield heuristic of the good-site overview
+				if (iBestPlot == -1)
+				{
+					const TeamTypes eTeam = kPlayer.getTeam();
+					for (int iI = 0; iI < GC.getMap().numPlotsINLINE(); ++iI)
+					{
+						const CvPlot* pLoopPlot = GC.getMap().plotByIndexINLINE(iI);
+						if (!casualCandidate(pLoopPlot, ePlayer, false) || !pLoopPlot->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+						{
+							continue;
+						}
+						if (casualNearAny(pLoopPlot, aiClaimed, 3))
+						{
+							continue;
+						}
+						// the colony must feed its first colonist, as BTP's own rating demands
+						if (pLoopPlot->calculateNatureYield(YIELD_FOOD, eTeam, true) < GLOBAL_DEFINE_FOOD_CONSUMPTION_PER_POPULATION)
+						{
+							continue;
+						}
+						int iValue = casualSiteValue(pLoopPlot, eTeam) * 100;
+						if (pStart != NULL)
+						{
+							iValue = iValue * 20 / (20 + plotDistance(pStart->getX_INLINE(), pStart->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()));
+						}
+						if (iValue > iBestValue)
+						{
+							iBestValue = iValue;
+							iBestPlot = iI;
+						}
+					}
+				}
 				if (iBestPlot != -1)
 				{
 					CasualSite kSite = { iBestPlot, CASUAL_SITE_CAPITAL };
