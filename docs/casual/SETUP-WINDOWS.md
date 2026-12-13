@@ -71,3 +71,16 @@ Die Logs landen dann unter `...\Logs\` (`PythonErr.log`, `XMLErr.log` usw.).
 ## 6. Claude Code starten
 
 Den Start-Prompt aus `docs/casual/START-PROMPT.md` in einer Claude-Code-Sitzung einfügen. Er erledigt diese Einrichtung selbst.
+
+## Bildschirm 2560x1440 und 5120x1440
+
+Das Spiel liest die Auflösung aus `Dokumente\My Games\civilization iv colonization\CivilizationIV.ini` (nicht aus dem Ordner „Sid Meier's …“), bevor die Mod geladen wird. Die Mod kann den Fenstermodus deshalb nicht selbst richten.
+
+| Bildschirm | Empfehlung |
+| --- | --- |
+| 27 Zoll, 2560x1440 | Vollbild: `FullScreen = 1` (oder im Spiel Optionen → Grafik). Wer Fenster will: `FullScreen = 0`, `ScreenWidth = 2560`, `ScreenHeight = 1360`, damit Titel- und Taskleiste die untere Leiste nicht verdecken. |
+| 49 Zoll, 5120x1440 | Vollbild mit `ScreenWidth = 5120`, `ScreenHeight = 1440`; ab 0.4 sind Stadtansicht und Einheitenleiste für 32:9 begrenzt. Oder Fenster 2560x1360. |
+
+`ScreenWidth = 0` und `ScreenHeight = 0` bedeuten „Desktop-Auflösung“: Im Fenstermodus ist das Fenster dann genauso hoch wie der Bildschirm, und die Steuerung unten liegt hinter der Taskleiste.
+
+Ab Version 0.4 vergrößert die Mod auf Bildschirmen mit mindestens 1400 Pixel Höhe die Knöpfe (44/52/60 statt 36/42/48 Pixel).

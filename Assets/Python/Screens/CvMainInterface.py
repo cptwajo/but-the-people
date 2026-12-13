@@ -406,7 +406,13 @@ class CvMainInterface:
 		global LARGE_BUTTON_SIZE
 		global STANDARD_FONT_SIZE
 
-		if xResolution > 1600 and yResolution > 1024:
+		if yResolution >= 1400:
+			# Colonization Casual: larger controls on 2560x1440 and 5120x1440
+			SMALL_BUTTON_SIZE = 44
+			MEDIUM_BUTTON_SIZE = 52
+			LARGE_BUTTON_SIZE =	60
+			STANDARD_FONT_SIZE = 4
+		elif xResolution > 1600 and yResolution > 1024:
 			SMALL_BUTTON_SIZE = 36
 			MEDIUM_BUTTON_SIZE = 42
 			LARGE_BUTTON_SIZE =	48
@@ -427,6 +433,8 @@ class CvMainInterface:
 
 		global ASPECT_ADJUSTMENT
 		ASPECT_ADJUSTMENT = ((float(xResolution) / float(yResolution)) * 3.0) / 4.0
+		# Colonization Casual: on ultra-wide screens (32:9) keep the city view at 16:9 proportions
+		ASPECT_ADJUSTMENT = min(ASPECT_ADJUSTMENT, (16.0 / 9.0) * 3.0 / 4.0)
 
 		AspectAdjustment = 1 - ((1 - ASPECT_ADJUSTMENT) / 3)
 		global CITY_VIEW_BOX_MODIFIED_PERCENT_HEIGHT_AND_WIDTH
@@ -1032,6 +1040,8 @@ class CvMainInterface:
 		Height = LARGE_BUTTON_SIZE + self.PLOT_LIST_BUTTON_SPACER
 		global NUM_PLOT_LIST_BUTTONS
 		NUM_PLOT_LIST_BUTTONS = int(Width / Height)
+		# Colonization Casual: at most 30 unit buttons per row, centred (32:9 screens)
+		NUM_PLOT_LIST_BUTTONS = min(NUM_PLOT_LIST_BUTTONS, 30)
 		iMargin = (Width - NUM_PLOT_LIST_BUTTONS * Height) / 2
 
 		for j in range(gc.getMAX_PLOT_LIST_ROWS()):

@@ -48,3 +48,11 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | M3 Besserer Europa-Bildschirm | `Assets/Python/Screens/CvEuropeScreen.py`, Texte | „Alle Güter verkaufen“ ohne Vorschau und ohne Rückfrage; keine Preisentwicklung | Tooltip von „Alle Güter verkaufen“ zeigt den Erlös zu heutigen Preisen und die Steuer. Ab 30 % Steuer fragt ein Dialog des Königs nach (Erlös, Anteil der Krone), Knopf „Verkaufen“. Verkaufspreise in der Warenleiste werden grün, wenn sie seit einer früheren Runde gestiegen sind, orange, wenn sie gefallen sind (nur Anzeige, gilt ab dem zweiten Besuch in einer neuen Runde, nicht gespeichert). Sammelverkauf gab es schon (Knopf am Schiff). |
 | M9 Hotkeys | neu `docs/casual/TASTENKUERZEL.md` | – | Alle drei geforderten Kürzel gibt es schon in BTP (nächste Einheit `W`, Schiff entladen `Shift+U`, Kolonie wechseln `Pos1`/`Ende`); keine Spieländerung, nur ein Spickzettel aus den XML-Daten |
 | Text Schwierigkeit „Casual“ | `Assets/XML/Text/XML_AUTO_UTF8_HandicapInfo.xml` `TXT_KEY_HANDICAP_CASUAL_HELP` (EN/DE) | „2000 Gold, ein zusätzlicher Späher und ein zusätzlicher Arbeiter“ | „rund 2000 Gold, dazu ein erfahrener Späher und ein erfahrener Pionier, die am Kai in Europa warten“ |
+
+### Version 0.4
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Bildschirm 1440p | `Assets/Python/Screens/CvMainInterface.py` `SetGlobals` | Knöpfe 36/42/48 ab 1600x1024, keine größere Stufe | ab 1400 Pixel Höhe 44/52/60 |
+| Bildschirm 32:9 | `CvMainInterface.py` `ASPECT_ADJUSTMENT`, `NUM_PLOT_LIST_BUTTONS` | Stadtausschnitt wächst mit der Breite; ≈ 64 Einheitenknöpfe pro Reihe auf 5120 | höchstens 16:9-Verhältnis; höchstens 30 Knöpfe, mittig |
+| Fenstermodus | `docs/casual/SETUP-WINDOWS.md` | – | Anleitung Vollbild bzw. `ScreenHeight = 1360` |

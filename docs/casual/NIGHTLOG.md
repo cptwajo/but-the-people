@@ -127,3 +127,4 @@ Hinweise:
 | 11:13 | 0.3 M3 Europa-Bildschirm | gebaut; im Spiel geprüft (Erlös-Tooltip 200 Gold für 100 Holz, Rückfrage-Dialog mit Testschwelle 0 %, Verkauf danach korrekt); Preisfarben nicht sichtbar geprüft, weil sich in der Testrunde kein Preis änderte. Hinweis: Ändert man Python-Dateien bei laufendem Spiel, lädt das Spiel sie neu und wirft Fehler, bis der Europa-Bildschirm neu geöffnet wird (BTP-Verhalten) | (dieser Commit) |
 | 11:14 | 0.3 M9 Hotkeys | schon vorhanden, Spickzettel TASTENKUERZEL.md geschrieben | (dieser Commit) |
 | 11:47 | Doku für neue Sessions | ENTWICKLUNG.md, ROADMAP-1.0.md, CLAUDE.md aktualisiert, Hilfsskripte im Repo | siehe Commits |
+| 12:30 | 0.4 Bildschirm | Größere Knöpfe ab 1400 Pixel, 32:9 begrenzt; Kolonie-Bildschirm auf 2560x1440 geprüft | siehe Commit |
