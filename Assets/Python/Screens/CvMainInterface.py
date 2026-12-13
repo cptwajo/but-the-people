@@ -15,6 +15,7 @@ import CvScreenEnums
 import CvScreensInterface
 # Achievements END
 import CvEventInterface
+import CasualDashboard
 import time
 import math
 
@@ -1292,6 +1293,7 @@ class CvMainInterface:
 			# Selection Buttons Dirty
 			self.updateSelectionButtons()
 			CyInterface().setDirty(InterfaceDirtyBits.SelectionButtons_DIRTY_BIT, False)
+		bCasualDash = CyInterface().isDirty(InterfaceDirtyBits.GameData_DIRTY_BIT) or CyInterface().isDirty(InterfaceDirtyBits.CityScreen_DIRTY_BIT) or CyInterface().isDirty(InterfaceDirtyBits.Score_DIRTY_BIT) or CyInterface().isDirty(InterfaceDirtyBits.GlobeInfo_DIRTY_BIT)
 		if ( CyInterface().isDirty(InterfaceDirtyBits.GameData_DIRTY_BIT) ):
 			# Game Data Strings Dirty
 			self.updateGameDataStrings()
@@ -1322,7 +1324,23 @@ class CvMainInterface:
 			CyInterface().setDirty(InterfaceDirtyBits.GlobeInfo_DIRTY_BIT, False)
 			self.updateGlobeviewButtons()
 
+		if bCasualDash:
+			self.updateCasualDashboard()
+
 		return 0
+
+	# Colonization Casual: situation panel on the right map edge (display only)
+	def updateCasualDashboard( self ):
+		screen = CyGInterfaceScreen("MainInterface", CvScreenEnums.MAIN_INTERFACE )
+		bVisible = CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW and not CyInterface().isCityScreenUp() and not CyEngine().isGlobeviewUp()
+		iTop = TOP_CENTER_HUD_HEIGHT + 60
+		iBottom = yResolution - UPPER_SADDLE_HEIGHT - 200
+		try:
+			CasualDashboard.draw(screen, bVisible, xResolution, yResolution, iTop, iBottom)
+		except:
+			CvUtil.pyPrint("Casual dashboard failed")
+			import traceback
+			traceback.print_exc()
 
 	# Will update the end Turn Button
 	def updateEndTurnButton( self ):
@@ -3652,6 +3670,11 @@ class CvMainInterface:
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == ACHIEVE_ADVISOR_SCREEN_MI):
 				CvScreensInterface.showAchieveAdvisorScreen()
 
+			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and CasualDashboard.isDashWidget(inputClass.getData1())):
+				if CasualDashboard.handleClick(inputClass.getData1(), inputClass.getData2()):
+					self.updateCasualDashboard()
+				return 1
+
 		return 0
 
 	# Updates the Screen
@@ -3663,6 +3686,8 @@ class CvMainInterface:
 		iScreen, eWidgetType, iData1, iData2, bOption = argsList
 
 		if eWidgetType == WidgetTypes.WIDGET_GENERAL:
+			if CasualDashboard.isDashWidget(iData1):
+				return CasualDashboard.getHelp(iData1, iData2)
 			if iData1 == BUILDING_MANAGMENT_TOGGLE:
 				return localText.getText("TXT_KEY_INTERFACE_BUILD_TOGGLE", ());
 			elif iData1 == MAP_MANAGMENT_TOGGLE:

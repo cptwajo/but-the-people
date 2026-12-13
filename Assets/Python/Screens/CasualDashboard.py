@@ -1,0 +1,275 @@
+## Colonization Casual: situation panel ("Lagebild") on the main map.
+##
+## Display only: it reads the game state and never changes it, so it is safe in
+## multiplayer. Fold state and dismissed notes live only in this computer's memory.
+
+from CvPythonExtensions import *
+import CvUtil
+
+gc = CyGlobalContext()
+localText = CyTranslator()
+
+# widget data1 values (CvMainInterface routes clicks and help for these)
+DASH_TOGGLE = 31000
+DASH_CLEAR = 31001
+DASH_DISMISS = 31002
+DASH_ITEM = 31003
+DASH_KPI = 31004
+
+SEV_CRITICAL = 0
+SEV_WARNING = 1
+SEV_INFO = 2
+
+SEV_COLOR = ["<color=255,90,90>", "<color=255,170,40>", "<color=120,190,255>"]
+SEV_MARK = ["!!", "!", "i"]
+SEV_KEY = ["TXT_KEY_CASUAL_DASH_CRITICAL", "TXT_KEY_CASUAL_DASH_WARNING", "TXT_KEY_CASUAL_DASH_INFO"]
+
+PREFIX = "CasualDash"
+
+g_bExpanded = True
+g_dismissed = {}	# note key -> 1
+g_items = []		# shown notes: (severity, key, text, recommendation key, city id)
+g_widgets = []		# names created by the last draw
+g_counts = [0, 0, 0]
+
+
+def text(szKey, args=()):
+	return localText.getText(szKey, args)
+
+
+def collectItems(iPlayer):
+	player = gc.getPlayer(iPlayer)
+	team = gc.getTeam(player.getTeam())
+	items = []
+
+	if team.canDoRevolution() and not player.isInRevolution():
+		items.append((SEV_INFO, "revolution", text("TXT_KEY_CASUAL_HINT_REVOLUTION", ()), "TXT_KEY_CASUAL_HINT_REVOLUTION_REC", -1))
+
+	iDocks = player.getNumEuropeUnits()
+	if iDocks > 0:
+		items.append((SEV_WARNING, "docks", text("TXT_KEY_CASUAL_HINT_DOCKS", (iDocks,)), "TXT_KEY_CASUAL_HINT_DOCKS_REC", -1))
+
+	(city, iter) = player.firstCity(False)
+	while city:
+		if not city.isNone():
+			iCity = city.getID()
+			szName = city.getName()
+			sKey = str(iCity) + ":"
+
+			# food
+			iFoodDiff = city.foodDifference()
+			iFood = city.getFood()
+			if iFoodDiff < 0:
+				iTurns = iFood / (-iFoodDiff)
+				if iTurns <= 2:
+					items.append((SEV_CRITICAL, sKey + "hunger", text("TXT_KEY_CASUAL_HINT_HUNGER", (szName, iTurns)), "TXT_KEY_CASUAL_HINT_HUNGER_REC", iCity))
+			elif iFoodDiff > 0 and iFood + iFoodDiff >= city.growthThreshold():
+				items.append((SEV_INFO, sKey + "growth", text("TXT_KEY_CASUAL_HINT_GROWTH", (szName,)), "TXT_KEY_CASUAL_HINT_GROWTH_REC", iCity))
+
+			# storage and inputs
+			iCapacity = city.getMaxYieldCapacity()
+			netYields = list(city.calculateNetYieldList())
+			for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+				info = gc.getYieldInfo(iYield)
+				if not info.isCargo():
+					continue
+				iStored = city.getYieldStored(iYield)
+				iNet = netYields[iYield]
+				szYield = info.getDescription()
+				if not info.isIgnoredForStorageCapacity():
+					if iStored > iCapacity:
+						items.append((SEV_CRITICAL, sKey + "over" + str(iYield), text("TXT_KEY_CASUAL_HINT_OVERFLOW", (szName, szYield)), "TXT_KEY_CASUAL_HINT_STORAGE_REC", iCity))
+						continue
+					if iNet > 0 and iStored + 3 * iNet > iCapacity:
+						iTurns = (iCapacity - iStored) / iNet + 1
+						items.append((SEV_WARNING, sKey + "full" + str(iYield), text("TXT_KEY_CASUAL_HINT_STORAGE_SOON", (szName, szYield, iTurns)), "TXT_KEY_CASUAL_HINT_STORAGE_REC", iCity))
+						continue
+				if iNet < 0 and iStored > 0 and iStored + 2 * iNet < 0:
+					iTurns = iStored / (-iNet)
+					items.append((SEV_WARNING, sKey + "low" + str(iYield), text("TXT_KEY_CASUAL_HINT_INPUT_LOW", (szName, szYield, iTurns)), "TXT_KEY_CASUAL_HINT_INPUT_REC", iCity))
+
+			# production
+			if not city.isProduction():
+				items.append((SEV_WARNING, sKey + "noprod", text("TXT_KEY_CASUAL_HINT_NO_PRODUCTION", (szName,)), "TXT_KEY_CASUAL_HINT_NO_PRODUCTION_REC", iCity))
+			elif city.getProductionTurnsLeft() == 1:
+				items.append((SEV_INFO, sKey + "built", text("TXT_KEY_CASUAL_HINT_BUILT", (szName, city.getProductionName())), "TXT_KEY_CASUAL_HINT_BUILT_REC", iCity))
+		(city, iter) = player.nextCity(iter, False)
+
+	return items
+
+
+def collectKpis(iActivePlayer):
+	rows = []
+	for i in range(gc.getMAX_PLAYERS()):
+		p = gc.getPlayer(i)
+		if not p.isAlive() or p.isNative() or p.getParent() == PlayerTypes.NO_PLAYER:
+			continue
+		iRebels = gc.getTeam(p.getTeam()).getRebelPercent()
+		iSort = 0
+		if p.isHuman():
+			iSort = 1000000
+		rows.append((iSort + p.getTotalPopulation(), i, p.getName(), p.getNumCities(), p.getTotalPopulation(), iRebels, p.getGold(), p.getPower()))
+	rows.sort()
+	rows.reverse()
+	return rows[:5]
+
+
+def clear(screen):
+	global g_widgets
+	for szName in g_widgets:
+		screen.deleteWidget(szName)
+	g_widgets = []
+
+
+def addText(screen, szName, szText, iJustify, iX, iY, iData1, iData2):
+	screen.setText(szName, "Background", szText, iJustify, iX, iY, -0.3, FontTypes.GAME_FONT, WidgetTypes.WIDGET_GENERAL, iData1, iData2)
+	g_widgets.append(szName)
+
+
+def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
+	"""Redraw the panel. iTop/iBottom: free vertical band on the left map edge (event panels use the right edge)."""
+	global g_items, g_counts
+	clear(screen)
+	iPlayer = gc.getGame().getActivePlayer()
+	if not bVisible or iPlayer < 0 or gc.getPlayer(iPlayer).getParent() == PlayerTypes.NO_PLAYER:
+		return
+
+	# notes; forget dismissals whose situation is over
+	allItems = collectItems(iPlayer)
+	keys = {}
+	for item in allItems:
+		keys[item[1]] = 1
+	for sKey in g_dismissed.keys():
+		if not keys.has_key(sKey):
+			del g_dismissed[sKey]
+	g_items = [item for item in allItems if not g_dismissed.has_key(item[1])]
+	g_items.sort(lambda a, b: cmp(a[0], b[0]))
+	g_counts = [0, 0, 0]
+	for item in g_items:
+		g_counts[item[0]] += 1
+
+	iLine = max(20, iYRes / 55)
+	iWidth = max(360, min(600, iYRes * 38 / 100))
+	iX = 12
+	iY = iTop
+	iPad = 10
+	szFont = "<font=3>"
+
+	if not g_bExpanded:
+		szCounts = text("TXT_KEY_CASUAL_DASH_COLLAPSED", (g_counts[0], g_counts[1], g_counts[2]))
+		if g_counts[0] > 0:
+			szCounts = SEV_COLOR[0] + szCounts + "</color>"
+		elif g_counts[1] > 0:
+			szCounts = SEV_COLOR[1] + szCounts + "</color>"
+		addText(screen, PREFIX + "Toggle", szFont + u"+ " + szCounts + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iX + 4, iY, DASH_TOGGLE, -1)
+		return
+
+	kpis = collectKpis(iPlayer)
+	iFixedLines = 2 + 2 + len(kpis)	# title, independence, kpi title + header, kpi rows
+	iMaxItems = max(1, ((iBottom - iTop - 2 * iPad) / iLine - iFixedLines - 1) / 2)
+	shown = g_items[:iMaxItems]
+	iLines = iFixedLines + max(1, 2 * len(shown)) + 1	# notes take two lines; + gap before the comparison
+	iHeight = iLines * iLine + 2 * iPad
+
+	screen.addPanel(PREFIX + "BG", u"", u"", True, False, iX, iY, iWidth, iHeight, PanelStyles.PANEL_STYLE_MAIN, WidgetTypes.WIDGET_GENERAL, DASH_TOGGLE, -1)
+	g_widgets.append(PREFIX + "BG")
+
+	iTx = iX + iPad
+	iRx = iX + iWidth - iPad
+	iCy = iY + iPad
+
+	# title row: fold and clear
+	addText(screen, PREFIX + "Toggle", szFont + u"<color=255,220,120>- " + text("TXT_KEY_CASUAL_DASH_TITLE", ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_TOGGLE, -1)
+	if len(g_items) > 0:
+		addText(screen, PREFIX + "Clear", szFont + u"<color=200,200,200>" + text("TXT_KEY_CASUAL_DASH_CLEAR", ()) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx, iCy, DASH_CLEAR, -1)
+	iCy += iLine
+
+	# independence
+	player = gc.getPlayer(iPlayer)
+	iRebels = gc.getTeam(player.getTeam()).getRebelPercent()
+	szIndep = text("TXT_KEY_CASUAL_DASH_INDEPENDENCE", (iRebels, player.getYieldRate(YieldTypes.YIELD_BELLS)))
+	if iRebels >= 50:
+		szIndep = "<color=120,230,120>" + szIndep + "</color>"
+	addText(screen, PREFIX + "Indep", szFont + szIndep + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, -1)
+	iCy += iLine
+
+	# notes
+	if len(shown) == 0:
+		addText(screen, PREFIX + "None", szFont + u"<color=170,170,170>" + text("TXT_KEY_CASUAL_DASH_NONE", ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, -1)
+		iCy += iLine
+	for i in range(len(shown)):
+		(iSev, sKey, szText, szRec, iCity) = shown[i]
+		addText(screen, PREFIX + "Item" + str(i), szFont + SEV_COLOR[iSev] + SEV_MARK[iSev] + "</color> " + szText + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_ITEM, i)
+		addText(screen, PREFIX + "X" + str(i), szFont + u"<color=200,200,200>x</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx, iCy, DASH_DISMISS, i)
+		iCy += iLine
+		# recommendation right below, so nobody has to hover
+		addText(screen, PREFIX + "Rec" + str(i), u"<font=2><color=175,175,175>" + text(szRec, ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx + 18, iCy, DASH_ITEM, i)
+		iCy += iLine
+
+	# comparison of the colonial powers
+	iCy += iLine / 2
+	addText(screen, PREFIX + "KpiTitle", szFont + u"<color=255,220,120>" + text("TXT_KEY_CASUAL_KPI_TITLE", ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, -1)
+	iCy += iLine
+	iInner = iWidth - 2 * iPad
+	columns = [iTx + iInner * 40 / 100, iTx + iInner * 50 / 100, iTx + iInner * 62 / 100, iTx + iInner * 75 / 100, iTx + iInner * 89 / 100, iRx]
+	headers = ["TXT_KEY_CASUAL_KPI_CITIES", "TXT_KEY_CASUAL_KPI_POP", "TXT_KEY_CASUAL_KPI_REBELS", "TXT_KEY_CASUAL_KPI_GOLD", "TXT_KEY_CASUAL_KPI_POWER"]
+	addText(screen, PREFIX + "KpiH", szFont + u"<color=170,170,170>" + text("TXT_KEY_CASUAL_KPI_PLAYER", ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, -1)
+	for j in range(len(headers)):
+		addText(screen, PREFIX + "KpiH" + str(j), szFont + u"<color=170,170,170>" + text(headers[j], ()) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, columns[j + 1], iCy, DASH_KPI, -1)
+	iCy += iLine
+	for r in range(len(kpis)):
+		row = kpis[r]
+		szColor = u"<color=230,230,230>"
+		if row[1] == iPlayer:
+			szColor = u"<color=255,220,120>"
+		szName = row[2]
+		if len(szName) > 14:
+			szName = szName[:13] + u"."
+		addText(screen, PREFIX + "Kpi" + str(r), szFont + szColor + szName + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, -1)
+		values = row[3:]
+		for j in range(len(values)):
+			addText(screen, PREFIX + "Kpi" + str(r) + "v" + str(j), szFont + szColor + unicode(values[j]) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, columns[j + 1], iCy, DASH_KPI, -1)
+		iCy += iLine
+
+
+def handleClick(iData1, iData2):
+	"""Returns True when the panel must be redrawn."""
+	global g_bExpanded
+	if iData1 == DASH_TOGGLE:
+		g_bExpanded = not g_bExpanded
+		return True
+	if iData1 == DASH_CLEAR:
+		for item in g_items:
+			g_dismissed[item[1]] = 1
+		return True
+	if iData1 == DASH_DISMISS and 0 <= iData2 < len(g_items):
+		g_dismissed[g_items[iData2][1]] = 1
+		return True
+	if iData1 == DASH_ITEM and 0 <= iData2 < len(g_items):
+		iCity = g_items[iData2][4]
+		if iCity >= 0:
+			city = gc.getPlayer(gc.getGame().getActivePlayer()).getCity(iCity)
+			if not city.isNone():
+				CyCamera().JustLookAtPlot(city.plot())
+		return False
+	return False
+
+
+def isDashWidget(iData1):
+	return iData1 in (DASH_TOGGLE, DASH_CLEAR, DASH_DISMISS, DASH_ITEM, DASH_KPI)
+
+
+def getHelp(iData1, iData2):
+	if iData1 == DASH_TOGGLE:
+		return text("TXT_KEY_CASUAL_DASH_TOGGLE_HELP", ())
+	if iData1 == DASH_CLEAR:
+		return text("TXT_KEY_CASUAL_DASH_CLEAR_HELP", ())
+	if iData1 == DASH_DISMISS:
+		return text("TXT_KEY_CASUAL_DASH_DISMISS_HELP", ())
+	if iData1 == DASH_ITEM and 0 <= iData2 < len(g_items):
+		item = g_items[iData2]
+		szHelp = SEV_COLOR[item[0]] + text(SEV_KEY[item[0]], ()) + "</color>: " + item[2] + "\n" + text(item[3], ())
+		if item[4] >= 0:
+			szHelp += "\n" + text("TXT_KEY_CASUAL_HINT_CLICK", ())
+		return szHelp
+	return u""
