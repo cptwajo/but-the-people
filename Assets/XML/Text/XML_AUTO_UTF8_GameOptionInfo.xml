@@ -475,9 +475,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_REDUCED_REF_HELP</Tag>
-		<English>The Royal Expeditionary Corps is halved for the player.</English>
+		<English>The Royal Expeditionary Corps is halved for the player: the king starts with half his army (rounded up per unit type) and reinforces it more slowly.</English>
 		<French>Le Corps Expéditionnaire Royal est réduit de moitié pour le joueur.</French>
-		<German>Das Königliche Expeditionskorps wird für den Spieler halbiert.</German>
+		<German>Das Königliche Expeditionskorps wird für den Spieler halbiert: Der König startet mit der Hälfte seiner Armee (je Einheitentyp aufgerundet) und verstärkt sie langsamer.</German>
 		<Italian>La forza di spedizione reale è dimezzato per il giocatore.</Italian>
 		<Spanish>El Real Fuerza Expedicionario se reduce a la mitad para el jugador.</Spanish>
 		<Russian>Размер Королевских Экспедиционных Войск уменьшен вдвое</Russian>

@@ -406,6 +406,11 @@ void CvPlayer::initFreeUnits()
 			}
 		}
 
+		// Colonization Casual: with "Reduced REF" the king also starts with a reduced army
+		// (REDUCED_REF_PERCENT of every unit type, rounded up)
+		const bool bReduceRoyalArmy = GC.getCivilizationInfo(getCivilizationType()).isEurope() && GC.getGameINLINE().isOption(GAMEOPTION_REDUCED_REF);
+		std::map<std::pair<int, int>, int> mapRoyalUnitCount;
+
 		for (uint iI = 0; iI < aFreeUnits.size(); iI++)
 		{
 			UnitClassTypes eLoopUnitClass = (UnitClassTypes) aFreeUnits[iI].first;
@@ -425,6 +430,15 @@ void CvPlayer::initFreeUnits()
 					//add revolution units to children
 					if (GC.getCivilizationInfo(getCivilizationType()).isEurope())
 					{
+						if (bReduceRoyalArmy)
+						{
+							const int iPercent = GC.getREDUCED_REF_PERCENT();
+							const int iSeen = mapRoyalUnitCount[aFreeUnits[iI]]++;
+							if ((iSeen * iPercent + 99) / 100 == ((iSeen + 1) * iPercent + 99) / 100)
+							{
+								continue;
+							}
+						}
 						for (PlayerTypes ePlayer = FIRST_PLAYER; ePlayer < NUM_PLAYER_TYPES; ++ePlayer)
 						{
 							CvPlayer& kChild = GET_PLAYER(ePlayer);

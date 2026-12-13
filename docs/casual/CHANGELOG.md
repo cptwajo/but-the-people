@@ -56,3 +56,4 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Bildschirm 1440p | `Assets/Python/Screens/CvMainInterface.py` `SetGlobals` | Knöpfe 36/42/48 ab 1600x1024, keine größere Stufe | ab 1400 Pixel Höhe 44/52/60 |
 | Bildschirm 32:9 | `CvMainInterface.py` `ASPECT_ADJUSTMENT`, `NUM_PLOT_LIST_BUTTONS` | Stadtausschnitt wächst mit der Breite; ≈ 64 Einheitenknöpfe pro Reihe auf 5120 | höchstens 16:9-Verhältnis; höchstens 30 Knöpfe, mittig |
 | Fenstermodus | `docs/casual/SETUP-WINDOWS.md` | – | Anleitung Vollbild bzw. `ScreenHeight = 1360` |
+| Königsarmee (Balance) | `Project Files/DLLSources/CvPlayer.cpp` `initFreeUnits`; Hilfetext `TXT_KEY_GAMEOPTION_REDUCED_REF_HELP` (EN/DE) | „Reduzierte Königsarmee“ senkt nur Mindestwert und Wachstum; Startarmee 30 Land- und 8 Seeeinheiten | zusätzlich Startarmee × `REDUCED_REF_PERCENT` (50 %) je Einheitentyp aufgerundet, z. B. 10 → 5 Linieninfanterie, 6 → 3 Artillerie |
