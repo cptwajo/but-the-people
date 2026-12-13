@@ -4,12 +4,36 @@
 
 _(wird am Ende des Laufs ausgefüllt: Was ist fertig, was nicht, was muss ein Mensch testen)_
 
+## Einrichtung (13.12.2026)
+
+| Punkt | Ergebnis |
+| --- | --- |
+| Werkzeuge | Git und GitHub CLI vorhanden; Strawberry Perl 5.42.3.1 und Python 3.12.10 per winget installiert |
+| GitHub | angemeldet als `cptwajo` (Keyring, Protokoll https) |
+| Spielordner | `D:\spiele\steam\steamapps\common\civilization iv colonization` (Steam-Bibliothek `D:\spiele\steam`; der Ordner heißt nicht „Sid Meier's …“) |
+| Spielversion | `Colonization.exe` Dateiversion 1.0.0.1 (121000), Build 29.05.2014. Das ist der Steam-Stand von Patch 1.01f (init.log meldet „CIV Version: 101“). |
+| Mods | Ordner war vorhanden und beschreibbar, keine Rechteänderung nötig |
+| Repo | `…\Mods\ButThePeople`, Zweig `casual`, Remote `upstream` gesetzt, Autor `cptwajo` |
+| Compiler | `…\Mods\Compiler` (Klon von We-the-People-civ4col-mod/Compiler). Taucht im Spiel unter „Mod laden“ als Eintrag „Compiler“ auf; einfach ignorieren. |
+| DLL | lokal gebaut mit `perl compile.pl` (Release, ca. 3 Minuten), 5,2 MB |
+| setup.bat | Inhalt direkt ausgeführt: `tbb.dll`, `tbbmalloc.dll` neben `Colonization.exe` kopiert (die Batch-Datei wartet am Ende auf eine Taste) |
+| Logging | `Dokumente\My Games\civilization iv colonization\CivilizationIV.ini`: `LoggingEnabled = 1`, `SynchLog = 1` (der Schlüssel heißt hier `SynchLog`). Dieselben Werte auch in der älteren INI unter `My Games\Sid Meier's Civilization IV Colonization`. Logs: `…\civilization iv colonization\Logs` |
+| Energie | Standby und Ruhezustand im Netzbetrieb auf 0 |
+| Funktionstest | Mod über „Erweitert → Mod laden“ geladen. Das Spiel verlangt danach einen Neustart und trägt `Mod = Mods\ButThePeople\` in die INI ein (startet also künftig direkt mit der Mod). Schnellstart-Partie (Schweden, Schnell, Winzig) gestartet, 3 Runden beendet (Januar 1492 → September 1494), gespeichert, geladen. `PythonErr.log` leer, kein `XMLErr.log`, keine Fehler in `xml.log`. |
+
+Hinweise:
+
+- Die Kommandozeile `mod=` wird vom Steam-Exe nicht zuverlässig ausgewertet; Laden über das Menü funktioniert.
+- Strg+S öffnet den Speichern-Dialog (kein Schnellspeichern ohne Dialog).
+
 ## Entscheidungen
 
 | Uhrzeit | Frage | Entscheidung | Begründung |
 | --- | --- | --- | --- |
+| 09:15 | `setup.bat` endet mit `pause` | Die beiden Kopierbefehle direkt ausgeführt | gleiche Wirkung, kein hängender Prozess |
 
 ## Verlauf
 
 | Uhrzeit | Punkt | Ergebnis | Commit |
 | --- | --- | --- | --- |
+| 09:15 | Einrichtung Teil A | fertig, Funktionstest bestanden | siehe nächster Commit |
