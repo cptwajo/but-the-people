@@ -35,6 +35,7 @@ Hinweise:
 | 09:17 | Was heißt 160 Runden? | 160 Züge Rundenlimit, 40 Züge Verlängerung nach Erklärung der Unabhängigkeit (iRevolutionTurns) | In BTP ist das Rundenlimit die Summe von iTurnsPerIncrement (Schnell: 450), iRevolutionTurns (Schnell: 225) ist die Verlängerung nach der Revolution. RESEARCH.md nennt 225 irrtümlich als Rundenzahl. |
 | 09:17 | Ausbildung 50 % halbiert auch Europapreise | so belassen, im Hilfetext erwähnt | iTrainPercent skaliert Einheitenpreise in Europa und Schulkosten; Casual soll leichter sein |
 | 09:18 | Europa-Überfahrt: XML auf 1/2 setzen? | Nein, CIV4EuropeInfo.xml bleibt bei 2/4 | Die Fahrtdauer wird mit iGrowthPercent skaliert. Mit Casual (50 %) ergibt sich genau Osten 1/Westen 2. Zusätzlich 1/2 im XML würde Osten auf 0 Runden drücken (sofortige Ankunft) und die anderen Geschwindigkeiten verändern. |
+| 09:19 | Schwierigkeit: neue Stufe oder Pilger anpassen? | Neue Stufe HANDICAP_CASUAL als erste in der Liste | Nur GlobalDefinesAlt referenziert Stufen per Name; als erste Stufe steht sie in der Auswahl oben und hat den kleinsten Punktefaktor. Alte BTP-Spielstände passen ohnehin nicht zur neuen DLL. |
 
 ## Verlauf
 
@@ -43,3 +44,4 @@ Hinweise:
 | 09:15 | Einrichtung Teil A | fertig, Funktionstest bestanden | siehe nächster Commit |
 | 09:17 | 0.1 Spielgeschwindigkeit Casual | fertig, XML wohlgeformt | (dieser Commit) |
 | 09:18 | 0.1 Europa-Überfahrt | erfüllt über Spielgeschwindigkeit Casual, keine Dateiänderung | (dieser Commit) |
+| 09:19 | 0.1 Schwierigkeit Casual | fertig, XML wohlgeformt; Verladen der Zusatzeinheiten noch im Spiel zu prüfen | (dieser Commit) |

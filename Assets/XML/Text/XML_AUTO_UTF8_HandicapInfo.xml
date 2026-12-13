@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_HANDICAP_CASUAL</Tag>
+		<English>Casual (Easiest)</English>
+		<French>Casual (Easiest)</French>
+		<German>Casual (am leichtesten)</German>
+		<Italian>Casual (Easiest)</Italian>
+		<Spanish>Casual (Easiest)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_HANDICAP_CASUAL_HELP</Tag>
+		<English>Casual difficulty for a relaxed cooperative evening: 2000 gold at the start, one extra scout and one extra worker; otherwise like Pilgrim.</English>
+		<French>Casual difficulty for a relaxed cooperative evening: 2000 gold at the start, one extra scout and one extra worker; otherwise like Pilgrim.</French>
+		<German>Casual-Schwierigkeit für einen entspannten Koop-Abend: 2000 Gold zu Beginn, ein zusätzlicher Späher und ein zusätzlicher Arbeiter; sonst wie Pilger.</German>
+		<Italian>Casual difficulty for a relaxed cooperative evening: 2000 gold at the start, one extra scout and one extra worker; otherwise like Pilgrim.</Italian>
+		<Spanish>Casual difficulty for a relaxed cooperative evening: 2000 gold at the start, one extra scout and one extra worker; otherwise like Pilgrim.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_HANDICAP_PILGRIM</Tag>
 		<English>Pilgrim (Easiest)</English>
 		<French>Pèlerin (facile)</French>
