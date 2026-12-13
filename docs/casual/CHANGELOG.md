@@ -43,3 +43,4 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Punkt | Datei | Alt | Neu |
 | --- | --- | --- | --- |
 | M10 Kurze Partie | – | – | bereits mit 0.1 umgesetzt (Spielgeschwindigkeit „Casual“, 160 Runden); keine weitere Änderung |
+| M7 Kontext-Tooltips | `Project Files/DLLSources/CvGameTextMgr.cpp/.h` (`setYieldPriceHelp`, neu `setYieldUsageHelp`), Texte in `CIV4GameText_Colonization_utf8.xml` | Tooltip einer Ware zeigt nur Name und Preise | zusätzlich, aus den XML-Daten erzeugt: „Wird verarbeitet zu …“ (Berufe, die die Ware verbrauchen), „Ausrüstung für …“ (Berufe), Baumaterial für Gebäude/Einheiten, sonst „Handelsware“. Gilt im Kolonie- und Europa-Bildschirm und im Handelsfenster. |

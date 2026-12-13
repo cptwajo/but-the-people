@@ -6,6 +6,54 @@
 <!-- Game Text - New -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_CASUAL_YIELD_USAGE_CONSTRUCTION_UNITS</Tag>
+		<English>Needed to build %d1 units (ships, wagons, artillery)</English>
+		<French>Needed to build %d1 units (ships, wagons, artillery)</French>
+		<German>Gebraucht für den Bau von %d1 Einheiten (Schiffe, Wagen, Artillerie)</German>
+		<Italian>Needed to build %d1 units (ships, wagons, artillery)</Italian>
+		<Spanish>Needed to build %d1 units (ships, wagons, artillery)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_YIELD_USAGE_CONSTRUCTION_BUILDINGS</Tag>
+		<English>Building material for %d1 buildings</English>
+		<French>Building material for %d1 buildings</French>
+		<German>Baumaterial für %d1 Gebäude</German>
+		<Italian>Building material for %d1 buildings</Italian>
+		<Spanish>Building material for %d1 buildings</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_YIELD_USAGE_TRADE</Tag>
+		<English>Trade good: sell it in Europe or on the domestic market</English>
+		<French>Trade good: sell it in Europe or on the domestic market</French>
+		<German>Handelsware: in Europa oder auf dem heimischen Markt verkaufen</German>
+		<Italian>Trade good: sell it in Europe or on the domestic market</Italian>
+		<Spanish>Trade good: sell it in Europe or on the domestic market</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_YIELD_USAGE_CONSTRUCTION</Tag>
+		<English>Building material for %d1 buildings and %d2 units</English>
+		<French>Building material for %d1 buildings and %d2 units</French>
+		<German>Baumaterial für %d1 Gebäude und %d2 Einheiten</German>
+		<Italian>Building material for %d1 buildings and %d2 units</Italian>
+		<Spanish>Building material for %d1 buildings and %d2 units</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_YIELD_USAGE_EQUIPMENT</Tag>
+		<English>Equipment for: %s1</English>
+		<French>Equipment for: %s1</French>
+		<German>Ausrüstung für: %s1</German>
+		<Italian>Equipment for: %s1</Italian>
+		<Spanish>Equipment for: %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_YIELD_USAGE_PROCESSING</Tag>
+		<English>Processed into: %s1</English>
+		<French>Processed into: %s1</French>
+		<German>Wird verarbeitet zu: %s1</German>
+		<Italian>Processed into: %s1</Italian>
+		<Spanish>Processed into: %s1</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_EMIGRANT_SHIP_ARRIVED</Tag>
 		<English>%s1 arrived in %s2 on the emigrant ship.</English>
 		<French>%s1 arrived in %s2 on the emigrant ship.</French>

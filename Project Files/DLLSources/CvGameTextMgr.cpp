@@ -8579,7 +8579,112 @@ void CvGameTextMgr::setYieldPriceHelp(CvWStringBuffer &szBuffer, PlayerTypes ePl
 		szBuffer.append(gDLL->getText("TXT_KEY_BUY_AND_SELL_YIELD_PORT_ROYAL", kParent.getYieldPortRoyalBuyPrice(eYield), kParent.getYieldPortRoyalSellPrice(eYield)));
 	}
 	// R&R, ray, Port Royal - END
+	setYieldUsageHelp(szBuffer, ePlayer, eYield); // Colonization Casual: what is this good for
 	szBuffer.append(ENDCOLR);
+}
+
+// Colonization Casual: explain what a good is used for, derived from the XML data
+void CvGameTextMgr::setYieldUsageHelp(CvWStringBuffer &szBuffer, PlayerTypes ePlayer, YieldTypes eYield)
+{
+	CxDesyncMonitor StartAsyncExecution;
+
+	if (eYield == NO_YIELD || ePlayer == NO_PLAYER || !GC.getYieldInfo(eYield).isCargo())
+	{
+		return;
+	}
+	const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(kPlayer.getCivilizationType());
+
+	std::vector<YieldTypes> aeProducts;
+	CvWString szProducts;
+	CvWString szEquipment;
+	for (int iProfession = 0; iProfession < GC.getNumProfessionInfos(); ++iProfession)
+	{
+		const ProfessionTypes eProfession = (ProfessionTypes) iProfession;
+		if (!kPlayer.isProfessionValid(eProfession, NO_UNIT))
+		{
+			continue;
+		}
+		const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+		for (int iConsumed = 0; iConsumed < kProfession.getNumYieldsConsumed(); ++iConsumed)
+		{
+			if (kProfession.getYieldsConsumed(iConsumed) != eYield)
+			{
+				continue;
+			}
+			for (int iProduced = 0; iProduced < kProfession.getNumYieldsProduced(); ++iProduced)
+			{
+				const YieldTypes eProduct = (YieldTypes) kProfession.getYieldsProduced(iProduced);
+				if (eProduct != NO_YIELD && eProduct != eYield && std::find(aeProducts.begin(), aeProducts.end(), eProduct) == aeProducts.end())
+				{
+					aeProducts.push_back(eProduct);
+					if (!szProducts.empty())
+					{
+						szProducts += L", ";
+					}
+					szProducts += GC.getYieldInfo(eProduct).getDescription();
+				}
+			}
+		}
+		if (kProfession.getYieldEquipmentAmount(eYield) > 0)
+		{
+			if (!szEquipment.empty())
+			{
+				szEquipment += L", ";
+			}
+			szEquipment += kProfession.getDescription();
+		}
+	}
+
+	int iNumBuildings = 0;
+	for (int iClass = 0; iClass < GC.getNumBuildingClassInfos(); ++iClass)
+	{
+		const BuildingTypes eBuilding = kCiv.getCivilizationBuildings((BuildingClassTypes) iClass);
+		if (eBuilding != NO_BUILDING && GC.getBuildingInfo(eBuilding).getYieldCost(eYield) > 0)
+		{
+			++iNumBuildings;
+		}
+	}
+	int iNumUnits = 0;
+	for (int iClass = 0; iClass < GC.getNumUnitClassInfos(); ++iClass)
+	{
+		const UnitTypes eUnit = kCiv.getCivilizationUnits((UnitClassTypes) iClass);
+		if (eUnit != NO_UNIT && GC.getUnitInfo(eUnit).getYieldCost(eYield) > 0)
+		{
+			++iNumUnits;
+		}
+	}
+
+	if (!szProducts.empty())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_CASUAL_YIELD_USAGE_PROCESSING", szProducts.GetCString()));
+	}
+	if (!szEquipment.empty())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_CASUAL_YIELD_USAGE_EQUIPMENT", szEquipment.GetCString()));
+	}
+	if (iNumBuildings > 0 && iNumUnits > 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_CASUAL_YIELD_USAGE_CONSTRUCTION", iNumBuildings, iNumUnits));
+	}
+	else if (iNumBuildings > 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_CASUAL_YIELD_USAGE_CONSTRUCTION_BUILDINGS", iNumBuildings));
+	}
+	else if (iNumUnits > 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_CASUAL_YIELD_USAGE_CONSTRUCTION_UNITS", iNumUnits));
+	}
+	if (szProducts.empty() && szEquipment.empty() && iNumBuildings == 0 && iNumUnits == 0)
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_CASUAL_YIELD_USAGE_TRADE"));
+	}
 }
 
 void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldTypes eYieldType)
