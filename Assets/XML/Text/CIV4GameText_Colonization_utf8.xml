@@ -71,11 +71,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_ROUTE_REC</Tag>
-		<English>Click "set up": export here, import in the capital; a wagon train on Automate Transport carries it.</English>
-		<French>Click "set up": export here, import in the capital; a wagon train on Automate Transport carries it.</French>
-		<German>„einrichten“ klicken: hier Export, in der Hauptstadt Import; ein Wagenzug mit „Transporteinheit komplett automatisieren“ fährt dann.</German>
-		<Italian>Click "set up": export here, import in the capital; a wagon train on Automate Transport carries it.</Italian>
-		<Spanish>Click "set up": export here, import in the capital; a wagon train on Automate Transport carries it.</Spanish>
+		<English>"Set up": export here (20 stay in store), import in the capital. Then send a wagon train on Automate Transport.</English>
+		<French>"Set up": export here (20 stay in store), import in the capital. Then send a wagon train on Automate Transport.</French>
+		<German>„einrichten“: hier Export (20 bleiben im Lager), in der Hauptstadt Import. Dann einen Wagenzug mit „Transporteinheit komplett automatisieren“ losschicken.</German>
+		<Italian>"Set up": export here (20 stay in store), import in the capital. Then send a wagon train on Automate Transport.</Italian>
+		<Spanish>"Set up": export here (20 stay in store), import in the capital. Then send a wagon train on Automate Transport.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_ROUTE</Tag>

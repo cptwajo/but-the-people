@@ -20,6 +20,9 @@ DASH_GUIDE_HIDE = 31006
 DASH_ROUTE = 31007
 DASH_BUILD = 31008
 
+ROUTE_SKIP_YIELDS = (YieldTypes.YIELD_FOOD, YieldTypes.YIELD_HORSES, YieldTypes.YIELD_LUMBER, YieldTypes.YIELD_STONE)
+ROUTE_KEEP = 20		# maintain level the supplier keeps when it had none, so its own workshops keep running
+
 # build suggestion: first of these the colony can build (order of the Casual roadmap)
 SUGGEST_BUILDINGS = ["BUILDING_WAREHOUSE", "BUILDING_DOCK", "BUILDING_LUMBER_MILL", "BUILDING_PRINTING_PRESS",
 	"BUILDING_SCHOOLHOUSE", "BUILDING_STOCKADE", "BUILDING_WAREHOUSE_EXPANSION", "BUILDING_BLACKSMITH_SHOP", "BUILDING_NEWSPAPER"]
@@ -59,7 +62,7 @@ def collectItems(iPlayer):
 	if team.canDoRevolution() and not player.isInRevolution():
 		items.append((SEV_INFO, "revolution", text("TXT_KEY_CASUAL_HINT_REVOLUTION", ()), "TXT_KEY_CASUAL_HINT_REVOLUTION_REC", -1))
 
-	iDocks = player.getNumEuropeUnits()
+	iDocks = waitingOnDocks(player)
 	if iDocks > 0:
 		items.append((SEV_WARNING, "docks", text("TXT_KEY_CASUAL_HINT_DOCKS", (iDocks,)), "TXT_KEY_CASUAL_HINT_DOCKS_REC", -1))
 
@@ -93,9 +96,13 @@ def collectItems(iPlayer):
 				surplus = []
 				netList = list(city.calculateNetYieldList())
 				for iYield in range(YieldTypes.NUM_YIELD_TYPES):
-					if iYield in (YieldTypes.YIELD_FOOD, YieldTypes.YIELD_HORSES):
+					# food and horses feed growth, lumber and stone feed the colony's own building
+					if iYield in ROUTE_SKIP_YIELDS:
 						continue
 					if not gc.getYieldInfo(iYield).isCargo() or city.isExport(iYield):
+						continue
+					# the capital sells this good itself: importing it would make a loop
+					if capital.isExport(iYield):
 						continue
 					if netList[iYield] > 0:
 						surplus.append((netList[iYield], iYield))
@@ -147,13 +154,7 @@ def collectItems(iPlayer):
 						items.append((SEV_INFO, sKey + "arms" + str(iYield), text("TXT_KEY_CASUAL_HINT_ARMS", (szName, iStored, gc.getYieldInfo(iYield).getDescription())), "TXT_KEY_CASUAL_HINT_ARMS_REC", iCity))
 
 			# enemies within two plots
-			bEnemy = False
-			for iDX in range(-2, 3):
-				for iDY in range(-2, 3):
-					plot = plotXY(city.getX(), city.getY(), iDX, iDY)
-					if plot and not plot.isNone() and plot.isVisibleEnemyUnit(iPlayer):
-						bEnemy = True
-			if bEnemy:
+			if enemyNear(city, iPlayer, 2):
 				items.append((SEV_CRITICAL, sKey + "enemy", text("TXT_KEY_CASUAL_HINT_ENEMY", (szName,)), "TXT_KEY_CASUAL_HINT_ENEMY_REC", iCity))
 
 			# production, with a build suggestion when the queue runs empty
@@ -175,6 +176,36 @@ def collectItems(iPlayer):
 		(city, iter) = player.nextCity(iter, False)
 
 	return items
+
+
+def waitingOnDocks(player):
+	"""Units on the Europe docks, without those already booked on the emigrant ship."""
+	iCount = 0
+	for i in range(player.getNumEuropeUnits()):
+		unit = player.getEuropeUnit(i)
+		if unit and not unit.isNone() and unit.getUnitTravelTimer() <= 0:
+			iCount += 1
+	return iCount
+
+
+def enemyNear(city, iPlayer, iRange):
+	"""True when a hostile unit the player can see stands within iRange plots; wild animals do not attack colonies."""
+	eTeam = gc.getPlayer(iPlayer).getTeam()
+	team = gc.getTeam(eTeam)
+	for iDX in range(-iRange, iRange + 1):
+		for iDY in range(-iRange, iRange + 1):
+			plot = plotXY(city.getX(), city.getY(), iDX, iDY)
+			if not plot or plot.isNone() or not plot.isVisible(eTeam, False):
+				continue
+			for i in range(plot.getNumUnits()):
+				unit = plot.getUnit(i)
+				if not unit or unit.isNone() or unit.isInvisible(eTeam, False):
+					continue
+				if gc.getUnitInfo(unit.getUnitType()).isAnimal():
+					continue
+				if team.isAtWar(unit.getTeam()):
+					return True
+	return False
 
 
 def suggestBuilding(city):
@@ -202,7 +233,7 @@ def guideDone(player, szStep):
 	if szStep == "FOUND":
 		return player.getNumCities() >= 1
 	if szStep == "DOCKS":
-		return player.getNumEuropeUnits() == 0
+		return waitingOnDocks(player) == 0
 	if szStep == "NATIVES":
 		team = gc.getTeam(player.getTeam())
 		for i in range(gc.getMAX_PLAYERS()):
@@ -264,6 +295,7 @@ def armyStrength(player):
 
 def collectKpis(iActivePlayer):
 	rows = []
+	activeTeam = gc.getTeam(gc.getPlayer(iActivePlayer).getTeam())
 	for i in range(gc.getMAX_PLAYERS()):
 		p = gc.getPlayer(i)
 		if not p.isAlive() or p.isNative() or p.getParent() == PlayerTypes.NO_PLAYER:
@@ -272,7 +304,13 @@ def collectKpis(iActivePlayer):
 		iSort = 0
 		if p.isHuman():
 			iSort = 1000000
-		rows.append((iSort + p.getTotalPopulation(), i, p.getName(), p.getNumCities(), p.getTotalPopulation(), iRebels, p.getGold(), p.getPower()))
+		# gold and army of nations not met yet stay hidden (fair in multiplayer)
+		gold = p.getGold()
+		power = p.getPower()
+		if p.getTeam() != activeTeam.getID() and not activeTeam.isHasMet(p.getTeam()):
+			gold = u"?"
+			power = u"?"
+		rows.append((iSort + p.getTotalPopulation(), i, p.getName(), p.getNumCities(), p.getTotalPopulation(), iRebels, gold, power))
 	rows.sort()
 	rows.reverse()
 	return rows[:5]
@@ -429,9 +467,19 @@ def handleClick(iData1, iData2):
 		return True
 	if iData1 == DASH_ROUTE and 0 <= iData2 < len(g_items) and g_routes.has_key(g_items[iData2][1]):
 		(iSupplier, iCapital, yields) = g_routes[g_items[iData2][1]]
+		player = gc.getPlayer(gc.getGame().getActivePlayer())
+		supplier = player.getCity(iSupplier)
+		capital = player.getCity(iCapital)
+		if supplier is None or supplier.isNone() or capital is None or capital.isNone():
+			return True
 		for iYield in yields:
+			# game commands go through the network, so all players apply them in the same turn slice
+			if supplier.getMaintainLevel(iYield) <= 0:
+				CyMessageControl().sendDoTask(iSupplier, TaskTypes.TASK_YIELD_LEVEL, iYield, ROUTE_KEEP, False, False, False, False)
 			CyMessageControl().sendDoTask(iSupplier, TaskTypes.TASK_YIELD_EXPORT, iYield, 1, False, False, False, False)
 			CyMessageControl().sendDoTask(iCapital, TaskTypes.TASK_YIELD_IMPORT, iYield, 1, False, False, False, False)
+		# hide the note right away; it would only come back next turn
+		g_dismissed[g_items[iData2][1]] = 1
 		return True
 	if iData1 == DASH_BUILD and 0 <= iData2 < len(g_items) and g_builds.has_key(g_items[iData2][1]):
 		(iCity, iBuilding) = g_builds[g_items[iData2][1]]

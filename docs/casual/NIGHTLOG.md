@@ -102,6 +102,7 @@ Hinweise:
 | 14:50 | Handelsrouten-Vorlage über Spielbefehle | sendDoTask statt direkter Änderung | Läuft über das Netzwerk, damit mehrspielersicher |
 | 15:37 | Wie viele Runden? | 5 (Zählung ab Spielstart, getElapsedGameTurns) | obere Grenze des Wunsches; danach bleibt nur der eigene Plan, damit die Karte ruhig wird |
 | 15:37 | Sammelkauf in Europa? | nicht gebaut | Europa-Bildschirm ist BTP-Kernbildschirm, Kauf ändert Spielstand; Risiko vor der Testpartie zu hoch |
+| 17:09 | Reduzierte Königsarmee wird durch NBMOD aufgefüllt? | nicht geändert | NBMOD füllt nur bis zum schon reduzierten Zielwert auf; die Option senkt die Armee also, wo die XML-Liste über dem Ziel liegt, sonst bleibt der Zielwert. Balance-Frage, nicht vor der Testpartie ändern |
 
 ## Verlauf
 
@@ -146,3 +147,4 @@ Hinweise:
 | 15:37 | Übersicht guter Gründungsplätze | Wunsch: in den ersten 3–5 Runden alle guten Plätze zeigen, damit man sie fair aufteilen kann. Gelbe Kreise auf der ganzen aufgedeckten Karte bis Runde 5; im Spiel geprüft (Tooltip „Guter Gründungsplatz“). Beim Test lag ein Platz auf Sumpf, BTP warnt dort vor ungesundem Gelände; solche Plätze sind jetzt ausgeschlossen. | CvGame.cpp |
 | 15:37 | Bauvorschlag und Feindwarnung | Bauvorschlag im Lagebild, im Spiel geprüft („São Salvador baut nichts; Vorschlag: Landungssteg“). Das Auswahlfenster des Spiels sperrt das Lagebild, solange es offen ist; nützlich ist „bauen“ daher vor allem eine Runde vor Fertigstellung (Bauliste füllen, bevor das Fenster kommt). Feindwarnung schlug im Test bei einem Tier neben der neuen Kolonie an. | CasualDashboard.py |
 | 15:38 | Testanleitung | docs/casual/TESTPARTIE.md für die Testpartie des Nutzers; BTP-Unterschiede, ROADMAP und CLAUDE.md auf Stand 0.8. BTP-Prüfskripte (xml_validation, CPP_line_checker, python_enum_check) laufen ohne Fehler. | docs/casual |
+| 17:09 | Audit 0.8 | Unabhängiger Prüfer über den gesamten Casual-Code: kein Desync-Risiko gefunden (Plan-Cache nur in Anzeige, keine Zufallszahlen, Befehle über sendDoTask/sendPushOrder). Behoben: Lieferung (Grundvorrat, Baustoffe, Kreis), Feindwarnung bei Tieren, Kai-Zählung, Nebel-Leck der Plan-Markierungen, Plan aus altem Spiel nach Neustart, Anzeige schrieb Gründungswerte (jetzt nur gelesen), Auswandererschiff buchte auch Artillerie/Wagen. Hotseat mit 2 Menschen getestet: Lagebild wechselt den Spieler, fremde Werte „?“, PythonErr.log leer. | CasualDashboard.py, CvGame.cpp, CvPlayer.cpp |
