@@ -15,6 +15,8 @@ DASH_CLEAR = 31001
 DASH_DISMISS = 31002
 DASH_ITEM = 31003
 DASH_KPI = 31004
+DASH_GUIDE = 31005
+DASH_GUIDE_HIDE = 31006
 
 SEV_CRITICAL = 0
 SEV_WARNING = 1
@@ -31,6 +33,10 @@ g_dismissed = {}	# note key -> 1
 g_items = []		# shown notes: (severity, key, text, recommendation key, city id)
 g_widgets = []		# names created by the last draw
 g_counts = [0, 0, 0]
+g_bGuideHidden = False
+
+# guided start, in order; guideDone() checks each one against the game state
+GUIDE_STEPS = ["FOUND", "DOCKS", "NATIVES", "GROW", "SECOND", "THIRD", "FATHER"]
 
 
 def text(szKey, args=()):
@@ -96,6 +102,46 @@ def collectItems(iPlayer):
 		(city, iter) = player.nextCity(iter, False)
 
 	return items
+
+
+def guideDone(player, szStep):
+	if szStep == "FOUND":
+		return player.getNumCities() >= 1
+	if szStep == "DOCKS":
+		return player.getNumEuropeUnits() == 0
+	if szStep == "NATIVES":
+		team = gc.getTeam(player.getTeam())
+		for i in range(gc.getMAX_PLAYERS()):
+			other = gc.getPlayer(i)
+			if other.isAlive() and other.isNative() and team.isHasMet(other.getTeam()):
+				return True
+		return False
+	if szStep == "GROW":
+		iPop = 0
+		(city, iter) = player.firstCity(False)
+		while city:
+			if not city.isNone():
+				iPop += city.getPopulation()
+			(city, iter) = player.nextCity(iter, False)
+		return iPop >= 4
+	if szStep == "SECOND":
+		return player.getNumCities() >= 2
+	if szStep == "THIRD":
+		return player.getNumCities() >= 3
+	if szStep == "FATHER":
+		return player.getFatherScore() > 0
+	return True
+
+
+def collectGuide(iPlayer):
+	"""Open steps of the guided start, in order; None when it is finished or hidden."""
+	if g_bGuideHidden:
+		return None
+	player = gc.getPlayer(iPlayer)
+	openSteps = [szStep for szStep in GUIDE_STEPS if not guideDone(player, szStep)]
+	if len(openSteps) == 0:
+		return None
+	return openSteps
 
 
 def collectKpis(iActivePlayer):
@@ -165,7 +211,11 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		return
 
 	kpis = collectKpis(iPlayer)
-	iFixedLines = 2 + 2 + len(kpis)	# title, independence, kpi title + header, kpi rows
+	guide = collectGuide(iPlayer)
+	iGuideLines = 0
+	if guide is not None:
+		iGuideLines = 3 + min(1, len(guide) - 1)	# header, next step, hint, following step
+	iFixedLines = 2 + iGuideLines + 2 + len(kpis)	# title, independence, guide, kpi title + header, kpi rows
 	iMaxItems = max(1, ((iBottom - iTop - 2 * iPad) / iLine - iFixedLines - 1) / 2)
 	shown = g_items[:iMaxItems]
 	iLines = iFixedLines + max(1, 2 * len(shown)) + 1	# notes take two lines; + gap before the comparison
@@ -192,6 +242,20 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		szIndep = "<color=120,230,120>" + szIndep + "</color>"
 	addText(screen, PREFIX + "Indep", szFont + szIndep + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, -1)
 	iCy += iLine
+
+	# guided start
+	if guide is not None:
+		iDone = len(GUIDE_STEPS) - len(guide)
+		addText(screen, PREFIX + "Guide", szFont + u"<color=255,220,120>" + text("TXT_KEY_CASUAL_GUIDE_TITLE", (iDone, len(GUIDE_STEPS))) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_GUIDE, -1)
+		addText(screen, PREFIX + "GuideX", szFont + u"<color=200,200,200>x</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx, iCy, DASH_GUIDE_HIDE, -1)
+		iCy += iLine
+		addText(screen, PREFIX + "Guide0", szFont + u"<color=120,230,120>></color> " + text("TXT_KEY_CASUAL_GUIDE_" + guide[0], ()) + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_GUIDE, -1)
+		iCy += iLine
+		addText(screen, PREFIX + "Guide0R", u"<font=2><color=175,175,175>" + text("TXT_KEY_CASUAL_GUIDE_" + guide[0] + "_REC", ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx + 18, iCy, DASH_GUIDE, -1)
+		iCy += iLine
+		if len(guide) > 1:
+			addText(screen, PREFIX + "Guide1", szFont + u"<color=150,150,150>" + text("TXT_KEY_CASUAL_GUIDE_NEXT", ()) + " " + text("TXT_KEY_CASUAL_GUIDE_" + guide[1], ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_GUIDE, -1)
+			iCy += iLine
 
 	# notes
 	if len(shown) == 0:
@@ -234,7 +298,10 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 
 def handleClick(iData1, iData2):
 	"""Returns True when the panel must be redrawn."""
-	global g_bExpanded
+	global g_bExpanded, g_bGuideHidden
+	if iData1 == DASH_GUIDE_HIDE:
+		g_bGuideHidden = True
+		return True
 	if iData1 == DASH_TOGGLE:
 		g_bExpanded = not g_bExpanded
 		return True
@@ -256,7 +323,7 @@ def handleClick(iData1, iData2):
 
 
 def isDashWidget(iData1):
-	return iData1 in (DASH_TOGGLE, DASH_CLEAR, DASH_DISMISS, DASH_ITEM, DASH_KPI)
+	return iData1 in (DASH_TOGGLE, DASH_CLEAR, DASH_DISMISS, DASH_ITEM, DASH_KPI, DASH_GUIDE, DASH_GUIDE_HIDE)
 
 
 def getHelp(iData1, iData2):

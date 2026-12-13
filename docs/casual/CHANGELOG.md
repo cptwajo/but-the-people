@@ -60,3 +60,9 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Rundenlimit | `XML_AUTO_UTF8_GameSpeedInfo.xml` `TXT_KEY_GAMESPEED_CASUAL_HELP` (EN/DE) | „160 Züge“ | „etwa 160 Züge … kein Zeitlimit“, Erklärung um mindestens 40 Züge |
 | Siedlungsplan | `CvGame.cpp`/`.h` (`getCasualSiteRole`, Zeichnen in `updateColoredPlots`), `CvPlot.h` (`getFoundValueCached`), `CvGameTextMgr.cpp` `setPlotHelp`; Texte `TXT_KEY_CASUAL_SITE_*` (EN/DE) | nur Kreise für Siedler in Reichweite 4 | pro Spieler Hauptstadt (grünes Feld mit Zielkreuz) und 2 Nebenkolonien (grau), dauerhaft sichtbar, Tooltip mit Rolle, Erträgen und Küste; reine Anzeige, nicht gespeichert; aus mit Spieleroption „Keine Einheitenempfehlungen“ |
 | Lagebild | neu `Assets/Python/Screens/CasualDashboard.py`; `CvMainInterface.py` (`updateCasualDashboard`, Klicks, Hilfe); Texte `TXT_KEY_CASUAL_DASH_*`, `_HINT_*`, `_KPI_*` (EN/DE) | – | klappbares Feld am linken Kartenrand: Unabhängigkeit (Rebellen, Glocken), Hinweise Kritisch/Warnung/Info mit Empfehlung, ✕ und „Bereinigen“, Klick springt zur Kolonie, Vergleich der Kolonialmächte (Kolonien, Bevölkerung, Rebellen, Gold, Armee); reine Anzeige |
+
+### Version 0.5
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Erste Schritte | `Assets/Python/Screens/CasualDashboard.py` (`GUIDE_STEPS`, `guideDone`); Texte `TXT_KEY_CASUAL_GUIDE_*` (EN/DE) | – | Abschnitt im Lagebild: 7 Aufgaben (Kolonie, Kai, Ureinwohner, 4 Kolonisten, 2. und 3. Kolonie, Gründervater), nächste mit Tipp, hakt sich nach Spielstand ab, ✕ blendet aus; reine Anzeige |

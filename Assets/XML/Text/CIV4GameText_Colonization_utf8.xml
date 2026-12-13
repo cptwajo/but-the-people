@@ -6,6 +6,134 @@
 <!-- Game Text - New -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_CASUAL_GUIDE_FATHER_REC</Tag>
+		<English>A statesman in the town hall makes bells; bells bring founding fathers (overview: F6).</English>
+		<French>A statesman in the town hall makes bells; bells bring founding fathers (overview: F6).</French>
+		<German>Ein Staatsmann im Rathaus erzeugt Glocken; Glocken bringen Gründerväter (Übersicht: F6).</German>
+		<Italian>A statesman in the town hall makes bells; bells bring founding fathers (overview: F6).</Italian>
+		<Spanish>A statesman in the town hall makes bells; bells bring founding fathers (overview: F6).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_GUIDE_FATHER</Tag>
+		<English>Win your first founding father</English>
+		<French>Win your first founding father</French>
+		<German>Ersten Gründervater gewinnen</German>
+		<Italian>Win your first founding father</Italian>
+		<Spanish>Win your first founding father</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_GUIDE_THIRD_REC</Tag>
+		<English>Three colonies supply each other: food, lumber and ore for the capital.</English>
+		<French>Three colonies supply each other: food, lumber and ore for the capital.</French>
+		<German>Drei Kolonien versorgen sich gegenseitig: Nahrung, Holz und Erz für die Hauptstadt.</German>
+		<Italian>Three colonies supply each other: food, lumber and ore for the capital.</Italian>
+		<Spanish>Three colonies supply each other: food, lumber and ore for the capital.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_GUIDE_THIRD</Tag>
+		<English>Found a third colony</English>
+		<French>Found a third colony</French>
+		<German>Dritte Kolonie gründen</German>
+		<Italian>Found a third colony</Italian>
+		<Spanish>Found a third colony</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_GUIDE_SECOND_REC</Tag>
+		<English>Take a grey square of the settlement plan; its tooltip says what the site is good for.</English>
+		<French>Take a grey square of the settlement plan; its tooltip says what the site is good for.</French>
+		<German>Ein graues Feld des Siedlungsplans nehmen; der Tooltip sagt, wofür der Platz taugt.</German>
+		<Italian>Take a grey square of the settlement plan; its tooltip says what the site is good for.</Italian>
+		<Spanish>Take a grey square of the settlement plan; its tooltip says what the site is good for.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_GUIDE_SECOND</Tag>
+		<English>Found a second colony</English>
+		<French>Found a second colony</French>
+		<German>Zweite Kolonie gründen</German>
+		<Italian>Found a second colony</Italian>
+		<Spanish>Found a second colony</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_GUIDE_GROW_REC</Tag>
+		<English>Put colonists into the colony: food and lumber first, then a carpenter.</English>
+		<French>Put colonists into the colony: food and lumber first, then a carpenter.</French>
+		<German>Kolonisten in die Kolonie stellen: zuerst Nahrung und Holz, dann ein Zimmermann.</German>
+		<Italian>Put colonists into the colony: food and lumber first, then a carpenter.</Italian>
+		<Spanish>Put colonists into the colony: food and lumber first, then a carpenter.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_GUIDE_GROW</Tag>
+		<English>4 colonists working in your colonies</English>
+		<French>4 colonists working in your colonies</French>
+		<German>4 Kolonisten in den Kolonien</German>
+		<Italian>4 colonists working in your colonies</Italian>
+		<Spanish>4 colonists working in your colonies</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_GUIDE_NATIVES_REC</Tag>
+		<English>Explore with the scout; villages teach professions and trade goods.</English>
+		<French>Explore with the scout; villages teach professions and trade goods.</French>
+		<German>Mit dem Späher erkunden; Dörfer lehren Berufe und handeln mit Waren.</German>
+		<Italian>Explore with the scout; villages teach professions and trade goods.</Italian>
+		<Spanish>Explore with the scout; villages teach professions and trade goods.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_GUIDE_NATIVES</Tag>
+		<English>Meet the natives</English>
+		<French>Meet the natives</French>
+		<German>Ureinwohner treffen</German>
+		<Italian>Meet the natives</Italian>
+		<Spanish>Meet the natives</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_GUIDE_DOCKS_REC</Tag>
+		<English>Sail the ship to Europe (F2), load the people waiting on the docks, sail back.</English>
+		<French>Sail the ship to Europe (F2), load the people waiting on the docks, sail back.</French>
+		<German>Schiff nach Europa schicken (F2), die Wartenden am Kai an Bord nehmen, zurücksegeln.</German>
+		<Italian>Sail the ship to Europe (F2), load the people waiting on the docks, sail back.</Italian>
+		<Spanish>Sail the ship to Europe (F2), load the people waiting on the docks, sail back.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_GUIDE_DOCKS</Tag>
+		<English>Bring the colonists from the docks</English>
+		<French>Bring the colonists from the docks</French>
+		<German>Kolonisten vom Kai holen</German>
+		<Italian>Bring the colonists from the docks</Italian>
+		<Spanish>Bring the colonists from the docks</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_GUIDE_FOUND_REC</Tag>
+		<English>Move the colonists to the green square and press B. A coastal site keeps the way to Europe short.</English>
+		<French>Move the colonists to the green square and press B. A coastal site keeps the way to Europe short.</French>
+		<German>Kolonisten auf das grüne Feld ziehen und B drücken. Ein Küstenplatz hält den Weg nach Europa kurz.</German>
+		<Italian>Move the colonists to the green square and press B. A coastal site keeps the way to Europe short.</Italian>
+		<Spanish>Move the colonists to the green square and press B. A coastal site keeps the way to Europe short.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_GUIDE_FOUND</Tag>
+		<English>Found your first colony</English>
+		<French>Found your first colony</French>
+		<German>Erste Kolonie gründen</German>
+		<Italian>Found your first colony</Italian>
+		<Spanish>Found your first colony</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_GUIDE_NEXT</Tag>
+		<English>Then:</English>
+		<French>Then:</French>
+		<German>Danach:</German>
+		<Italian>Then:</Italian>
+		<Spanish>Then:</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_GUIDE_TITLE</Tag>
+		<English>First steps (%d1 of %d2 done)</English>
+		<French>First steps (%d1 of %d2 done)</French>
+		<German>Erste Schritte (%d1 von %d2 erledigt)</German>
+		<Italian>First steps (%d1 of %d2 done)</Italian>
+		<Spanish>First steps (%d1 of %d2 done)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CASUAL_KPI_POWER</Tag>
 		<English>Army</English>
 		<French>Army</French>
