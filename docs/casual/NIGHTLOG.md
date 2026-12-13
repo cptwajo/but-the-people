@@ -108,6 +108,7 @@ Hinweise:
 | 18:03 | Standard-Hintergrund | durchscheinend | Wunsch nach Transparenz; Pergament und ohne bleiben per Klick wählbar |
 | 18:22 | Streifen statt Kleeblatt | Streifen mit Europa im Osten, Karte Nord-Süd verbunden | Europa Ost/West/Nord/Süd hat verschiedene Fahrzeiten; nur gleiche Richtung ist fair, und ohne Rand hat jeder zwei Nachbarn |
 | 18:22 | Dörfer nur auf sicherem Stammesgebiet | DLL fragt das Kartenskript, Skript erlaubt nur Felder mit sicherem Stamm | Das Spiel verteilt Stammesgebiet mit Würfel; nur so werden die Dörfer in allen Streifen gleich |
+| 19:04 | Würfel bei Dorfwahl | nur bei Kartenskript mit Dorf-Feldern weglassen | sonst ändert sich nichts an anderen Karten; gleiche Dörfer sind der Zweck der Karte |
 
 ## Verlauf
 
@@ -159,3 +160,4 @@ Hinweise:
 | 17:53 | Spieler-Doku | WAS-IST-NEU.md und INSTALLATION.md. Fakten aus CHANGELOG geprüft (Startausstattung Casual, Auswandererschiff), Menünamen aus den Spieltexten (LAN-Spiele, Direkte IP-Verbindung, Mod laden). Paketgröße 1,3 GB, entpackt 2,1 GB. | docs/casual |
 | 18:03 | Lagebild schlanker | Auf Wunsch: durchscheinend, schmal, Vergleich und Unabhängigkeit unten und zuklappbar. Im Spiel geprüft: alle drei Hintergründe, Vergleich auf/zu, Zu- und Aufklappen, Tooltip mit Ratschlag, Rundenwechsel ohne Python-Fehler. Gefunden und behoben: die zugeklappte Zeile nahm keine Klicks an (nur Text ohne Feld dahinter). | CasualDashboard.py |
 | 18:22 | Karte Faire Streifen | Kartenskript gebaut und offline mit nachgebauten Spielobjekten geprüft: 7 Größen x 3 Würfe, jeweils 0 abweichende Felder zwischen den Streifen, Plätze mit 18-21 Nahrung im Umkreis, Dorf-Felder in allen Streifen gleich (bei Stämmen = Vielfaches der Nationen). Test im Spiel stand aus: Bildschirm gesperrt, keine Eingabe möglich. | PrivateMaps/Casual_Faire_Streifen.py |
+| 19:04 | Faire Streifen im Spiel getestet | Drei Partien gestartet. Gefunden: Dorfwahl würfelt 0-300 je Feld, daher Dörfer verschieden trotz gleichem Land; die Kartengröße legt die Stammeszahl fest (Winzig 3, Klein 4, Normal 7). Behoben: kein Würfel, wenn das Kartenskript die Dorf-Felder nennt; Streifengröße als eigene Option. Ergebnis: Klein 4+4 je 12 Dörfer, Winzig 3+3 je 16 Dörfer, jeweils in allen Streifen an denselben Stellen; PythonErr.log leer. | CvPlayerAI.cpp, Casual_Faire_Streifen.py |

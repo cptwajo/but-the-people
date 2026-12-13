@@ -18,16 +18,18 @@ from CvPythonExtensions import *
 gc = CyGlobalContext()
 localText = CyTranslator()
 
-# band height, colonist land width, native land width per world size
-BAND_SIZES = {
-	WorldSizeTypes.WORLDSIZE_TINY:		(16, 12, 10),
-	WorldSizeTypes.WORLDSIZE_SMALL:		(18, 14, 12),
-	WorldSizeTypes.WORLDSIZE_STANDARD:	(20, 18, 14),
-	WorldSizeTypes.WORLDSIZE_LARGE:		(24, 22, 18),
-	WorldSizeTypes.WORLDSIZE_HUGE:		(28, 26, 22),
-	WorldSizeTypes.WORLDSIZE_MASSIVE:	(32, 30, 26),
-	WorldSizeTypes.WORLDSIZE_GIGANTIC:	(32, 30, 26),
-}
+# band height, colonist land width, native land width per strip size option. The strip size is
+# a map option of its own because the world size also fixes the number of native tribes
+# (tiny 3, small 4, standard 7, large 9, huge 12): pick the world size for the tribes and the
+# strip size for the land.
+BAND_SIZES = [
+	(16, 12, 10),
+	(20, 18, 14),
+	(24, 22, 18),
+	(28, 26, 22),
+]
+BAND_SIZE_KEYS = ["TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_SMALL", "TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_MEDIUM",
+	"TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_LARGE", "TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_HUGE"]
 
 CHANNEL = 3		# water rows between two bands (on the colonist side)
 BRIDGE = 3		# land columns in the far west that link the bands
@@ -36,7 +38,9 @@ SEA_GAP = 6		# open sea between the outermost coast and Europe
 EUROPE_W = 5	# Europe columns at the east edge
 NUM_SITES = 3
 
-OPTION_NATIONS = 0
+OPTION_SIZE = 0
+OPTION_NATIONS = 1
+DEFAULT_SIZE = 2
 DEFAULT_NATIONS = 4
 
 COLONIST_TERRAIN = [("TERRAIN_GRASS", 30), ("TERRAIN_PLAINS_FERTILE", 25), ("TERRAIN_PLAINS", 15),
@@ -46,10 +50,8 @@ NATIVE_TERRAIN = [("TERRAIN_GRASS", 20), ("TERRAIN_PLAINS", 18), ("TERRAIN_PLAIN
 	("TERRAIN_SAVANNAH", 12), ("TERRAIN_SHRUBLAND", 10), ("TERRAIN_MARSH", 8), ("TERRAIN_WETLAND", 7),
 	("TERRAIN_ROCK_STEPPES", 10)]
 SITE_TERRAIN = ["TERRAIN_GRASS", "TERRAIN_PLAINS_FERTILE", "TERRAIN_GRASS"]
-RING_TERRAIN = ["TERRAIN_GRASS", "TERRAIN_PLAINS_FERTILE", "TERRAIN_PLAINS", "TERRAIN_SAVANNAH", "TERRAIN_GRASS"]
+RING_TERRAIN = ["TERRAIN_PLAINS_FERTILE", "TERRAIN_PLAINS_FERTILE", "TERRAIN_GRASS", "TERRAIN_GRASS", "TERRAIN_PLAINS"]
 POOR_TERRAIN = ["TERRAIN_MARSH", "TERRAIN_WETLAND", "TERRAIN_ROCK_STEPPES", "TERRAIN_SHRUBLAND"]
-FOREST_FEATURES = ["FEATURE_FOREST", "FEATURE_LIGHT_FOREST", "FEATURE_DENSE_FOREST", "FEATURE_FOREST_EVERGREEN", "FEATURE_ANCIENT_FOREST"]
-BAD_RING_FEATURES = ["FEATURE_SWAMP", "FEATURE_BOG", "FEATURE_TAR_PIT", "FEATURE_CRATER", "FEATURE_IMPASSABLE_MOUNTAIN"]
 SEA_FOOD = ["BONUS_FISH", "BONUS_CRAB", "BONUS_SHRIMP"]
 LAND_FOOD = ["BONUS_WHEAT", "BONUS_CORN", "BONUS_POTATO", "BONUS_BEANS", "BONUS_CATTLE"]
 
@@ -126,17 +128,18 @@ def classifyPlayers():
 
 def countBands():
 	aColonial, aNative = classifyPlayers()
-	if len(aColonial) >= 2:
+	if len(aColonial) >= 1:
 		return len(aColonial)
 	iNations = gc.getMap().getCustomMapOption(OPTION_NATIONS) + 2
-	if iNations < 2:
+	if iNations < 2 or iNations > 8:
 		iNations = DEFAULT_NATIONS
 	return iNations
 
-def bandSize(eWorldSize):
-	if BAND_SIZES.has_key(eWorldSize):
-		return BAND_SIZES[eWorldSize]
-	return BAND_SIZES[WorldSizeTypes.WORLDSIZE_STANDARD]
+def bandSize():
+	iSize = gc.getMap().getCustomMapOption(OPTION_SIZE)
+	if iSize < 0 or iSize >= len(BAND_SIZES):
+		iSize = DEFAULT_SIZE
+	return BAND_SIZES[iSize]
 
 def ringPlots(x, y, iRadius):
 	aPlots = []
@@ -164,19 +167,30 @@ def isSeaLevelMap():
 	return False
 
 def getNumCustomMapOptions():
-	return 1
+	return 2
 
 def getCustomMapOptionName(argsList):
+	[iOption] = argsList
+	if iOption == OPTION_SIZE:
+		return localText.getText("TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE", ())
 	return localText.getText("TXT_KEY_MAP_CASUAL_FAIR_STRIPS_NATIONS", ())
 
 def getNumCustomMapOptionValues(argsList):
+	[iOption] = argsList
+	if iOption == OPTION_SIZE:
+		return len(BAND_SIZES)
 	return 7
 
 def getCustomMapOptionDescAt(argsList):
 	[iOption, iSelection] = argsList
+	if iOption == OPTION_SIZE:
+		return localText.getText(BAND_SIZE_KEYS[iSelection], ())
 	return u"%d" % (iSelection + 2)
 
 def getCustomMapOptionDefault(argsList):
+	[iOption] = argsList
+	if iOption == OPTION_SIZE:
+		return DEFAULT_SIZE
 	return DEFAULT_NATIONS - 2
 
 def isRandomCustomMapOption(argsList):
@@ -201,8 +215,7 @@ def getGridSize(argsList):
 	"Colonization: the numbers are the actual map size in plots"
 	if argsList[0] == -1:
 		return []
-	[eWorldSize] = argsList
-	(iBand, iColonist, iNative) = bandSize(eWorldSize)
+	(iBand, iColonist, iNative) = bandSize()
 	iWidth = WEST_SEA + iNative + iColonist + SEA_GAP + EUROPE_W
 	iBands = countBands()
 	print "Casual fair strips: %d bands of %d rows, map %d x %d" % (iBands, iBand, iWidth, iBands * iBand)
@@ -216,7 +229,7 @@ def setup():
 	mmap = gc.getMap()
 	iWidth = mmap.getGridWidth()
 	iHeight = mmap.getGridHeight()
-	(iBand, iColonist, iNative) = bandSize(mmap.getWorldSize())
+	(iBand, iColonist, iNative) = bandSize()
 	iBands = iHeight // iBand
 	G["W"] = iWidth
 	G["H"] = iHeight
@@ -339,11 +352,16 @@ def buildTemplate():
 				aTerrain[y][x] = "TERRAIN_OCEAN"
 			else:
 				aRing.append((x, y))
-		aKinds = shuffled(RING_TERRAIN)
+		aKinds = shuffled(RING_TERRAIN[:-1])
 		iHill = rand(len(aRing))
+		iKind = 0
 		for i in range(len(aRing)):
 			(x, y) = aRing[i]
-			aTerrain[y][x] = aKinds[i % len(aKinds)]
+			if i == iHill:
+				aTerrain[y][x] = RING_TERRAIN[-1]
+			else:
+				aTerrain[y][x] = aKinds[iKind % len(aKinds)]
+				iKind += 1
 			if i == iHill:
 				aPlot[y][x] = PlotTypes.PLOT_HILLS
 			else:
@@ -433,36 +451,21 @@ def copyImprovement(pSrc, pDst):
 	pDst.setImprovementType(pSrc.getImprovementType())
 
 def tidySites():
-	"each prepared site: one or two forests next to it, no swamp, clear city plot"
+	"""each prepared site: the flat neighbours stay clear farmland, the hill next to it carries
+	the forest (wood first, ore later), the city plot itself is clear"""
 	mmap = gc.getMap()
-	aForest = []
-	for szType in FOREST_FEATURES:
-		aForest.append(featureType(szType))
-	aBad = []
-	for szType in BAD_RING_FEATURES:
-		aBad.append(featureType(szType))
 	eForest = featureType("FEATURE_FOREST")
 	for (sx, sy) in G["sites"]:
 		mmap.plot(sx, sy).setFeatureType(FeatureTypes.NO_FEATURE, 0)
-		aLand = []
 		for (x, y) in ringPlots(sx, sy, 1):
 			pPlot = mmap.plot(x, y)
 			if pPlot.isWater():
 				continue
-			if pPlot.getFeatureType() in aBad:
-				pPlot.setFeatureType(FeatureTypes.NO_FEATURE, 0)
-			aLand.append(pPlot)
-		aForested = []
-		for pPlot in aLand:
-			if pPlot.getFeatureType() in aForest:
-				aForested.append(pPlot)
-		for pPlot in aForested[2:]:
-			pPlot.setFeatureType(FeatureTypes.NO_FEATURE, 0)
-		if len(aForested) == 0:
-			for pPlot in aLand:
-				if not pPlot.isHills() and pPlot.canHaveFeature(eForest):
+			if pPlot.isHills():
+				if eForest >= 0 and pPlot.canHaveFeature(eForest):
 					pPlot.setFeatureType(eForest, 0)
-					break
+			else:
+				pPlot.setFeatureType(FeatureTypes.NO_FEATURE, 0)
 
 def setEurope():
 	mmap = gc.getMap()

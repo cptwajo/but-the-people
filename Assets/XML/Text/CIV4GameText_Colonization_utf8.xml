@@ -6,6 +6,46 @@
 <!-- Game Text - New -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_HUGE</Tag>
+		<English>Huge</English>
+		<French>Huge</French>
+		<German>Riesig</German>
+		<Italian>Huge</Italian>
+		<Spanish>Huge</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_LARGE</Tag>
+		<English>Large</English>
+		<French>Large</French>
+		<German>Groß</German>
+		<Italian>Large</Italian>
+		<Spanish>Large</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_MEDIUM</Tag>
+		<English>Medium</English>
+		<French>Medium</French>
+		<German>Mittel</German>
+		<Italian>Medium</Italian>
+		<Spanish>Medium</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_SMALL</Tag>
+		<English>Small</English>
+		<French>Small</French>
+		<German>Klein</German>
+		<Italian>Small</Italian>
+		<Spanish>Small</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE</Tag>
+		<English>Strip size</English>
+		<French>Strip size</French>
+		<German>Streifengröße</German>
+		<Italian>Strip size</Italian>
+		<Spanish>Strip size</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MAP_CASUAL_FAIR_STRIPS_NATIONS</Tag>
 		<English>Colonial nations (if not detected)</English>
 		<French>Colonial nations (if not detected)</French>

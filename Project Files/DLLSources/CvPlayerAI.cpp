@@ -2288,6 +2288,8 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 
 // Colonization Casual: set only while AI_createNativeCities runs its fallback pass (never saved, same on all machines)
 static bool s_bNativesInlandRelaxed = false;
+// Colonization Casual: set while a map script places the villages - no dice, so equal land gets equal villages
+static bool s_bNativeVillagesByMap = false;
 
 int CvPlayerAI::AI_foundValueNative(int iX, int iY, bool allowSettleOnBonus) const
 {
@@ -2480,7 +2482,10 @@ int CvPlayerAI::AI_foundValueNative(int iX, int iY, bool allowSettleOnBonus) con
 	{
 		iValue /= 4;
 	}
-	iValue += GC.getGame().getSorenRandNum(300, "AI native city found value");
+	if (!s_bNativeVillagesByMap)
+	{
+		iValue += GC.getGame().getSorenRandNum(300, "AI native city found value");
+	}
 	return iValue;
 }
 
@@ -10206,6 +10211,7 @@ void CvPlayerAI::AI_createNativeCities()
 			aiVillageAllowed.clear();
 		}
 	}
+	s_bNativeVillagesByMap = !aiVillageAllowed.empty();
 
 	// Colonization Casual: natives inland - if no inland plot is left in this nation's land, fall back to the normal rules
 	for (int iPass = 0; iPass < 2; ++iPass)
@@ -10259,6 +10265,7 @@ void CvPlayerAI::AI_createNativeCities()
 	}
 	}
 	s_bNativesInlandRelaxed = false;
+	s_bNativeVillagesByMap = false;
 
 	for(int iI = 0; iI < GC.getMap().numPlotsINLINE(); iI++)
 	{
