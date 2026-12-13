@@ -66,3 +66,4 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Punkt | Datei | Alt | Neu |
 | --- | --- | --- | --- |
 | Erste Schritte | `Assets/Python/Screens/CasualDashboard.py` (`GUIDE_STEPS`, `guideDone`); Texte `TXT_KEY_CASUAL_GUIDE_*` (EN/DE) | – | Abschnitt im Lagebild: 7 Aufgaben (Kolonie, Kai, Ureinwohner, 4 Kolonisten, 2. und 3. Kolonie, Gründervater), nächste mit Tipp, hakt sich nach Spielstand ab, ✕ blendet aus; reine Anzeige |
+| Was in BTP anders ist | `Assets/XML/BasicInfos/CIV4BasicInfos.xml` (`CONCEPT_CASUAL_BTP`), `XML_AUTO_UTF8_ConceptInfo.xml` (EN/DE); neu `docs/casual/BTP-UNTERSCHIEDE.md` | – | Zivilopädie-Seite unter Konzepte und Dokument: Waren, Ausrüstung, Märkte, Gesundheit, Lernen durch Arbeit, Ereignisse, was Casual dazugibt |

@@ -1,0 +1,40 @@
+# Was in BTP anders ist
+
+Für alle, die das Original-Colonization (2008) kennen. Dieselbe Seite steht im Spiel in der Zivilopädie unter **Konzepte → Casual: Was in BTP anders ist**.
+
+Colonization Casual baut auf **But the People (BTP)** auf, einer schlanken Fassung von **We the People (WTP)**.
+
+## Unterschiede zum Original
+
+| Thema | Original | BTP |
+| --- | --- | --- |
+| Waren | 16 Handelswaren | rund 60 Handelswaren; Rohstoffe werden in Gebäuden veredelt, oft in mehreren Stufen |
+| Ausrüstung | Siedler brauchen nichts, Pioniere Werkzeug | Siedler brauchen Nahrung, Holz, Pferde und Werkzeug; Pioniere Proviant und Werkzeug |
+| Märkte | Europa, ein Preis für alle | jeder König eigene Preise, schwach gekoppelt; dazu Afrika und Port Royal (`Umschalt`+`F2`, `Strg`+`F2`) und ein Binnenmarkt |
+| Kolonien | Nahrung, Glocken, Kreuze | dazu Gesundheit (Küste und Hügel helfen), Zufriedenheit (Unruhen oder Feste), Kriminalität und Ordnung |
+| Experten | durch Schule, Ureinwohner, Europa | dazu Lernen durch Arbeit: nach einigen Runden im Beruf; ein Lehrer beschleunigt das |
+| Ereignisse | wenige | über tausend; abschaltbar mit der Spieloption **Keine Ereignisse** |
+
+## Was Casual dazugibt
+
+| Funktion | Wo | Ausblenden |
+| --- | --- | --- |
+| Spielgeschwindigkeit Casual: etwa 160 Züge, kein Zeitlimit | Spieleinstellungen | andere Geschwindigkeit wählen |
+| Siedlungsplan: grün Hauptstadt, grau Nebenkolonien, Tooltip mit Grund | Karte | Optionen → Spiel → Keine Einheitenempfehlungen |
+| Lagebild: Unabhängigkeit, Erste Schritte, Hinweise (Kritisch, Warnung, Info), Vergleich der Kolonialmächte | Karte oben links | Titel anklicken (zuklappen), ✕ je Hinweis, „Bereinigen“ |
+| Erste Schritte: 7 Aufgaben für die ersten etwa 30 Runden | im Lagebild | ✕ neben der Überschrift (bis zum nächsten Laden) |
+| Reduzierte Königsarmee halbiert auch die Startarmee | Spieloptionen | Option aus |
+
+## Erste Schritte im Lagebild
+
+Die Liste prüft den Spielstand und hakt Aufgaben von selbst ab. Gezeigt werden die nächste offene Aufgabe mit Tipp und die übernächste.
+
+1. Erste Kolonie gründen
+2. Kolonisten vom Kai in Europa holen
+3. Ureinwohner treffen
+4. 4 Kolonisten in den Kolonien
+5. Zweite Kolonie gründen
+6. Dritte Kolonie gründen
+7. Ersten Gründervater gewinnen
+
+Sind alle erledigt, verschwindet der Abschnitt. Nichts davon wird gespeichert; die Liste ist reine Anzeige und mehrspielersicher.
