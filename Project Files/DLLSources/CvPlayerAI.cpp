@@ -2277,8 +2277,17 @@ int CvPlayerAI::AI_foundValue(int iX, int iY, int iMinRivalRange, bool bStarting
 		}
 	}
 
+	// Colonization Casual: natives inland - prefer starting plots away from the coast
+	if (isNative() && GC.getGameINLINE().isOption(GAMEOPTION_NATIVES_INLAND) && bIsCoastal)
+	{
+		iValue /= 10;
+	}
+
 	return std::max(1, iValue);
 }
+
+// Colonization Casual: set only while AI_createNativeCities runs its fallback pass (never saved, same on all machines)
+static bool s_bNativesInlandRelaxed = false;
 
 int CvPlayerAI::AI_foundValueNative(int iX, int iY, bool allowSettleOnBonus) const
 {
@@ -2333,6 +2342,28 @@ int CvPlayerAI::AI_foundValueNative(int iX, int iY, bool allowSettleOnBonus) con
 	if (iWaterCount > 4)
 	{
 		return 0;
+	}
+
+	// Colonization Casual: natives inland - no villages on the coast, fewer one plot further inland
+	bool bNearCoast = false;
+	if (GC.getGameINLINE().isOption(GAMEOPTION_NATIVES_INLAND) && !s_bNativesInlandRelaxed)
+	{
+		if (iWaterCount > 0)
+		{
+			return 0;
+		}
+		for (int iDX = -2; iDX <= 2 && !bNearCoast; iDX++)
+		{
+			for (int iDY = -2; iDY <= 2; iDY++)
+			{
+				const CvPlot* pLoopPlot = plotXY(iX, iY, iDX, iDY);
+				if (pLoopPlot != NULL && pLoopPlot->isWater() && !pLoopPlot->isLake())
+				{
+					bNearCoast = true;
+					break;
+				}
+			}
+		}
 	}
 
 	// R&R, ray, adjustment for Mapsize Gigantic
@@ -2445,6 +2476,10 @@ int CvPlayerAI::AI_foundValueNative(int iX, int iY, bool allowSettleOnBonus) con
 	// R&R, ray, adjustment for Mapsize Gigantic - END
 
 	iValue *= 100;
+	if (bNearCoast)
+	{
+		iValue /= 4;
+	}
 	iValue += GC.getGame().getSorenRandNum(300, "AI native city found value");
 	return iValue;
 }
@@ -10159,6 +10194,17 @@ void CvPlayerAI::AI_createNatives()
 
 void CvPlayerAI::AI_createNativeCities()
 {
+	// Colonization Casual: natives inland - if no inland plot is left in this nation's land, fall back to the normal rules
+	for (int iPass = 0; iPass < 2; ++iPass)
+	{
+	if (iPass == 1)
+	{
+		if (getNumCities() > 0 || !GC.getGameINLINE().isOption(GAMEOPTION_NATIVES_INLAND))
+		{
+			break;
+		}
+		s_bNativesInlandRelaxed = true;
+	}
 	while (true)
 	{
 		int iBestValue = 0;
@@ -10194,6 +10240,8 @@ void CvPlayerAI::AI_createNativeCities()
 		}
 		pCity->setCulture(getID(), 1, true);
 	}
+	}
+	s_bNativesInlandRelaxed = false;
 
 	for(int iI = 0; iI < GC.getMap().numPlotsINLINE(); iI++)
 	{
