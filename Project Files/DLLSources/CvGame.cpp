@@ -367,6 +367,30 @@ void CvGame::setInitialItems(bool bScenario)
 	initFreeUnits();
 	initImmigration();
 
+	// Colonization Casual: revealed map - every colonial team sees the whole map from the start
+	if (isOption(GAMEOPTION_REVEAL_MAP))
+	{
+		for (PlayerTypes ePlayer = FIRST_PLAYER; ePlayer < NUM_PLAYER_TYPES; ++ePlayer)
+		{
+			const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+			if (kPlayer.isAlive() && kPlayer.is(CIV_CATEGORY_COLONIAL))
+			{
+				// revealing plots grants exploration father points; the free map must not
+				CvTeam& kTeam = GET_TEAM(kPlayer.getTeam());
+				std::vector<int> aiFatherPoints;
+				for (int i = 0; i < GC.getNumFatherPointInfos(); ++i)
+				{
+					aiFatherPoints.push_back(kTeam.getFatherPoints((FatherPointTypes) i));
+				}
+				GC.getMap().setRevealedPlots(kPlayer.getTeam(), true);
+				for (int i = 0; i < GC.getNumFatherPointInfos(); ++i)
+				{
+					kTeam.changeFatherPoints((FatherPointTypes) i, aiFatherPoints[i] - kTeam.getFatherPoints((FatherPointTypes) i));
+				}
+			}
+		}
+	}
+
 	for (PlayerTypes ePlayer = FIRST_PLAYER; ePlayer < NUM_PLAYER_TYPES; ++ePlayer)
 	{
 		CvPlayer& kPlayer = CvPlayerAI::getPlayer(ePlayer);

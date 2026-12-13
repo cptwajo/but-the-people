@@ -41,6 +41,7 @@ Hinweise:
 | 09:21 | GlobalDefines im HARDCODED-Build | DLL nach XML-Änderungen immer neu bauen | Viele Defines werden beim Build als Konstanten in die DLL übernommen (AutoXmlEnum.h); eine alte DLL ignoriert den neuen XML-Wert |
 | 09:21 | Lehrbarkeit der Kolonialexperten (offene Frage aus PLAN.md) | geklärt, keine Änderung | Alle zehn haben iTeachLevel 2, sind also in Schulen ab Stufe 2 ausbildbar. Damit gibt es mit dem Europa-Kauf und Lernen durch Arbeit vier Wege. |
 | 09:22 | LBD: BETA.md nennt LBD_PRE_ROUNDS_FREE = 10 | LBD_PRE_ROUNDS_EXPERT und LBD_PRE_ROUNDS_FREE je 20 | Der Kolonist-zum-Experten-Vorlauf ist LBD_PRE_ROUNDS_EXPERT (FREE gilt für Diener/Kriminelle zum freien Kolonisten). Beide werden mit iTrainPercent skaliert; 20 ergibt auf Casual die gewünschten 10 Runden. Nebenbefund: chance_increase_* wird in BTP durch eine Ganzzahl-Division zu 0 (Ausdruck x / train_percent / 100), die Chance steigt also nicht mit der Zeit; nicht geändert. |
+| 09:34 | Wie wird die Karte aufgedeckt? | In C++ (CvGame::setInitialItems) statt Python | läuft beim Start deterministisch auf allen Rechnern; Erkundungspunkte für Gründerväter werden neutralisiert, sonst gäbe es in Runde 1 mehrere Gründerväter |
 
 ## Verlauf
 
@@ -57,3 +58,4 @@ Hinweise:
 | 09:22 | 0.1 Lernen durch Arbeit | fertig | (dieser Commit) |
 | 09:22 | 0.1 Texte | fertig: Casual-Geschwindigkeit, Casual-Schwierigkeit (DE/EN), Pilger umbenannt | (dieser Commit) |
 | 09:29 | 0.2 Spieloptionen (XML) | drei Optionen und Texte angelegt, XML wohlgeformt | (dieser Commit) |
+| 09:34 | 0.2 Aufgedeckte Karte | C++ fertig, lokal gebaut; Review-Fund (Gründerväter-Punkte durch Aufdecken) behoben | (dieser Commit) |
