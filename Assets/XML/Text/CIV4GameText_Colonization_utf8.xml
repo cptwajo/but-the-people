@@ -6,6 +6,22 @@
 <!-- Game Text - New -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_MAP_CASUAL_FAIR_STRIPS_NATIONS</Tag>
+		<English>Colonial nations (if not detected)</English>
+		<French>Colonial nations (if not detected)</French>
+		<German>Kolonialmächte (falls nicht erkannt)</German>
+		<Italian>Colonial nations (if not detected)</Italian>
+		<Spanish>Colonial nations (if not detected)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_CASUAL_FAIR_STRIPS_DESCR</Tag>
+		<English>Fair strips (Casual): every colonial nation gets an identical strip of land with three prepared coastal sites, the same resources, rivers and lost city rumours and the same way to Europe. The map wraps north-south, so nobody sits at an edge. The natives live in the shared land in the west. Best with as many native tribes as colonial nations (or twice as many).</English>
+		<French>Fair strips (Casual): every colonial nation gets an identical strip of land with three prepared coastal sites, the same resources, rivers and lost city rumours and the same way to Europe. The map wraps north-south, so nobody sits at an edge. The natives live in the shared land in the west. Best with as many native tribes as colonial nations (or twice as many).</French>
+		<German>Faire Streifen (Casual): Jede Kolonialmacht bekommt einen gleichen Landstreifen mit drei vorbereiteten Küstenplätzen, gleichen Ressourcen, Flüssen und Gerüchten und dem gleichen Weg nach Europa. Die Karte ist nach Norden und Süden verbunden, niemand sitzt am Rand. Die Ureinwohner leben im gemeinsamen Land im Westen. Am besten mit so vielen Ureinwohner-Stämmen wie Kolonialmächten (oder doppelt so vielen).</German>
+		<Italian>Fair strips (Casual): every colonial nation gets an identical strip of land with three prepared coastal sites, the same resources, rivers and lost city rumours and the same way to Europe. The map wraps north-south, so nobody sits at an edge. The natives live in the shared land in the west. Best with as many native tribes as colonial nations (or twice as many).</Italian>
+		<Spanish>Fair strips (Casual): every colonial nation gets an identical strip of land with three prepared coastal sites, the same resources, rivers and lost city rumours and the same way to Europe. The map wraps north-south, so nobody sits at an edge. The natives live in the shared land in the west. Best with as many native tribes as colonial nations (or twice as many).</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CASUAL_KPI_TOGGLE_HELP</Tag>
 		<English>Show or hide the comparison of the colonial powers, independence and the royal army. While hidden, the panel is narrow and shows each note in one line; the advice appears in the tooltip.</English>
 		<French>Show or hide the comparison of the colonial powers, independence and the royal army. While hidden, the panel is narrow and shows each note in one line; the advice appears in the tooltip.</French>

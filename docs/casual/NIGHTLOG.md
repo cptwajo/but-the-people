@@ -106,6 +106,8 @@ Hinweise:
 | 17:09 | Wie kommen Mitspieler an dieselbe Version? | CI-Paket casual-snapshot für alle | CI baut bei jedem Push ein Zip aus dem Commit; lokale Builds und Git-Arbeitskopien unterscheiden sich in DLL und Zeilenenden |
 | 17:51 | Dorf-Hinweis dauerhaft? | nur solange ein freier Kolonist auf der Karte steht | Dörfer lehren in BTP immer wieder (nur langsamer); ohne Bedingung stünde der Hinweis die ganze Partie da |
 | 18:03 | Standard-Hintergrund | durchscheinend | Wunsch nach Transparenz; Pergament und ohne bleiben per Klick wählbar |
+| 18:22 | Streifen statt Kleeblatt | Streifen mit Europa im Osten, Karte Nord-Süd verbunden | Europa Ost/West/Nord/Süd hat verschiedene Fahrzeiten; nur gleiche Richtung ist fair, und ohne Rand hat jeder zwei Nachbarn |
+| 18:22 | Dörfer nur auf sicherem Stammesgebiet | DLL fragt das Kartenskript, Skript erlaubt nur Felder mit sicherem Stamm | Das Spiel verteilt Stammesgebiet mit Würfel; nur so werden die Dörfer in allen Streifen gleich |
 
 ## Verlauf
 
@@ -156,3 +158,4 @@ Hinweise:
 | 17:51 | Ratgeber | Fünf Hinweise nach Spiellogik und KI-Regeln (Experte im falschen Beruf, fehlende Baumaterialien, Kolonie ohne Soldat, keine Glocken, lehrendes Dorf). Geprüft: BTP-Checker (Enum-Prüfung verlangte UnitClassTypes statt getInfoTypeForString), Testaufbau mit nachgebauten Spielobjekten, 2 Runden im Spiel ohne Python-Fehler. Nicht im Spiel gesehen: eine Kolonie zu gründen gelang im Test nicht (Weltenbauer-Kolonisten sind Siedler ohne Ausrüstung, die KI besetzte die Plätze). | CasualDashboard.py |
 | 17:53 | Spieler-Doku | WAS-IST-NEU.md und INSTALLATION.md. Fakten aus CHANGELOG geprüft (Startausstattung Casual, Auswandererschiff), Menünamen aus den Spieltexten (LAN-Spiele, Direkte IP-Verbindung, Mod laden). Paketgröße 1,3 GB, entpackt 2,1 GB. | docs/casual |
 | 18:03 | Lagebild schlanker | Auf Wunsch: durchscheinend, schmal, Vergleich und Unabhängigkeit unten und zuklappbar. Im Spiel geprüft: alle drei Hintergründe, Vergleich auf/zu, Zu- und Aufklappen, Tooltip mit Ratschlag, Rundenwechsel ohne Python-Fehler. Gefunden und behoben: die zugeklappte Zeile nahm keine Klicks an (nur Text ohne Feld dahinter). | CasualDashboard.py |
+| 18:22 | Karte Faire Streifen | Kartenskript gebaut und offline mit nachgebauten Spielobjekten geprüft: 7 Größen x 3 Würfe, jeweils 0 abweichende Felder zwischen den Streifen, Plätze mit 18-21 Nahrung im Umkreis, Dorf-Felder in allen Streifen gleich (bei Stämmen = Vielfaches der Nationen). Test im Spiel stand aus: Bildschirm gesperrt, keine Eingabe möglich. | PrivateMaps/Casual_Faire_Streifen.py |

@@ -1,0 +1,680 @@
+#
+# Colonization Casual: Faire Streifen (fair strips)
+#
+# One band of land is generated and copied for every colonial nation, so all
+# nations get the same coast, the same three prepared colony sites, the same
+# rivers, forests, resources and lost city rumours, and the same distance to
+# Europe. The map wraps north-south, so no band sits at a map edge: every
+# nation has a neighbour on both sides. The natives live in the shared land in
+# the west, one or more tribes per band.
+#
+# Only the native villages themselves are placed later by the game (from the
+# tribe territories); they come out the same in each band as far as the game's
+# territory dice allow.
+#
+
+from CvPythonExtensions import *
+
+gc = CyGlobalContext()
+localText = CyTranslator()
+
+# band height, colonist land width, native land width per world size
+BAND_SIZES = {
+	WorldSizeTypes.WORLDSIZE_TINY:		(16, 12, 10),
+	WorldSizeTypes.WORLDSIZE_SMALL:		(18, 14, 12),
+	WorldSizeTypes.WORLDSIZE_STANDARD:	(20, 18, 14),
+	WorldSizeTypes.WORLDSIZE_LARGE:		(24, 22, 18),
+	WorldSizeTypes.WORLDSIZE_HUGE:		(28, 26, 22),
+	WorldSizeTypes.WORLDSIZE_MASSIVE:	(32, 30, 26),
+	WorldSizeTypes.WORLDSIZE_GIGANTIC:	(32, 30, 26),
+}
+
+CHANNEL = 3		# water rows between two bands (on the colonist side)
+BRIDGE = 3		# land columns in the far west that link the bands
+WEST_SEA = 2	# water columns at the west edge
+SEA_GAP = 6		# open sea between the outermost coast and Europe
+EUROPE_W = 5	# Europe columns at the east edge
+NUM_SITES = 3
+
+OPTION_NATIONS = 0
+DEFAULT_NATIONS = 4
+
+COLONIST_TERRAIN = [("TERRAIN_GRASS", 30), ("TERRAIN_PLAINS_FERTILE", 25), ("TERRAIN_PLAINS", 15),
+	("TERRAIN_SAVANNAH", 10), ("TERRAIN_SHRUBLAND", 6), ("TERRAIN_WETLAND", 5), ("TERRAIN_MARSH", 4),
+	("TERRAIN_ROCK_STEPPES", 5)]
+NATIVE_TERRAIN = [("TERRAIN_GRASS", 20), ("TERRAIN_PLAINS", 18), ("TERRAIN_PLAINS_FERTILE", 15),
+	("TERRAIN_SAVANNAH", 12), ("TERRAIN_SHRUBLAND", 10), ("TERRAIN_MARSH", 8), ("TERRAIN_WETLAND", 7),
+	("TERRAIN_ROCK_STEPPES", 10)]
+SITE_TERRAIN = ["TERRAIN_GRASS", "TERRAIN_PLAINS_FERTILE", "TERRAIN_GRASS"]
+RING_TERRAIN = ["TERRAIN_GRASS", "TERRAIN_PLAINS_FERTILE", "TERRAIN_PLAINS", "TERRAIN_SAVANNAH", "TERRAIN_GRASS"]
+POOR_TERRAIN = ["TERRAIN_MARSH", "TERRAIN_WETLAND", "TERRAIN_ROCK_STEPPES", "TERRAIN_SHRUBLAND"]
+FOREST_FEATURES = ["FEATURE_FOREST", "FEATURE_LIGHT_FOREST", "FEATURE_DENSE_FOREST", "FEATURE_FOREST_EVERGREEN", "FEATURE_ANCIENT_FOREST"]
+BAD_RING_FEATURES = ["FEATURE_SWAMP", "FEATURE_BOG", "FEATURE_TAR_PIT", "FEATURE_CRATER", "FEATURE_IMPASSABLE_MOUNTAIN"]
+SEA_FOOD = ["BONUS_FISH", "BONUS_CRAB", "BONUS_SHRIMP"]
+LAND_FOOD = ["BONUS_WHEAT", "BONUS_CORN", "BONUS_POTATO", "BONUS_BEANS", "BONUS_CATTLE"]
+
+# geometry and template, filled in by setup()
+G = {}
+g_bDefault = False
+g_starts = None
+
+#
+# small helpers
+#
+
+def lookup(enumClass, szKind, szType):
+	"enum value of an XML type; -1 if this mod does not have it"
+	if hasattr(enumClass, szType):
+		return int(getattr(enumClass, szType))
+	fnInfo = getattr(gc, "get%sInfo" % szKind)
+	for i in range(getattr(gc, "getNum%sInfos" % szKind)()):
+		if fnInfo(i).getType() == szType:
+			return i
+	return -1
+
+def info(szType):
+	return lookup(TerrainTypes, "Terrain", szType)
+
+def featureType(szType):
+	return lookup(FeatureTypes, "Feature", szType)
+
+def bonusType(szType):
+	return lookup(BonusTypes, "Bonus", szType)
+
+def rand(iNum):
+	if iNum <= 1:
+		return 0
+	return gc.getGame().getMapRand().get(iNum, "Casual fair strips")
+
+def pickWeighted(aList):
+	iTotal = 0
+	for (szType, iWeight) in aList:
+		iTotal += iWeight
+	iRoll = rand(iTotal)
+	for (szType, iWeight) in aList:
+		if iRoll < iWeight:
+			return szType
+		iRoll -= iWeight
+	return aList[0][0]
+
+def shuffled(aList):
+	aList = list(aList)
+	for i in range(len(aList) - 1, 0, -1):
+		j = rand(i + 1)
+		aList[i], aList[j] = aList[j], aList[i]
+	return aList
+
+def classifyPlayers():
+	"colonial nations and native tribes, each sorted by player id"
+	aColonial = []
+	aNative = []
+	for iPlayer in range(gc.getMAX_PLAYERS()):
+		pPlayer = gc.getPlayer(iPlayer)
+		if not pPlayer.isEverAlive():
+			continue
+		iCiv = pPlayer.getCivilizationType()
+		if iCiv < 0:
+			continue
+		kCiv = gc.getCivilizationInfo(iCiv)
+		if kCiv.isNative():
+			aNative.append(iPlayer)
+		elif kCiv.isEurope():
+			continue
+		elif kCiv.isWaterStart():
+			aColonial.append(iPlayer)
+	return aColonial, aNative
+
+def countBands():
+	aColonial, aNative = classifyPlayers()
+	if len(aColonial) >= 2:
+		return len(aColonial)
+	iNations = gc.getMap().getCustomMapOption(OPTION_NATIONS) + 2
+	if iNations < 2:
+		iNations = DEFAULT_NATIONS
+	return iNations
+
+def bandSize(eWorldSize):
+	if BAND_SIZES.has_key(eWorldSize):
+		return BAND_SIZES[eWorldSize]
+	return BAND_SIZES[WorldSizeTypes.WORLDSIZE_STANDARD]
+
+def ringPlots(x, y, iRadius):
+	aPlots = []
+	for dy in range(-iRadius, iRadius + 1):
+		for dx in range(-iRadius, iRadius + 1):
+			if dx == 0 and dy == 0:
+				continue
+			aPlots.append((x + dx, y + dy))
+	return aPlots
+
+#
+# map script interface
+#
+
+def getDescription():
+	return "TXT_KEY_MAP_CASUAL_FAIR_STRIPS_DESCR"
+
+def isAdvancedMap():
+	return False
+
+def isClimateMap():
+	return False
+
+def isSeaLevelMap():
+	return False
+
+def getNumCustomMapOptions():
+	return 1
+
+def getCustomMapOptionName(argsList):
+	return localText.getText("TXT_KEY_MAP_CASUAL_FAIR_STRIPS_NATIONS", ())
+
+def getNumCustomMapOptionValues(argsList):
+	return 7
+
+def getCustomMapOptionDescAt(argsList):
+	[iOption, iSelection] = argsList
+	return u"%d" % (iSelection + 2)
+
+def getCustomMapOptionDefault(argsList):
+	return DEFAULT_NATIONS - 2
+
+def isRandomCustomMapOption(argsList):
+	return False
+
+def getWrapX():
+	return False
+
+def getWrapY():
+	return True
+
+def getTopLatitude():
+	return 40
+
+def getBottomLatitude():
+	return 30
+
+def isBonusIgnoreLatitude():
+	return True
+
+def getGridSize(argsList):
+	"Colonization: the numbers are the actual map size in plots"
+	if argsList[0] == -1:
+		return []
+	[eWorldSize] = argsList
+	(iBand, iColonist, iNative) = bandSize(eWorldSize)
+	iWidth = WEST_SEA + iNative + iColonist + SEA_GAP + EUROPE_W
+	iBands = countBands()
+	print "Casual fair strips: %d bands of %d rows, map %d x %d" % (iBands, iBand, iWidth, iBands * iBand)
+	return (iWidth, iBands * iBand)
+
+#
+# the template band
+#
+
+def setup():
+	mmap = gc.getMap()
+	iWidth = mmap.getGridWidth()
+	iHeight = mmap.getGridHeight()
+	(iBand, iColonist, iNative) = bandSize(mmap.getWorldSize())
+	iBands = iHeight // iBand
+	G["W"] = iWidth
+	G["H"] = iHeight
+	G["band"] = iBand
+	G["bands"] = iBands
+	G["colonist"] = iColonist
+	G["native"] = iNative
+	G["coast"] = WEST_SEA + iNative + iColonist - 1
+	G["europe"] = iWidth - EUROPE_W
+	iLand = iBand - CHANNEL
+	G["sites"] = []
+	for iSite in range(NUM_SITES):
+		G["sites"].append((G["coast"], CHANNEL + (2 * iSite + 1) * iLand // (2 * NUM_SITES)))
+	aColonial, aNative = classifyPlayers()
+	G["tribes"] = (len(aNative) + iBands - 1) // iBands
+	if len(aNative) % iBands != 0:
+		print "Casual fair strips: %d tribes do not split evenly over %d bands - native villages will differ" % (len(aNative), iBands)
+	print "Casual fair strips: width %d, height %d, %d bands, sites %s, %d tribes per band" % (iWidth, iHeight, iBands, str(G["sites"]), G["tribes"])
+
+def nativeSpots(iPerBand):
+	"positions of the tribe centres inside the template band: one column up to three tribes, then two"
+	iPerBand = max(1, iPerBand)
+	iLand = G["band"] - CHANNEL
+	iCols = 1
+	if iPerBand > 3:
+		iCols = 2
+	iRows = (iPerBand + iCols - 1) // iCols
+	aSpots = []
+	for j in range(iPerBand):
+		iRow = j // iCols
+		iCol = j % iCols
+		y = CHANNEL + (2 * iRow + 1) * iLand // (2 * iRows)
+		x = WEST_SEA + (2 * iCol + 1) * G["native"] // (2 * iCols)
+		aSpots.append((x, y))
+	return aSpots
+
+def isSiteArea(x, y, iRadius):
+	for (sx, sy) in G["sites"]:
+		if abs(sx - x) <= iRadius and abs(sy - y) <= iRadius:
+			return True
+	return False
+
+def buildTemplate():
+	iW = G["W"]
+	iBand = G["band"]
+	iCoast = G["coast"]
+	PLOT_OCEAN = PlotTypes.PLOT_OCEAN
+	aPlot = []
+	aTerrain = []
+	for y in range(iBand):
+		aPlot.append([PLOT_OCEAN] * iW)
+		aTerrain.append(["TERRAIN_OCEAN"] * iW)
+
+	# coastline: a random walk two columns deep, straight next to the colony sites
+	aFixed = {}
+	for (sx, sy) in G["sites"]:
+		for dy in (-1, 0, 1):
+			aFixed[sy + dy] = True
+	aCoast = [iCoast] * iBand
+	iOffset = 0
+	for y in range(CHANNEL, iBand):
+		if aFixed.has_key(y):
+			aCoast[y] = iCoast
+			continue
+		iOffset = max(-2, min(0, iOffset + rand(3) - 1))
+		aCoast[y] = iCoast + iOffset
+
+	iNativeEnd = WEST_SEA + G["native"]
+	for y in range(iBand):
+		for x in range(WEST_SEA, iW):
+			bLand = False
+			if y >= CHANNEL:
+				bLand = x <= aCoast[y]
+			else:
+				bLand = x < WEST_SEA + BRIDGE
+			if not bLand:
+				continue
+			aPlot[y][x] = PlotTypes.PLOT_LAND
+			bNative = x < iNativeEnd
+			# clumps: half of the plots take the terrain of the plot to the west
+			if x > WEST_SEA and aPlot[y][x - 1] == PlotTypes.PLOT_LAND and rand(2) == 0 and (x - 1 < iNativeEnd) == bNative:
+				aTerrain[y][x] = aTerrain[y][x - 1]
+			elif bNative:
+				aTerrain[y][x] = pickWeighted(NATIVE_TERRAIN)
+			else:
+				aTerrain[y][x] = pickWeighted(COLONIST_TERRAIN)
+			iRoll = rand(100)
+			if bNative:
+				if iRoll < 4:
+					aPlot[y][x] = PlotTypes.PLOT_PEAK
+				elif iRoll < 19:
+					aPlot[y][x] = PlotTypes.PLOT_HILLS
+			else:
+				if iRoll < 2:
+					aPlot[y][x] = PlotTypes.PLOT_PEAK
+				elif iRoll < 12:
+					aPlot[y][x] = PlotTypes.PLOT_HILLS
+
+	# no peaks on the bridge or next to the coast
+	for y in range(iBand):
+		for x in range(iW):
+			if aPlot[y][x] == PlotTypes.PLOT_PEAK:
+				if y < CHANNEL or x >= aCoast[max(y, CHANNEL)] - 1:
+					aPlot[y][x] = PlotTypes.PLOT_LAND
+
+	# the prepared colony sites
+	for iSite in range(len(G["sites"])):
+		(sx, sy) = G["sites"][iSite]
+		for (x, y) in ringPlots(sx, sy, 2):
+			if aPlot[y][x] == PlotTypes.PLOT_PEAK:
+				aPlot[y][x] = PlotTypes.PLOT_LAND
+			if aPlot[y][x] != PLOT_OCEAN and aTerrain[y][x] in POOR_TERRAIN:
+				aTerrain[y][x] = "TERRAIN_GRASS"
+		aPlot[sy][sx] = PlotTypes.PLOT_LAND
+		aTerrain[sy][sx] = SITE_TERRAIN[iSite % len(SITE_TERRAIN)]
+		aRing = []
+		for (x, y) in ringPlots(sx, sy, 1):
+			if x > sx:
+				aPlot[y][x] = PLOT_OCEAN
+				aTerrain[y][x] = "TERRAIN_OCEAN"
+			else:
+				aRing.append((x, y))
+		aKinds = shuffled(RING_TERRAIN)
+		iHill = rand(len(aRing))
+		for i in range(len(aRing)):
+			(x, y) = aRing[i]
+			aTerrain[y][x] = aKinds[i % len(aKinds)]
+			if i == iHill:
+				aPlot[y][x] = PlotTypes.PLOT_HILLS
+			else:
+				aPlot[y][x] = PlotTypes.PLOT_LAND
+
+	# flat ground for the tribe centres (room for up to three tribes per band)
+	for iPerBand in (1, 2, 3, G["tribes"]):
+		for (x, y) in nativeSpots(iPerBand):
+			aPlot[y][x] = PlotTypes.PLOT_LAND
+			aTerrain[y][x] = "TERRAIN_GRASS"
+
+	# water next to land is coast, the rest is ocean
+	for y in range(iBand):
+		for x in range(iW):
+			if aPlot[y][x] != PLOT_OCEAN:
+				continue
+			bCoast = False
+			for (xx, yy) in ringPlots(x, y, 1):
+				if xx < 0 or xx >= iW:
+					continue
+				if aPlot[yy % iBand][xx] != PLOT_OCEAN:
+					bCoast = True
+					break
+			if bCoast:
+				aTerrain[y][x] = "TERRAIN_COAST"
+			else:
+				aTerrain[y][x] = "TERRAIN_OCEAN"
+
+	G["plot"] = aPlot
+	G["terrain"] = aTerrain
+
+def generatePlotTypes():
+	setup()
+	buildTemplate()
+	iW = G["W"]
+	aResult = []
+	for y in range(G["H"]):
+		aRow = G["plot"][y % G["band"]]
+		for x in range(iW):
+			aResult.append(aRow[x])
+	return aResult
+
+def generateTerrainTypes():
+	if not G.has_key("terrain"):
+		setup()
+		buildTemplate()
+	aCache = {}
+	aResult = []
+	for y in range(G["H"]):
+		aRow = G["terrain"][y % G["band"]]
+		for x in range(G["W"]):
+			szType = aRow[x]
+			if not aCache.has_key(szType):
+				aCache[szType] = info(szType)
+			aResult.append(aCache[szType])
+	return aResult
+
+def addLakes():
+	"no extra lakes: they would only land in some bands"
+	return 0
+
+#
+# copy band 0 into the other bands
+#
+
+def forEachCopy(fn):
+	mmap = gc.getMap()
+	iBand = G["band"]
+	for k in range(1, G["bands"]):
+		for y in range(iBand):
+			for x in range(G["W"]):
+				fn(mmap.plot(x, y), mmap.plot(x, y + k * iBand))
+
+def copyRiversAndFeatures(pSrc, pDst):
+	pDst.setNOfRiver(False, CardinalDirectionTypes.NO_CARDINALDIRECTION)
+	pDst.setWOfRiver(False, CardinalDirectionTypes.NO_CARDINALDIRECTION)
+	if pSrc.isNOfRiver():
+		pDst.setNOfRiver(True, pSrc.getRiverWEDirection())
+	if pSrc.isWOfRiver():
+		pDst.setWOfRiver(True, pSrc.getRiverNSDirection())
+	pDst.setFeatureType(pSrc.getFeatureType(), pSrc.getFeatureVariety())
+
+def copyBonus(pSrc, pDst):
+	pDst.setBonusType(pSrc.getBonusType())
+
+def copyImprovement(pSrc, pDst):
+	pDst.setImprovementType(pSrc.getImprovementType())
+
+def tidySites():
+	"each prepared site: one or two forests next to it, no swamp, clear city plot"
+	mmap = gc.getMap()
+	aForest = []
+	for szType in FOREST_FEATURES:
+		aForest.append(featureType(szType))
+	aBad = []
+	for szType in BAD_RING_FEATURES:
+		aBad.append(featureType(szType))
+	eForest = featureType("FEATURE_FOREST")
+	for (sx, sy) in G["sites"]:
+		mmap.plot(sx, sy).setFeatureType(FeatureTypes.NO_FEATURE, 0)
+		aLand = []
+		for (x, y) in ringPlots(sx, sy, 1):
+			pPlot = mmap.plot(x, y)
+			if pPlot.isWater():
+				continue
+			if pPlot.getFeatureType() in aBad:
+				pPlot.setFeatureType(FeatureTypes.NO_FEATURE, 0)
+			aLand.append(pPlot)
+		aForested = []
+		for pPlot in aLand:
+			if pPlot.getFeatureType() in aForest:
+				aForested.append(pPlot)
+		for pPlot in aForested[2:]:
+			pPlot.setFeatureType(FeatureTypes.NO_FEATURE, 0)
+		if len(aForested) == 0:
+			for pPlot in aLand:
+				if not pPlot.isHills() and pPlot.canHaveFeature(eForest):
+					pPlot.setFeatureType(eForest, 0)
+					break
+
+def setEurope():
+	mmap = gc.getMap()
+	eEast = EuropeTypes.EUROPE_EAST
+	for y in range(G["H"]):
+		for x in range(G["W"]):
+			pPlot = mmap.plot(x, y)
+			if pPlot.isWater() and x >= G["europe"]:
+				pPlot.setEurope(eEast)
+			else:
+				pPlot.setEurope(EuropeTypes.NO_EUROPE)
+
+def afterGeneration():
+	if not G.has_key("plot"):
+		setup()
+	tidySites()
+	forEachCopy(copyRiversAndFeatures)
+	setEurope()
+
+def feedSites():
+	"each prepared site gets a sea food and a land food resource"
+	mmap = gc.getMap()
+	aSea = [bonusType(szType) for szType in SEA_FOOD]
+	aLand = [bonusType(szType) for szType in LAND_FOOD]
+	for (sx, sy) in G["sites"]:
+		mmap.plot(sx, sy).setBonusType(BonusTypes.NO_BONUS)
+		aRing = [mmap.plot(x, y) for (x, y) in ringPlots(sx, sy, 1)]
+		for (aKinds, bWater) in ((aSea, True), (aLand, False)):
+			bHas = False
+			for pPlot in aRing:
+				if pPlot.isWater() == bWater and pPlot.getBonusType() in aKinds:
+					bHas = True
+			if bHas:
+				continue
+			bDone = False
+			for eBonus in aKinds:
+				if bDone or eBonus < 0:
+					continue
+				for pPlot in aRing:
+					if pPlot.isWater() == bWater and pPlot.getBonusType() == BonusTypes.NO_BONUS and pPlot.canHaveBonus(eBonus, True):
+						pPlot.setBonusType(eBonus)
+						bDone = True
+						break
+
+def addBonuses():
+	global g_bDefault
+	if g_bDefault:
+		CyPythonMgr().allowDefaultImpl()
+		return
+	g_bDefault = True
+	CyMapGenerator().addBonuses()
+	g_bDefault = False
+	feedSites()
+	forEachCopy(copyBonus)
+
+def addGoodies():
+	global g_bDefault
+	if g_bDefault:
+		CyPythonMgr().allowDefaultImpl()
+		return
+	g_bDefault = True
+	CyMapGenerator().addGoodies()
+	g_bDefault = False
+	forEachCopy(copyImprovement)
+	checkSymmetry()
+
+def checkSymmetry():
+	"log how many plots differ from band 0 (should be 0) and how good the sites are"
+	mmap = gc.getMap()
+	iBand = G["band"]
+	iDiff = 0
+	for k in range(1, G["bands"]):
+		for y in range(iBand):
+			for x in range(G["W"]):
+				a = mmap.plot(x, y)
+				b = mmap.plot(x, y + k * iBand)
+				if (a.getPlotType() != b.getPlotType() or a.getTerrainType() != b.getTerrainType()
+					or a.getFeatureType() != b.getFeatureType() or a.getBonusType() != b.getBonusType()
+					or a.getImprovementType() != b.getImprovementType() or a.isNOfRiver() != b.isNOfRiver()
+					or a.isWOfRiver() != b.isWOfRiver() or a.getEurope() != b.getEurope()):
+					iDiff += 1
+	print "Casual fair strips: %d plots differ between the bands" % iDiff
+	for (sx, sy) in G["sites"]:
+		iFood = 0
+		iWater = 0
+		iBonus = 0
+		for (x, y) in ringPlots(sx, sy, 1):
+			pPlot = mmap.plot(x, y)
+			iFood += pPlot.calculateNatureYield(YieldTypes.YIELD_FOOD, TeamTypes.NO_TEAM, False)
+			if pPlot.isWater():
+				iWater += 1
+			if pPlot.getBonusType() != BonusTypes.NO_BONUS:
+				iBonus += 1
+		print "Casual fair strips: site %d,%d food %d, water %d, resources %d, Europe in %d plots" % (sx, sy, iFood, iWater, iBonus, G["europe"] - sx)
+
+#
+# starting plots
+#
+
+def computeStarts():
+	global g_starts
+	if not G.has_key("band"):
+		setup()
+	aColonial, aNative = classifyPlayers()
+	mmap = gc.getMap()
+	iBand = G["band"]
+	iBands = G["bands"]
+	g_starts = {}
+	aBands = shuffled(range(iBands))
+	(mx, my) = G["sites"][len(G["sites"]) // 2]
+	for i in range(len(aColonial)):
+		k = aBands[i % iBands]
+		x = mx + 3 + (i // iBands)
+		g_starts[aColonial[i]] = mmap.plotNum(x, my + k * iBand)
+	if len(aNative) > 0:
+		aSpots = nativeSpots((len(aNative) + iBands - 1) // iBands)
+		for i in range(len(aNative)):
+			k = i % iBands
+			j = (i // iBands) % len(aSpots)
+			(x, y) = aSpots[j]
+			g_starts[aNative[i]] = mmap.plotNum(x, y + k * iBand)
+	print "Casual fair strips: %d colonial nations, %d tribes, starts %s" % (len(aColonial), len(aNative), str(g_starts))
+
+def findStartingPlot(argsList):
+	[iPlayer] = argsList
+	if g_starts is None:
+		computeStarts()
+	if g_starts.has_key(iPlayer):
+		return g_starts[iPlayer]
+	CyPythonMgr().allowDefaultImpl()
+	return -1
+
+def normalizeStartingPlotLocations():
+	"keep the starts where they are"
+	return 0
+
+#
+# native villages (asked by the DLL when the tribes found their villages)
+#
+
+def plotDistance(x1, y1, x2, y2):
+	"as the DLL counts it, with the north-south wrap"
+	iDX = abs(x1 - x2)
+	iDY = abs(y1 - y2)
+	iDY = min(iDY, G["H"] - iDY)
+	return max(iDX, iDY) + min(iDX, iDY) // 2
+
+def getNativeVillagePlots(argsList):
+	"""1 where a village may stand: the native land in the west (so the colony sites stay free),
+	and only where the tribe territories come out the same in every band. The game hands out
+	the territories by distance to the tribe centres plus up to 1.5 plots of dice; a plot is sure
+	when its own centre is at least 2 plots nearer than any other. A village plot needs all plots
+	within 3 to be sure, because the village choice looks at the land around it."""
+	if G.has_key("villages"):
+		return G["villages"]
+	if not G.has_key("band"):
+		setup()
+	mmap = gc.getMap()
+	iW = G["W"]
+	iH = G["H"]
+	aCentres = []
+	for iPlayer in range(gc.getMAX_PLAYERS()):
+		pPlayer = gc.getPlayer(iPlayer)
+		if pPlayer.isEverAlive() and pPlayer.isNative():
+			pPlot = pPlayer.getStartingPlot()
+			if pPlot is not None and not pPlot.isNone():
+				aCentres.append((pPlot.getX(), pPlot.getY()))
+	aSure = [1] * (iW * iH)
+	aOwner = [-1] * (iW * iH)
+	for y in range(iH):
+		for x in range(iW):
+			if len(aCentres) == 0 or mmap.plot(x, y).isWater():
+				continue
+			aDist = []
+			for c in range(len(aCentres)):
+				(cx, cy) = aCentres[c]
+				aDist.append((plotDistance(x, y, cx, cy), c))
+			aDist.sort()
+			aOwner[y * iW + x] = aDist[0][1]
+			if len(aDist) > 1 and aDist[1][0] - aDist[0][0] < 2:
+				aSure[y * iW + x] = 0
+	iLimit = WEST_SEA + G["native"]
+	# the widest safety margin that still leaves every tribe room for some villages
+	for iRadius in (3, 2, 1, 0):
+		aResult = [0] * (iW * iH)
+		aPerTribe = [0] * max(1, len(aCentres))
+		for y in range(iH):
+			if y % G["band"] < CHANNEL:
+				continue
+			for x in range(iLimit):
+				if mmap.plot(x, y).isWater():
+					continue
+				bOk = True
+				for dy in range(-iRadius, iRadius + 1):
+					for dx in range(-iRadius, iRadius + 1):
+						xx = x + dx
+						if xx < 0 or xx >= iW:
+							continue
+						if not aSure[((y + dy) % iH) * iW + xx]:
+							bOk = False
+							break
+					if not bOk:
+						break
+				if bOk:
+					aResult[y * iW + x] = 1
+					if aOwner[y * iW + x] >= 0:
+						aPerTribe[aOwner[y * iW + x]] += 1
+		if min(aPerTribe) >= 12:
+			break
+	iCount = 0
+	for i in aResult:
+		iCount += i
+	print "Casual fair strips: %d tribes, %d plots allowed for villages (margin %d), fewest per tribe %d" % (len(aCentres), iCount, iRadius, min(aPerTribe))
+	G["villages"] = aResult
+	return aResult

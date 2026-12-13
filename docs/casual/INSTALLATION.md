@@ -53,7 +53,7 @@ Alternative ohne Programm: Der Gastgeber gibt im Router UDP-Port **2056** frei; 
 
 ## 7. Partie starten
 
-- **wajo (Gastgeber):** **Mehrspieler → LAN-Spiele → Neues Spiel**, Einstellungen wählen (Empfehlung: Casual S oder M, Schwierigkeit Casual, Option „Reduzierte Königsarmee“), Plätze für Mitspieler auf „Offen“.
+- **wajo (Gastgeber):** **Mehrspieler → LAN-Spiele → Neues Spiel**, Einstellungen wählen (Empfehlung: Casual S oder M, Schwierigkeit Casual, Option „Reduzierte Königsarmee“; für gleiche Bedingungen Karte „Casual_Faire_Streifen“), Plätze für Mitspieler auf „Offen“.
 - **Du:** **Mehrspieler → LAN-Spiele**, das Spiel von wajo erscheint in der Liste → beitreten, Nation wählen, **Bereit**.
 - Ihr zieht gleichzeitig. Wer fertig ist, beendet die Runde; weiter geht es, wenn alle fertig sind.
 - Speichern macht der Gastgeber (Strg+S). Zum Weiterspielen lädt er unter **Mehrspieler → LAN-Spiele → Spiel laden**, die anderen treten bei.

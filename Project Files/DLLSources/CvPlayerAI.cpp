@@ -10194,6 +10194,19 @@ void CvPlayerAI::AI_createNatives()
 
 void CvPlayerAI::AI_createNativeCities()
 {
+	// Colonization Casual: a map script may name the plots where villages are allowed
+	// (getNativeVillagePlots returns 1 or 0 per plot); without the function every plot is allowed
+	std::vector<int> aiVillageAllowed;
+	{
+		CyArgsList argsList;
+		argsList.add(getID());
+		if (!gDLL->getPythonIFace()->callFunction(gDLL->getPythonIFace()->getMapScriptModule(), "getNativeVillagePlots", argsList.makeFunctionArgs(), &aiVillageAllowed)
+			|| (int)aiVillageAllowed.size() != GC.getMap().numPlotsINLINE())
+		{
+			aiVillageAllowed.clear();
+		}
+	}
+
 	// Colonization Casual: natives inland - if no inland plot is left in this nation's land, fall back to the normal rules
 	for (int iPass = 0; iPass < 2; ++iPass)
 	{
@@ -10211,6 +10224,10 @@ void CvPlayerAI::AI_createNativeCities()
 		CvPlot* pBestPlot = NULL;
 		for (int iI = 0; iI < GC.getMap().numPlotsINLINE(); iI++)
 		{
+			if (!aiVillageAllowed.empty() && aiVillageAllowed[iI] == 0)
+			{
+				continue;
+			}
 			CvPlot* pLoopPlot = GC.getMap().plotByIndexINLINE(iI);
 			int iValue = AI_foundValueNative(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), false);
 			if (iValue > iBestValue)

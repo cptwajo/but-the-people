@@ -33,6 +33,10 @@ Im Spiel steht eine Kurzfassung in der Zivilopädie unter **Konzepte → Casual:
 - **Auswandererschiff:** Knopf im Europa-Bildschirm; alle Wartenden am Kai fahren gegen eine Gebühr (Casual 100 Gold je Person, 2 Runden) zur Hauptkolonie, ohne eigenes Schiff.
 - Weitere Spieloptionen: **Aufgedeckte Karte**, **Ureinwohner im Landesinneren**.
 
+### Faire Karte für Partien unter Freunden
+
+- Kartenskript **Casual_Faire_Streifen**: jede Kolonialmacht bekommt einen gleichen Landstreifen mit drei vorbereiteten Küstenplätzen, gleichen Ressourcen und gleichem Weg nach Europa; Ureinwohner-Dörfer liegen im gemeinsamen Westen. Siehe `KARTE-FAIRE-STREIFEN.md`.
+
 ### Hilfen auf der Karte
 
 - **Siedlungsplan:** grünes Feld = vorgeschlagene Hauptstadt, graue Kreise = Nebenkolonien; der Tooltip nennt den Grund. Grundlage ist die Platzbewertung der KI. Liegt noch kein Land mit KI-Wert im Blick (z. B. riesige Karte), bewertet der Plan das gesehene Küstenland nach Erträgen.
