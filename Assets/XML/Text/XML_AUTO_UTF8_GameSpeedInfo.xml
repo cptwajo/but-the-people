@@ -10,11 +10,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_CASUAL_HELP</Tag>
-		<English>(2 years/turn) - Short game for an evening: 160 turns. Growth, training, construction and Founding Fathers need only half as much as on Normal; units in Europe cost half as much.</English>
-		<French>(2 years/turn) - Short game for an evening: 160 turns. Growth, training, construction and Founding Fathers need only half as much as on Normal; units in Europe cost half as much.</French>
-		<German>(2 Jahre/Zug) - Kurze Partie für einen Spieleabend: 160 Züge. Wachstum, Ausbildung, Bau und Gründerväter brauchen nur die Hälfte von Normal; Einheiten in Europa kosten die Hälfte.</German>
-		<Italian>(2 years/turn) - Short game for an evening: 160 turns. Growth, training, construction and Founding Fathers need only half as much as on Normal; units in Europe cost half as much.</Italian>
-		<Spanish>(2 years/turn) - Short game for an evening: 160 turns. Growth, training, construction and Founding Fathers need only half as much as on Normal; units in Europe cost half as much.</Spanish>
+		<English>(2 years/turn) - Short game for an evening: about 160 turns (declaring independence adds at least 40 turns for the war; there is no time limit). Growth, training, construction and Founding Fathers need only half as much as on Normal; units in Europe cost half as much.</English>
+		<French>(2 years/turn) - Short game for an evening: about 160 turns (declaring independence adds at least 40 turns for the war; there is no time limit). Growth, training, construction and Founding Fathers need only half as much as on Normal; units in Europe cost half as much.</French>
+		<German>(2 Jahre/Zug) - Kurze Partie für einen Spieleabend: etwa 160 Züge (die Unabhängigkeitserklärung verlängert um mindestens 40 Züge für den Krieg; es gibt kein Zeitlimit). Wachstum, Ausbildung, Bau und Gründerväter brauchen nur die Hälfte von Normal; Einheiten in Europa kosten die Hälfte.</German>
+		<Italian>(2 years/turn) - Short game for an evening: about 160 turns (declaring independence adds at least 40 turns for the war; there is no time limit). Growth, training, construction and Founding Fathers need only half as much as on Normal; units in Europe cost half as much.</Italian>
+		<Spanish>(2 years/turn) - Short game for an evening: about 160 turns (declaring independence adds at least 40 turns for the war; there is no time limit). Growth, training, construction and Founding Fathers need only half as much as on Normal; units in Europe cost half as much.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_TAC_QUICK</Tag>
