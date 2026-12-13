@@ -2,7 +2,38 @@
 
 ## Zusammenfassung für den Morgen
 
-_(wird am Ende des Laufs ausgefüllt: Was ist fertig, was nicht, was muss ein Mensch testen)_
+Stand 13.12.2026 vormittags: **Beta `v0.2.0-beta` ist fertig**, getaggt und als GitHub-Release mit ZIP (inklusive DLL) veröffentlicht.
+
+### Fertig
+
+- **0.1 (XML):** Spielgeschwindigkeit „Casual“ (160 Runden, 50 %), Europa-Überfahrt 1/2 Runden (über die Geschwindigkeit), Schwierigkeit „Casual“ (2000 Gold, erfahrener Pionier und Späher), Standardwerte für reduzierte Königsarmee und „beliebiger Anführer“, getrennte Märkte, zehn Kolonialexperten für 1200 Gold in Europa, Lernen durch Arbeit nach 10 Runden, Texte DE/EN.
+- **0.2 (C++/Python):** Spieloptionen „Aufgedeckte Karte“, „Ureinwohner im Landesinneren“ und „Fairer Start“ (alle standardmäßig an), Auswandererschiff (Knopf im Europa-Bildschirm), Unabhängigkeit ab 50 % Rebellen (war schon so, nur dokumentiert).
+- **Nebenbei behoben:** Zusatzeinheiten der Schwierigkeit wurden in BTP nie erzeugt; CI-Debug-Build war seit „Fairer Start“ rot (fehlende Enum-Einträge); CI-Läufe überschrieben sich gegenseitig.
+- **Geprüft:** alle XML wohlgeformt; DLL baut lokal (Release und Debug) und auf GitHub; Abnahme im Spiel (11 Runden, Speichern, Laden, keine Python- oder XML-Fehler). Einzelheiten in den Tabellen unten und in `CHANGELOG.md`.
+
+### Nicht getestet
+
+- **Mehrspieler.** Alles läuft über synchronisierte Wege (Kartenaufdeckung beim Start in C++, Auswandererschiff als Spieleraktion, nur `getSorenRandNum`), aber kein echtes Netzwerkspiel.
+- Ganze Partie bis zur Unabhängigkeit, Rundenlimit 160, Königsarmee.
+- Andere Spielgeschwindigkeiten und Schwierigkeiten außer Casual (nur im Code geprüft).
+- Option „Fairer Start“ **aus** (BTP-Startausstattung) und „Ureinwohner im Landesinneren“ **aus**.
+- Kauf der Kolonialexperten in Europa und Lernen durch Arbeit über die vollen 10 Runden.
+
+### Bitte von Hand testen
+
+1. **Mehrspieler mit allen vier:** Partie über „Mehrspieler“ starten (Casual/Casual, alle drei Optionen an). Nach ein paar Runden auf Synchronisationsfehler („OOS“) achten, besonders nach dem Klick auf das Auswandererschiff.
+2. **Auswandererschiff:** In Europa Einheit kaufen, unten rechts das runde Schiffssymbol links neben dem Geldsack-Knopf anklicken (Gebühr 100 Gold auf Casual), nach 2 Runden steht die Einheit in der Hauptkolonie. Abbruch: Einheit vorher selbst auf ein Schiff laden, die Gebühr kommt zurück.
+3. **Start:** Pionier und Späher warten am Kai in Europa (das Startschiff ist voll); mit dem Schiff abholen oder per Auswandererschiff schicken.
+4. **Europa-Experten:** z. B. Tabakpflanzer kaufen, Preis 1200 und Anstieg prüfen.
+
+### Installation für die anderen drei
+
+1. Colonization (Steam) muss installiert sein.
+2. Auf GitHub unter **Releases** die Version `v0.2.0-beta` öffnen und die ZIP-Datei herunterladen: https://github.com/cptwajo/but-the-people/releases/tag/v0.2.0-beta
+3. Im Spielordner (Steam: Rechtsklick auf das Spiel → Verwalten → Lokale Dateien durchsuchen) im Unterordner `Mods` einen Ordner `ButThePeople` anlegen und den **Inhalt** der ZIP dort hinein entpacken. Danach muss es `Mods\ButThePeople\Assets\CvGameCoreDLL.dll` geben. Eine ältere Version vorher löschen.
+4. Einmal `setup.bat` im Ordner `ButThePeople` doppelklicken (kopiert zwei DLLs neben `Colonization.exe`; am Ende eine Taste drücken).
+5. Spiel starten → **Erweitert → Mod laden → ButThePeople**. Das Spiel startet neu und lädt künftig direkt die Mod.
+6. Für Mehrspieler müssen alle **genau dieselbe** Version haben.
 
 ## Einrichtung (13.12.2026)
 
@@ -69,3 +100,4 @@ Hinweise:
 | 10:04 | 0.2 Auswandererschiff | gebaut, unabhängiges Review ohne Blocker (Verbesserungen übernommen); im Spiel getestet: Buchung kostet 100 Gold auf Casual, Meldung erscheint, Kolonist steht nach 2 Runden in der Hauptkolonie | (dieser Commit) |
 | 10:16 | 0.1/0.2 Startausstattung Casual | Fehler gefunden und behoben; im Spiel geprüft: Pionier und Späher stehen am Kai in Europa | (dieser Commit) |
 | 10:25 | CI rot seit Fairer Start | Ursache: neue Enum-Konstanten nur in der hartkodierten DLL bekannt; in HardcodedEnumSetup.h eingetragen, Debug-Build lokal erfolgreich | (dieser Commit) |
+| 10:28 | Abnahme im Spiel | Neue Partie (Casual/Casual, alle drei Optionen an): 11 Runden gespielt (1492–1512), gespeichert, geladen, weitergespielt; PythonErr.log leer, kein XMLErr.log | – |
