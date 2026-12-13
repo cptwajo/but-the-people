@@ -2003,6 +2003,33 @@ void CvGame::updateColoredPlots()
 
 			iRange = 4;
 
+			// Colonization Casual: with the settlement plan shown, mark only the best site in range instead of every local best
+			const bool bCasualOneSite = !GET_PLAYER(pHeadSelectedUnit->getOwnerINLINE()).isOption(PLAYEROPTION_NO_UNIT_RECOMMENDATIONS);
+			const CvPlot* pCasualBestSite = NULL;
+			if (bCasualOneSite)
+			{
+				int iCasualBestValue = 0;
+				for (iDX = -(iRange); iDX <= iRange; iDX++)
+				{
+					for (iDY = -(iRange); iDY <= iRange; iDY++)
+					{
+						CvPlot* pSitePlot = plotXY(pHeadSelectedUnit->getX_INLINE(), pHeadSelectedUnit->getY_INLINE(), iDX, iDY);
+						if (pSitePlot != NULL && pSitePlot->isVisible(pHeadSelectedUnit->getTeam(), false)
+							&& ((pSitePlot->area() == pHeadSelectedUnit->area()) || pSitePlot->isAdjacentToArea(pHeadSelectedUnit->area()))
+							&& pHeadSelectedUnit->canFound(pSitePlot)
+							&& pSitePlot->isBestAdjacentFound(pHeadSelectedUnit->getOwnerINLINE()))
+						{
+							const int iValue = pSitePlot->getFoundValue(pHeadSelectedUnit->getOwnerINLINE());
+							if (iValue > iCasualBestValue)
+							{
+								iCasualBestValue = iValue;
+								pCasualBestSite = pSitePlot;
+							}
+						}
+					}
+				}
+			}
+
 			for (iDX = -(iRange); iDX <= iRange; iDX++)
 			{
 				for (iDY = -(iRange); iDY <= iRange; iDY++)
@@ -2017,7 +2044,7 @@ void CvGame::updateColoredPlots()
 							{
 								if (pHeadSelectedUnit->canFound(pLoopPlot))
 								{
-									if (pLoopPlot->isBestAdjacentFound(pHeadSelectedUnit->getOwnerINLINE()))
+									if (pLoopPlot->isBestAdjacentFound(pHeadSelectedUnit->getOwnerINLINE()) && (!bCasualOneSite || pLoopPlot == pCasualBestSite))
 									{
 										gDLL->getEngineIFace()->addColoredPlot(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), GC.getColorInfo(COLOR_HIGHLIGHT_TEXT).getColor(), PLOT_STYLE_CIRCLE, PLOT_LANDSCAPE_LAYER_RECOMMENDED_PLOTS);
 									}

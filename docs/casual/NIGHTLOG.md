@@ -137,3 +137,4 @@ Hinweise:
 | 12:58 | 0.5 BTP-Seite | Neues Konzept erhöht die Zahl der ConceptTypes; die DLL muss neu gebaut werden (Enum wird beim Build erzeugt), sonst Fehlermeldung beim Start. Mit neuer DLL startet das Spiel ohne Meldung. Seite im Fenstermodus nicht aufgerufen: Kategorie-Leiste liegt unter der Taskleiste | siehe Commit |
 | 14:31 | 0.6 S/M/L | Liste zeigt Casual M (mittel), S (kurz), L (lang); Partie auf S startet ohne Fehler, Europa-Bildschirm ok | siehe Commit |
 | 14:31 | 0.6 Lagebild | Neue Partie: Königsarmee 17 gegen 1, Hinweis Einheiten ohne Befehl. Tipp lief über den Rand: Feld breiter, Texte kürzer | siehe Commit |
+| 14:31 | 0.6 Siedler-Kreise | Gebaut, im Spiel nicht gesehen: Startschiff lag mehr als 4 Felder vor der Küste, Ereignisfenster störten | siehe Commit |
