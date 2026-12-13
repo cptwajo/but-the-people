@@ -25,6 +25,8 @@ Colonization Casual baut auf **But the People (BTP)** auf, einer schlanken Fassu
 | Erste Schritte: 7 Aufgaben für die ersten etwa 30 Runden | im Lagebild | ✕ neben der Überschrift (bis zum nächsten Laden) |
 | Reduzierte Königsarmee halbiert auch die Startarmee | Spieloptionen | Option aus |
 | Lagebild: Zeile Königsarmee gegen eigene Kampfeinheiten; Hinweise zu Einheiten ohne Befehl und gelagerten Waffen | Karte oben links | wie Lagebild |
+| Gute Gründungsplätze: gelbe Kreise auf der ganzen aufgedeckten Karte in den ersten 5 Runden, zum fairen Aufteilen; keine Vorschläge auf ungesundem Gelände (Sumpf) | Karte | wie Siedlungsplan |
+| Bauvorschlag: „baut nichts; Vorschlag: …“ bzw. „… fertig, danach …?“ mit „bauen“ (hängt an die Bauliste an); Warnung bei Feinden neben einer Kolonie | Lagebild | ✕ am Hinweis |
 | Lieferung zur Hauptstadt: „einrichten“ am Hinweis setzt Export in der Nebenkolonie und Import in der Hauptstadt; ein Wagenzug mit „Transporteinheit komplett automatisieren“ fährt | Lagebild | ✕ am Hinweis |
 
 Schon in BTP vorhanden und nützlich: **Schwerpunkte** im Kolonie-Bildschirm (welche Waren die Bürger-Automatik bevorzugt) und **Import/Export** je Ware im Handelsrouten-Berater.

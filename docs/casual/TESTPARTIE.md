@@ -1,0 +1,38 @@
+# Testpartie Casual (Stand 0.8)
+
+Kurzanleitung für eine Testpartie, allein oder zu mehreren. Ziel: sehen, ob die Casual-Hilfen das Spiel leichter machen, ohne zu stören.
+
+## Vorbereiten
+
+1. Spiel starten, Mod **But the People** laden (Branch `casual`, DLL aus dem letzten Build).
+2. Einzelspieler oder Mehrspieler → **Spiel individuell anpassen**.
+3. Empfohlene Einstellungen:
+   - **Spielgeschwindigkeit:** Casual M (etwa 160 Züge). Für einen Abend Casual S (etwa 110 Züge), für ein langes Spiel Casual L (etwa 240).
+   - **Spieloptionen:** Reduzierte Königsarmee an (halbiert auch die Startarmee). Wer weniger Text will: Keine Ereignisse.
+   - **Karte:** klein oder Standard, 2–4 Kolonialmächte.
+4. Im Mehrspieler: alle mit derselben Version (gleicher Commit, gleiche DLL), sonst gibt es OOS-Fehler.
+
+## Worauf achten
+
+### Runde 1–5: Gründungsplätze
+
+- **Grünes Feld** = vorgeschlagene Hauptstadt, **graue Felder** = Nebenkolonien.
+- **Gelbe Kreise** = alle guten Plätze der aufgedeckten Karte, egal wie weit. Damit könnt ihr die Plätze fair aufteilen (z. B. reihum wählen). Ab Runde 6 verschwinden sie.
+- Maus auf ein Feld: Tooltip nennt Rolle, Grund und die drei stärksten Erträge.
+- Fragen: Sind die Plätze sinnvoll? Fehlen gute Plätze, oder sind es zu viele/zu wenige Kreise?
+
+### Lagebild (oben links)
+
+- **Erste Schritte** (7 Aufgaben) hakt sich selbst ab.
+- **Hinweise:** kritisch (rot), Warnung (orange), Info. Neu:
+  - „X baut nichts; Vorschlag: …“ und „… fertig nächste Runde, danach …?“ mit **bauen**. Achtung: Solange das Spielfenster „Was wollt Ihr errichten?“ offen ist, reagiert das Lagebild nicht. Am besten „bauen“ eine Runde vor Fertigstellung klicken.
+  - „Feinde in der Nähe“: Feinde oder wilde Tiere bis 2 Felder an einer Kolonie.
+  - „Überschuss geht nicht zur Hauptstadt“ mit **einrichten** (setzt Export/Import, danach Wagenzug automatisieren).
+- **Vergleich** der Kolonialmächte, **Königsarmee** gegen eigene Kampfeinheiten.
+- Fragen: Welche Hinweise helfen, welche nerven? Stimmt der Bauvorschlag?
+
+## Danach
+
+- Spielstand speichern (Strg+S) und bei Problemen mitschicken.
+- Fehler: `Dokumente/My Games/Civilization IV Colonization/Logs/PythonErr.log` (sollte leer sein).
+- Eindrücke kurz notieren: Was war hilfreich, was fehlte, was störte, wie lange hat die Partie gedauert?
