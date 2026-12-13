@@ -16,3 +16,5 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Europa-Überfahrt Osten 1, Westen 2 | `Assets/XML/GameInfo/CIV4EuropeInfo.xml` | Osten 2, Westen 4, Norden 2, Süden 4 | unverändert. `CvPlayer::calculateEuropeTravelTime` multipliziert die Fahrtdauer mit `iGrowthPercent` der Spielgeschwindigkeit; auf „Casual“ (50 %) ergibt das Osten 1, Westen 2, Norden 1, Süden 2. |
 | Schwierigkeit „Casual“ | `Assets/XML/GameInfo/CIV4HandicapInfo.xml` | – (leichteste Stufe `HANDICAP_PILGRIM`: 1000 Gold, keine Zusatzeinheiten) | neue Stufe `HANDICAP_CASUAL` als erste Stufe (Kopie von Pilger): `iGold` 2000, `iStartingWorkerUnits` 1, `iStartingExploreUnits` 1 |
 | Texte Schwierigkeit | `Assets/XML/Text/XML_AUTO_UTF8_HandicapInfo.xml` | – | `TXT_KEY_HANDICAP_CASUAL`, `TXT_KEY_HANDICAP_CASUAL_HELP` |
+| Option „Reduzierte Königsarmee“ standardmäßig an | `Assets/XML/GameInfo/CIV4GameOptionInfos.xml` `GAMEOPTION_REDUCED_REF` | `bDefault` 0 | `bDefault` 1 |
+| Option „Beliebiger Anführer“ standardmäßig an und sichtbar | `Assets/XML/GameInfo/CIV4GameOptionInfos.xml` `GAMEOPTION_LEAD_ANY_CIV` | `bDefault` 0, `bVisible` 0 | `bDefault` 1, `bVisible` 1 |

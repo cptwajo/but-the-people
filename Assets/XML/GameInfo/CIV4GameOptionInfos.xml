@@ -47,8 +47,8 @@
 			<Type>GAMEOPTION_LEAD_ANY_CIV</Type>
 			<Description>TXT_KEY_GAMEOPTION_LEAD_ANY_CIV</Description>
 			<Help>TXT_KEY_GAMEOPTION_LEAD_ANY_CIV_HELP</Help>
-			<bDefault>0</bDefault>
-			<bVisible>0</bVisible>
+			<bDefault>1</bDefault>
+			<bVisible>1</bVisible>
 		</GameOptionInfo>
 		<GameOptionInfo>
 			<Type>GAMEOPTION_PERMANENT_ALLIANCES</Type>
@@ -117,7 +117,7 @@
 			<Type>GAMEOPTION_REDUCED_REF</Type>
 			<Description>TXT_KEY_GAMEOPTION_REDUCED_REF</Description>
 			<Help>TXT_KEY_GAMEOPTION_REDUCED_REF_HELP</Help>
-			<bDefault>0</bDefault>
+			<bDefault>1</bDefault>
 			<bVisible>1</bVisible>
 		</GameOptionInfo>
 		<GameOptionInfo>
