@@ -78,6 +78,8 @@ Hinweise:
 | 10:16 | Wo landen Späher und Arbeiter der Casual-Schwierigkeit? | Erfahrener Pionier und erfahrener Späher am Kai in Europa | BTP erzeugte sie nie (Fehler in addFreeUnitAI), und das Startschiff ist mit 3 Einheiten voll. Am Kai können sie mit dem eigenen Schiff oder dem Auswandererschiff (je 100 Gold) geholt werden. |
 | 10:54 | M7: 73 Waren-Texte von Hand schreiben? | Nein, Verwendung aus den XML-Daten erzeugen | passt automatisch zu jedem Warenset (auch 0.4), keine Pflege von 73 Texten in zwei Sprachen; reine Anzeige, kein Einfluss auf die Spiellogik oder den Mehrspieler |
 | 11:03 | M1: Netto-Ertrag je Ware anzeigen? | nicht nötig, BTP zeigt ihn schon unter jedem Warensymbol; ergänzt nur die Lager-Vorschau | keine doppelte Anzeige; Vorschau im Tooltip, Warnfarbe direkt am Ertrag |
+| 11:13 | M3: Preisverlauf speichern? | Nein, nur im Speicher des Bildschirms (pro Sitzung) | Ein gespeicherter Verlauf bräuchte ein neues Spielstandfeld in C++; die Anzeige ist reine Oberfläche und darf im Mehrspieler auf jedem Rechner anders sein. Nach dem Laden sieht man die Farben erst ab der nächsten Runde. |
+| 11:13 | M3: Ab welchem Steuersatz nachfragen? | 30 % | darunter stört die Rückfrage mehr als sie nützt; Wert steht als SELL_ALL_CONFIRM_TAX oben in CvEuropeScreen.py |
 
 ## Verlauf
 
@@ -106,3 +108,4 @@ Hinweise:
 | 10:54 | 0.3 M10 Kurze Partie | schon durch 0.1 erfüllt, nur dokumentiert | (dieser Commit) |
 | 10:54 | 0.3 M7 Kontext-Tooltips | gebaut, im Spiel geprüft (Nahrung: Proviant/Siedlungsgründer; Holz: Werkzeuge, Produktion, Schwarzpulver, Baumaterial; Olivenöl: Handelsware) | (dieser Commit) |
 | 11:03 | 0.3 M1 Kolonie-Bilanz | gebaut; im Spiel nur teilweise geprüft (Tooltips erscheinen, die Testkolonie produziert aber nur Waren ohne Lagergrenze, die Lagerzeile selbst ist noch ungesehen) | (dieser Commit) |
+| 11:13 | 0.3 M3 Europa-Bildschirm | gebaut; im Spiel geprüft (Erlös-Tooltip 200 Gold für 100 Holz, Rückfrage-Dialog mit Testschwelle 0 %, Verkauf danach korrekt); Preisfarben nicht sichtbar geprüft, weil sich in der Testrunde kein Preis änderte. Hinweis: Ändert man Python-Dateien bei laufendem Spiel, lädt das Spiel sie neu und wirft Fehler, bis der Europa-Bildschirm neu geöffnet wird (BTP-Verhalten) | (dieser Commit) |

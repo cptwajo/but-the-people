@@ -6,6 +6,38 @@
 <!-- Game Text - New -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SELL_ALL_CONFIRM_ACCEPT</Tag>
+		<English>Sell</English>
+		<French>Sell</French>
+		<German>Verkaufen</German>
+		<Italian>Sell</Italian>
+		<Spanish>Sell</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SELL_ALL_CONFIRM_MESSAGE</Tag>
+		<English>The crown takes %d1 percent tax. At today's prices you receive about %d2[ICON_GOLD], and %d3[ICON_GOLD] go to the king. Prices fall as you sell. Sell the whole cargo anyway?</English>
+		<French>The crown takes %d1 percent tax. At today's prices you receive about %d2[ICON_GOLD], and %d3[ICON_GOLD] go to the king. Prices fall as you sell. Sell the whole cargo anyway?</French>
+		<German>Die Krone nimmt %d1 Prozent Steuer. Zu heutigen Preisen bekommst du etwa %d2[ICON_GOLD], %d3[ICON_GOLD] gehen an den König. Beim Verkaufen sinken die Preise. Trotzdem die ganze Ladung verkaufen?</German>
+		<Italian>The crown takes %d1 percent tax. At today's prices you receive about %d2[ICON_GOLD], and %d3[ICON_GOLD] go to the king. Prices fall as you sell. Sell the whole cargo anyway?</Italian>
+		<Spanish>The crown takes %d1 percent tax. At today's prices you receive about %d2[ICON_GOLD], and %d3[ICON_GOLD] go to the king. Prices fall as you sell. Sell the whole cargo anyway?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SELL_ALL_CONFIRM_LABEL</Tag>
+		<English>Sell everything?</English>
+		<French>Sell everything?</French>
+		<German>Alles verkaufen?</German>
+		<Italian>Sell everything?</Italian>
+		<Spanish>Sell everything?</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SELL_ALL_ESTIMATE</Tag>
+		<English>At today's prices about %d1[ICON_GOLD] after %d2[ICON_GOLD] tax (%d3 percent)</English>
+		<French>At today's prices about %d1[ICON_GOLD] after %d2[ICON_GOLD] tax (%d3 percent)</French>
+		<German>Zu heutigen Preisen etwa %d1[ICON_GOLD] nach %d2[ICON_GOLD] Steuer (%d3 Prozent)</German>
+		<Italian>At today's prices about %d1[ICON_GOLD] after %d2[ICON_GOLD] tax (%d3 percent)</Italian>
+		<Spanish>At today's prices about %d1[ICON_GOLD] after %d2[ICON_GOLD] tax (%d3 percent)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CASUAL_STORAGE_RUNS_OUT</Tag>
 		<English>Stock lasts %d1 more turns</English>
 		<French>Stock lasts %d1 more turns</French>

@@ -32,6 +32,9 @@ INIT_SOUND = 0
 UNIT_SOUND_SELECT = 1
 UNIT_SOUND_ORDER = 2
 		
+# Colonization Casual: Europe sell prices per player as seen this turn and in an earlier turn (display only, not saved)
+g_CasualPriceMemory = {}
+
 class CvEuropeScreen:
 
 	def __init__(self):
@@ -77,6 +80,8 @@ class CvEuropeScreen:
 		self.SAIL_WEST_STemperate = 35
 		self.SAIL_WEST_SFrigid = 36
 		self.EMIGRANT_SHIP = 37 # Colonization Casual: emigrant ship
+		self.SELL_ALL_EXEC = 38 # Colonization Casual: confirm selling at a high tax rate
+		self.SELL_ALL_CONFIRM_TAX = 30 # Colonization Casual: ask before selling from this tax rate on
 		self.SectorNames = dict([(0, 'NFrigid'), (1, 'NTemperate'), (2, 'NTropic'), (3, 'STropic'), (4, 'STemperate'), (5, 'SFrigid')])		
 		# R&R, vetiarvind, Navigation Sectors - END
 		self.bBookIntro, self.bBookOutro = False, False
@@ -617,6 +622,7 @@ class CvEuropeScreen:
 				sdToolKit.sdSetVal('komaScreens', player.getID(), 'DealFailed', iLastFailed)
 
 		# Yield Rates
+		dPrevPrices = self.updatePriceMemory() # Colonization Casual: price trend
 		iX = self.BOX_X
 		## R&R, Robert Surcouf,  Multiple rows of Yields if necessary START
 		iY = self.BOX_Y -10
@@ -630,6 +636,12 @@ class CvEuropeScreen:
 			screen.addDDSGFC(self.getNextWidgetName(), ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_SHADOW_BOX").getPath(), iX,iY, self.BOX_W, self.BOX_H, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iYield, -1)
 			screen.addDDSGFC(self.getNextWidgetName(), ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_BOX_PRICE").getPath(), iX, iY, self.BOX_W, self.BOX_H, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iYield, -1)
 			szPrices = u"<font=2>%d/%d</font>" % (iBuyPrice, iSellPrice)
+			# Colonization Casual: green when the player's selling price rose since an earlier turn, orange when it fell
+			if dPrevPrices is not None and dPrevPrices.has_key(iYield):
+				if iBuyPrice > dPrevPrices[iYield]:
+					szPrices = u"<color=0,255,0>" + szPrices + u"</color>"
+				elif iBuyPrice < dPrevPrices[iYield]:
+					szPrices = u"<color=255,140,0>" + szPrices + u"</color>"
 			szIcons = self.getNextWidgetName()
 			if not player.isYieldEuropeTradable(iYield) and self.iBoycott > 0:
 				szPrices = u"<color=255,0,0>" + szPrices + u"</color>"
@@ -766,15 +778,15 @@ class CvEuropeScreen:
 					self.hideDialogBox(-1)
 					
 				elif (inputClass.getData1() == self.SELL_ALL) :
-					#player = gc.getPlayer(gc.getGame().getActivePlayer())# R&R, vetiarvind, navigation sectors 
-					transport = player.getUnit(inputClass.getData2())
-					(unit, iter) = player.firstUnit()
-					while (unit):
-						if (unit.getUnitTravelState() == UnitTravelStates.UNIT_TRAVEL_STATE_IN_EUROPE and unit.isCargo() and unit.isGoods()):
-							if (unit.getTransportUnit().getID() == transport.getID()):
-								CyMessageControl().sendPlayerAction(player.getID(), PlayerActionTypes.PLAYER_ACTION_SELL_YIELD_UNIT, 0, unit.getYieldStored(), unit.getID())
-						(unit, iter) = player.nextUnit(iter)
-					screen.setSoundId(CyAudioGame().Play2DSound("AS2D_BUILD_BANK"))
+					# Colonization Casual: ask first when the crown takes a large share
+					if player.getTaxRate() >= self.SELL_ALL_CONFIRM_TAX:
+						self.confirmSellAll(inputClass.getData2())
+					else:
+						self.sellAllCargo(inputClass.getData2())
+
+				elif (inputClass.getData1() == self.SELL_ALL_EXEC) :
+					self.sellAllCargo(inputClass.getData2())
+					self.hideDialogBox(-1)
 
 				elif (inputClass.getData1() == self.LOAD_ALL) :
 					#player = gc.getPlayer(gc.getGame().getActivePlayer())# R&R, vetiarvind, navigation sectors 
@@ -919,7 +931,9 @@ class CvEuropeScreen:
 			if iData1 == self.SAIL_TO_NEW_WORLD:
 				return localText.getText("TXT_KEY_SAIL", ())
 			elif iData1 == self.SELL_ALL:
-				return localText.getText("TXT_KEY_SELL_ALL", ())
+				# Colonization Casual: show the expected proceeds
+				(iGross, iTax) = self.getSellAllEstimate(iData2)
+				return localText.getText("TXT_KEY_SELL_ALL", ()) + u"\n" + localText.getText("TXT_KEY_CASUAL_SELL_ALL_ESTIMATE", (iGross - iTax, iTax, player.getTaxRate()))
 			elif iData1 == self.LOAD_ALL:
 				return localText.getText("TXT_KEY_LOAD_ALL_EUROPE", ())
 			elif iData1 == self.BUY_UNIT_BUTTON_ID:
@@ -1052,6 +1066,72 @@ class CvEuropeScreen:
 			
 			screen.setButtonGFC("DialogButton", u"<font=3>" + localText.getText("TXT_KEY_EU_DIALOG_ACCEPT", ()) + u"</font>", "", self.SELL_SHIP_BUTTON_X, self.SELL_SHIP_BUTTON_Y, self.SELL_SHIP_BUTTON_W, self.SELL_SHIP_BUTTON_H, WidgetTypes.WIDGET_GENERAL, self.SELL_SHIP_EXEC, iUnit, ButtonStyles.BUTTON_STYLE_STANDARD)
 
+
+	# Colonization Casual: sell every good on a ship (former body of the SELL_ALL handler)
+	def sellAllCargo(self, iTransport):
+		screen = self.getScreen()
+		player = self.player
+		transport = player.getUnit(iTransport)
+		if transport.isNone():
+			return
+		(unit, iter) = player.firstUnit()
+		while (unit):
+			if (unit.getUnitTravelState() == UnitTravelStates.UNIT_TRAVEL_STATE_IN_EUROPE and unit.isCargo() and unit.isGoods()):
+				if (unit.getTransportUnit().getID() == transport.getID()):
+					CyMessageControl().sendPlayerAction(player.getID(), PlayerActionTypes.PLAYER_ACTION_SELL_YIELD_UNIT, 0, unit.getYieldStored(), unit.getID())
+			(unit, iter) = player.nextUnit(iter)
+		screen.setSoundId(CyAudioGame().Play2DSound("AS2D_BUILD_BANK"))
+
+	# Colonization Casual: estimated proceeds of selling a ship's goods at today's prices: (gross, tax)
+	def getSellAllEstimate(self, iTransport):
+		player = self.player
+		transport = player.getUnit(iTransport)
+		iGross = 0
+		if transport.isNone():
+			return (0, 0)
+		(unit, iter) = player.firstUnit()
+		while (unit):
+			if (unit.getUnitTravelState() == UnitTravelStates.UNIT_TRAVEL_STATE_IN_EUROPE and unit.isCargo() and unit.isGoods()):
+				if (unit.getTransportUnit().getID() == transport.getID()):
+					iYield = unit.getYield()
+					if player.isYieldEuropeTradable(iYield):
+						iGross += unit.getYieldStored() * self.playerEurope.getYieldBuyPrice(iYield) # the king buys what the player sells
+			(unit, iter) = player.nextUnit(iter)
+		return (iGross, iGross * player.getTaxRate() / 100)
+
+	# Colonization Casual: confirmation before selling everything at a high tax rate
+	def confirmSellAll(self, iTransport):
+		screen = self.getScreen()
+		player = self.player
+		iKingAttitude = self.playerEurope.AI_getAttitude(player.getID())
+		(iGross, iTax) = self.getSellAllEstimate(iTransport)
+
+		self.createBox(self.SELL_SHIP_X, self.SELL_SHIP_Y, self.SELL_SHIP_W, self.SELL_SHIP_H, True)
+		screen.addLeaderheadGFC ("DialogKing", self.playerEurope.getLeaderType(), iKingAttitude, self.SELL_SHIP_X + self.SELL_SHIP_IMAGE_X, self.SELL_SHIP_Y + self.SELL_SHIP_IMAGE_Y, self.SELL_SHIP_IMAGE_W, self.SELL_SHIP_IMAGE_H, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		screen.setLabelAt(self.getNextWidgetName(), "DialogKing", u"<font=4>" + localText.getText("TXT_KEY_CASUAL_SELL_ALL_CONFIRM_LABEL", ()) + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, self.STANDARD_MARGIN, self.STANDARD_MARGIN * 3 / 2, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1)
+		self.createBorder(0, 0, self.SELL_SHIP_IMAGE_W, self.SELL_SHIP_IMAGE_H, self.BORDER_SIZE, "DialogKing", True)
+
+		szMessage = localText.getText("TXT_KEY_CASUAL_SELL_ALL_CONFIRM_MESSAGE", (player.getTaxRate(), iGross - iTax, iTax))
+		screen.addMultilineText("DialogMessage", szMessage, self.SELL_SHIP_X + self.SELL_SHIP_IMAGE_X, self.SELL_SHIP_MESSAGE_Y, self.SELL_SHIP_IMAGE_W, self.SELL_SHIP_MESSAGE_H, WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
+
+		screen.setButtonGFC("DialogButton", u"<font=3>" + localText.getText("TXT_KEY_CASUAL_SELL_ALL_CONFIRM_ACCEPT", ()) + u"</font>", "", self.SELL_SHIP_BUTTON_X, self.SELL_SHIP_BUTTON_Y, self.SELL_SHIP_BUTTON_W, self.SELL_SHIP_BUTTON_H, WidgetTypes.WIDGET_GENERAL, self.SELL_ALL_EXEC, iTransport, ButtonStyles.BUTTON_STYLE_STANDARD)
+
+	# Colonization Casual: remember the sell prices; returns the prices seen in the last earlier turn (or None)
+	def updatePriceMemory(self):
+		player = self.player
+		iTurn = CyGame().getGameTurn()
+		dPrices = {}
+		for iYield in self.YieldList:
+			dPrices[iYield] = self.playerEurope.getYieldBuyPrice(iYield) # price the player gets when selling
+		state = g_CasualPriceMemory.get(player.getID())
+		if state is None or state['turn'] > iTurn:
+			state = {'turn': iTurn, 'cur': dPrices, 'prev': None}
+		elif state['turn'] < iTurn:
+			state = {'turn': iTurn, 'cur': dPrices, 'prev': state['cur']}
+		else:
+			state['cur'] = dPrices
+		g_CasualPriceMemory[player.getID()] = state
+		return state['prev']
 
 	def liftBoycott(self, iYield):
 		screen = self.getScreen()
