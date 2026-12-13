@@ -1,0 +1,50 @@
+# Mehrspieler: gleiche Version und Verbindung
+
+Kurzanleitung für eine Online-Partie mit Colonization Casual (Zweig `casual`).
+
+## 1. Alle brauchen dieselbe Version
+
+Colonization prüft im Mehrspieler die Spieldateien. Schon kleine Unterschiede (andere DLL, andere Python-Datei) führen zu „Out of Sync“ oder verhindern den Beitritt. Deshalb nutzen **alle**, auch der Gastgeber, dasselbe Paket:
+
+1. GitHub-Seite des Projekts → **Releases** → Eintrag **„snapshot build of branch casual“** (Tag `casual-snapshot`).
+2. Die Datei `ButThePeople-casual-snapshot-<Nummer>.zip` herunterladen. Die `<Nummer>` (Commit) muss bei allen gleich sein; einfach im Chat vergleichen.
+3. Spiel beenden. Im Ordner `…\Sid Meier's Civilization IV Colonization\Mods\` einen vorhandenen Ordner `ButThePeople` umbenennen (z. B. in `ButThePeople-alt`). Das Zip dort entpacken, sodass `Mods\ButThePeople\Assets\CvGameCoreDLL.dll` existiert.
+4. Einmal `setup.bat` im Mod-Ordner ausführen, falls das Spiel beim Start fehlende DLLs meldet.
+5. Spiel starten, Mod **But the People** laden.
+
+Der Snapshot wird bei jedem Push auf `casual` neu gebaut und ersetzt den alten. Vor jeder Partie also kurz die Nummer vergleichen und gegebenenfalls neu laden.
+
+**Für den Entwickler-Rechner (Git-Ordner):** Der selbst gebaute Stand ist nicht byte-gleich mit dem Paket (eigene DLL, Zeilenenden). Für die Partie den Git-Ordner umbenennen (`ButThePeople` → `ButThePeople-dev`), das Paket wie oben entpacken, danach zurücktauschen.
+
+## 2. Verbindung
+
+Die Internet-Lobby von 2008 (GameSpy) gibt es nicht mehr. Zwei Wege funktionieren:
+
+- **Virtuelles LAN (am einfachsten):** Beide installieren dasselbe Programm für ein virtuelles Netz, z. B. Radmin VPN oder ZeroTier, und treten demselben Netz bei. Dann im Spiel **Mehrspieler-Partie → LAN-Spiele**: einer erstellt, der andere sieht das Spiel in der Liste.
+- **Direkte IP:** Der Gastgeber gibt im Router den UDP-Port 2056 an seinen Rechner frei und nennt seine öffentliche IP. Der Mitspieler verbindet sich über **LAN-Spiele** mit der IP-Adresse.
+
+Bei Problemen: Windows-Firewall für `Colonization.exe` erlauben (privates Netz).
+
+## 3. Spiel einrichten
+
+- Gastgeber: **LAN-Spiele → Neues Spiel**. Plätze auf „Menschlich“ (offen für Mitspieler) oder „KI“ stellen.
+- Empfohlen: Spielgeschwindigkeit **Casual M** (oder S für einen Abend), Option **Reduzierte Königsarmee**. Siehe `TESTPARTIE.md`.
+- Gleichzeitige Züge sind Standard. Wer fertig ist, beendet die Runde; die Runde endet, wenn alle fertig sind.
+
+## 4. Was im Mehrspieler anders ist
+
+- **Lagebild:** jeder sieht seine eigenen Hinweise. Gold und Armee von Nationen, die man noch nicht getroffen hat, stehen als „?“.
+- **Siedlungsplan und gelbe Kreise:** nur Anzeige, jeder sieht nur Plätze auf Land, das er selbst schon gesehen hat. Die gelben Kreise (erste 5 Runden) helfen beim Absprechen, wer wo siedelt.
+- **Knöpfe im Lagebild** („einrichten“, „bauen“) schicken normale Spielbefehle übers Netz; sie wirken bei allen gleich.
+- **Speichern:** Der Gastgeber speichert (Strg+S). Laden: Gastgeber lädt über LAN-Spiele → Spiel laden, Mitspieler treten bei.
+
+## 5. Wenn etwas schiefgeht
+
+- **„Out of Sync“ (OOS):** Spiel speichern, neu laden. Häufig ist das schon die Lösung. Bleibt es, Logs schicken: `Dokumente\My Games\Civilization IV Colonization\Logs\` (bei beiden Spielern; OOS-Logs entstehen, wenn in der INI `LoggingEnabled = 1` steht).
+- **Beitritt geht nicht / andere Version:** Snapshot-Nummer vergleichen, beide Ordner neu entpacken.
+- **Python-Fehler:** `PythonErr.log` im selben Log-Ordner.
+
+## Stand der Tests
+
+- Hotseat mit 2 Menschen und 1 KI auf einem Rechner: Spielerwechsel, Lagebild und Markierungen laufen, keine Python-Fehler.
+- Echte Online-Partie mit zwei Rechnern: **noch nicht getestet** – das ist die Testpartie.
