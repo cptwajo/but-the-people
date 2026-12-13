@@ -68,3 +68,4 @@ Hinweise:
 | 09:36 | CI-Prüfung | Kompilieren auf GitHub klappt; mehrere Läufe scheiterten nur beim Hochladen, weil parallele Läufe dasselbe Snapshot-Release löschten. Workflow läuft jetzt pro Zweig nacheinander, ältere Läufe werden abgebrochen. | (dieser Commit) |
 | 10:04 | 0.2 Auswandererschiff | gebaut, unabhängiges Review ohne Blocker (Verbesserungen übernommen); im Spiel getestet: Buchung kostet 100 Gold auf Casual, Meldung erscheint, Kolonist steht nach 2 Runden in der Hauptkolonie | (dieser Commit) |
 | 10:16 | 0.1/0.2 Startausstattung Casual | Fehler gefunden und behoben; im Spiel geprüft: Pionier und Späher stehen am Kai in Europa | (dieser Commit) |
+| 10:25 | CI rot seit Fairer Start | Ursache: neue Enum-Konstanten nur in der hartkodierten DLL bekannt; in HardcodedEnumSetup.h eingetragen, Debug-Build lokal erfolgreich | (dieser Commit) |
