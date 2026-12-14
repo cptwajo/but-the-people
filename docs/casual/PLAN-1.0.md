@@ -35,7 +35,7 @@ Was danach noch offen war, hat Claude in der Nacht selbst entschieden; diese Pun
 | Version | Inhalt | Test |
 | --- | --- | --- |
 | **0.9** | Synchronisation, Wetter, Tiere, Ureinwohner, Unruhe, Streifenkarte mit 2 Fischen | Partie zu viert |
-| **0.10** | Neue Wirtschaft (21 statt 63 Waren, etwa 40 statt 101 Berufe): Waren, Berufe, Gebäude, Schiffe, Märkte, Namen | Partie zu viert |
+| **0.10** | Neue Wirtschaft (24 statt 63 Waren, etwa 40 statt 101 Berufe): Waren, Berufe, Gebäude, Schiffe, Märkte, Namen | Partie zu viert |
 | **1.0** | Nur Fehlerbehebung nach einer ganzen Partie bis zur Unabhängigkeit | Partie zu viert |
 
 ---
@@ -112,7 +112,7 @@ wajos Hauptstadt hatte 13 Einwohner: Unruhe ist sehr wahrscheinlich.
 
 ### G1. Waren
 
-Heute 63 Waren. Künftig **21 Waren**: die 16 aus dem Original-Colonization, dazu Bier und Brot aus Nahrung, Kanonen sowie zwei zweite Verarbeitungsstufen aus vorhandenen Rohwaren (Möbel, Festkleidung). **Keine Rohware kommt hinzu.** **(Claude, auf Grundlage von wajos Rahmen)**
+Heute 63 Waren. Künftig **24 Waren**: die 16 aus dem Original-Colonization, dazu Bier und Brot aus Nahrung, Kanonen, zwei zweite Verarbeitungsstufen (Möbel, Festkleidung) und drei **Kombinationswaren**, die zwei Fertigwaren verbinden, wie die Polster- und Lederketten in BTP. **Keine Rohware kommt hinzu.** **(Claude, auf Grundlage von wajos Rahmen)**
 
 | Ware | Herkunft | Verarbeitet zu | Gebäude | Wofür |
 | --- | --- | --- | --- | --- |
@@ -137,18 +137,22 @@ Heute 63 Waren. Künftig **21 Waren**: die 16 aus dem Original-Colonization, daz
 | Felle | Jäger, Robbenjäger | Mäntel | Kürschnerei | Verkauf |
 | Mäntel | Kürschner | – | Kürschnerei | Verkauf |
 | Handelswaren | nur Kauf in Europa | – | – | Handel mit Ureinwohnern |
+| **Gepolsterte Möbel** | Polsterer: Möbel + Stoff | – | Polsterei | teurer Verkauf |
+| **Silberwaren** | Silberschmied: Silber + Werkzeug | – | Silberschmiede | teurer Verkauf |
+| **Gefütterte Mäntel** | Polsterer: Mäntel + Stoff | – | Polsterei | teurer Verkauf |
 
 Dazu wie bisher die Werte, die keine Waren sind: Hämmer, Glocken, Kreuze, Bildung, Kultur, Gesundheit, Zufriedenheit, Recht.
 
-**Warum so:** Jede Rohware hat genau eine Verarbeitung, zwei davon eine zweite Stufe für mehr Gewinn (Holz → Möbel, Stoff → Festkleidung). Nahrung hat mit Bier und Brot einen Grund zum Überschuss. Wer neu ist, verkauft Rohwaren; wer optimiert, baut Ketten.
+**Warum so:** Jede Rohware hat genau eine Verarbeitung, zwei davon eine zweite Stufe (Holz → Möbel, Stoff → Festkleidung). Die drei Kombinationswaren lohnen sich, wenn zwei Kolonien zusammenarbeiten: Die eine webt Stoff, die andere macht Möbel oder Mäntel, eine dritte polstert. Das passt zum Koop. Nahrung hat mit Bier und Brot einen Grund zum Überschuss. Wer neu ist, verkauft Rohwaren; wer optimiert, baut Ketten.
 
 **Technik:** Die Liste der Waren ist in der DLL fest eingebaut; Waren werden deshalb nicht gelöscht, sondern **stillgelegt** (siehe G7).
 - **Silber** ist die heutige Ware „Gold“ (`YIELD_GOLD`), umbenannt. Die Bodenschätze Gold werden zu Silber. **(Claude)**
+- **Kombinationswaren** nutzen vorhandene Waren aus BTP: Gepolsterte Möbel (`YIELD_PADDED_FURNITURE`, heute aus Edelholz und Daunen), Gefütterte Mäntel (`YIELD_PADDED_LEATHER_COATS`, heute Gepolsterte Ledermäntel aus Häuten und Daunen), Silberwaren (`YIELD_LUXURY_GOODS`, heute von niemandem hergestellt). Die Gebäude sind die heutige Polsterei und das heutige Gewürzhandelshaus (umbenannt). **(Claude)**
 - **Handelswaren** ist die heutige Ware „Haushaltswaren“ (`YIELD_HOUSEHOLD_GOODS`), umbenannt. Nur in Europa zu kaufen, Ureinwohner wollen sie. **(Claude)**
 - **Musketen und Kanonen** werden künftig aus Werkzeug hergestellt (heute aus Erz und Kohle), wie im Original.
 - **Bier und Brot** werden aus Nahrung gebraut und gebacken (heute aus Gerste, Brot auch aus Nahrung und Salz). Gerste fällt weg.
 
-**Wegfallend (42 Waren):** Gerste, Edelholz, Steine, Lehm, Hanf, Kohle, Edelsteine, Hühner, Schafe, Rinder, Segeltuch, Schwarzpulver, Kaffeebohnen, Indigo, Wolle, Häute, Daunen, Edelpelz, Rohsalz, Pfeffer, Trauben, Oliven, Walspeck, Kokablätter, Ahornsirup, Alltagskleidung, Kaffee, Käse, Gefärbter Stoff, Gefärbtes Wolltuch, Wolltuch, Leder, Gepolsterte Ledermäntel, Edelmäntel, Salz, Gewürze, Wein, Olivenöl, Walöl, Gepolsterte Möbel, Feldarbeiter-Werkzeug, Luxusgüter.
+**Wegfallend (39 Waren):** Gerste, Edelholz, Steine, Lehm, Hanf, Kohle, Edelsteine, Hühner, Schafe, Rinder, Segeltuch, Schwarzpulver, Kaffeebohnen, Indigo, Wolle, Häute, Daunen, Edelpelz, Rohsalz, Pfeffer, Trauben, Oliven, Walspeck, Kokablätter, Ahornsirup, Alltagskleidung, Kaffee, Käse, Gefärbter Stoff, Gefärbtes Wolltuch, Wolltuch, Leder, Edelmäntel, Salz, Gewürze, Wein, Olivenöl, Walöl, Feldarbeiter-Werkzeug.
 
 ### G2. Bauen: nur Hämmer und Werkzeug
 
@@ -163,11 +167,11 @@ Heute 101. Künftig etwa 40.
 | Art | Berufe |
 | --- | --- |
 | Stadtfelder (11) | Bauer, Fischer, Holzfäller, Bergmann, Silberschürfer, Zuckerpflanzer, Tabakpflanzer, Baumwollpflanzer, Jäger, Robbenjäger, Pferdezüchter |
-| Gebäude (12) | Zimmermann, Tischler, Schmied, Büchsenmacher, Kanonengießer, Brauer, Bäcker, Brenner, Tabakhändler, Weber, Schneider, Kürschner |
+| Gebäude (14) | Zimmermann, Tischler, Schmied, Büchsenmacher, Kanonengießer, Brauer, Bäcker, Brenner, Tabakhändler, Weber, Schneider, Kürschner, Polsterer, Silberschmied |
 | Stadt (bleiben wie heute) | Staatsmann, Prediger, Lehrer, Schüler, Heiler, Richter, Unterhalter |
 | Außerhalb | Kolonist, Siedler, Pionier, Späher, Missionar, Händler, Soldat, Dragoner, Artillerie, Seemann-Berufe, Ureinwohner-Berufe |
 
-- **Wegfallend:** alle Erzeuger und Verarbeiter der wegfallenden Waren (Steinbrecher, Lehmstecher, Kohlenbauer, Edelsteinsucher, Perlentaucher, Indigo-, Hanf-, Oliven-, Kaffee-, Pfeffer-, Koka-, Ahornsirup-Sammler, Traubenleser, Salzbergmann, Salzsieder, Schäfer, Hühnerzüchter, Rinderzüchter, Fallensteller, Edelholzfäller, Gerste-Bauer, Gerber, Färber, Polsterer, Winzer, Ölmüller, Röster, Gewürzhändler, Metzger, Melker, Segelmacher, Walölkocher, Feuerwerker) und die Prostituierte. **(Claude)**
+- **Wegfallend:** alle Erzeuger und Verarbeiter der wegfallenden Waren (Steinbrecher, Lehmstecher, Kohlenbauer, Edelsteinsucher, Perlentaucher, Indigo-, Hanf-, Oliven-, Kaffee-, Pfeffer-, Koka-, Ahornsirup-Sammler, Traubenleser, Salzbergmann, Salzsieder, Schäfer, Hühnerzüchter, Rinderzüchter, Fallensteller, Edelholzfäller, Gerste-Bauer, Gerber, Färber, Winzer, Ölmüller, Röster, Gewürzhändler, Metzger, Melker, Segelmacher, Walölkocher, Feuerwerker) und die Prostituierte. **(Claude)**
 - **Nationale Experten** (Jarnsmed, Timmerman, Dansk Fisker, Sibirischer Holzfäller, Escavador, Französischer Kürschner, Kolonialer Brenner, Russischer Priester) entfallen; die Nationen bekommen den allgemeinen Experten.
 
 ### G4. Experten kaufen: Europa und Afrika
@@ -215,10 +219,10 @@ Heute 101. Künftig etwa 40.
 ### G6. Gebäude
 
 Wegfallend (nicht mehr baubar), weil ihre Waren wegfallen:
-- Gewürzhändler, Färberei, Gerberei, Polsterei, Weingut, Walölsiederei, Feuerwerker, Ölmühle, Rösterei, Metzgerei.
+- Färberei, Gerberei, Weingut, Walölsiederei, Feuerwerker, Ölmühle, Rösterei, Metzgerei.
 
 Bleiben, mit Kosten nur in Hämmern und Werkzeug:
-- Rathaus-Reihe, Zimmerei-Reihe, Schmiede-Reihe, Waffenkammer-Reihe, Brauerei, Bäckerei, Brennerei, Tabakladen, Weberei, Schneiderei, Tischlerei, Kürschnerei, Hafen-Reihe, Lager-Reihe mit Zollhaus, Schule-Reihe, Kirche-Reihe, Befestigung-Reihe, Druckerei-Reihe, Stall-Reihe, Markt-Reihe, Taverne, Arzt, Gericht, Gefängnis, Brunnen, Friedhof, Kornkammer, Mühlen.
+- Rathaus-Reihe, Zimmerei-Reihe, Schmiede-Reihe, Waffenkammer-Reihe, Brauerei, Bäckerei, Brennerei, Tabakladen, Weberei, Schneiderei, Tischlerei, Kürschnerei, Polsterei, Silberschmiede, Hafen-Reihe, Lager-Reihe mit Zollhaus, Schule-Reihe, Kirche-Reihe, Befestigung-Reihe, Druckerei-Reihe, Stall-Reihe, Markt-Reihe, Taverne, Arzt, Gericht, Gefängnis, Brunnen, Friedhof, Kornkammer, Mühlen.
 
 Fehler in den Dateien, die dabei behoben werden:
 - Zitadelle und Große Bastion haben zweimal Steine als Kosten.
@@ -226,7 +230,7 @@ Fehler in den Dateien, die dabei behoben werden:
 
 ### G7. Stilllegen: Prüfliste je wegfallender Ware
 
-Für jede der 42 Waren muss alles Folgende zutreffen. Ein Prüfskript (`casual-tools/economy_check.py`) prüft das automatisch und läuft vor jeder Version.
+Für jede der 39 Waren muss alles Folgende zutreffen. Ein Prüfskript (`casual-tools/economy_check.py`) prüft das automatisch und läuft vor jeder Version.
 
 | Nr. | Wo | Prüfung |
 | --- | --- | --- |
