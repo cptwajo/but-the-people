@@ -67,27 +67,9 @@
 				</YieldModifier><YieldModifier>
 					<YieldType>YIELD_LUMBER</YieldType>
 					<iYield>50</iYield>
-				</YieldModifier><YieldModifier>
-					<YieldType>YIELD_VALUABLE_WOOD</YieldType>
-					<iYield>50</iYield>
 				</YieldModifier>
 				<YieldModifier>
-					<YieldType>YIELD_STONE</YieldType>
-					<iYield>50</iYield>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iYield>50</iYield>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_HEMP</YieldType>
-					<iYield>50</iYield>
-				</YieldModifier><YieldModifier>
 					<YieldType>YIELD_ORE</YieldType>
-					<iYield>50</iYield>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_COAL</YieldType>
 					<iYield>50</iYield>
 				</YieldModifier>
 				<YieldModifier>
@@ -95,12 +77,6 @@
 					<iYield>50</iYield>
 				</YieldModifier>
 				<YieldModifier>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iYield>50</iYield>
-				</YieldModifier><YieldModifier>
-					<YieldType>YIELD_COFFEE_BERRIES</YieldType>
-					<iYield>50</iYield>
-				</YieldModifier><YieldModifier>
 					<YieldType>YIELD_TOBACCO</YieldType>
 					<iYield>50</iYield>
 				</YieldModifier><YieldModifier>
@@ -108,43 +84,11 @@
 					<iYield>50</iYield>
 				</YieldModifier>
 				<YieldModifier>
-					<YieldType>YIELD_INDIGO</YieldType>
-					<iYield>50</iYield>
-				</YieldModifier><YieldModifier>
 					<YieldType>YIELD_FUR</YieldType>
 					<iYield>50</iYield>
 				</YieldModifier>
 				<YieldModifier>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iYield>50</iYield>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_RAW_SALT</YieldType>
-					<iYield>50</iYield>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_RED_PEPPER</YieldType>
-					<iYield>50</iYield>
-				</YieldModifier><YieldModifier>
-					<YieldType>YIELD_BARLEY</YieldType>
-					<iYield>50</iYield>
-				</YieldModifier>
-				<YieldModifier>
 					<YieldType>YIELD_SUGAR</YieldType>
-					<iYield>50</iYield>
-				</YieldModifier><YieldModifier>
-					<YieldType>YIELD_GRAPES</YieldType>
-					<iYield>50</iYield>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_OLIVES</YieldType>
-					<iYield>50</iYield>
-				</YieldModifier><YieldModifier>
-					<YieldType>YIELD_COCA_LEAVES</YieldType>
-					<iYield>50</iYield>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_MAPLE_SIRUP</YieldType>
 					<iYield>50</iYield>
 				</YieldModifier>
 				<YieldModifier>

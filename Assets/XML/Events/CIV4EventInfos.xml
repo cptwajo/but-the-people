@@ -6315,7 +6315,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_HARLOT</UnitClass>
+			<UnitClass>UNITCLASS_ENTERTAINER</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -6744,7 +6744,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_MILK_MAID</UnitClass>
+			<UnitClass>UNITCLASS_RANCHER</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -9157,7 +9157,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_MILK_MAID</UnitClass>
+			<UnitClass>UNITCLASS_RANCHER</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -10337,7 +10337,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_BRIGANTINE</UnitClass>
+			<UnitClass>UNITCLASS_PRIVATEER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -14863,23 +14863,7 @@
 			<UnitClassPromotions/>
 			<BuildingClass>NONE</BuildingClass>
 			<iBuildingChange>0</iBuildingChange>
-			<BuildingExtraYields>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_MARKET</BuildingClass>
-					<YieldType>YIELD_SPICES</YieldType>
-					<iExtraYield>1</iExtraYield>
-				</BuildingExtraYield>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_TOWN_MARKET</BuildingClass>
-					<YieldType>YIELD_SPICES</YieldType>
-					<iExtraYield>1</iExtraYield>
-				</BuildingExtraYield>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_CENTRAL_CITY_MARKET</BuildingClass>
-					<YieldType>YIELD_SPICES</YieldType>
-					<iExtraYield>1</iExtraYield>
-				</BuildingExtraYield>
-			</BuildingExtraYields>
+			<BuildingExtraYields/>
 			<iRevoltTurns>0</iRevoltTurns>
 			<iMinPillage>0</iMinPillage>
 			<iMaxPillage>0</iMaxPillage>
@@ -17369,7 +17353,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_FISHING_BOAT</UnitClass>
+			<UnitClass>UNITCLASS_CARAVEL</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -17491,7 +17475,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_BUTCHER</UnitClass>
+			<UnitClass>UNITCLASS_RANCHER</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -17796,7 +17780,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_TRAPPER</UnitClass>
+			<UnitClass>UNITCLASS_HUNTER</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -19331,7 +19315,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_BRIGANTINE</UnitClass>
+			<UnitClass>UNITCLASS_PRIVATEER</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -22840,33 +22824,7 @@
 			<UnitClassPromotions/>
 			<BuildingClass>NONE</BuildingClass>
 			<iBuildingChange>0</iBuildingChange>
-			<BuildingExtraYields>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_LANDING_STAGE</BuildingClass>
-					<YieldType>YIELD_SALT</YieldType>
-					<iExtraYield>1</iExtraYield>
-				</BuildingExtraYield>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_DOCK</BuildingClass>
-					<YieldType>YIELD_SALT</YieldType>
-					<iExtraYield>1</iExtraYield>
-				</BuildingExtraYield>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_DRYDOCK</BuildingClass>
-					<YieldType>YIELD_SALT</YieldType>
-					<iExtraYield>1</iExtraYield>
-				</BuildingExtraYield>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_SHIPYARD</BuildingClass>
-					<YieldType>YIELD_SALT</YieldType>
-					<iExtraYield>1</iExtraYield>
-				</BuildingExtraYield>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_GREAT_SHIPYARD</BuildingClass>
-					<YieldType>YIELD_SALT</YieldType>
-					<iExtraYield>1</iExtraYield>
-				</BuildingExtraYield>
-			</BuildingExtraYields>
+			<BuildingExtraYields/>
 			<iRevoltTurns>0</iRevoltTurns>
 			<iMinPillage>0</iMinPillage>
 			<iMaxPillage>0</iMaxPillage>
@@ -24841,7 +24799,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_WHALE_OIL_COOKER</UnitClass>
+			<UnitClass>UNITCLASS_CARPENTER</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -24963,7 +24921,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_WHALING_BOAT</UnitClass>
+			<UnitClass>UNITCLASS_CARAVEL</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -24974,13 +24932,7 @@
 			<UnitClassPromotions/>
 			<BuildingClass>BUILDINGCLASS_WHALE_OIL_FACTORY</BuildingClass>
 			<iBuildingChange>1</iBuildingChange>
-			<BuildingExtraYields>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_WHALE_OIL_FACTORY</BuildingClass>
-					<YieldType>YIELD_WHALE_OIL</YieldType>
-					<iExtraYield>2</iExtraYield>
-				</BuildingExtraYield>
-			</BuildingExtraYields>
+			<BuildingExtraYields/>
 			<iRevoltTurns>0</iRevoltTurns>
 			<iMinPillage>0</iMinPillage>
 			<iMaxPillage>0</iMaxPillage>
@@ -26159,7 +26111,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_SLOOP</UnitClass>
+			<UnitClass>UNITCLASS_PRIVATEER</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>1</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -26485,23 +26437,7 @@
 			<UnitClassPromotions/>
 			<BuildingClass>NONE</BuildingClass>
 			<iBuildingChange>0</iBuildingChange>
-			<BuildingExtraYields>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_FUR_TRADERS_HOUSE</BuildingClass>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iExtraYield>2</iExtraYield>
-				</BuildingExtraYield>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_FUR_TRADING_POST</BuildingClass>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iExtraYield>2</iExtraYield>
-				</BuildingExtraYield>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_FUR_FACTORY</BuildingClass>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iExtraYield>2</iExtraYield>
-				</BuildingExtraYield>
-			</BuildingExtraYields>
+			<BuildingExtraYields/>
 			<iRevoltTurns>0</iRevoltTurns>
 			<iMinPillage>0</iMinPillage>
 			<iMaxPillage>0</iMaxPillage>
@@ -26887,23 +26823,7 @@
 			<UnitClassPromotions/>
 			<BuildingClass>NONE</BuildingClass>
 			<iBuildingChange>0</iBuildingChange>
-			<BuildingExtraYields>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_MARKET</BuildingClass>
-					<YieldType>YIELD_SALT</YieldType>
-					<iExtraYield>1</iExtraYield>
-				</BuildingExtraYield>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_TOWN_MARKET</BuildingClass>
-					<YieldType>YIELD_SALT</YieldType>
-					<iExtraYield>1</iExtraYield>
-				</BuildingExtraYield>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_CENTRAL_CITY_MARKET</BuildingClass>
-					<YieldType>YIELD_SALT</YieldType>
-					<iExtraYield>1</iExtraYield>
-				</BuildingExtraYield>
-			</BuildingExtraYields>
+			<BuildingExtraYields/>
 			<iRevoltTurns>0</iRevoltTurns>
 			<iMinPillage>0</iMinPillage>
 			<iMaxPillage>0</iMaxPillage>
@@ -26958,7 +26878,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_BIG_COASTAL_SHIP</UnitClass>
+			<UnitClass>UNITCLASS_MERCHANTMAN</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -30372,7 +30292,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_STONECUTTER</UnitClass>
+			<UnitClass>UNITCLASS_MINER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -31022,7 +30942,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_HERDER</UnitClass>
+			<UnitClass>UNITCLASS_RANCHER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -31088,7 +31008,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_HERDER</UnitClass>
+			<UnitClass>UNITCLASS_RANCHER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -32911,7 +32831,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_ROASTER</UnitClass>
+			<UnitClass>UNITCLASS_DISTILLER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -33236,7 +33156,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_BUTCHER</UnitClass>
+			<UnitClass>UNITCLASS_RANCHER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -33952,7 +33872,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_BUTCHER</UnitClass>
+			<UnitClass>UNITCLASS_RANCHER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -34277,7 +34197,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_TRAPPER</UnitClass>
+			<UnitClass>UNITCLASS_HUNTER</UnitClass>
 			<iNumFreeUnits>4</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -35577,7 +35497,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_DYER</UnitClass>
+			<UnitClass>UNITCLASS_WEAVER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -35902,7 +35822,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_GRAPES_PICKER</UnitClass>
+			<UnitClass>UNITCLASS_SUGAR_PLANTER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -36095,7 +36015,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_WHALE_OIL_COOKER</UnitClass>
+			<UnitClass>UNITCLASS_CARPENTER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -36745,7 +36665,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_SAILCLOTH_MAKER</UnitClass>
+			<UnitClass>UNITCLASS_CARPENTER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -36811,7 +36731,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_SAILCLOTH_MAKER</UnitClass>
+			<UnitClass>UNITCLASS_CARPENTER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -36877,7 +36797,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_BRIGANTINE</UnitClass>
+			<UnitClass>UNITCLASS_PRIVATEER</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -37725,7 +37645,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_CORVETTE</UnitClass>
+			<UnitClass>UNITCLASS_PRIVATEER</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -38248,7 +38168,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_SLOOP</UnitClass>
+			<UnitClass>UNITCLASS_PRIVATEER</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -39289,7 +39209,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_ROASTER</UnitClass>
+			<UnitClass>UNITCLASS_DISTILLER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -40589,7 +40509,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_DYER</UnitClass>
+			<UnitClass>UNITCLASS_WEAVER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -40914,7 +40834,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_TANNER</UnitClass>
+			<UnitClass>UNITCLASS_WEAVER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -42539,7 +42459,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_WHALE_OIL_COOKER</UnitClass>
+			<UnitClass>UNITCLASS_CARPENTER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -42864,7 +42784,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_WINE_MAKER</UnitClass>
+			<UnitClass>UNITCLASS_BREWER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -44357,7 +44277,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_CLAY_CUTTER</UnitClass>
+			<UnitClass>UNITCLASS_MINER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -45073,7 +44993,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_COAL_MINER</UnitClass>
+			<UnitClass>UNITCLASS_MINER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -45789,7 +45709,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_FIREWORKER</UnitClass>
+			<UnitClass>UNITCLASS_GUNSMITH</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -46246,7 +46166,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_BREEDER</UnitClass>
+			<UnitClass>UNITCLASS_RANCHER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -46571,7 +46491,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_OLIVES_PLANTER</UnitClass>
+			<UnitClass>UNITCLASS_SUGAR_PLANTER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -46896,7 +46816,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_POULTRY_BUTCHER</UnitClass>
+			<UnitClass>UNITCLASS_RANCHER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -47221,7 +47141,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_MILK_MAID</UnitClass>
+			<UnitClass>UNITCLASS_RANCHER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -47871,7 +47791,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_OIL_TRADER</UnitClass>
+			<UnitClass>UNITCLASS_DISTILLER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -48846,7 +48766,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_DYER</UnitClass>
+			<UnitClass>UNITCLASS_WEAVER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -49821,7 +49741,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_HOUSEHOLD_TRADER</UnitClass>
+			<UnitClass>UNITCLASS_FURNITURE_MAKER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -50146,7 +50066,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_HOUSEHOLD_TRADER</UnitClass>
+			<UnitClass>UNITCLASS_FURNITURE_MAKER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -54310,7 +54230,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_COCA_COLLECTOR</UnitClass>
+			<UnitClass>UNITCLASS_TOBACCO_PLANTER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -63496,7 +63416,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_COFFEE_PLANTER</UnitClass>
+			<UnitClass>UNITCLASS_TOBACCO_PLANTER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -63953,7 +63873,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_RED_PEPPER_PLANTER</UnitClass>
+			<UnitClass>UNITCLASS_TOBACCO_PLANTER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -64410,7 +64330,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_COCA_COLLECTOR</UnitClass>
+			<UnitClass>UNITCLASS_TOBACCO_PLANTER</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -66424,7 +66344,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_MILK_MAID</UnitClass>
+			<UnitClass>UNITCLASS_RANCHER</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -66496,23 +66416,7 @@
 			<UnitClassPromotions/>
 			<BuildingClass>NONE</BuildingClass>
 			<iBuildingChange>0</iBuildingChange>
-			<BuildingExtraYields>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_STABLE</BuildingClass>
-					<YieldType>YIELD_CHEESE</YieldType>
-					<iExtraYield>1</iExtraYield>
-				</BuildingExtraYield>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_RANCH</BuildingClass>
-					<YieldType>YIELD_CHEESE</YieldType>
-					<iExtraYield>1</iExtraYield>
-				</BuildingExtraYield>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_HORSE_MARKET</BuildingClass>
-					<YieldType>YIELD_CHEESE</YieldType>
-					<iExtraYield>1</iExtraYield>
-				</BuildingExtraYield>
-			</BuildingExtraYields>
+			<BuildingExtraYields/>
 			<iRevoltTurns>0</iRevoltTurns>
 			<iMinPillage>0</iMinPillage>
 			<iMaxPillage>0</iMaxPillage>
@@ -66573,23 +66477,7 @@
 			<UnitClassPromotions/>
 			<BuildingClass>NONE</BuildingClass>
 			<iBuildingChange>0</iBuildingChange>
-			<BuildingExtraYields>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_STABLE</BuildingClass>
-					<YieldType>YIELD_CHEESE</YieldType>
-					<iExtraYield>1</iExtraYield>
-				</BuildingExtraYield>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_RANCH</BuildingClass>
-					<YieldType>YIELD_CHEESE</YieldType>
-					<iExtraYield>1</iExtraYield>
-				</BuildingExtraYield>
-				<BuildingExtraYield>
-					<BuildingClass>BUILDINGCLASS_HORSE_MARKET</BuildingClass>
-					<YieldType>YIELD_CHEESE</YieldType>
-					<iExtraYield>1</iExtraYield>
-				</BuildingExtraYield>
-			</BuildingExtraYields>
+			<BuildingExtraYields/>
 			<iRevoltTurns>0</iRevoltTurns>
 			<iMinPillage>0</iMinPillage>
 			<iMaxPillage>0</iMaxPillage>
@@ -67803,7 +67691,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_HOUSEHOLD_TRADER</UnitClass>
+			<UnitClass>UNITCLASS_FURNITURE_MAKER</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>1</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -67864,7 +67752,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_COCA_COLLECTOR</UnitClass>
+			<UnitClass>UNITCLASS_TOBACCO_PLANTER</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -67986,7 +67874,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_FIREWORKER</UnitClass>
+			<UnitClass>UNITCLASS_GUNSMITH</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>1</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -74287,7 +74175,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_FISHING_BOAT</UnitClass>
+			<UnitClass>UNITCLASS_CARAVEL</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -74355,7 +74243,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_WHALING_BOAT</UnitClass>
+			<UnitClass>UNITCLASS_CARAVEL</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>

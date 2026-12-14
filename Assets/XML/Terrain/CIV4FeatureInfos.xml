@@ -109,76 +109,29 @@
 					<iValue>4</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_VALUABLE_WOOD</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_SUGAR</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_COFFEE_BERRIES</YieldType>
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
 					<YieldType>YIELD_FOOD</YieldType>
 					<iValue>-2</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_COCA_LEAVES</YieldType>
-					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
 					<YieldType>YIELD_ORE</YieldType>
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COAL</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair><YieldIntegerPair>
 					<YieldType>YIELD_GOLD</YieldType>
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_HORSES</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CHICKEN</YieldType>
 					<iValue>-4</iValue>
 				</YieldIntegerPair>
 			</YieldChanges>
 			<RiverYieldIncreases>
 				<YieldIntegerPair>
 					<YieldType>YIELD_FOOD</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_VALUABLE_WOOD</YieldType>
 					<iValue>1</iValue>
 				</YieldIntegerPair>
 			</RiverYieldIncreases>
@@ -275,15 +228,7 @@
 					<iValue>3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_VALUABLE_WOOD</YieldType>
-					<iValue>3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_SUGAR</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_COFFEE_BERRIES</YieldType>
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
@@ -291,50 +236,19 @@
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COCA_LEAVES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_ORE</YieldType>
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COAL</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair><YieldIntegerPair>
 					<YieldType>YIELD_GOLD</YieldType>
 					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>-4</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
 					<YieldType>YIELD_HORSES</YieldType>
 					<iValue>-4</iValue>
 				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CHICKEN</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
 			</YieldChanges>
 			<RiverYieldIncreases>
-				<YieldIntegerPair>
-					<YieldType>YIELD_VALUABLE_WOOD</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
 				<YieldIntegerPair>
 					<YieldType>YIELD_LUMBER</YieldType>
 					<iValue>1</iValue>
@@ -433,15 +347,7 @@
 					<iValue>1</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_VALUABLE_WOOD</YieldType>
-					<iValue>3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_SUGAR</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_COFFEE_BERRIES</YieldType>
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
@@ -449,52 +355,21 @@
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COCA_LEAVES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_ORE</YieldType>
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COAL</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair><YieldIntegerPair>
 					<YieldType>YIELD_GOLD</YieldType>
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_HORSES</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CHICKEN</YieldType>
 					<iValue>-4</iValue>
 				</YieldIntegerPair>
 			</YieldChanges>
 			<RiverYieldIncreases>
 				<YieldIntegerPair>
 					<YieldType>YIELD_LUMBER</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_VALUABLE_WOOD</YieldType>
 					<iValue>1</iValue>
 				</YieldIntegerPair>
 			</RiverYieldIncreases>
@@ -587,15 +462,7 @@
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_INDIGO</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_TOBACCO</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_HEMP</YieldType>
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
@@ -603,39 +470,7 @@
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COFFEE_BERRIES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_FOOD</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_BARLEY</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GRAPES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iValue>3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_OLIVES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_RED_PEPPER</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_COCA_LEAVES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_MAPLE_SIRUP</YieldType>
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
@@ -643,34 +478,11 @@
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COAL</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair><YieldIntegerPair>
 					<YieldType>YIELD_GOLD</YieldType>
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_HORSES</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CHICKEN</YieldType>
 					<iValue>-4</iValue>
 				</YieldIntegerPair>
 			</YieldChanges>
@@ -768,15 +580,7 @@
 					<iValue>2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_COTTON</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_INDIGO</YieldType>
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
@@ -784,15 +588,7 @@
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_HEMP</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_SUGAR</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_COFFEE_BERRIES</YieldType>
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
@@ -800,58 +596,11 @@
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_BARLEY</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GRAPES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_OLIVES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_RED_PEPPER</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_COCA_LEAVES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_MAPLE_SIRUP</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_COAL</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair><YieldIntegerPair>
 					<YieldType>YIELD_GOLD</YieldType>
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_HORSES</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CHICKEN</YieldType>
 					<iValue>-4</iValue>
 				</YieldIntegerPair>
 			</YieldChanges>
@@ -1070,14 +819,6 @@
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_SALT</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_FOOD</YieldType>
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
@@ -1174,14 +915,6 @@
 				<YieldIntegerPair>
 					<YieldType>YIELD_ORE</YieldType>
 					<iValue>-2</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_SALT</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
-					<iValue>2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
 					<YieldType>YIELD_FOOD</YieldType>
@@ -1282,14 +1015,6 @@
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_SALT</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_FOOD</YieldType>
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
@@ -1380,10 +1105,6 @@
 			<ArtDefineTag>ART_DEF_FEATURE_SALT_PAN</ArtDefineTag>
 			<YieldChanges>
 				<YieldIntegerPair>
-					<YieldType>YIELD_RAW_SALT</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_FOOD</YieldType>
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
@@ -1392,18 +1113,7 @@
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COAL</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair><YieldIntegerPair>
 					<YieldType>YIELD_GOLD</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 			</YieldChanges>
@@ -1497,15 +1207,7 @@
 			<ArtDefineTag>ART_DEF_FEATURE_SALT_DRAINAGE</ArtDefineTag>
 			<YieldChanges>
 				<YieldIntegerPair>
-					<YieldType>YIELD_RAW_SALT</YieldType>
-					<iValue>3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_COTTON</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_INDIGO</YieldType>
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
@@ -1513,15 +1215,7 @@
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_HEMP</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_SUGAR</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_COFFEE_BERRIES</YieldType>
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
@@ -1529,42 +1223,15 @@
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_BARLEY</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_ORE</YieldType>
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COAL</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair><YieldIntegerPair>
 					<YieldType>YIELD_GOLD</YieldType>
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_HORSES</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CHICKEN</YieldType>
 					<iValue>-4</iValue>
 				</YieldIntegerPair>
 			</YieldChanges>
@@ -1670,15 +1337,7 @@
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_INDIGO</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_TOBACCO</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_HEMP</YieldType>
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
@@ -1686,70 +1345,19 @@
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COFFEE_BERRIES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_FOOD</YieldType>
 					<iValue>-2</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_BARLEY</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GRAPES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_OLIVES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_RED_PEPPER</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_COCA_LEAVES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_MAPLE_SIRUP</YieldType>
-					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
 					<YieldType>YIELD_ORE</YieldType>
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COAL</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair><YieldIntegerPair>
 					<YieldType>YIELD_GOLD</YieldType>
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_HORSES</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CHICKEN</YieldType>
 					<iValue>-4</iValue>
 				</YieldIntegerPair>
 			</YieldChanges>
@@ -1876,15 +1484,7 @@
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_INDIGO</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_TOBACCO</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_HEMP</YieldType>
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
@@ -1892,58 +1492,15 @@
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_BARLEY</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GRAPES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_OLIVES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_RED_PEPPER</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_MAPLE_SIRUP</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_ORE</YieldType>
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COAL</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair><YieldIntegerPair>
 					<YieldType>YIELD_GOLD</YieldType>
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_HORSES</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CHICKEN</YieldType>
 					<iValue>-4</iValue>
 				</YieldIntegerPair>
 			</YieldChanges>
@@ -2070,51 +1627,16 @@
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_HEMP</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_FOOD</YieldType>
 					<iValue>-2</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_BARLEY</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GRAPES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_OLIVES</YieldType>
-					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
 					<YieldType>YIELD_ORE</YieldType>
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COAL</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair><YieldIntegerPair>
 					<YieldType>YIELD_GOLD</YieldType>
 					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>-4</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
 					<YieldType>YIELD_HORSES</YieldType>
@@ -2228,15 +1750,7 @@
 					<iValue>3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iValue>3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_LUMBER</YieldType>
-					<iValue>3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_VALUABLE_WOOD</YieldType>
 					<iValue>3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
@@ -2244,26 +1758,11 @@
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_MAPLE_SIRUP</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_ORE</YieldType>
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COAL</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair><YieldIntegerPair>
 					<YieldType>YIELD_GOLD</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
 			</YieldChanges>
@@ -2277,15 +1776,7 @@
 					<iValue>1</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_LUMBER</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_VALUABLE_WOOD</YieldType>
 					<iValue>1</iValue>
 				</YieldIntegerPair>
 			</RiverYieldIncreases>
@@ -2382,23 +1873,11 @@
 					<iValue>3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iValue>3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_LUMBER</YieldType>
 					<iValue>4</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_VALUABLE_WOOD</YieldType>
-					<iValue>3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_FOOD</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_MAPLE_SIRUP</YieldType>
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
@@ -2406,18 +1885,7 @@
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COAL</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair><YieldIntegerPair>
 					<YieldType>YIELD_GOLD</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
 			</YieldChanges>
@@ -2430,16 +1898,8 @@
 					<YieldType>YIELD_FUR</YieldType>
 					<iValue>1</iValue>
 				</YieldIntegerPair>
-					<YieldIntegerPair>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
 				<YieldIntegerPair>
 					<YieldType>YIELD_LUMBER</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_VALUABLE_WOOD</YieldType>
 					<iValue>1</iValue>
 				</YieldIntegerPair>
 			</RiverYieldIncreases>
@@ -2540,10 +2000,6 @@
 					<iValue>2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_VALUABLE_WOOD</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_FOOD</YieldType>
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
@@ -2552,35 +2008,7 @@
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_INDIGO</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_TOBACCO</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_HEMP</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_BARLEY</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GRAPES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_OLIVES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_RED_PEPPER</YieldType>
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
@@ -2588,34 +2016,11 @@
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COAL</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair><YieldIntegerPair>
 					<YieldType>YIELD_GOLD</YieldType>
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_HORSES</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CHICKEN</YieldType>
 					<iValue>-4</iValue>
 				</YieldIntegerPair>
 			</YieldChanges>
@@ -2738,10 +2143,6 @@
 					<iValue>1</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_FOOD</YieldType>
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
@@ -2750,15 +2151,7 @@
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_INDIGO</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_TOBACCO</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_HEMP</YieldType>
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
@@ -2766,54 +2159,15 @@
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COFFEE_BERRIES</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_BARLEY</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GRAPES</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_OLIVES</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_RED_PEPPER</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_COCA_LEAVES</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_ORE</YieldType>
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COAL</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair><YieldIntegerPair>
 					<YieldType>YIELD_GOLD</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
 			</YieldChanges>
 			<RiverYieldIncreases>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
 				<YieldIntegerPair>
 					<YieldType>YIELD_HORSES</YieldType>
 					<iValue>1</iValue>
@@ -2916,14 +2270,6 @@
 			<ArtDefineTag>ART_DEF_FEATURE_WILD_FLOWERS</ArtDefineTag>
 			<YieldChanges>
 				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CHICKEN</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_FOOD</YieldType>
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
@@ -2932,15 +2278,7 @@
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_INDIGO</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_TOBACCO</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_HEMP</YieldType>
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
@@ -2948,59 +2286,15 @@
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COFFEE_BERRIES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_BARLEY</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GRAPES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_OLIVES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_RED_PEPPER</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_COCA_LEAVES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_ORE</YieldType>
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COAL</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair><YieldIntegerPair>
 					<YieldType>YIELD_GOLD</YieldType>
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
 			</YieldChanges>
-			<RiverYieldIncreases>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CHICKEN</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-			</RiverYieldIncreases>
+			<RiverYieldIncreases/>
 			<iMovement>1</iMovement>
 			<iSeeThrough>0</iSeeThrough>
 			<iDefense>10</iDefense>
@@ -3090,14 +2384,6 @@
 			<ArtDefineTag>ART_DEF_FEATURE_MEADOW</ArtDefineTag>
 			<YieldChanges>
 				<YieldIntegerPair>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_FOOD</YieldType>
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
@@ -3106,15 +2392,7 @@
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_INDIGO</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_TOBACCO</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_HEMP</YieldType>
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
@@ -3122,71 +2400,19 @@
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COFFEE_BERRIES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_BARLEY</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GRAPES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_OLIVES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_RED_PEPPER</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_COCA_LEAVES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_ORE</YieldType>
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COAL</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair><YieldIntegerPair>
 					<YieldType>YIELD_GOLD</YieldType>
 					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>-4</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
 					<YieldType>YIELD_HORSES</YieldType>
 					<iValue>-4</iValue>
 				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CHICKEN</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
 			</YieldChanges>
-			<RiverYieldIncreases>
-				<YieldIntegerPair>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-			</RiverYieldIncreases>
+			<RiverYieldIncreases/>
 			<iMovement>1</iMovement>
 			<iSeeThrough>0</iSeeThrough>
 			<iDefense>10</iDefense>
@@ -3284,10 +2510,6 @@
 			<ArtDefineTag>ART_DEF_FEATURE_SHRUB</ArtDefineTag>
 			<YieldChanges>
 				<YieldIntegerPair>
-					<YieldType>YIELD_CHICKEN</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_FUR</YieldType>
 					<iValue>1</iValue>
 				</YieldIntegerPair>
@@ -3296,51 +2518,16 @@
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_INDIGO</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_FOOD</YieldType>
 					<iValue>-2</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_BARLEY</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_OLIVES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_RED_PEPPER</YieldType>
-					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
 					<YieldType>YIELD_ORE</YieldType>
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COAL</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair><YieldIntegerPair>
 					<YieldType>YIELD_GOLD</YieldType>
 					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>-4</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
 					<YieldType>YIELD_HORSES</YieldType>
@@ -3438,24 +2625,11 @@
 			<ArtDefineTag>ART_DEF_FEATURE_SWAMP</ArtDefineTag>
 			<YieldChanges>
 				<YieldIntegerPair>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iValue>3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_FOOD</YieldType>
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 			</YieldChanges>
-			<RiverYieldIncreases>
-				<YieldIntegerPair>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-			</RiverYieldIncreases>
+			<RiverYieldIncreases/>
 			<iMovement>3</iMovement>
 			<iSeeThrough>1</iSeeThrough>
 			<iDefense>-25</iDefense>
@@ -3541,15 +2715,7 @@
 			<ArtDefineTag>ART_DEF_FEATURE_BOG</ArtDefineTag>
 			<YieldChanges>
 				<YieldIntegerPair>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_ORE</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CLAY</YieldType>
 					<iValue>2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
@@ -3559,15 +2725,7 @@
 			</YieldChanges>
 			<RiverYieldIncreases>
 				<YieldIntegerPair>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_ORE</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CLAY</YieldType>
 					<iValue>1</iValue>
 				</YieldIntegerPair>
 			</RiverYieldIncreases>
@@ -3852,18 +3010,8 @@
 			<Description>TXT_KEY_FEATURE_LICHEN</Description>
 			<Civilopedia>TXT_KEY_FEATURE_LICHEN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_FEATURE_LICHEN</ArtDefineTag>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
-			<RiverYieldIncreases>
-				<YieldIntegerPair>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-			</RiverYieldIncreases>
+			<YieldChanges/>
+			<RiverYieldIncreases/>
 			<iMovement>2</iMovement>
 			<iSeeThrough>0</iSeeThrough>
 			<iDefense>25</iDefense>
@@ -4060,10 +3208,6 @@
 			<ArtDefineTag>ART_DEF_FEATURE_THICKET</ArtDefineTag>
 			<YieldChanges>
 				<YieldIntegerPair>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iValue>3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_FUR</YieldType>
 					<iValue>3</iValue>
 				</YieldIntegerPair>
@@ -4076,15 +3220,7 @@
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_INDIGO</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_TOBACCO</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_HEMP</YieldType>
 					<iValue>-3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
@@ -4092,58 +3228,15 @@
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_BARLEY</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GRAPES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_OLIVES</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_RED_PEPPER</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_MAPLE_SIRUP</YieldType>
-					<iValue>-3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_ORE</YieldType>
 					<iValue>-2</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_COAL</YieldType>
-					<iValue>-2</iValue>
-				</YieldIntegerPair><YieldIntegerPair>
 					<YieldType>YIELD_GOLD</YieldType>
 					<iValue>-1</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_HORSES</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CHICKEN</YieldType>
 					<iValue>-4</iValue>
 				</YieldIntegerPair>
 			</YieldChanges>
@@ -4154,10 +3247,6 @@
 				</YieldIntegerPair>
 				<YieldIntegerPair>
 					<YieldType>YIELD_LUMBER</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
 					<iValue>1</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
@@ -4942,12 +4031,7 @@
 			<Description>TXT_KEY_FEATURE_PEARL_REEF</Description>
 			<Civilopedia>TXT_KEY_FEATURE_PEARL_REEF_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_FEATURE_PEARL_REEF</ArtDefineTag>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<RiverYieldIncreases/>
 			<iMovement>2</iMovement>
 			<iSeeThrough>0</iSeeThrough>
@@ -5697,33 +4781,13 @@
 					<iValue>4</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_BARLEY</YieldType>
-					<iValue>3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_GOLD</YieldType>
 					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
-					<iValue>-1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_RAW_SALT</YieldType>
-					<iValue>-3</iValue>
 				</YieldIntegerPair>
 			</YieldChanges>
 			<RiverYieldIncreases>
 				<YieldIntegerPair>
 					<YieldType>YIELD_FOOD</YieldType>
-					<iValue>1</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_BARLEY</YieldType>
 					<iValue>1</iValue>
 				</YieldIntegerPair>
 			</RiverYieldIncreases>

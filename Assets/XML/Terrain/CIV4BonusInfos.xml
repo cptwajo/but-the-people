@@ -181,16 +181,11 @@
 			<Civilopedia>TXT_KEY_BONUS_BOREAL_FOREST_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_BOREAL_FOREST</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_BOREAL_FOREST</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_VALUABLE_WOOD</YieldType>
-					<iValue>3</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>0</iPlacementOrder>
-			<iConstAppearance>20</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -245,16 +240,11 @@
 			<Civilopedia>TXT_KEY_BONUS_GIANT_TREE_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_GIANT_TREE</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_GIANT_TREE</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_VALUABLE_WOOD</YieldType>
-					<iValue>3</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>0</iPlacementOrder>
-			<iConstAppearance>20</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -863,16 +853,11 @@
 			<Civilopedia>TXT_KEY_BONUS_STONE_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_STONE</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_STONE</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_STONE</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>0</iPlacementOrder>
-			<iConstAppearance>20</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -1112,16 +1097,11 @@
 			<Civilopedia>TXT_KEY_BONUS_CLAY_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_CLAY</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_CLAY</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>0</iPlacementOrder>
-			<iConstAppearance>20</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -1289,16 +1269,11 @@
 			<Civilopedia>TXT_KEY_BONUS_COAL_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_COAL</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_COAL</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_COAL</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>0</iPlacementOrder>
-			<iConstAppearance>20</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -5432,16 +5407,11 @@
 			<Civilopedia>TXT_KEY_BONUS_WHALE_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_WHALE</ArtDefineTag>
 			<BuildingType>NONE</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_WHALE_BLUBBER</YieldType>
-					<iValue>20</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>6</iPlacementOrder>
-			<iConstAppearance>20</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>10</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -5486,16 +5456,11 @@
 			<Civilopedia>TXT_KEY_BONUS_HUMPBACK_WHALE_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_HUMPBACK_WHALE</ArtDefineTag>
 			<BuildingType>NONE</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_WHALE_BLUBBER</YieldType>
-					<iValue>20</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>6</iPlacementOrder>
-			<iConstAppearance>20</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>10</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -6962,16 +6927,11 @@
 			<Civilopedia>TXT_KEY_BONUS_CATTLE_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_CATTLE</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_CATTLE</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>2</iPlacementOrder>
-			<iConstAppearance>15</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -7096,16 +7056,11 @@
 			<Civilopedia>TXT_KEY_BONUS_CHICKEN_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_CHICKEN</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_CHICKEN</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CHICKEN</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>2</iPlacementOrder>
-			<iConstAppearance>15</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -7234,16 +7189,11 @@
 			<Civilopedia>TXT_KEY_BONUS_SHEEP_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_SHEEP</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_SHEEP</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>2</iPlacementOrder>
-			<iConstAppearance>15</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -7380,16 +7330,11 @@
 			<Civilopedia>TXT_KEY_BONUS_GOAT_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_GOAT</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_GOAT</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>3</iPlacementOrder>
-			<iConstAppearance>20</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -8544,10 +8489,6 @@
 					<YieldType>YIELD_FUR</YieldType>
 					<iValue>5</iValue>
 				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iValue>-4</iValue>
-				</YieldIntegerPair>
 			</YieldChanges>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
@@ -8673,10 +8614,6 @@
 				<YieldIntegerPair>
 					<YieldType>YIELD_FUR</YieldType>
 					<iValue>3</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iValue>-5</iValue>
 				</YieldIntegerPair>
 			</YieldChanges>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
@@ -8809,15 +8746,7 @@
 					<iValue>3</iValue>
 				</YieldIntegerPair>
 				<YieldIntegerPair>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iValue>-5</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
 					<YieldType>YIELD_HORSES</YieldType>
-					<iValue>-5</iValue>
-				</YieldIntegerPair>
-				<YieldIntegerPair>
-					<YieldType>YIELD_CATTLE</YieldType>
 					<iValue>-5</iValue>
 				</YieldIntegerPair>
 			</YieldChanges>
@@ -9074,16 +9003,11 @@
 			<Civilopedia>TXT_KEY_BONUS_FUR_SEAL_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_FUR_SEAL</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_FUR_SEAL</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iValue>5</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>1</iPlacementOrder>
-			<iConstAppearance>10</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>70</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -9251,16 +9175,11 @@
 			<Civilopedia>TXT_KEY_BONUS_FUR_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_FUR</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_FUR</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iValue>3</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>1</iPlacementOrder>
-			<iConstAppearance>10</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -9387,16 +9306,11 @@
 			<Civilopedia>TXT_KEY_BONUS_SEA_OTTERS_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_SEA_OTTERS</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_SEA_OTTERS</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iValue>5</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>1</iPlacementOrder>
-			<iConstAppearance>10</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>45</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -9464,16 +9378,11 @@
 			<Civilopedia>TXT_KEY_BONUS_POLAR_FOX_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_POLAR_FOX</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_POLAR_FOX</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iValue>5</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>1</iPlacementOrder>
-			<iConstAppearance>10</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -9610,16 +9519,11 @@
 			<Civilopedia>TXT_KEY_BONUS_RED_FOX_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_RED_FOX</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_RED_FOX</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iValue>3</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>1</iPlacementOrder>
-			<iConstAppearance>10</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -9867,16 +9771,11 @@
 			<Civilopedia>TXT_KEY_BONUS_INDIGO_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_INDIGO</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_INDIGO</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_INDIGO</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>1</iPlacementOrder>
-			<iConstAppearance>20</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -10246,16 +10145,11 @@
 			<Civilopedia>TXT_KEY_BONUS_HEMP_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_HEMP</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_HEMP</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_HEMP</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>0</iPlacementOrder>
-			<iConstAppearance>20</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -10371,16 +10265,11 @@
 			<Civilopedia>TXT_KEY_BONUS_COFFEE_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_COFFEE</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_COFFEE</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_COFFEE_BERRIES</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>1</iPlacementOrder>
-			<iConstAppearance>20</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -10505,16 +10394,11 @@
 			<Civilopedia>TXT_KEY_BONUS_RED_PEPPER_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_RED_PEPPER</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_RED_PEPPER</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_RED_PEPPER</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>1</iPlacementOrder>
-			<iConstAppearance>20</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -10627,16 +10511,11 @@
 			<Civilopedia>TXT_KEY_BONUS_MAPLE_TREES_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_MAPLE_TREES</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_MAPLE_TREES</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_MAPLE_SIRUP</YieldType>
-					<iValue>3</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>1</iPlacementOrder>
-			<iConstAppearance>20</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -10701,16 +10580,11 @@
 			<Civilopedia>TXT_KEY_BONUS_SALT_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_SALT</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_SALT</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_RAW_SALT</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>1</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>1</iPlacementOrder>
-			<iConstAppearance>10</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -10810,16 +10684,11 @@
 			<Civilopedia>TXT_KEY_BONUS_BARLEY_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_BARLEY</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_BARLEY</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_BARLEY</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>1</iPlacementOrder>
-			<iConstAppearance>20</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -10919,16 +10788,11 @@
 			<Civilopedia>TXT_KEY_BONUS_GRAPES_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_GRAPES</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_GRAPES</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GRAPES</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>1</iPlacementOrder>
-			<iConstAppearance>20</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -11041,16 +10905,11 @@
 			<Civilopedia>TXT_KEY_BONUS_OLIVES_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_OLIVES</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_OLIVES</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_OLIVES</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>1</iPlacementOrder>
-			<iConstAppearance>20</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -11163,16 +11022,11 @@
 			<Civilopedia>TXT_KEY_BONUS_COCA_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_COCA</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_COCA</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_COCA_LEAVES</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>1</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>1</iPlacementOrder>
-			<iConstAppearance>20</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -11542,16 +11396,11 @@
 			<Civilopedia>TXT_KEY_BONUS_GEMS_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_GEMS</ArtDefineTag>
 			<BuildingType>BUILDING_BONUS_GEMS</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>2</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>6</iPlacementOrder>
-			<iConstAppearance>10</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -11791,16 +11640,11 @@
 			<Civilopedia>TXT_KEY_BONUS_PEARLS_2_PEDIA</Civilopedia>
 			<ArtDefineTag>ART_DEF_BONUS_PEARLS_2</ArtDefineTag>
 			<BuildingType>NONE</BuildingType>
-			<YieldChanges>
-				<YieldIntegerPair>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iValue>3</iValue>
-				</YieldIntegerPair>
-			</YieldChanges>
+			<YieldChanges/>
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
-			<iPlacementOrder>6</iPlacementOrder>
-			<iConstAppearance>10</iConstAppearance>
+			<iPlacementOrder>-1</iPlacementOrder>
+			<iConstAppearance>0</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>60</iMaxLatitude>

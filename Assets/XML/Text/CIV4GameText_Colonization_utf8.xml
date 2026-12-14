@@ -6,6 +6,118 @@
 <!-- Game Text - New -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_CASUAL_YIELD_SILVER</Tag>
+		<English>Silver</English>
+		<French>Silver</French>
+		<German>Silber</German>
+		<Italian>Silver</Italian>
+		<Spanish>Silver</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_YIELD_SILVER_PEDIA</Tag>
+		<English>Silver is mined in the mountains and hills of the New World. Europe pays well for it, and a silversmith turns it into silverware with tools.</English>
+		<French>Silver is mined in the mountains and hills of the New World. Europe pays well for it, and a silversmith turns it into silverware with tools.</French>
+		<German>Silber wird in Bergen und Hügeln der Neuen Welt geschürft. Europa zahlt gut dafür, und ein Silberschmied macht daraus mit Werkzeug Silberwaren.</German>
+		<Italian>Silver is mined in the mountains and hills of the New World. Europe pays well for it, and a silversmith turns it into silverware with tools.</Italian>
+		<Spanish>Silver is mined in the mountains and hills of the New World. Europe pays well for it, and a silversmith turns it into silverware with tools.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_YIELD_TRADE_GOODS</Tag>
+		<English>Trade Goods</English>
+		<French>Trade Goods</French>
+		<German>Handelswaren</German>
+		<Italian>Trade Goods</Italian>
+		<Spanish>Trade Goods</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_YIELD_TRADE_GOODS_PEDIA</Tag>
+		<English>Trade goods come from Europe only. The natives like them, so they are the classic cargo for trade with native villages.</English>
+		<French>Trade goods come from Europe only. The natives like them, so they are the classic cargo for trade with native villages.</French>
+		<German>Handelswaren gibt es nur in Europa. Die Ureinwohner schätzen sie, daher sind sie die klassische Ladung für den Handel mit ihren Dörfern.</German>
+		<Italian>Trade goods come from Europe only. The natives like them, so they are the classic cargo for trade with native villages.</Italian>
+		<Spanish>Trade goods come from Europe only. The natives like them, so they are the classic cargo for trade with native villages.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_YIELD_SILVERWARE</Tag>
+		<English>Silverware</English>
+		<French>Silverware</French>
+		<German>Silberwaren</German>
+		<Italian>Silverware</Italian>
+		<Spanish>Silverware</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_YIELD_SILVERWARE_PEDIA</Tag>
+		<English>A silversmith makes silverware from silver and tools. It is worth more in Europe than the silver alone.</English>
+		<French>A silversmith makes silverware from silver and tools. It is worth more in Europe than the silver alone.</French>
+		<German>Ein Silberschmied fertigt Silberwaren aus Silber und Werkzeug. In Europa sind sie mehr wert als das Silber allein.</German>
+		<Italian>A silversmith makes silverware from silver and tools. It is worth more in Europe than the silver alone.</Italian>
+		<Spanish>A silversmith makes silverware from silver and tools. It is worth more in Europe than the silver alone.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_YIELD_LINED_COATS</Tag>
+		<English>Lined Coats</English>
+		<French>Lined Coats</French>
+		<German>Gefütterte Mäntel</German>
+		<Italian>Lined Coats</Italian>
+		<Spanish>Lined Coats</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_YIELD_LINED_COATS_PEDIA</Tag>
+		<English>A padder lines coats with cloth in the padding workshop. Lined coats fetch a higher price than plain coats.</English>
+		<French>A padder lines coats with cloth in the padding workshop. Lined coats fetch a higher price than plain coats.</French>
+		<German>Ein Polsterer füttert Mäntel in der Polsterei mit Stoff. Gefütterte Mäntel bringen mehr Geld als einfache Mäntel.</German>
+		<Italian>A padder lines coats with cloth in the padding workshop. Lined coats fetch a higher price than plain coats.</Italian>
+		<Spanish>A padder lines coats with cloth in the padding workshop. Lined coats fetch a higher price than plain coats.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_PROFESSION_SILVERSMITH</Tag>
+		<English>Silversmith:Silversmiths</English>
+		<French>Silversmith:Silversmiths</French>
+		<German>Silberschmied:Silberschmiede</German>
+		<Italian>Silversmith:Silversmiths</Italian>
+		<Spanish>Silversmith:Silversmiths</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_PROFESSION_SILVERSMITH_PEDIA</Tag>
+		<English>The silversmith works in the silversmithy and makes silverware from silver and tools.</English>
+		<French>The silversmith works in the silversmithy and makes silverware from silver and tools.</French>
+		<German>Der Silberschmied arbeitet in der Silberschmiede und fertigt Silberwaren aus Silber und Werkzeug.</German>
+		<Italian>The silversmith works in the silversmithy and makes silverware from silver and tools.</Italian>
+		<Spanish>The silversmith works in the silversmithy and makes silverware from silver and tools.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_BUILDING_SILVERSMITH_HOUSE</Tag>
+		<English>Silversmith's House</English>
+		<French>Silversmith's House</French>
+		<German>Haus des Silberschmieds</German>
+		<Italian>Silversmith's House</Italian>
+		<Spanish>Silversmith's House</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_BUILDING_SILVERSMITHY</Tag>
+		<English>Silversmithy</English>
+		<French>Silversmithy</French>
+		<German>Silberschmiede</German>
+		<Italian>Silversmithy</Italian>
+		<Spanish>Silversmithy</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_BUILDING_SILVERWORKS</Tag>
+		<English>Silverworks</English>
+		<French>Silverworks</French>
+		<German>Silbermanufaktur</German>
+		<Italian>Silverworks</Italian>
+		<Spanish>Silverworks</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_BUILDING_SILVERSMITH_PEDIA</Tag>
+		<English>Silversmiths work here, turning silver and tools into silverware. Each level offers more workplaces.</English>
+		<French>Silversmiths work here, turning silver and tools into silverware. Each level offers more workplaces.</French>
+		<German>Hier arbeiten Silberschmiede und machen aus Silber und Werkzeug Silberwaren. Jede Stufe bietet mehr Arbeitsplätze.</German>
+		<Italian>Silversmiths work here, turning silver and tools into silverware. Each level offers more workplaces.</Italian>
+		<Spanish>Silversmiths work here, turning silver and tools into silverware. Each level offers more workplaces.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_UNREST_REC</Tag>
 		<English>Build a church or tavern, put a preacher to work, store beer or rum, keep a soldier in the colony.</English>
 		<French>Build a church or tavern, put a preacher to work, store beer or rum, keep a soldier in the colony.</French>

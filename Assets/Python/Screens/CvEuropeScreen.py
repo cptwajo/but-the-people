@@ -171,7 +171,8 @@ class CvEuropeScreen:
 	
 		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
 			kYield = gc.getYieldInfo(iYield)
-			if kYield.isCargo():
+			# Casual: goods taken out of the game have no price and are not listed
+			if kYield.isCargo() and kYield.getBuyPriceLow() > 0:
 				self.YieldList.append(iYield)
 		
 		screen.setRenderInterfaceOnly(False)

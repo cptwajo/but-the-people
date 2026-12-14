@@ -35,24 +35,14 @@
 			<Description>TXT_KEY_EMPHASIZE_STONE</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_STONE</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_CLAY</Type>
 			<Description>TXT_KEY_EMPHASIZE_CLAY</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_GOLD</Type>
@@ -71,96 +61,56 @@
 			<Description>TXT_KEY_EMPHASIZE_GEMS</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_HEMP</Type>
 			<Description>TXT_KEY_EMPHASIZE_HEMP</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_HEMP</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_COCA_LEAVES</Type>
 			<Description>TXT_KEY_EMPHASIZE_COCA_LEAVES</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_COCA_LEAVES</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_MAPLE_SIRUP</Type>
 			<Description>TXT_KEY_EMPHASIZE_MAPLE_SIRUP</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_MAPLE_SIRUP</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_COFFEE_BERRIES</Type>
 			<Description>TXT_KEY_EMPHASIZE_COFFEE_BERRIES</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_COFFEE_BERRIES</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_RAW_SALT</Type>
 			<Description>TXT_KEY_EMPHASIZE_RAW_SALT</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_RAW_SALT</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_RED_PEPPER</Type>
 			<Description>TXT_KEY_EMPHASIZE_RED_PEPPER</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_RED_PEPPER</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_WOOL</Type>
 			<Description>TXT_KEY_EMPHASIZE_WOOL</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_WOOL</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_COTTON</Type>
@@ -179,36 +129,21 @@
 			<Description>TXT_KEY_EMPHASIZE_INDIGO</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_INDIGO</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_HIDES</Type>
 			<Description>TXT_KEY_EMPHASIZE_HIDES</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_HIDES</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_DOWNS</Type>
 			<Description>TXT_KEY_EMPHASIZE_DOWNS</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_DOWNS</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_FUR</Type>
@@ -227,24 +162,14 @@
 			<Description>TXT_KEY_EMPHASIZE_PREMIUM_FUR</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_BARLEY</Type>
 			<Description>TXT_KEY_EMPHASIZE_BARLEY</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_BARLEY</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_SUGAR</Type>
@@ -263,24 +188,14 @@
 			<Description>TXT_KEY_EMPHASIZE_GRAPES</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_GRAPES</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_OLIVES</Type>
 			<Description>TXT_KEY_EMPHASIZE_OLIVES</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_OLIVES</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_TOBACCO</Type>
@@ -299,12 +214,7 @@
 			<Description>TXT_KEY_EMPHASIZE_VALUABLE_WOOD</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_VALUABLE_WOOD</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_ORE</Type>
@@ -323,96 +233,56 @@
 			<Description>TXT_KEY_EMPHASIZE_COAL</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_COAL</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_COFFEE</Type>
 			<Description>TXT_KEY_EMPHASIZE_COFFEE</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_COFFEE</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_CHEESE</Type>
 			<Description>TXT_KEY_EMPHASIZE_CHEESE</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_CHEESE</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_SALT</Type>
 			<Description>TXT_KEY_EMPHASIZE_SALT</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_SALT</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_SPICES</Type>
 			<Description>TXT_KEY_EMPHASIZE_SPICES</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_SPICES</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_WOOL_CLOTH</Type>
 			<Description>TXT_KEY_EMPHASIZE_WOOL_CLOTH</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_WOOL_CLOTH</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_COLOURED_WOOL_CLOTH</Type>
 			<Description>TXT_KEY_EMPHASIZE_COLOURED_WOOL_CLOTH</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_COLOURED_WOOL_CLOTH</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_EVERYDAY_CLOTHES</Type>
 			<Description>TXT_KEY_EMPHASIZE_EVERYDAY_CLOTHES</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_EVERYDAY_CLOTHES</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_CLOTH</Type>
@@ -431,12 +301,7 @@
 			<Description>TXT_KEY_EMPHASIZE_COLOURED_CLOTH</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_COLOURED_CLOTH</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_FESTIVE_CLOTHES</Type>
@@ -455,12 +320,7 @@
 			<Description>TXT_KEY_EMPHASIZE_LEATHER</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_LEATHER</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_PADDED_LEATHER_COATS</Type>
@@ -491,12 +351,7 @@
 			<Description>TXT_KEY_EMPHASIZE_PREMIUM_COATS</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_PREMIUM_COATS</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_BEER</Type>
@@ -527,24 +382,14 @@
 			<Description>TXT_KEY_EMPHASIZE_WINE</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_WINE</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_OLIVE_OIL</Type>
 			<Description>TXT_KEY_EMPHASIZE_OLIVE_OIL</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_OLIVE_OIL</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_CIGARS</Type>
@@ -563,12 +408,7 @@
 			<Description>TXT_KEY_EMPHASIZE_WHALE_OIL</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_WHALE_OIL</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_FURNITURE</Type>
@@ -599,12 +439,7 @@
 			<Description>TXT_KEY_EMPHASIZE_FIELD_WORKER_TOOLS</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_FIELD_WORKER_TOOLS</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_HOUSEHOLD_GOODS</Type>
@@ -659,60 +494,35 @@
 			<Description>TXT_KEY_EMPHASIZE_BLACK_POWDER</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_BLACK_POWDER</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_SAILCLOTH</Type>
 			<Description>TXT_KEY_EMPHASIZE_SAILCLOTH</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_SAILCLOTH</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_SHEEP</Type>
 			<Description>TXT_KEY_EMPHASIZE_SHEEP</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_CATTLE</Type>
 			<Description>TXT_KEY_EMPHASIZE_CATTLE</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_CHICKEN</Type>
 			<Description>TXT_KEY_EMPHASIZE_CHICKEN</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_CHICKEN</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_HORSES</Type>
@@ -839,24 +649,14 @@
 			<Description>TXT_KEY_EMPHASIZE_NO_STONE</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_STONE</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_CLAY</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_CLAY</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_GOLD</Type>
@@ -875,96 +675,56 @@
 			<Description>TXT_KEY_EMPHASIZE_NO_GEMS</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_HEMP</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_HEMP</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_HEMP</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_COCA_LEAVES</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_COCA_LEAVES</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_COCA_LEAVES</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_MAPLE_SIRUP</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_MAPLE_SIRUP</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_MAPLE_SIRUP</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_COFFEE_BERRIES</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_COFFEE_BERRIES</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_COFFEE_BERRIES</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_RAW_SALT</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_RAW_SALT</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_RAW_SALT</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_RED_PEPPER</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_RED_PEPPER</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_RED_PEPPER</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_WOOL</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_WOOL</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_WOOL</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_COTTON</Type>
@@ -983,36 +743,21 @@
 			<Description>TXT_KEY_EMPHASIZE_NO_INDIGO</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_INDIGO</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_HIDES</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_HIDES</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_HIDES</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_DOWNS</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_DOWNS</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_DOWNS</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_FUR</Type>
@@ -1031,24 +776,14 @@
 			<Description>TXT_KEY_EMPHASIZE_NO_PREMIUM_FUR</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_BARLEY</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_BARLEY</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_BARLEY</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_SUGAR</Type>
@@ -1067,24 +802,14 @@
 			<Description>TXT_KEY_EMPHASIZE_NO_GRAPES</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_GRAPES</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_OLIVES</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_OLIVES</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_OLIVES</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_TOBACCO</Type>
@@ -1103,12 +828,7 @@
 			<Description>TXT_KEY_EMPHASIZE_NO_VALUABLE_WOOD</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_VALUABLE_WOOD</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_ORE</Type>
@@ -1127,96 +847,56 @@
 			<Description>TXT_KEY_EMPHASIZE_NO_COAL</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_COAL</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_COFFEE</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_COFFEE</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_COFFEE</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_CHEESE</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_CHEESE</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_CHEESE</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_SALT</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_SALT</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_SALT</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_SPICES</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_SPICES</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_SPICES</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_WOOL_CLOTH</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_WOOL_CLOTH</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_WOOL_CLOTH</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_COLOURED_WOOL_CLOTH</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_COLOURED_WOOL_CLOTH</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_COLOURED_WOOL_CLOTH</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_EVERYDAY_CLOTHES</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_EVERYDAY_CLOTHES</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_EVERYDAY_CLOTHES</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_CLOTH</Type>
@@ -1235,12 +915,7 @@
 			<Description>TXT_KEY_EMPHASIZE_NO_COLOURED_CLOTH</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_COLOURED_CLOTH</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_FESTIVE_CLOTHES</Type>
@@ -1259,12 +934,7 @@
 			<Description>TXT_KEY_EMPHASIZE_NO_LEATHER</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_LEATHER</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_PADDED_LEATHER_COATS</Type>
@@ -1295,12 +965,7 @@
 			<Description>TXT_KEY_EMPHASIZE_NO_PREMIUM_COATS</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_PREMIUM_COATS</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_BEER</Type>
@@ -1331,24 +996,14 @@
 			<Description>TXT_KEY_EMPHASIZE_NO_WINE</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_WINE</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_OLIVE_OIL</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_OLIVE_OIL</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_OLIVE_OIL</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_CIGARS</Type>
@@ -1367,12 +1022,7 @@
 			<Description>TXT_KEY_EMPHASIZE_NO_WHALE_OIL</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_WHALE_OIL</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_FURNITURE</Type>
@@ -1403,12 +1053,7 @@
 			<Description>TXT_KEY_EMPHASIZE_NO_FIELD_WORKER_TOOLS</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_FIELD_WORKER_TOOLS</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_HOUSEHOLD_GOODS</Type>
@@ -1463,60 +1108,35 @@
 			<Description>TXT_KEY_EMPHASIZE_NO_BLACK_POWDER</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_BLACK_POWDER</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_SAILCLOTH</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_SAILCLOTH</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_SAILCLOTH</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_SHEEP</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_SHEEP</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_CATTLE</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_CATTLE</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_CHICKEN</Type>
 			<Description>TXT_KEY_EMPHASIZE_NO_CHICKEN</Description>
 			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
 			<bAvoidGrowth>0</bAvoidGrowth>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_CHICKEN</YieldType>
-					<iYield>-1</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 		</EmphasizeInfo>
 		<EmphasizeInfo>
 			<Type>EMPHASIZE_NO_HORSES</Type>

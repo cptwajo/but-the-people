@@ -387,11 +387,7 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers><YieldModifier>
-					<YieldType>YIELD_SAILCLOTH</YieldType>
-					<iYield>20</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges>
@@ -570,10 +566,6 @@
 					<iYield>25</iYield>
 				</YieldModifier>
 				<YieldModifier>
-					<YieldType>YIELD_BLACK_POWDER</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-				<YieldModifier>
 					<YieldType>YIELD_MUSKETS</YieldType>
 					<iYield>25</iYield>
 				</YieldModifier>
@@ -693,10 +685,6 @@
 			<YieldModifiers>
 				<YieldModifier>
 					<YieldType>YIELD_MUSKETS</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_BLACK_POWDER</YieldType>
 					<iYield>25</iYield>
 				</YieldModifier>
 				<YieldModifier>
@@ -1151,10 +1139,6 @@
 					<iYield>25</iYield>
 				</YieldModifier>
 				<YieldModifier>
-					<YieldType>YIELD_FIELD_WORKER_TOOLS</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-				<YieldModifier>
 					<YieldType>YIELD_HOUSEHOLD_GOODS</YieldType>
 					<iYield>25</iYield>
 				</YieldModifier>
@@ -1596,14 +1580,6 @@
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iModifier>-10</iModifier>
 				</BuildingRequiredYieldModifier>
-				<BuildingRequiredYieldModifier>
-					<YieldType>YIELD_STONE</YieldType>
-					<iModifier>-10</iModifier>
-				</BuildingRequiredYieldModifier>
-				<BuildingRequiredYieldModifier>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iModifier>-10</iModifier>
-				</BuildingRequiredYieldModifier>
 			</BuildingRequiredYieldModifiers>
 			<UnitStrengthModifiers/>
 			<FreeBuildingClasses/>
@@ -1934,10 +1910,6 @@
 					<YieldType>YIELD_GOLD</YieldType>
 					<iYield>25</iYield>
 				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
 			</YieldModifiers>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
@@ -2068,14 +2040,8 @@
 			<iLearningByDoingRevoltModifier>0</iLearningByDoingRevoltModifier>
 			<iSpecialistPriceModifier>0</iSpecialistPriceModifier>
 			<iStorageCapacityModifier>10</iStorageCapacityModifier>
-			<CityExtraYields><CityExtraYield>
-					<YieldType>YIELD_COFFEE_BERRIES</YieldType>
-					<iYield>2</iYield>
-				</CityExtraYield></CityExtraYields>
-			<ExtraYieldThresholds><YieldThreshold>
-					<YieldType>YIELD_COFFEE_BERRIES</YieldType>
-					<iYieldThreshold>3</iYieldThreshold>
-				</YieldThreshold></ExtraYieldThresholds>
+			<CityExtraYields/>
+			<ExtraYieldThresholds/>
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
@@ -2985,7 +2951,7 @@
 					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
 				</FreePromotionUnitCombat>
 			</FreePromotionUnitCombats>
-			<YieldModifiers></YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges/>
@@ -3444,32 +3410,32 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers></YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_FIREWORKERS_HOUSE</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_ARMORY</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_BLACK_POWDER</YieldType>
+							<YieldType>YIELD_MUSKETS</YieldType>
 							<iYieldChange>1</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_FIREWORKERS_SHOP</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_MAGAZINE</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_BLACK_POWDER</YieldType>
+							<YieldType>YIELD_MUSKETS</YieldType>
 							<iYieldChange>2</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_FIREWORKERS_FACTORY</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_ARSENAL</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_BLACK_POWDER</YieldType>
+							<YieldType>YIELD_MUSKETS</YieldType>
 							<iYieldChange>3</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
@@ -3727,40 +3693,20 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_CHEESE</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges>
 				<BuildingYieldChange>
 					<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_CHEESE</YieldType>
-							<iYieldChange>1</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
+					<BuildingYields/>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
 					<BuildingClassType>BUILDINGCLASS_RANCH</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_CHEESE</YieldType>
-							<iYieldChange>2</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
+					<BuildingYields/>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
 					<BuildingClassType>BUILDINGCLASS_HORSE_MARKET</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_CHEESE</YieldType>
-							<iYieldChange>3</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
+					<BuildingYields/>
 				</BuildingYieldChange>
 			</BuildingYieldChanges>
 			<UnitMoveChanges/>
@@ -3820,37 +3766,32 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_OLIVES</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_OIL_TRADER_HOUSE</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_DISTILLERS_HOUSE</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_OLIVE_OIL</YieldType>
+							<YieldType>YIELD_RUM</YieldType>
 							<iYieldChange>1</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_OIL_TRADER_SHOP</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_DISTILLERY</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_OLIVE_OIL</YieldType>
+							<YieldType>YIELD_RUM</YieldType>
 							<iYieldChange>2</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_OIL_TRADER_FACTORY</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_RUM_FACTORY</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_OLIVE_OIL</YieldType>
+							<YieldType>YIELD_RUM</YieldType>
 							<iYieldChange>3</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
@@ -3913,32 +3854,32 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers></YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_OIL_TRADER_HOUSE</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_TOBACCONIST_HOUSE</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_OLIVE_OIL</YieldType>
+							<YieldType>YIELD_CIGARS</YieldType>
 							<iYieldChange>1</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_OIL_TRADER_SHOP</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_TOBACCONIST_SHOP</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_OLIVE_OIL</YieldType>
+							<YieldType>YIELD_CIGARS</YieldType>
 							<iYieldChange>2</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_OIL_TRADER_FACTORY</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_CIGAR_FACTORY</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_OLIVE_OIL</YieldType>
+							<YieldType>YIELD_CIGARS</YieldType>
 							<iYieldChange>3</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
@@ -4001,49 +3942,32 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_INDIGO</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_DYERS_HOUSE</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_WEAVERS_HOUSE</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_COLOURED_CLOTH</YieldType>
-							<iYieldChange>1</iYieldChange>
-						</YieldChange>
-						<YieldChange>
-							<YieldType>YIELD_COLOURED_WOOL_CLOTH</YieldType>
+							<YieldType>YIELD_CLOTH</YieldType>
 							<iYieldChange>1</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_DYERY</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_WEAVERS_SHOP</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_COLOURED_CLOTH</YieldType>
-							<iYieldChange>2</iYieldChange>
-						</YieldChange>
-						<YieldChange>
-							<YieldType>YIELD_COLOURED_WOOL_CLOTH</YieldType>
+							<YieldType>YIELD_CLOTH</YieldType>
 							<iYieldChange>2</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_LARGE_DYERY</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_TEXTILE_MILL</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_COLOURED_CLOTH</YieldType>
-							<iYieldChange>3</iYieldChange>
-						</YieldChange>
-						<YieldChange>
-							<YieldType>YIELD_COLOURED_WOOL_CLOTH</YieldType>
+							<YieldType>YIELD_CLOTH</YieldType>
 							<iYieldChange>3</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
@@ -4579,10 +4503,6 @@
 					<YieldType>YIELD_CANNONS</YieldType>
 					<iYield>1</iYield>
 				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_BLACK_POWDER</YieldType>
-					<iYield>1</iYield>
-				</YieldModifier>
 			</TaxYieldModifiers>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges/>
@@ -4720,12 +4640,7 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_STONE</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers>
 				<YieldModifier>
 					<YieldType>YIELD_HAMMERS</YieldType>
@@ -5134,10 +5049,6 @@
 					<YieldType>YIELD_FUR</YieldType>
 					<iYield>25</iYield>
 				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
 			</YieldModifiers>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges>
@@ -5146,10 +5057,6 @@
 					<BuildingYields>
 						<YieldChange>
 							<YieldType>YIELD_COATS</YieldType>
-							<iYieldChange>1</iYieldChange>
-						</YieldChange>
-						<YieldChange>
-							<YieldType>YIELD_PREMIUM_COATS</YieldType>
 							<iYieldChange>1</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
@@ -5161,10 +5068,6 @@
 							<YieldType>YIELD_COATS</YieldType>
 							<iYieldChange>2</iYieldChange>
 						</YieldChange>
-						<YieldChange>
-							<YieldType>YIELD_PREMIUM_COATS</YieldType>
-							<iYieldChange>2</iYieldChange>
-						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
@@ -5172,10 +5075,6 @@
 					<BuildingYields>
 						<YieldChange>
 							<YieldType>YIELD_COATS</YieldType>
-							<iYieldChange>3</iYieldChange>
-						</YieldChange>
-						<YieldChange>
-							<YieldType>YIELD_PREMIUM_COATS</YieldType>
 							<iYieldChange>3</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
@@ -5238,37 +5137,32 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_HIDES</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_TANNERS_HOUSE</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_FUR_TRADERS_HOUSE</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_LEATHER</YieldType>
+							<YieldType>YIELD_COATS</YieldType>
 							<iYieldChange>1</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_TANNERY</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_FUR_TRADING_POST</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_LEATHER</YieldType>
+							<YieldType>YIELD_COATS</YieldType>
 							<iYieldChange>2</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_LEATHER_FACTORY</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_FUR_FACTORY</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_LEATHER</YieldType>
+							<YieldType>YIELD_COATS</YieldType>
 							<iYieldChange>3</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
@@ -5331,12 +5225,7 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_HIDES</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges>
 				<BuildingYieldChange>
@@ -5837,40 +5726,20 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_WOOL</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges>
 				<BuildingYieldChange>
 					<BuildingClassType>BUILDINGCLASS_WEAVERS_HOUSE</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_WOOL_CLOTH</YieldType>
-							<iYieldChange>1</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
+					<BuildingYields/>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
 					<BuildingClassType>BUILDINGCLASS_WEAVERS_SHOP</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_WOOL_CLOTH</YieldType>
-							<iYieldChange>2</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
+					<BuildingYields/>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
 					<BuildingClassType>BUILDINGCLASS_TEXTILE_MILL</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_WOOL_CLOTH</YieldType>
-							<iYieldChange>3</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
+					<BuildingYields/>
 				</BuildingYieldChange>
 			</BuildingYieldChanges>
 			<UnitMoveChanges/>
@@ -6219,12 +6088,7 @@
 					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
 				</FreePromotionUnitCombat>
 			</FreePromotionUnitCombats>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_COAL</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges/>
@@ -6354,7 +6218,7 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers></YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges>
@@ -6425,10 +6289,6 @@
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
 			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_EVERYDAY_CLOTHES</YieldType>
-					<iYield>20</iYield>
-				</YieldModifier>
 				<YieldModifier>
 					<YieldType>YIELD_FESTIVE_CLOTHES</YieldType>
 					<iYield>20</iYield>
@@ -6558,37 +6418,32 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_GRAPES</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_VINTAGERS_HOUSE</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_BREWERS_HOUSE</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_WINE</YieldType>
+							<YieldType>YIELD_BEER</YieldType>
 							<iYieldChange>1</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_WINERY</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_BREWERY</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_WINE</YieldType>
+							<YieldType>YIELD_BEER</YieldType>
 							<iYieldChange>2</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_WINE_FACTORY</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_BEER_FACTORY</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_WINE</YieldType>
+							<YieldType>YIELD_BEER</YieldType>
 							<iYieldChange>3</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
@@ -6654,10 +6509,6 @@
 			<YieldModifiers>
 				<YieldModifier>
 					<YieldType>YIELD_HOUSEHOLD_GOODS</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_FIELD_WORKER_TOOLS</YieldType>
 					<iYield>25</iYield>
 				</YieldModifier>
 			</YieldModifiers>
@@ -7183,11 +7034,7 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_MAPLE_SIRUP</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier></YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges/>
@@ -7312,7 +7159,7 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers></YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges/>
@@ -7465,7 +7312,7 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers></YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges>
 				<BuildingYieldChange>
@@ -7553,12 +7400,7 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_COFFEE_BERRIES</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges/>
@@ -7925,37 +7767,32 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_COFFEE_BERRIES</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_ROASTER_HOUSE</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_BAKER_HOUSE</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_COFFEE</YieldType>
+							<YieldType>YIELD_BAKERY_GOODS</YieldType>
 							<iYieldChange>1</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_ROASTER_SHOP</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_BAKER_SHOP</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_COFFEE</YieldType>
+							<YieldType>YIELD_BAKERY_GOODS</YieldType>
 							<iYieldChange>2</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_ROASTER_FACTORY</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_BAKERY</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_COFFEE</YieldType>
+							<YieldType>YIELD_BAKERY_GOODS</YieldType>
 							<iYieldChange>3</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
@@ -8078,11 +7915,7 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_WHALE_OIL</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier></YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges>
@@ -8294,27 +8127,14 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_RED_PEPPER</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_RAW_SALT</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges>
 				<BuildingYieldChange>
 					<BuildingClassType>BUILDINGCLASS_SPICE_TRADERS_HOUSE</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_SPICES</YieldType>
-							<iYieldChange>1</iYieldChange>
-						</YieldChange>
-						<YieldChange>
-							<YieldType>YIELD_SALT</YieldType>
+							<YieldType>YIELD_LUXURY_GOODS</YieldType>
 							<iYieldChange>1</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
@@ -8323,11 +8143,7 @@
 					<BuildingClassType>BUILDINGCLASS_SPICE_TRADERS_POST</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_SPICES</YieldType>
-							<iYieldChange>2</iYieldChange>
-						</YieldChange>
-						<YieldChange>
-							<YieldType>YIELD_SALT</YieldType>
+							<YieldType>YIELD_LUXURY_GOODS</YieldType>
 							<iYieldChange>2</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
@@ -8336,11 +8152,7 @@
 					<BuildingClassType>BUILDINGCLASS_SPICE_TRADERS_HALL</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_SPICES</YieldType>
-							<iYieldChange>3</iYieldChange>
-						</YieldChange>
-						<YieldChange>
-							<YieldType>YIELD_SALT</YieldType>
+							<YieldType>YIELD_LUXURY_GOODS</YieldType>
 							<iYieldChange>3</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
@@ -8537,12 +8349,7 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_BARLEY</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges>
 				<BuildingYieldChange>
@@ -8716,16 +8523,7 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_VALUABLE_WOOD</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_DOWNS</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges>
 				<BuildingYieldChange>
@@ -8825,49 +8623,24 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_HEMP</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges>
 				<BuildingYieldChange>
 					<BuildingClassType>BUILDINGCLASS_DOCK</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_SAILCLOTH</YieldType>
-							<iYieldChange>1</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
+					<BuildingYields/>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
 					<BuildingClassType>BUILDINGCLASS_DRYDOCK</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_SAILCLOTH</YieldType>
-							<iYieldChange>2</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
+					<BuildingYields/>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
 					<BuildingClassType>BUILDINGCLASS_SHIPYARD</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_SAILCLOTH</YieldType>
-							<iYieldChange>3</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
+					<BuildingYields/>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
 					<BuildingClassType>BUILDINGCLASS_GREAT_SHIPYARD</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_SAILCLOTH</YieldType>
-							<iYieldChange>4</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
+					<BuildingYields/>
 				</BuildingYieldChange>
 			</BuildingYieldChanges>
 			<UnitMoveChanges/>
@@ -9410,16 +9183,7 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iYield>20</iYield>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iYield>20</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges/>
@@ -9479,11 +9243,7 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_CHICKEN</YieldType>
-					<iYield>20</iYield>
-				</YieldModifier></YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges/>
@@ -9543,7 +9303,7 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers></YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges/>
@@ -10211,7 +9971,7 @@
 					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
 				</FreePromotionUnitCombat>
 			</FreePromotionUnitCombats>
-			<YieldModifiers></YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges/>
@@ -10513,7 +10273,7 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers></YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges/>
@@ -10777,10 +10537,6 @@
 					<YieldType>YIELD_FUR</YieldType>
 					<iYield>50</iYield>
 				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_PREMIUM_FUR</YieldType>
-					<iYield>50</iYield>
-				</YieldModifier>
 			</YieldModifiers>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
@@ -10841,11 +10597,7 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_COCA_LEAVES</YieldType>
-					<iYield>35</iYield>
-				</YieldModifier></YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges/>
@@ -11416,12 +11168,7 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges/>
@@ -11499,7 +11246,7 @@
 					<bFreePromotionUnitCombat>1</bFreePromotionUnitCombat>
 				</FreePromotionUnitCombat>
 			</FreePromotionUnitCombats>
-			<YieldModifiers></YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges/>
@@ -11641,7 +11388,7 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers></YieldModifiers>
+			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges/>
@@ -11826,12 +11573,7 @@
 			<iSpecialistPriceModifier>0</iSpecialistPriceModifier>
 			<iStorageCapacityModifier>0</iStorageCapacityModifier>
 			<CityExtraYields/>
-			<ExtraYieldThresholds>
-				<YieldThreshold>
-					<YieldType>YIELD_GEMS</YieldType>
-					<iYieldThreshold>3</iYieldThreshold>
-				</YieldThreshold>
-			</ExtraYieldThresholds>
+			<ExtraYieldThresholds/>
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>

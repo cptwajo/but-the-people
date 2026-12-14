@@ -43,7 +43,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_DISTILLER</UnitClassType>
-					<UnitType>UNIT_COLONIAL_DISTILLER</UnitType>
+					<UnitType>UNIT_DISTILLER</UnitType>
 				</Unit>
 			</Units>
 			<Professions>
@@ -158,7 +158,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_FUR_TRADER</UnitClassType>
-					<UnitType>UNIT_FRENCH_FURRIER</UnitType>
+					<UnitType>UNIT_FUR_TRADER</UnitType>
 				</Unit>
 			</Units>
 			<Professions>
@@ -392,7 +392,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_CARPENTER</UnitClassType>
-					<UnitType>UNIT_TIMMERMAN</UnitType>
+					<UnitType>UNIT_CARPENTER</UnitType>
 				</Unit>
 			</Units>
 			<Professions>
@@ -507,7 +507,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_PROSPECTOR</UnitClassType>
-					<UnitType>UNIT_ESCAVADOR</UnitType>
+					<UnitType>UNIT_PROSPECTOR</UnitType>
 				</Unit>
 			</Units>
 			<Professions>
@@ -622,7 +622,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_FISHERMAN</UnitClassType>
-					<UnitType>UNIT_DANSK_FISKER</UnitType>
+					<UnitType>UNIT_FISHERMAN</UnitType>
 				</Unit>
 			</Units>
 			<Professions>
@@ -737,7 +737,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_BLACKSMITH</UnitClassType>
-					<UnitType>UNIT_JARNSMED</UnitType>
+					<UnitType>UNIT_BLACKSMITH</UnitType>
 				</Unit>
 			</Units>
 			<Professions>
@@ -848,7 +848,7 @@
 			<Units>
 				<Unit>
 					<UnitClassType>UNITCLASS_PREACHER</UnitClassType>
-					<UnitType>UNIT_RUSSIAN_PRIEST</UnitType>
+					<UnitType>UNIT_PREACHER</UnitType>
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_CHRISTIAN_MISSIONARY</UnitClassType>
@@ -856,7 +856,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_LUMBERJACK</UnitClassType>
-					<UnitType>UNIT_SIBERIAN_LUMBERJACK</UnitType>
+					<UnitType>UNIT_LUMBERJACK</UnitType>
 				</Unit>
 			</Units>
 			<Professions>
@@ -1014,7 +1014,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_DISTILLER</UnitClassType>
-					<UnitType>UNIT_COLONIAL_DISTILLER</UnitType>
+					<UnitType>UNIT_DISTILLER</UnitType>
 				</Unit>
 			</Units>
 			<Professions>
@@ -1293,7 +1293,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_FUR_TRADER</UnitClassType>
-					<UnitType>UNIT_FRENCH_FURRIER</UnitType>
+					<UnitType>UNIT_FUR_TRADER</UnitType>
 				</Unit>
 			</Units>
 			<Professions>
@@ -1855,7 +1855,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_CARPENTER</UnitClassType>
-					<UnitType>UNIT_TIMMERMAN</UnitType>
+					<UnitType>UNIT_CARPENTER</UnitType>
 				</Unit>
 			</Units>
 			<Professions>
@@ -2134,7 +2134,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_PROSPECTOR</UnitClassType>
-					<UnitType>UNIT_ESCAVADOR</UnitType>
+					<UnitType>UNIT_PROSPECTOR</UnitType>
 				</Unit>
 			</Units>
 			<Professions>
@@ -2413,7 +2413,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_FISHERMAN</UnitClassType>
-					<UnitType>UNIT_DANSK_FISKER</UnitType>
+					<UnitType>UNIT_FISHERMAN</UnitType>
 				</Unit>
 			</Units>
 			<Professions>
@@ -2692,7 +2692,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_BLACKSMITH</UnitClassType>
-					<UnitType>UNIT_JARNSMED</UnitType>
+					<UnitType>UNIT_BLACKSMITH</UnitType>
 				</Unit>
 			</Units>
 			<Professions>
@@ -2971,7 +2971,7 @@
 				</Unit>
 				<Unit>
 					<UnitClassType>UNITCLASS_LUMBERJACK</UnitClassType>
-					<UnitType>UNIT_SIBERIAN_LUMBERJACK</UnitType>
+					<UnitType>UNIT_LUMBERJACK</UnitType>
 				</Unit>
 			</Units>
 			<Professions>
@@ -4121,17 +4121,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -4140,25 +4132,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -4166,20 +4142,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -4194,10 +4158,6 @@
 				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -5171,17 +5131,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -5190,25 +5142,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -5216,20 +5152,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -5244,10 +5168,6 @@
 				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -6226,17 +6146,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -6245,25 +6157,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -6271,20 +6167,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -6299,10 +6183,6 @@
 				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -7276,17 +7156,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -7295,25 +7167,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -7321,20 +7177,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -7349,10 +7193,6 @@
 				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -8330,17 +8170,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -8349,25 +8181,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -8375,20 +8191,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -8403,10 +8207,6 @@
 				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -9384,17 +9184,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -9403,25 +9195,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -9429,20 +9205,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -9457,10 +9221,6 @@
 				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -10438,17 +10198,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -10457,25 +10209,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -10483,20 +10219,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -10511,10 +10235,6 @@
 				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -11492,17 +11212,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -11511,25 +11223,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -11537,20 +11233,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -11565,10 +11249,6 @@
 				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -12542,17 +12222,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -12561,25 +12233,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -12587,20 +12243,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -12615,10 +12259,6 @@
 				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -13588,17 +13228,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -13607,25 +13239,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -13633,20 +13249,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -13661,10 +13265,6 @@
 				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -14633,17 +14233,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -14652,25 +14244,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -14678,20 +14254,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -14706,10 +14270,6 @@
 				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -15682,17 +15242,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -15701,25 +15253,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -15727,20 +15263,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -15756,10 +15280,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -16732,17 +16252,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -16751,25 +16263,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -16777,20 +16273,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -16806,10 +16290,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -17787,17 +17267,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -17806,25 +17278,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -17832,20 +17288,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -17861,10 +17305,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -18838,17 +18278,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -18857,25 +18289,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -18883,20 +18299,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -18912,10 +18316,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -19888,17 +19288,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -19907,25 +19299,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -19933,20 +19309,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -19962,10 +19326,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -20942,17 +20302,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -20961,25 +20313,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -20987,20 +20323,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -21016,10 +20340,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -21996,17 +21316,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -22015,25 +21327,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -22041,20 +21337,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -22070,10 +21354,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -23047,17 +22327,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -23066,25 +22338,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -23092,20 +22348,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -23121,10 +22365,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -24102,17 +23342,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -24121,25 +23353,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -24147,20 +23363,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -24176,10 +23380,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -25152,17 +24352,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -25171,25 +24363,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -25197,20 +24373,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -25226,10 +24390,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -26206,17 +25366,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -26225,25 +25377,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -26251,20 +25387,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -26280,10 +25404,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -27260,17 +26380,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -27279,25 +26391,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -27305,20 +26401,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -27334,10 +26418,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -28310,17 +27390,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -28329,25 +27401,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -28355,20 +27411,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -28384,10 +27428,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -29364,17 +28404,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -29383,25 +28415,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -29409,20 +28425,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -29438,10 +28442,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -30418,17 +29418,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -30437,25 +29429,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -30463,20 +29439,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -30492,10 +29456,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -31468,17 +30428,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -31487,25 +30439,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -31513,20 +30449,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -31542,10 +30466,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -32523,17 +31443,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -32542,25 +31454,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -32568,20 +31464,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -32597,10 +31481,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -33569,17 +32449,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -33588,25 +32460,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -33614,20 +32470,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -33643,10 +32487,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -34615,17 +33455,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -34634,25 +33466,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -34660,20 +33476,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -34689,10 +33493,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>
@@ -35657,17 +34457,9 @@
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_HEMP_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_COTTON_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_INDIGO_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
 
@@ -35676,25 +34468,9 @@
 					<UnitClassType>UNITCLASS_SUGAR_PLANTER</UnitClassType>
 					<iWeight>3</iWeight>
 				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COCA_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_COFFEE_PLANTER</UnitClassType>
-					<iWeight>3</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_RED_PEPPER_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_MAPLE_SIRUP_COLLECTOR</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_FARMER</UnitClassType>
@@ -35702,20 +34478,8 @@
 				</TeachUnitClass>
 
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_GRAPES_PICKER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_OLIVES_PLANTER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_TRAPPER</UnitClassType>
-					<iWeight>2</iWeight>
-				</TeachUnitClass>
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_HUNTER</UnitClassType>
 					<iWeight>2</iWeight>
@@ -35731,10 +34495,6 @@
 
 				<TeachUnitClass>
 					<UnitClassType>UNITCLASS_MINER</UnitClassType>
-					<iWeight>1</iWeight>
-				</TeachUnitClass>
-				<TeachUnitClass>
-					<UnitClassType>UNITCLASS_CLAY_CUTTER</UnitClassType>
 					<iWeight>1</iWeight>
 				</TeachUnitClass>
 				<TeachUnitClass>

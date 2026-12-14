@@ -3448,34 +3448,19 @@
 				<FeatureStruct>
 					<FeatureType>FEATURE_ROCK_FORMATIONS_DESERT</FeatureType>
 					<iTime>600</iTime>
-					<Yields>
-						<Yield>
-							<YieldType>YIELD_STONE</YieldType>
-							<iYield>40</iYield>
-						</Yield>
-					</Yields>
+					<Yields/>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
 					<FeatureType>FEATURE_ROCK_FORMATIONS_TEMPERATE</FeatureType>
 					<iTime>600</iTime>
-					<Yields>
-						<Yield>
-							<YieldType>YIELD_STONE</YieldType>
-							<iYield>40</iYield>
-						</Yield>
-					</Yields>
+					<Yields/>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 				<FeatureStruct>
 					<FeatureType>FEATURE_ROCK_FORMATIONS_POLAR</FeatureType>
 					<iTime>600</iTime>
-					<Yields>
-						<Yield>
-							<YieldType>YIELD_STONE</YieldType>
-							<iYield>40</iYield>
-						</Yield>
-					</Yields>
+					<Yields/>
 					<bRemove>1</bRemove>
 				</FeatureStruct>
 			</FeatureStructs>

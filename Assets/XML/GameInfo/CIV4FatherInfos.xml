@@ -158,7 +158,7 @@
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_BRIGANTINE</UnitClass>
+					<UnitClass>UNITCLASS_PRIVATEER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -188,11 +188,11 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_OLIVES_PLANTER</UnitClass>
+					<UnitClass>UNITCLASS_SUGAR_PLANTER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_OIL_TRADER</UnitClass>
+					<UnitClass>UNITCLASS_DISTILLER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -319,7 +319,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_CARRACK</UnitClass>
+					<UnitClass>UNITCLASS_MERCHANTMAN</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -378,7 +378,7 @@
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_NAVAL_BRIG</UnitClass>
+					<UnitClass>UNITCLASS_PRIVATEER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -527,7 +527,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_WHALING_BOAT</UnitClass>
+					<UnitClass>UNITCLASS_CARAVEL</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -557,7 +557,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_BRIGANTINE</UnitClass>
+					<UnitClass>UNITCLASS_PRIVATEER</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -592,7 +592,7 @@
 			</RevealImprovements>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_WEST_INDIAMAN</UnitClass>
+					<UnitClass>UNITCLASS_MERCHANTMAN</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
@@ -774,7 +774,7 @@
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_FISHING_BOAT</UnitClass>
+					<UnitClass>UNITCLASS_CARAVEL</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -859,7 +859,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_CARRACK</UnitClass>
+					<UnitClass>UNITCLASS_MERCHANTMAN</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
@@ -893,7 +893,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_TRAPPER</UnitClass>
+					<UnitClass>UNITCLASS_HUNTER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
@@ -965,7 +965,7 @@
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_BUTCHER</UnitClass>
+					<UnitClass>UNITCLASS_RANCHER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -1029,11 +1029,11 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_BUTCHER</UnitClass>
+					<UnitClass>UNITCLASS_RANCHER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_TANNER</UnitClass>
+					<UnitClass>UNITCLASS_WEAVER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -1097,7 +1097,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_COCA_COLLECTOR</UnitClass>
+					<UnitClass>UNITCLASS_TOBACCO_PLANTER</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
@@ -1161,11 +1161,11 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_COFFEE_PLANTER</UnitClass>
+					<UnitClass>UNITCLASS_TOBACCO_PLANTER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_ROASTER</UnitClass>
+					<UnitClass>UNITCLASS_DISTILLER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -1195,7 +1195,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_RED_PEPPER_PLANTER</UnitClass>
+					<UnitClass>UNITCLASS_TOBACCO_PLANTER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
@@ -1229,11 +1229,11 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_INDIGO_PLANTER</UnitClass>
+					<UnitClass>UNITCLASS_COTTON_PLANTER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_DYER</UnitClass>
+					<UnitClass>UNITCLASS_WEAVER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -1263,7 +1263,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_FIREWORKER</UnitClass>
+					<UnitClass>UNITCLASS_GUNSMITH</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -1458,7 +1458,7 @@
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_HOUSEHOLD_TRADER</UnitClass>
+					<UnitClass>UNITCLASS_FURNITURE_MAKER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -1704,11 +1704,11 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_OLIVES_PLANTER</UnitClass>
+					<UnitClass>UNITCLASS_SUGAR_PLANTER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_OIL_TRADER</UnitClass>
+					<UnitClass>UNITCLASS_DISTILLER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -1880,11 +1880,11 @@
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_WINE_MAKER</UnitClass>
+					<UnitClass>UNITCLASS_BREWER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_GRAPES_PICKER</UnitClass>
+					<UnitClass>UNITCLASS_SUGAR_PLANTER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -2221,7 +2221,7 @@
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_MILK_MAID</UnitClass>
+					<UnitClass>UNITCLASS_RANCHER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -2294,7 +2294,7 @@
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_CORVETTE</UnitClass>
+					<UnitClass>UNITCLASS_PRIVATEER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -2354,7 +2354,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_COLONIAL_MAN_O_WAR</UnitClass>
+					<UnitClass>UNITCLASS_FRIGATE</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
@@ -2545,7 +2545,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_SHIP_OF_THE_LINE</UnitClass>
+					<UnitClass>UNITCLASS_FRIGATE</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -2707,7 +2707,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_SHIP_OF_THE_LINE</UnitClass>
+					<UnitClass>UNITCLASS_FRIGATE</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -2903,7 +2903,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_SMALL_COASTAL_SHIP</UnitClass>
+					<UnitClass>UNITCLASS_CARAVEL</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -2955,11 +2955,11 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_HERDER</UnitClass>
+					<UnitClass>UNITCLASS_RANCHER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_BUTCHER</UnitClass>
+					<UnitClass>UNITCLASS_RANCHER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -2985,7 +2985,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_BUTCHER</UnitClass>
+					<UnitClass>UNITCLASS_RANCHER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
@@ -3015,11 +3015,11 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_BREEDER</UnitClass>
+					<UnitClass>UNITCLASS_RANCHER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_POULTRY_BUTCHER</UnitClass>
+					<UnitClass>UNITCLASS_RANCHER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -3045,11 +3045,11 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_SLOOP</UnitClass>
+					<UnitClass>UNITCLASS_PRIVATEER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_SCHOONER</UnitClass>
+					<UnitClass>UNITCLASS_PRIVATEER</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>

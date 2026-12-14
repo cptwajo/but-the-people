@@ -1,0 +1,523 @@
+# economy_apply.py [MOD_ROOT]
+# Casual 1.0 economy (docs/casual/PLAN-1.0.md, section G): 24 goods instead of 63.
+# The DLL has the list of goods compiled in, so nothing is deleted from the XML type lists.
+# Removed goods, professions, buildings and units are switched off instead:
+#   - goods: no price anywhere (not tradable), natives neither buy nor sell them, no plot,
+#     feature, bonus, improvement, trait, event or demand yields them any more;
+#   - professions, buildings: CIV_EFFECT_DEFAULT_ALL forbids them (iAllow -50);
+#   - units: not for sale, no immigration, natives do not teach them, ships cannot be built.
+# Building and unit costs are paid in hammers and tools only.
+# Runs on the files as they are and changes only what still needs changing (safe to rerun).
+# Keeps bytes, line endings and indentation of every file.
+import sys, os, re
+
+ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
+XML = os.path.join(ROOT, 'Assets', 'XML')
+
+KEEP = set("""FOOD BEER BAKERY_GOODS LUMBER FURNITURE ORE TOOLS MUSKETS CANNONS HORSES GOLD
+SUGAR RUM TOBACCO CIGARS COTTON CLOTH FESTIVE_CLOTHES FUR COATS HOUSEHOLD_GOODS
+PADDED_FURNITURE LUXURY_GOODS PADDED_LEATHER_COATS
+HAMMERS BELLS CROSSES CULTURE HEALTH EDUCATION HAPPINESS UNHAPPINESS LAW CRIME""".split())
+
+REMOVED_PROFESSIONS = """VALUABLE_WOOD_LUMBERJACK STONECUTTER CLAY_CUTTER COAL_MINER GEMSTONES_MINER PEARLS_HUNTER
+INDIGO_PLANTER FUR_TRAPPER FUR_TRAPPER_WATER BARLEY_FARMER GRAPES_PICKER HEMP_PLANTER OLIVES_PLANTER
+COCA_COLLECTOR MAPLE_SIRUP_COLLECTOR COFFEE_PLANTER RED_PEPPER_PLANTER SALT_MINER SALT_PANNER
+COFFEE_ROASTER SALT_TRADER WEAVER_WOOL DYER WOOL_DYER EVERYDAY_CLOTHES_TAILOR BAKER_SALT
+PREMIUM_FUR_TRADER TANNER WINE_MAKER SAILCLOTH_MAKER WHALE_OIL_COOKER FIELD_WORKER_TOOLS_TRADER
+HOUSEHOLD_GOODS_TRADER SHEPHERD CHICKEN_BREEDER COWBOY BUTCHER_SHEEP BUTCHER_CATTLE BUTCHER_CHICKEN
+MILKMAID_CATTLE MILKMAID_SHEEP PROSTITUTE OLIVE_OIL_TRADER FIREWORKER""".split()
+
+# new inputs of the professions that stay (output stays as it is, except the silversmith)
+PROFESSION_INPUTS = {
+	'BREWER': ['FOOD'],
+	'BAKER_BARLEY': ['FOOD'],
+	'FURNITURE_MAKER': ['LUMBER'],
+	'PADDED_FURNITURE_MAKER_DOWNS': ['FURNITURE', 'CLOTH'],
+	'LEATHER_PADDER_COATS_DOWNS': ['COATS', 'CLOTH'],
+	'FESTIVE_CLOTHES_TAILOR': ['CLOTH'],
+	'GUNSMITH': ['TOOLS'],
+	'CANNONSMITH': ['TOOLS'],
+	'SPICE_TRADER': ['GOLD', 'TOOLS'],
+}
+PROFESSION_OUTPUTS = {
+	'SPICE_TRADER': ['LUXURY_GOODS'],	# silversmith: silver + tools -> silverware
+}
+
+REMOVED_BUILDING_CLASSES = """FIREWORKERS_HOUSE FIREWORKERS_SHOP FIREWORKERS_FACTORY DYERS_HOUSE DYERY LARGE_DYERY
+TANNERS_HOUSE TANNERY LEATHER_FACTORY BUTCHERS_HOUSE BUTCHERY SLAUGHTERHOUSE OIL_TRADER_HOUSE OIL_TRADER_SHOP
+OIL_TRADER_FACTORY ROASTER_HOUSE ROASTER_SHOP ROASTER_FACTORY WHALE_OIL_HOUSE WHALE_OIL_FACTORY
+VINTAGERS_HOUSE WINERY WINE_FACTORY""".split()
+DISABLED_PREREQ = 'BUILDINGCLASS_WHALE_OIL_HOUSE'	# a removed building: ships that need it cannot be built
+
+REMOVED_EXPERTS = """STONECUTTER CLAY_CUTTER COAL_MINER INDIGO_PLANTER TRAPPER HEMP_PLANTER OLIVES_PLANTER
+GRAPES_PICKER COCA_COLLECTOR MAPLE_SIRUP_COLLECTOR COFFEE_PLANTER RED_PEPPER_PLANTER DYER ROASTER
+MILK_MAID TANNER WINE_MAKER OIL_TRADER SAILCLOTH_MAKER WHALE_OIL_COOKER BREEDER HERDER BUTCHER
+POULTRY_BUTCHER FIREWORKER HOUSEHOLD_TRADER HARLOT""".split()
+REMOVED_SHIPS = """SMALL_COASTAL_SHIP BIG_COASTAL_SHIP FLUYT CARRACK BRIGANTINE WEST_INDIAMAN SLOOP SCHOONER
+CORVETTE NAVAL_BRIG SHIP_OF_THE_LINE COLONIAL_MAN_O_WAR FISHING_BOAT WHALING_BOAT""".split()
+
+# gifts of removed units (founding fathers, events) become the nearest unit that still exists
+REPLACEMENT = {
+	'INDIGO_PLANTER': 'COTTON_PLANTER', 'HEMP_PLANTER': 'COTTON_PLANTER', 'COFFEE_PLANTER': 'TOBACCO_PLANTER',
+	'COCA_COLLECTOR': 'TOBACCO_PLANTER', 'RED_PEPPER_PLANTER': 'TOBACCO_PLANTER', 'GRAPES_PICKER': 'SUGAR_PLANTER',
+	'OLIVES_PLANTER': 'SUGAR_PLANTER', 'MAPLE_SIRUP_COLLECTOR': 'SUGAR_PLANTER', 'TRAPPER': 'HUNTER',
+	'STONECUTTER': 'MINER', 'CLAY_CUTTER': 'MINER', 'COAL_MINER': 'MINER',
+	'BUTCHER': 'RANCHER', 'POULTRY_BUTCHER': 'RANCHER', 'MILK_MAID': 'RANCHER', 'HERDER': 'RANCHER', 'BREEDER': 'RANCHER',
+	'TANNER': 'WEAVER', 'DYER': 'WEAVER', 'ROASTER': 'DISTILLER', 'OIL_TRADER': 'DISTILLER', 'WINE_MAKER': 'BREWER',
+	'FIREWORKER': 'GUNSMITH', 'SAILCLOTH_MAKER': 'CARPENTER', 'WHALE_OIL_COOKER': 'CARPENTER',
+	'HOUSEHOLD_TRADER': 'FURNITURE_MAKER', 'HARLOT': 'ENTERTAINER',
+	'SLOOP': 'PRIVATEER', 'SCHOONER': 'PRIVATEER', 'BRIGANTINE': 'PRIVATEER', 'CORVETTE': 'PRIVATEER', 'NAVAL_BRIG': 'PRIVATEER',
+	'SHIP_OF_THE_LINE': 'FRIGATE', 'COLONIAL_MAN_O_WAR': 'FRIGATE', 'FLUYT': 'MERCHANTMAN', 'CARRACK': 'MERCHANTMAN',
+	'WEST_INDIAMAN': 'MERCHANTMAN', 'BIG_COASTAL_SHIP': 'MERCHANTMAN', 'SMALL_COASTAL_SHIP': 'CARAVEL',
+	'FISHING_BOAT': 'CARAVEL', 'WHALING_BOAT': 'CARAVEL',
+}
+
+# national experts give way to the general expert of their class (PLAN-1.0.md G3)
+NATIONAL_EXPERTS = {'UNIT_JARNSMED': 'UNIT_BLACKSMITH', 'UNIT_TIMMERMAN': 'UNIT_CARPENTER', 'UNIT_DANSK_FISKER': 'UNIT_FISHERMAN',
+	'UNIT_SIBERIAN_LUMBERJACK': 'UNIT_LUMBERJACK', 'UNIT_ESCAVADOR': 'UNIT_PROSPECTOR', 'UNIT_FRENCH_FURRIER': 'UNIT_FUR_TRADER',
+	'UNIT_COLONIAL_DISTILLER': 'UNIT_DISTILLER', 'UNIT_RUSSIAN_PRIEST': 'UNIT_PREACHER'}
+
+def national_experts():
+	rel = 'Civilizations/CIV4CivilizationInfos.xml'
+	s = load(rel)
+	n = 0
+	for old, new in NATIONAL_EXPERTS.items():
+		a = '<UnitType>%s</UnitType>' % old
+		n += s.count(a)
+		s = s.replace(a, '<UnitType>%s</UnitType>' % new)
+	save(rel, s)
+	log.append('national experts replaced by the general ones: %d' % n)
+
+def gifts():
+	n = 0
+	for rel, tags in (('GameInfo/CIV4FatherInfos.xml', ('UnitClass',)), ('Events/CIV4EventInfos.xml', ('UnitClass',))):
+		s = load(rel)
+		for tag in tags:
+			for old, new in REPLACEMENT.items():
+				a = '<%s>UNITCLASS_%s</%s>' % (tag, old, tag)
+				n += s.count(a)
+				s = s.replace(a, '<%s>UNITCLASS_%s</%s>' % (tag, new, tag))
+		save(rel, s)
+	log.append('gifts of removed units replaced: %d' % n)
+
+# experts that work city plots: all for sale in Africa; in Europe only farmer, fisherman, lumberjack
+AFRICA_EXPERTS = {
+	'UNIT_FARMER': 600, 'UNIT_FISHERMAN': 600, 'UNIT_DANSK_FISKER': 600, 'UNIT_LUMBERJACK': 600,
+	'UNIT_SIBERIAN_LUMBERJACK': 600, 'UNIT_MINER': 800, 'UNIT_PROSPECTOR': 1000, 'UNIT_ESCAVADOR': 1000,
+	'UNIT_SUGAR_PLANTER': 1000, 'UNIT_TOBACCO_PLANTER': 1000, 'UNIT_COTTON_PLANTER': 1000,
+	'UNIT_HUNTER': 800, 'UNIT_SEALS_HUNTER': 800, 'UNIT_RANCHER': 1000,
+}
+EUROPE_PLOT_EXPERTS = set(['UNIT_FARMER', 'UNIT_FISHERMAN', 'UNIT_DANSK_FISKER', 'UNIT_LUMBERJACK', 'UNIT_SIBERIAN_LUMBERJACK'])
+
+# building costs: stone and clay become half as many hammers, gold (now silver) becomes tools
+# unit costs: materials become hammers, weapons become tools
+BUILDING_COST_MAP = {'STONE': ('HAMMERS', 50), 'CLAY': ('HAMMERS', 50), 'GOLD': ('TOOLS', 100)}
+UNIT_COST_MAP = {'SAILCLOTH': ('HAMMERS', 100), 'LUMBER': ('HAMMERS', 100), 'CATTLE': ('HAMMERS', 100),
+	'HORSES': ('HAMMERS', 100), 'CANNONS': ('TOOLS', 100), 'BLACK_POWDER': ('TOOLS', 100), 'MUSKETS': ('TOOLS', 100)}
+
+# ships that stay, building cost in hammers / tools (PLAN-1.0.md G5)
+SHIP_COSTS = {'CARAVEL': (100, 40), 'CARAVELA_REDONDA': (140, 50), 'MERCHANTMAN': (160, 60),
+	'GALLEON': (240, 100), 'PRIVATEER': (160, 80), 'FRIGATE': (240, 120)}
+
+log = []
+
+def path(rel):
+	return os.path.join(XML, rel)
+
+def load(rel):
+	return open(path(rel), 'rb').read().decode('utf-8')
+
+def save(rel, s):
+	open(path(rel), 'wb').write(s.encode('utf-8'))
+
+def nl_of(s):
+	return '\r\n' if '\r\n' in s else '\n'
+
+def map_entries(s, tag, fn):
+	"apply fn(block, type) to every <tag> entry, return new text and number of changed entries"
+	n = [0]
+	def rep(m):
+		b = m.group(0)
+		t = re.search(r'<Type>(\w+)</Type>', b)
+		nb = fn(b, t.group(1) if t else '')
+		if nb != b:
+			n[0] += 1
+		return nb
+	return re.sub(r'<%s>.*?</%s>' % (tag, tag), rep, s, flags=re.S), n[0]
+
+ALL_YIELDS = re.findall(r'<Type>YIELD_(\w+)</Type>', load('Terrain/CIV4YieldInfos.xml'))
+REMOVED = [y for y in ALL_YIELDS if y not in KEEP]
+REMOVED_RE = '(?:' + '|'.join(REMOVED) + ')'
+
+def drop_pairs(b):
+	"""remove every small element that names a removed yield plus numbers only, e.g.
+	<YieldIntegerPair><YieldType>YIELD_HEMP</YieldType><iValue>3</iValue></YieldIntegerPair>
+	(also when several of them stand on one line)"""
+	pat = re.compile(r'<(\w+)>(?:\s*<(?:BuildingClass|BuildingClassType|ImprovementType|TerrainType|FeatureType)>\w+</\w+>)?\s*<YieldType>YIELD_' + REMOVED_RE + r'</YieldType>(?:\s*<i\w+>-?\d+</i\w+>)+\s*</\1>', re.S)
+	while True:
+		nb = pat.sub('', b)
+		if nb == b:
+			break
+		b = nb
+	# lines left empty by the removal go, other lines keep their layout
+	return re.sub(r'\r?\n[ \t]+(?=\r?\n)', '', b) if b.count('\n') else b
+
+def drop_list_items(b):
+	"remove bare list entries <YieldType>YIELD_X</YieldType> (or <eYield>) of removed yields"
+	return re.sub(r'[ \t]*<(YieldType|eYield|Yield)>YIELD_' + REMOVED_RE + r'</\1>[ \t]*\r?\n', '', b)
+
+def empty_to_short(b, tag):
+	"<Tag>\n\t\t</Tag> left empty -> <Tag/>"
+	return re.sub(r'<%s>\s*</%s>' % (tag, tag), '<%s/>' % tag, b)
+
+# ---------------------------------------------------------------- 1. goods: prices
+def goods():
+	rel = 'Terrain/CIV4YieldInfos.xml'
+	s = load(rel)
+	def fn(b, t):
+		y = t[6:]
+		if y in KEEP or '<bCargo>1</bCargo>' not in b:
+			return b
+		for tag in ('iBuyLow', 'iBuyHigh', 'iBuyLowInit', 'iBuyHighInit'):
+			b = re.sub(r'(<%s>)-?\d+(</%s>)' % (tag, tag), r'\g<1>0\g<2>', b)
+		for tag in ('iNativeBuyPrice', 'iNativeSellPrice'):
+			b = re.sub(r'(<%s>)-?\d+(</%s>)' % (tag, tag), r'\g<1>-1\g<2>', b)
+		return b
+	s, n = map_entries(s, 'YieldInfo', fn)
+	save(rel, s)
+	log.append('goods: %d removed goods made untradable' % n)
+
+# ---------------------------------------------------------------- 2. yields on the map and in bonuses of all kinds
+def strip_file(rel, tag):
+	s = load(rel)
+	def fn(b, t):
+		b2 = drop_pairs(b)
+		for inner in ('BuildingExtraYields', 'Yields', 'YieldChanges', 'RiverYieldIncreases', 'YieldIncreases', 'PrereqNatureYields',
+				'YieldModifiers', 'BuildingYields', 'CityExtraYields', 'TaxYieldModifiers', 'ExtraYieldThresholds',
+				'BuildingRequiredYieldModifiers', 'BuildingExtraYields', 'PlotExtraYields', 'YieldDemands',
+				'BonusYieldChanges', 'YieldsGatherable', 'YieldEquipedNums', 'YieldProduced', 'YieldPoints'):
+			b2 = empty_to_short(b2, inner)
+		return b2
+	s, n = map_entries(s, tag, fn)
+	save(rel, s)
+	log.append('%s: removed goods dropped from %d entries' % (rel, n))
+
+# ---------------------------------------------------------------- 3. bonuses that only gave removed goods are not placed
+def bonuses():
+	rel = 'Terrain/CIV4BonusInfos.xml'
+	s = load(rel)
+	before = dict((t, re.findall(r'YIELD_(\w+)', b)) for b, t in
+		[(b, re.search(r'<Type>(\w+)', b).group(1)) for b in re.findall(r'<BonusInfo>.*?</BonusInfo>', s, re.S)])
+	off = []
+	def fn(b, t):
+		ys = [y for y in before.get(t, []) if y not in ('NONE',)]
+		if ys and all(y not in KEEP for y in ys):
+			off.append(t)
+			b = re.sub(r'(<iPlacementOrder>)-?\d+(</iPlacementOrder>)', r'\g<1>-1\g<2>', b)
+			b = re.sub(r'(<iConstAppearance>)-?\d+(</iConstAppearance>)', r'\g<1>0\g<2>', b)
+		return b
+	s, n = map_entries(s, 'BonusInfo', fn)
+	save(rel, s)
+	log.append('bonuses not placed any more: %d (%s)' % (len(off), ' '.join(x[6:] for x in off)))
+
+# ---------------------------------------------------------------- 4. professions
+def professions():
+	rel = 'Units/CIV4ProfessionInfos.xml'
+	s = load(rel)
+	nl = nl_of(s)
+	def yield_list(tag, ys, indent):
+		if not ys:
+			return '<%s/>' % tag
+		inner = ''.join('%s\t<YieldType>YIELD_%s</YieldType>%s' % (indent, y, nl) for y in ys)
+		return '<%s>%s%s%s</%s>' % (tag, nl, inner, indent, tag)
+	def fn(b, t):
+		p = t[11:]
+		if p in PROFESSION_INPUTS:
+			ind = re.search(r'([ \t]*)<YieldsConsumed', b).group(1)
+			b = re.sub(r'<YieldsConsumed>.*?</YieldsConsumed>|<YieldsConsumed/>', yield_list('YieldsConsumed', PROFESSION_INPUTS[p], ind), b, count=1, flags=re.S)
+		if p in PROFESSION_OUTPUTS:
+			ind = re.search(r'([ \t]*)<YieldsProduced', b).group(1)
+			b = re.sub(r'<YieldsProduced>.*?</YieldsProduced>|<YieldsProduced/>', yield_list('YieldsProduced', PROFESSION_OUTPUTS[p], ind), b, count=1, flags=re.S)
+		# equipment with removed goods (black powder) is dropped
+		b = drop_pairs(b)
+		b = empty_to_short(b, 'YieldEquipedNums')
+		return b
+	s, n = map_entries(s, 'ProfessionInfo', fn)
+	save(rel, s)
+	log.append('professions: %d changed (new inputs, no black powder)' % n)
+
+# ---------------------------------------------------------------- 5. costs in hammers and tools only
+def convert_costs(b, cmap):
+	m = re.search(r'([ \t]*)<YieldCosts>(.*?)</YieldCosts>', b, re.S)
+	if not m:
+		return b
+	costs = re.findall(r'<YieldCost>\s*<YieldType>YIELD_(\w+)</YieldType>\s*<iCost>(-?\d+)</iCost>\s*</YieldCost>', m.group(2), re.S)
+	if not any(y in cmap for y, c in costs):
+		return b
+	total = {}
+	order = []
+	for y, c in costs:
+		c = int(c)
+		if y in cmap:
+			ny, pct = cmap[y]
+			y, c = ny, c * pct // 100
+		if y not in total:
+			total[y] = 0
+			order.append(y)
+		total[y] += c
+	for y in ('HAMMERS', 'TOOLS'):
+		if y in order:
+			order.remove(y)
+	order = [y for y in ('HAMMERS', 'TOOLS') if y in total] + order
+	ind = m.group(1)
+	nl = '\r\n' if '\r\n' in b else '\n'
+	inner = ''.join('%s\t<YieldCost>%s%s\t\t<YieldType>YIELD_%s</YieldType>%s%s\t\t<iCost>%d</iCost>%s%s\t</YieldCost>%s'
+		% (ind, nl, ind, y, nl, ind, total[y], nl, ind, nl) for y in order if total[y] > 0)
+	return b[:m.start()] + '%s<YieldCosts>%s%s%s</YieldCosts>' % (ind, nl, inner, ind) + b[m.end():]
+
+def buildings():
+	rel = 'Buildings/CIV4BuildingInfos.xml'
+	s = load(rel)
+	def fn(b, t):
+		b = convert_costs(b, BUILDING_COST_MAP)
+		b = drop_pairs(b)
+		# a building that stays must not need a removed one
+		for c in REMOVED_BUILDING_CLASSES:
+			b = re.sub(r'[ \t]*<BuildingClassNeeded>\s*<BuildingClassType>BUILDINGCLASS_%s</BuildingClassType>\s*<bNeededInCity>\d</bNeededInCity>\s*</BuildingClassNeeded>[ \t]*\r?\n' % c, '', b)
+		b = empty_to_short(b, 'BuildingClassNeededs')
+		b = empty_to_short(b, 'YieldModifiers')
+		b = empty_to_short(b, 'YieldChanges')
+		return b
+	s, n = map_entries(s, 'BuildingInfo', fn)
+	# old typo: the granary named the building instead of its class
+	s = s.replace('<BuildingClassType>BUILDING_TOWNHALL</BuildingClassType>', '<BuildingClassType>BUILDINGCLASS_TOWNHALL</BuildingClassType>')
+	save(rel, s)
+	log.append('buildings: %d changed (costs in hammers and tools)' % n)
+
+# ---------------------------------------------------------------- 6. units
+def set_or_insert(b, tag, value, after):
+	if re.search(r'<%s>' % tag, b):
+		return re.sub(r'(<%s>)-?\d+(</%s>)' % (tag, tag), r'\g<1>%d\g<2>' % value, b, count=1)
+	m = re.search(r'([ \t]*)<%s>[^<]*</%s>(\r?\n)' % (after, after), b)
+	assert m, (tag, after)
+	return b[:m.end()] + '%s<%s>%d</%s>%s' % (m.group(1), tag, value, tag, m.group(2)) + b[m.end():]
+
+def units():
+	rel = 'Units/CIV4UnitInfos.xml'
+	s = load(rel)
+	def fn(b, t):
+		c = re.search(r'<Class>UNITCLASS_(\w+)</Class>', b).group(1)
+		b = convert_costs(b, UNIT_COST_MAP)
+		if c in SHIP_COSTS:
+			h, w = SHIP_COSTS[c]
+			b = re.sub(r'(<YieldType>YIELD_HAMMERS</YieldType>\s*<iCost>)\d+', r'\g<1>%d' % h, b, count=1)
+			b = re.sub(r'(<YieldType>YIELD_TOOLS</YieldType>\s*<iCost>)\d+', r'\g<1>%d' % w, b, count=1)
+		b = drop_pairs(b)
+		for tag in ('YieldDemands', 'YieldChanges', 'BonusYieldChanges', 'YieldModifiers', 'YieldsGatherable'):
+			b = empty_to_short(b, tag)
+		gone = c in REMOVED_EXPERTS or c in REMOVED_SHIPS
+		if gone:
+			for tag in ('iEuropeCost', 'iAfricaCost', 'iPortRoyalCost'):
+				if re.search(r'<%s>' % tag, b):
+					b = re.sub(r'(<%s>)-?\d+(</%s>)' % (tag, tag), lambda m: m.group(1) + (m.group(0)[len(m.group(1)):-len(m.group(2))] if m.group(0)[len(m.group(1)):-len(m.group(2))].startswith('-') else '-1') + m.group(2), b, count=1)
+			b = re.sub(r'(<iImmigrationWeight>)\d+(</iImmigrationWeight>)', r'\g<1>0\g<2>', b)
+		if c in REMOVED_SHIPS:
+			b = re.sub(r'<PrereqBuilding>\w+</PrereqBuilding>', '<PrereqBuilding>%s</PrereqBuilding>' % DISABLED_PREREQ, b, count=1)
+		if t in AFRICA_EXPERTS:
+			b = set_or_insert(b, 'iAfricaCost', AFRICA_EXPERTS[t], 'iEuropeCostIncrease')
+			b = set_or_insert(b, 'iAfricaCostIncrease', 100, 'iAfricaCost')
+			if t not in EUROPE_PLOT_EXPERTS:
+				b = re.sub(r'(<iEuropeCost>)-?\d+(</iEuropeCost>)', r'\g<1>-1\g<2>', b)
+				b = re.sub(r'(<iImmigrationWeight>)\d+(</iImmigrationWeight>)', r'\g<1>0\g<2>', b)
+			# Port Royal no longer sells field experts: Africa is the place for them
+			b = re.sub(r'(<iPortRoyalCost>)-?\d+(</iPortRoyalCost>)', r'\g<1>-1\g<2>', b)
+		return b
+	s, n = map_entries(s, 'UnitInfo', fn)
+	save(rel, s)
+	log.append('units: %d changed' % n)
+
+# ---------------------------------------------------------------- 7. CivEffect: forbid professions, buildings, units, goods
+def civeffect():
+	rel = 'CivEffects/CIV4CivEffectsInfos.xml'
+	s = load(rel)
+	nl = nl_of(s)
+	m = re.search(r'<CivEffectInfo>\s*<Type>CIV_EFFECT_DEFAULT_ALL</Type>.*?</CivEffectInfo>', s, re.S)
+	b = m.group(0)
+	def group(outer, inner, key, prefix, items):
+		rows = ''.join('\t\t\t\t<%s>%s\t\t\t\t\t<%s>%s%s</%s>%s\t\t\t\t\t<iAllow>-50</iAllow>%s\t\t\t\t</%s>%s'
+			% (inner, nl, key, prefix, it, key, nl, nl, inner, nl) for it in items)
+		return '\t\t\t<%s>%s%s\t\t\t</%s>%s' % (outer, nl, rows, outer, nl)
+	bonus = '\t\t\t\t<AllowBuildingClass>%s\t\t\t\t\t<eBuildingClass>BUILDINGCLASS_BONUS</eBuildingClass>%s\t\t\t\t\t<iAllow>-50</iAllow>%s\t\t\t\t</AllowBuildingClass>%s' % (nl, nl, nl, nl)
+	bld = group('AllowBuildingClasses', 'AllowBuildingClass', 'eBuildingClass', 'BUILDINGCLASS_', REMOVED_BUILDING_CLASSES)
+	bld = bld.replace('<AllowBuildingClasses>' + nl, '<AllowBuildingClasses>' + nl + bonus, 1)
+	tg = ('\t\t<TagGroupAllow>' + nl + bld
+		+ group('AllowProfessions', 'AllowProfession', 'eProfession', 'PROFESSION_', REMOVED_PROFESSIONS)
+		+ group('AllowUnitClasses', 'AllowUnitClass', 'eUnitClass', 'UNITCLASS_', REMOVED_EXPERTS)
+		+ group('AllowYields', 'AllowYield', 'eYield', 'YIELD_', REMOVED)
+		+ '\t\t</TagGroupAllow>' + nl)
+	nb = re.sub(r'[ \t]*<TagGroupAllow>.*?</TagGroupAllow>[ \t]*\r?\n', lambda x: tg, b, count=1, flags=re.S)
+	s = s[:m.start()] + nb + s[m.end():]
+	save(rel, s)
+	log.append('CivEffect DEFAULT_ALL: forbids %d building classes, %d professions, %d unit classes, %d goods'
+		% (len(REMOVED_BUILDING_CLASSES), len(REMOVED_PROFESSIONS), len(REMOVED_EXPERTS), len(REMOVED)))
+
+# ---------------------------------------------------------------- 8. natives teach only experts that still exist
+def natives():
+	rel = 'Civilizations/CIV4CivilizationInfos.xml'
+	s = load(rel)
+	gone = REMOVED_EXPERTS
+	def fn(b, t):
+		for c in gone:
+			b = re.sub(r'[ \t]*<TeachUnitClass>\s*<UnitClassType>UNITCLASS_%s</UnitClassType>\s*<i\w+>-?\d+</i\w+>\s*</TeachUnitClass>[ \t]*\r?\n' % c, '', b)
+		b = empty_to_short(b, 'TeachUnitClasses')
+		b = drop_pairs(b)
+		return b
+	s, n = map_entries(s, 'CivilizationInfo', fn)
+	save(rel, s)
+	log.append('civilizations: %d changed (teaching, free goods)' % n)
+
+# ---------------------------------------------------------------- 9. events that ask for or give removed goods do not happen
+def events():
+	ev = load('Events/CIV4EventInfos.xml')
+	bad = set()
+	for b in re.findall(r'<EventInfo>.*?</EventInfo>', ev, re.S):
+		if re.search(r'YIELD_' + REMOVED_RE + r'\b', b):
+			bad.add(re.search(r'<Type>(\w+)</Type>', b).group(1))
+	rel = 'Events/CIV4EventTriggerInfos.xml'
+	s = load(rel)
+	off = []
+	def fn(b, t):
+		evs = re.findall(r'<Event>(\w+)</Event>', b)
+		if evs and all(e in bad for e in evs):
+			off.append(t)
+			b = re.sub(r'(<iWeight>)-?\d+(</iWeight>)', r'\g<1>0\g<2>', b, count=1)
+			b = re.sub(r'(<iPercentGamesActive>)-?\d+(</iPercentGamesActive>)', r'\g<1>0\g<2>', b, count=1)
+		return b
+	s, n = map_entries(s, 'EventTriggerInfo', fn)
+	save(rel, s)
+	# events of triggers that still run: drop the removed goods from their extra yields
+	strip_file('Events/CIV4EventInfos.xml', 'EventInfo')
+	log.append('events: %d events name removed goods, %d triggers switched off' % (len(bad), len(off)))
+	# events that only switched-off triggers can start never happen
+	live = set()
+	for b in re.findall(r'<EventTriggerInfo>.*?</EventTriggerInfo>', s, re.S):
+		if re.search(r'<Type>(\w+)</Type>', b).group(1) not in off:
+			live.update(re.findall(r'<Event>(\w+)</Event>', b))
+	return sorted(e for e in bad if e not in live)
+
+def disabled_list(dead_events):
+	units = re.findall(r'<Type>(UNIT_\w+)</Type>\s*<Class>UNITCLASS_(\w+)</Class>', load('Units/CIV4UnitInfos.xml'))
+	dead_units = [t for t, c in units if c in REMOVED or c in REMOVED_EXPERTS or c in REMOVED_SHIPS]
+	out = ['# written by economy_apply.py: entries that cannot occur in a game any more'] \
+		+ ['PROFESSION_' + p for p in REMOVED_PROFESSIONS] + dead_units + dead_events
+	open(os.path.join(ROOT, 'Project Files', 'casual-tools', 'economy_disabled.txt'), 'w').write('\n'.join(out) + '\n')
+	log.append('economy_disabled.txt: %d entries' % (len(out) - 1))
+
+# ---------------------------------------------------------------- 10. new names (PLAN-1.0.md G1, G9)
+TEXTS = [
+	('TXT_KEY_CASUAL_YIELD_SILVER', 'Silver', 'Silber'),
+	('TXT_KEY_CASUAL_YIELD_SILVER_PEDIA', 'Silver is mined in the mountains and hills of the New World. Europe pays well for it, and a silversmith turns it into silverware with tools.',
+		'Silber wird in Bergen und Hügeln der Neuen Welt geschürft. Europa zahlt gut dafür, und ein Silberschmied macht daraus mit Werkzeug Silberwaren.'),
+	('TXT_KEY_CASUAL_YIELD_TRADE_GOODS', 'Trade Goods', 'Handelswaren'),
+	('TXT_KEY_CASUAL_YIELD_TRADE_GOODS_PEDIA', 'Trade goods come from Europe only. The natives like them, so they are the classic cargo for trade with native villages.',
+		'Handelswaren gibt es nur in Europa. Die Ureinwohner schätzen sie, daher sind sie die klassische Ladung für den Handel mit ihren Dörfern.'),
+	('TXT_KEY_CASUAL_YIELD_SILVERWARE', 'Silverware', 'Silberwaren'),
+	('TXT_KEY_CASUAL_YIELD_SILVERWARE_PEDIA', 'A silversmith makes silverware from silver and tools. It is worth more in Europe than the silver alone.',
+		'Ein Silberschmied fertigt Silberwaren aus Silber und Werkzeug. In Europa sind sie mehr wert als das Silber allein.'),
+	('TXT_KEY_CASUAL_YIELD_LINED_COATS', 'Lined Coats', 'Gefütterte Mäntel'),
+	('TXT_KEY_CASUAL_YIELD_LINED_COATS_PEDIA', 'A padder lines coats with cloth in the padding workshop. Lined coats fetch a higher price than plain coats.',
+		'Ein Polsterer füttert Mäntel in der Polsterei mit Stoff. Gefütterte Mäntel bringen mehr Geld als einfache Mäntel.'),
+	('TXT_KEY_CASUAL_PROFESSION_SILVERSMITH', 'Silversmith:Silversmiths', 'Silberschmied:Silberschmiede'),
+	('TXT_KEY_CASUAL_PROFESSION_SILVERSMITH_PEDIA', 'The silversmith works in the silversmithy and makes silverware from silver and tools.',
+		'Der Silberschmied arbeitet in der Silberschmiede und fertigt Silberwaren aus Silber und Werkzeug.'),
+	('TXT_KEY_CASUAL_BUILDING_SILVERSMITH_HOUSE', "Silversmith's House", 'Haus des Silberschmieds'),
+	('TXT_KEY_CASUAL_BUILDING_SILVERSMITHY', 'Silversmithy', 'Silberschmiede'),
+	('TXT_KEY_CASUAL_BUILDING_SILVERWORKS', 'Silverworks', 'Silbermanufaktur'),
+	('TXT_KEY_CASUAL_BUILDING_SILVERSMITH_PEDIA', 'Silversmiths work here, turning silver and tools into silverware. Each level offers more workplaces.',
+		'Hier arbeiten Silberschmiede und machen aus Silber und Werkzeug Silberwaren. Jede Stufe bietet mehr Arbeitsplätze.'),
+]
+RENAME = [	# file, entry tag, entry type, text key prefix (Description, Civilopedia)
+	('Terrain/CIV4YieldInfos.xml', 'YieldInfo', 'YIELD_GOLD', 'TXT_KEY_CASUAL_YIELD_SILVER'),
+	('Terrain/CIV4YieldInfos.xml', 'YieldInfo', 'YIELD_HOUSEHOLD_GOODS', 'TXT_KEY_CASUAL_YIELD_TRADE_GOODS'),
+	('Terrain/CIV4YieldInfos.xml', 'YieldInfo', 'YIELD_LUXURY_GOODS', 'TXT_KEY_CASUAL_YIELD_SILVERWARE'),
+	('Terrain/CIV4YieldInfos.xml', 'YieldInfo', 'YIELD_PADDED_LEATHER_COATS', 'TXT_KEY_CASUAL_YIELD_LINED_COATS'),
+	('Units/CIV4ProfessionInfos.xml', 'ProfessionInfo', 'PROFESSION_SPICE_TRADER', 'TXT_KEY_CASUAL_PROFESSION_SILVERSMITH'),
+	('Buildings/CIV4BuildingInfos.xml', 'BuildingInfo', 'BUILDING_SPICE_TRADERS_HOUSE', ('TXT_KEY_CASUAL_BUILDING_SILVERSMITH_HOUSE', 'TXT_KEY_CASUAL_BUILDING_SILVERSMITH_PEDIA')),
+	('Buildings/CIV4BuildingInfos.xml', 'BuildingInfo', 'BUILDING_SPICE_TRADERS_POST', ('TXT_KEY_CASUAL_BUILDING_SILVERSMITHY', 'TXT_KEY_CASUAL_BUILDING_SILVERSMITH_PEDIA')),
+	('Buildings/CIV4BuildingInfos.xml', 'BuildingInfo', 'BUILDING_SPICE_TRADERS_HALL', ('TXT_KEY_CASUAL_BUILDING_SILVERWORKS', 'TXT_KEY_CASUAL_BUILDING_SILVERSMITH_PEDIA')),
+]
+
+def names():
+	rel = 'Text/CIV4GameText_Colonization_utf8.xml'
+	s = load(rel)
+	nl = nl_of(s)
+	add = ''
+	for tag, en, de in TEXTS:
+		if '<Tag>%s</Tag>' % tag in s:
+			continue
+		add += ('\t<TEXT>\n\t\t<Tag>%s</Tag>\n\t\t<English>%s</English>\n\t\t<French>%s</French>\n\t\t<German>%s</German>\n'
+			'\t\t<Italian>%s</Italian>\n\t\t<Spanish>%s</Spanish>\n\t</TEXT>\n' % (tag, en, en, de, en, en)).replace('\n', nl)
+	m = re.search(r'<Civ4GameText[^>]*>\r?\n', s)
+	s = s[:m.end()] + add + s[m.end():]
+	save(rel, s)
+	for rel, tag, typ, key in RENAME:
+		d, pedia = key if isinstance(key, tuple) else (key, key + '_PEDIA')
+		s = load(rel)
+		def fn(b, t):
+			if t != typ:
+				return b
+			b = re.sub(r'<Description>\w+</Description>', '<Description>%s</Description>' % d, b, count=1)
+			return re.sub(r'<Civilopedia>\w+</Civilopedia>', '<Civilopedia>%s</Civilopedia>' % pedia, b, count=1)
+		s, n = map_entries(s, tag, fn)
+		save(rel, s)
+	log.append('names: %d new texts, %d entries renamed' % (add.count('<TEXT>'), len(RENAME)))
+
+# ---------------------------------------------------------------- 11. founding father bonuses on removed workshops move to a chain that stays
+TRAIT_REMAP = {	# trait: ([old classes], [new classes], new yield)
+	'TRAIT_JOHN_WINTHROP_THE_YOUNGER': (['FIREWORKERS_HOUSE', 'FIREWORKERS_SHOP', 'FIREWORKERS_FACTORY'], ['ARMORY', 'MAGAZINE', 'ARSENAL'], 'MUSKETS'),
+	'TRAIT_EUSEBIO_FRANCISO_KINO': (['OIL_TRADER_HOUSE', 'OIL_TRADER_SHOP', 'OIL_TRADER_FACTORY'], ['DISTILLERS_HOUSE', 'DISTILLERY', 'RUM_FACTORY'], 'RUM'),
+	'TRAIT_HUMPHREY_GILBERT': (['OIL_TRADER_HOUSE', 'OIL_TRADER_SHOP', 'OIL_TRADER_FACTORY'], ['TOBACCONIST_HOUSE', 'TOBACCONIST_SHOP', 'CIGAR_FACTORY'], 'CIGARS'),
+	'TRAIT_SAMUEL_BLOMMAERT': (['DYERS_HOUSE', 'DYERY', 'LARGE_DYERY'], ['WEAVERS_HOUSE', 'WEAVERS_SHOP', 'TEXTILE_MILL'], 'CLOTH'),
+	'TRAIT_WILLIAM_STRACHEY': (['TANNERS_HOUSE', 'TANNERY', 'LEATHER_FACTORY'], ['FUR_TRADERS_HOUSE', 'FUR_TRADING_POST', 'FUR_FACTORY'], 'COATS'),
+	'TRAIT_GABRIEL_LALLEMANT': (['VINTAGERS_HOUSE', 'WINERY', 'WINE_FACTORY'], ['BREWERS_HOUSE', 'BREWERY', 'BEER_FACTORY'], 'BEER'),
+	'TRAIT_GABRIEL_DE_CLIEU': (['ROASTER_HOUSE', 'ROASTER_SHOP', 'ROASTER_FACTORY'], ['BAKER_HOUSE', 'BAKER_SHOP', 'BAKERY'], 'BAKERY_GOODS'),
+	'TRAIT_JAKOB_FUGGER': (['SPICE_TRADERS_HOUSE', 'SPICE_TRADERS_POST', 'SPICE_TRADERS_HALL'], ['SPICE_TRADERS_HOUSE', 'SPICE_TRADERS_POST', 'SPICE_TRADERS_HALL'], 'LUXURY_GOODS'),
+}
+
+def trait_remap():
+	rel = 'Civilizations/CIV4TraitInfos.xml'
+	s = load(rel)
+	n = [0]
+	def fn(b, t):
+		if t not in TRAIT_REMAP:
+			return b
+		olds, news, y = TRAIT_REMAP[t]
+		for o, nw in zip(olds, news):
+			pat = r'(<BuildingClassType>)BUILDINGCLASS_%s(</BuildingClassType>\s*<BuildingYields>\s*<YieldChange>\s*<YieldType>)YIELD_\w+(</YieldType>)' % o
+			b, k = re.subn(pat, r'\g<1>BUILDINGCLASS_%s\g<2>YIELD_%s\g<3>' % (nw, y), b)
+			n[0] += k
+		return b
+	s, c = map_entries(s, 'TraitInfo', fn)
+	save(rel, s)
+	log.append('founding father bonuses moved to remaining workshops: %d' % n[0])
+
+trait_remap()
+goods()
+for rel, tag in [('Terrain/CIV4TerrainInfos.xml', 'TerrainInfo'), ('Terrain/CIV4FeatureInfos.xml', 'FeatureInfo'),
+		('Terrain/CIV4ImprovementInfos.xml', 'ImprovementInfo'), ('Units/CIV4BuildInfos.xml', 'BuildInfo'),
+		('Civilizations/CIV4TraitInfos.xml', 'TraitInfo'), ('GameInfo/CIV4CivicInfos.xml', 'CivicInfo'),
+		('GameInfo/CIV4EmphasizeInfo.xml', 'EmphasizeInfo'), ('Events/CIV4AchieveInfos.xml', 'AchieveInfo')]:
+	strip_file(rel, tag)
+bonuses()
+strip_file('Terrain/CIV4BonusInfos.xml', 'BonusInfo')
+professions()
+buildings()
+units()
+civeffect()
+natives()
+national_experts()
+gifts()
+disabled_list(events())
+names()
+for l in log:
+	print(l)

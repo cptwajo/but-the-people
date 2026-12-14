@@ -220,18 +220,10 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>100</iCost>
+					<iCost>120</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
-					<iCost>20</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>20</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
 					<iCost>20</iCost>
 				</YieldCost>
 			</YieldCosts>
@@ -332,19 +324,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>300</iCost>
+					<iCost>340</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>80</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>40</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>40</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -452,23 +436,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>600</iCost>
+					<iCost>680</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
-					<iCost>200</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>80</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>80</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_GOLD</YieldType>
-					<iCost>25</iCost>
+					<iCost>225</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -572,23 +544,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>1000</iCost>
+					<iCost>1150</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
-					<iCost>400</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>150</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>150</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_GOLD</YieldType>
-					<iCost>50</iCost>
+					<iCost>450</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -933,19 +893,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>120</iCost>
+					<iCost>144</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>40</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -1027,19 +979,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>500</iCost>
+					<iCost>550</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>200</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -1127,19 +1071,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>700</iCost>
+					<iCost>800</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>300</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>100</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -1202,8 +1138,8 @@
 			<BuildingClass>BUILDINGCLASS_SPICE_TRADERS_HOUSE</BuildingClass>
 			<SpecialBuildingType>SPECIALBUILDING_SPICES</SpecialBuildingType>
 			<iSpecialBuildingPriority>0</iSpecialBuildingPriority>
-			<Description>TXT_KEY_BUILDING_SPICE_TRADERS_HOUSE</Description>
-			<Civilopedia>TXT_KEY_BUILDING_SPICE_TRADERS_HOUSE_PEDIA</Civilopedia>
+			<Description>TXT_KEY_CASUAL_BUILDING_SILVERSMITH_HOUSE</Description>
+			<Civilopedia>TXT_KEY_CASUAL_BUILDING_SILVERSMITH_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SPICE_TRADERS_HOUSE_STRATEGY</Strategy>
 			<ArtDefineTag>ART_DEF_BUILDING_SPICE_TRADERS_HOUSE</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -1297,8 +1233,8 @@
 			<BuildingClass>BUILDINGCLASS_SPICE_TRADERS_POST</BuildingClass>
 			<SpecialBuildingType>SPECIALBUILDING_SPICES</SpecialBuildingType>
 			<iSpecialBuildingPriority>1</iSpecialBuildingPriority>
-			<Description>TXT_KEY_BUILDING_SPICE_TRADERS_POST</Description>
-			<Civilopedia>TXT_KEY_BUILDING_SPICE_TRADERS_POST_PEDIA</Civilopedia>
+			<Description>TXT_KEY_CASUAL_BUILDING_SILVERSMITHY</Description>
+			<Civilopedia>TXT_KEY_CASUAL_BUILDING_SILVERSMITH_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SPICE_TRADERS_POST_STRATEGY</Strategy>
 			<ArtDefineTag>ART_DEF_BUILDING_SPICE_TRADERS_POST</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -1319,19 +1255,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>90</iCost>
+					<iCost>114</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -1400,8 +1328,8 @@
 			<BuildingClass>BUILDINGCLASS_SPICE_TRADERS_HALL</BuildingClass>
 			<SpecialBuildingType>SPECIALBUILDING_SPICES</SpecialBuildingType>
 			<iSpecialBuildingPriority>2</iSpecialBuildingPriority>
-			<Description>TXT_KEY_BUILDING_SPICE_TRADERS_HALL</Description>
-			<Civilopedia>TXT_KEY_BUILDING_SPICE_TRADERS_HALL_PEDIA</Civilopedia>
+			<Description>TXT_KEY_CASUAL_BUILDING_SILVERWORKS</Description>
+			<Civilopedia>TXT_KEY_CASUAL_BUILDING_SILVERSMITH_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SPICE_TRADERS_HALL_STRATEGY</Strategy>
 			<ArtDefineTag>ART_DEF_BUILDING_SPICE_TRADERS_HALL</ArtDefineTag>
 			<MovieDefineTag>NONE</MovieDefineTag>
@@ -1422,19 +1350,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>270</iCost>
+					<iCost>320</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -1464,16 +1384,7 @@
 			<SeaPlotYieldChanges/>
 			<RiverPlotYieldChanges/>
 			<YieldChanges/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_SALT</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_SPICES</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<ConstructSound/>
 			<UnitCombatFreeExperiences/>
 			<DomainFreeExperiences/>
@@ -1621,19 +1532,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>80</iCost>
+					<iCost>104</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>20</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -1724,18 +1627,10 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>140</iCost>
+					<iCost>190</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
 					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
@@ -1778,10 +1673,6 @@
 			<YieldModifiers>
 				<YieldModifier>
 					<YieldType>YIELD_HOUSEHOLD_GOODS</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_FIELD_WORKER_TOOLS</YieldType>
 					<iModifier>50</iModifier>
 				</YieldModifier>
 			</YieldModifiers>
@@ -1836,18 +1727,10 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>500</iCost>
+					<iCost>600</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
-					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
 					<iCost>100</iCost>
 				</YieldCost>
 			</YieldCosts>
@@ -2026,19 +1909,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>100</iCost>
+					<iCost>124</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>40</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -2129,19 +2004,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>200</iCost>
+					<iCost>250</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -2232,19 +2099,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>400</iCost>
+					<iCost>500</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>200</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>100</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -2664,18 +2523,10 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>100</iCost>
+					<iCost>150</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
 					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
@@ -2763,18 +2614,10 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>300</iCost>
+					<iCost>400</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
-					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
 					<iCost>100</iCost>
 				</YieldCost>
 			</YieldCosts>
@@ -2858,18 +2701,10 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>600</iCost>
+					<iCost>800</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
-					<iCost>200</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>200</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
 					<iCost>200</iCost>
 				</YieldCost>
 			</YieldCosts>
@@ -2957,18 +2792,10 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>900</iCost>
+					<iCost>1300</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
-					<iCost>400</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>400</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
 					<iCost>400</iCost>
 				</YieldCost>
 			</YieldCosts>
@@ -3337,19 +3164,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>75</iCost>
+					<iCost>99</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -3385,12 +3204,7 @@
 			</SeaPlotYieldChanges>
 			<RiverPlotYieldChanges/>
 			<YieldChanges/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_SAILCLOTH</YieldType>
-					<iModifier>20</iModifier>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<ConstructSound/>
 			<UnitCombatFreeExperiences/>
 			<DomainFreeExperiences/>
@@ -3454,19 +3268,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>200</iCost>
+					<iCost>250</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -3502,11 +3308,7 @@
 			</SeaPlotYieldChanges>
 			<RiverPlotYieldChanges/>
 			<YieldChanges/>
-			<YieldModifiers><YieldModifier>
-					<YieldType>YIELD_SAILCLOTH</YieldType>
-					<iModifier>25</iModifier>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<ConstructSound/>
 			<UnitCombatFreeExperiences/>
 			<DomainFreeExperiences/>
@@ -3570,18 +3372,10 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>300</iCost>
+					<iCost>400</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
-					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
 					<iCost>100</iCost>
 				</YieldCost>
 			</YieldCosts>
@@ -3618,11 +3412,7 @@
 			</SeaPlotYieldChanges>
 			<RiverPlotYieldChanges/>
 			<YieldChanges/>
-			<YieldModifiers><YieldModifier>
-					<YieldType>YIELD_SAILCLOTH</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<ConstructSound/>
 			<UnitCombatFreeExperiences>
 				<UnitCombatFreeExperience>
@@ -3791,19 +3581,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>90</iCost>
+					<iCost>114</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -3894,19 +3676,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>270</iCost>
+					<iCost>320</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -3939,10 +3713,6 @@
 			<YieldModifiers>
 				<YieldModifier>
 					<YieldType>YIELD_CLOTH</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_WOOL_CLOTH</YieldType>
 					<iModifier>50</iModifier>
 				</YieldModifier>
 			</YieldModifiers>
@@ -4096,19 +3866,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>90</iCost>
+					<iCost>114</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -4145,10 +3907,6 @@
 			<DomainProductionModifiers/>
 			<PrereqBuildingClasses/>
 			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_DYERS_HOUSE</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
 				<BuildingClassNeeded>
 					<BuildingClassType>BUILDINGCLASS_TOWNHALL</BuildingClassType>
 					<bNeededInCity>1</bNeededInCity>
@@ -4199,19 +3957,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>270</iCost>
+					<iCost>320</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -4241,26 +3991,13 @@
 			<SeaPlotYieldChanges/>
 			<RiverPlotYieldChanges/>
 			<YieldChanges/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_COLOURED_CLOTH</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_COLOURED_WOOL_CLOTH</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<ConstructSound/>
 			<UnitCombatFreeExperiences/>
 			<DomainFreeExperiences/>
 			<DomainProductionModifiers/>
 			<PrereqBuildingClasses/>
 			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_DYERY</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
 				<BuildingClassNeeded>
 					<BuildingClassType>BUILDINGCLASS_CITYHALL</BuildingClassType>
 					<bNeededInCity>1</bNeededInCity>
@@ -4414,19 +4151,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>90</iCost>
+					<iCost>114</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -4525,19 +4254,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>270</iCost>
+					<iCost>320</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -4570,10 +4291,6 @@
 			<YieldModifiers>
 				<YieldModifier>
 					<YieldType>YIELD_COATS</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_PREMIUM_COATS</YieldType>
 					<iModifier>50</iModifier>
 				</YieldModifier>
 			</YieldModifiers>
@@ -4740,19 +4457,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>90</iCost>
+					<iCost>114</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -4789,10 +4498,6 @@
 			<DomainProductionModifiers/>
 			<PrereqBuildingClasses/>
 			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_TANNERS_HOUSE</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
 				<BuildingClassNeeded>
 					<BuildingClassType>BUILDINGCLASS_TOWNHALL</BuildingClassType>
 					<bNeededInCity>1</bNeededInCity>
@@ -4851,19 +4556,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>270</iCost>
+					<iCost>320</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -4893,21 +4590,13 @@
 			<SeaPlotYieldChanges/>
 			<RiverPlotYieldChanges/>
 			<YieldChanges/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_LEATHER</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier></YieldModifiers>
+			<YieldModifiers/>
 			<ConstructSound/>
 			<UnitCombatFreeExperiences/>
 			<DomainFreeExperiences/>
 			<DomainProductionModifiers/>
 			<PrereqBuildingClasses/>
 			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_TANNERY</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
 				<BuildingClassNeeded>
 					<BuildingClassType>BUILDINGCLASS_CITYHALL</BuildingClassType>
 					<bNeededInCity>1</bNeededInCity>
@@ -5056,19 +4745,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>90</iCost>
+					<iCost>114</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -5159,19 +4840,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>270</iCost>
+					<iCost>320</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -5358,19 +5031,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>90</iCost>
+					<iCost>114</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -5461,19 +5126,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>270</iCost>
+					<iCost>320</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -5661,19 +5318,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>90</iCost>
+					<iCost>114</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -5710,10 +5359,6 @@
 			<DomainProductionModifiers/>
 			<PrereqBuildingClasses/>
 			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_VINTAGERS_HOUSE</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
 				<BuildingClassNeeded>
 					<BuildingClassType>BUILDINGCLASS_TOWNHALL</BuildingClassType>
 					<bNeededInCity>1</bNeededInCity>
@@ -5764,19 +5409,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>270</iCost>
+					<iCost>320</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -5806,22 +5443,13 @@
 			<SeaPlotYieldChanges/>
 			<RiverPlotYieldChanges/>
 			<YieldChanges/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_WINE</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<ConstructSound/>
 			<UnitCombatFreeExperiences/>
 			<DomainFreeExperiences/>
 			<DomainProductionModifiers/>
 			<PrereqBuildingClasses/>
 			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_WINERY</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
 				<BuildingClassNeeded>
 					<BuildingClassType>BUILDINGCLASS_CITYHALL</BuildingClassType>
 					<bNeededInCity>1</bNeededInCity>
@@ -5962,19 +5590,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>90</iCost>
+					<iCost>114</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -6065,19 +5685,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>270</iCost>
+					<iCost>320</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -6264,19 +5876,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>200</iCost>
+					<iCost>250</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -6307,22 +5911,13 @@
 			<SeaPlotYieldChanges/>
 			<RiverPlotYieldChanges/>
 			<YieldChanges/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_WHALE_OIL</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<ConstructSound/>
 			<UnitCombatFreeExperiences/>
 			<DomainFreeExperiences/>
 			<DomainProductionModifiers/>
 			<PrereqBuildingClasses/>
 			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_WHALE_OIL_HOUSE</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
 				<BuildingClassNeeded>
 					<BuildingClassType>BUILDINGCLASS_CITYHALL</BuildingClassType>
 					<bNeededInCity>1</bNeededInCity>
@@ -6469,19 +6064,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>90</iCost>
+					<iCost>114</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -6568,19 +6155,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>270</iCost>
+					<iCost>320</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -6767,19 +6346,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>150</iCost>
+					<iCost>174</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -6870,19 +6441,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>300</iCost>
+					<iCost>350</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -6978,19 +6541,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>450</iCost>
+					<iCost>524</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>75</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>75</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -7086,19 +6641,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>600</iCost>
+					<iCost>700</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>200</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>100</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -7287,19 +6834,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>300</iCost>
+					<iCost>324</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -7386,19 +6925,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>600</iCost>
+					<iCost>650</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -7494,19 +7025,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>900</iCost>
+					<iCost>1000</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>200</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>100</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -7691,19 +7214,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>300</iCost>
+					<iCost>324</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -7740,10 +7255,6 @@
 			<DomainProductionModifiers/>
 			<PrereqBuildingClasses/>
 			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_FIREWORKERS_HOUSE</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
 				<BuildingClassNeeded>
 					<BuildingClassType>BUILDINGCLASS_TOWNHALL</BuildingClassType>
 					<bNeededInCity>1</bNeededInCity>
@@ -7790,19 +7301,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>600</iCost>
+					<iCost>650</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -7832,21 +7335,13 @@
 			<SeaPlotYieldChanges/>
 			<RiverPlotYieldChanges/>
 			<YieldChanges/>
-			<YieldModifiers><YieldModifier>
-					<YieldType>YIELD_BLACK_POWDER</YieldType>
-					<iModifier>25</iModifier>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<ConstructSound/>
 			<UnitCombatFreeExperiences/>
 			<DomainFreeExperiences/>
 			<DomainProductionModifiers/>
 			<PrereqBuildingClasses/>
 			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_FIREWORKERS_SHOP</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
 				<BuildingClassNeeded>
 					<BuildingClassType>BUILDINGCLASS_CITYHALL</BuildingClassType>
 					<bNeededInCity>1</bNeededInCity>
@@ -7925,12 +7420,6 @@
 			<YieldChanges/>
 			<YieldModifiers>
 				<YieldModifier>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier><YieldModifier>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier><YieldModifier>
 					<YieldType>YIELD_HORSES</YieldType>
 					<iModifier>50</iModifier>
 				</YieldModifier>
@@ -8008,17 +7497,7 @@
 			<YieldChanges/>
 			<YieldModifiers>
 				<YieldModifier>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iModifier>20</iModifier>
-				</YieldModifier><YieldModifier>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iModifier>20</iModifier>
-				</YieldModifier>
-				<YieldModifier>
 					<YieldType>YIELD_HORSES</YieldType>
-					<iModifier>20</iModifier>
-				</YieldModifier><YieldModifier>
-					<YieldType>YIELD_CHICKEN</YieldType>
 					<iModifier>20</iModifier>
 				</YieldModifier></YieldModifiers>
 			<ConstructSound/>
@@ -8073,19 +7552,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>100</iCost>
+					<iCost>124</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>40</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -8117,17 +7588,7 @@
 			<YieldChanges/>
 			<YieldModifiers>
 				<YieldModifier>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iModifier>25</iModifier>
-				</YieldModifier><YieldModifier>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iModifier>25</iModifier>
-				</YieldModifier>
-				<YieldModifier>
 					<YieldType>YIELD_HORSES</YieldType>
-					<iModifier>25</iModifier>
-				</YieldModifier><YieldModifier>
-					<YieldType>YIELD_CHICKEN</YieldType>
 					<iModifier>25</iModifier>
 				</YieldModifier></YieldModifiers>
 			<ConstructSound/>
@@ -8186,19 +7647,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>300</iCost>
+					<iCost>350</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -8230,23 +7683,7 @@
 			<YieldChanges/>
 			<YieldModifiers>
 				<YieldModifier>
-					<YieldType>YIELD_SHEEP</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_CATTLE</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier>
-				<YieldModifier>
 					<YieldType>YIELD_HORSES</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_CHICKEN</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_CHEESE</YieldType>
 					<iModifier>50</iModifier>
 				</YieldModifier>
 			</YieldModifiers>
@@ -8389,19 +7826,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>150</iCost>
+					<iCost>170</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>20</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>20</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -8492,19 +7921,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>300</iCost>
+					<iCost>340</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>80</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>40</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>40</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -8600,18 +8021,10 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>400</iCost>
+					<iCost>500</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
-					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
 					<iCost>100</iCost>
 				</YieldCost>
 			</YieldCosts>
@@ -8808,19 +8221,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>90</iCost>
+					<iCost>114</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -8862,10 +8267,6 @@
 			<DomainProductionModifiers/>
 			<PrereqBuildingClasses/>
 			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_BUTCHERS_HOUSE</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
 				<BuildingClassNeeded>
 					<BuildingClassType>BUILDINGCLASS_TOWNHALL</BuildingClassType>
 					<bNeededInCity>1</bNeededInCity>
@@ -8920,19 +8321,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>270</iCost>
+					<iCost>320</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -8967,28 +8360,13 @@
 					<iYieldChange>2</iYieldChange>
 				</YieldChange>
 			</YieldChanges>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_WOOL</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier><YieldModifier>
-					<YieldType>YIELD_HIDES</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier><YieldModifier>
-					<YieldType>YIELD_DOWNS</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<ConstructSound/>
 			<UnitCombatFreeExperiences/>
 			<DomainFreeExperiences/>
 			<DomainProductionModifiers/>
 			<PrereqBuildingClasses/>
 			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_BUTCHERY</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
 				<BuildingClassNeeded>
 					<BuildingClassType>BUILDINGCLASS_CITYHALL</BuildingClassType>
 					<bNeededInCity>1</bNeededInCity>
@@ -9043,19 +8421,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>60</iCost>
+					<iCost>84</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>20</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -9160,18 +8530,10 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>180</iCost>
+					<iCost>230</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
 					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
@@ -9281,19 +8643,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>350</iCost>
+					<iCost>424</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>150</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>75</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>75</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -9498,15 +8852,7 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
+					<iCost>74</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -9606,18 +8952,10 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>200</iCost>
+					<iCost>300</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
-					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
 					<iCost>100</iCost>
 				</YieldCost>
 			</YieldCosts>
@@ -9722,23 +9060,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>300</iCost>
+					<iCost>450</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
-					<iCost>150</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>150</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>150</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_GOLD</YieldType>
-					<iCost>50</iCost>
+					<iCost>200</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -9847,23 +9173,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>500</iCost>
+					<iCost>700</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
-					<iCost>300</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>200</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>200</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_GOLD</YieldType>
-					<iCost>25</iCost>
+					<iCost>325</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -10064,19 +9378,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>150</iCost>
+					<iCost>174</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -10172,19 +9478,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>450</iCost>
+					<iCost>500</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -10280,19 +9578,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>600</iCost>
+					<iCost>700</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>200</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>100</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -10393,19 +9683,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>80</iCost>
+					<iCost>90</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>40</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>10</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>10</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -10497,19 +9779,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>160</iCost>
+					<iCost>184</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>60</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -10602,19 +9876,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>100</iCost>
+					<iCost>150</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>80</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -10813,19 +10079,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>100</iCost>
+					<iCost>124</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>20</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -10876,7 +10134,7 @@
 					<bNeededInCity>1</bNeededInCity>
 				</BuildingClassNeeded>
 				<BuildingClassNeeded>
-					<BuildingClassType>BUILDING_TOWNHALL</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_TOWNHALL</BuildingClassType>
 					<bNeededInCity>1</bNeededInCity>
 				</BuildingClassNeeded>
 			</BuildingClassNeededs>
@@ -11085,19 +10343,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>100</iCost>
+					<iCost>124</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -11193,19 +10443,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>250</iCost>
+					<iCost>300</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -11398,19 +10640,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>100</iCost>
+					<iCost>124</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -11506,19 +10740,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>250</iCost>
+					<iCost>300</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -11619,23 +10845,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>600</iCost>
+					<iCost>680</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
-					<iCost>200</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>80</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>80</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_GOLD</YieldType>
-					<iCost>25</iCost>
+					<iCost>225</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -11831,15 +11045,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>40</iCost>
+					<iCost>52</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>20</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -11925,15 +11135,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>40</iCost>
+					<iCost>55</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>20</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>30</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -12111,19 +11317,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>90</iCost>
+					<iCost>114</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -12218,19 +11416,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>270</iCost>
+					<iCost>320</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -12420,19 +11610,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>90</iCost>
+					<iCost>114</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -12469,10 +11651,6 @@
 			<DomainProductionModifiers/>
 			<PrereqBuildingClasses/>
 			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_OIL_TRADER_HOUSE</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
 				<BuildingClassNeeded>
 					<BuildingClassType>BUILDINGCLASS_TOWNHALL</BuildingClassType>
 					<bNeededInCity>1</bNeededInCity>
@@ -12523,19 +11701,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>270</iCost>
+					<iCost>320</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -12565,21 +11735,13 @@
 			<SeaPlotYieldChanges/>
 			<RiverPlotYieldChanges/>
 			<YieldChanges/>
-			<YieldModifiers>
-				<YieldModifier>
-					<YieldType>YIELD_OLIVE_OIL</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier></YieldModifiers>
+			<YieldModifiers/>
 			<ConstructSound/>
 			<UnitCombatFreeExperiences/>
 			<DomainFreeExperiences/>
 			<DomainProductionModifiers/>
 			<PrereqBuildingClasses/>
 			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_OIL_TRADER_SHOP</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
 				<BuildingClassNeeded>
 					<BuildingClassType>BUILDINGCLASS_CITYHALL</BuildingClassType>
 					<bNeededInCity>1</bNeededInCity>
@@ -12722,19 +11884,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>90</iCost>
+					<iCost>114</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -12771,10 +11925,6 @@
 			<DomainProductionModifiers/>
 			<PrereqBuildingClasses/>
 			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_ROASTER_HOUSE</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
 				<BuildingClassNeeded>
 					<BuildingClassType>BUILDINGCLASS_TOWNHALL</BuildingClassType>
 					<bNeededInCity>1</bNeededInCity>
@@ -12825,19 +11975,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>270</iCost>
+					<iCost>320</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -12867,21 +12009,13 @@
 			<SeaPlotYieldChanges/>
 			<RiverPlotYieldChanges/>
 			<YieldChanges/>
-			<YieldModifiers><YieldModifier>
-					<YieldType>YIELD_COFFEE</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier>
-			</YieldModifiers>
+			<YieldModifiers/>
 			<ConstructSound/>
 			<UnitCombatFreeExperiences/>
 			<DomainFreeExperiences/>
 			<DomainProductionModifiers/>
 			<PrereqBuildingClasses/>
 			<BuildingClassNeededs>
-				<BuildingClassNeeded>
-					<BuildingClassType>BUILDINGCLASS_ROASTER_SHOP</BuildingClassType>
-					<bNeededInCity>1</bNeededInCity>
-				</BuildingClassNeeded>
 				<BuildingClassNeeded>
 					<BuildingClassType>BUILDINGCLASS_CITYHALL</BuildingClassType>
 					<bNeededInCity>1</bNeededInCity>
@@ -13028,19 +12162,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>90</iCost>
+					<iCost>114</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -13135,19 +12261,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>270</iCost>
+					<iCost>320</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -13180,10 +12298,6 @@
 			<YieldModifiers>
 				<YieldModifier>
 					<YieldType>YIELD_FESTIVE_CLOTHES</YieldType>
-					<iModifier>50</iModifier>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_EVERYDAY_CLOTHES</YieldType>
 					<iModifier>50</iModifier>
 				</YieldModifier>
 			</YieldModifiers>
@@ -13339,19 +12453,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>90</iCost>
+					<iCost>114</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>25</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>25</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>
@@ -13442,19 +12548,11 @@
 			<YieldCosts>
 				<YieldCost>
 					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>270</iCost>
+					<iCost>320</iCost>
 				</YieldCost>
 				<YieldCost>
 					<YieldType>YIELD_TOOLS</YieldType>
 					<iCost>100</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_STONE</YieldType>
-					<iCost>50</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_CLAY</YieldType>
-					<iCost>50</iCost>
 				</YieldCost>
 			</YieldCosts>
 			<iHurryCostModifier>0</iHurryCostModifier>

@@ -1218,8 +1218,8 @@
 		</ProfessionInfo>
 		<ProfessionInfo>
 			<Type>PROFESSION_SPICE_TRADER</Type>
-			<Description>TXT_KEY_PROFESSION_SPICE_TRADER</Description>
-			<Civilopedia>TXT_KEY_PROFESSION_SPICE_TRADER_PEDIA</Civilopedia>
+			<Description>TXT_KEY_CASUAL_PROFESSION_SILVERSMITH</Description>
+			<Civilopedia>TXT_KEY_CASUAL_PROFESSION_SILVERSMITH_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_PROFESSION_SPICE_TRADER_STRATEGY</Strategy>
 			<Help>TXT_KEY_PROFESSION_SPICE_TRADER_HELP</Help>
 			<Combat>NONE</Combat>
@@ -1245,10 +1245,11 @@
 			<YieldEquipedNums/>
 			<FreePromotions/>
 			<YieldsProduced>
-				<YieldType>YIELD_SPICES</YieldType>
+				<YieldType>YIELD_LUXURY_GOODS</YieldType>
 			</YieldsProduced>
 			<YieldsConsumed>
-				<YieldType>YIELD_RED_PEPPER</YieldType>
+				<YieldType>YIELD_GOLD</YieldType>
+				<YieldType>YIELD_TOOLS</YieldType>
 			</YieldsConsumed>
 			<Button>,Art/colonization_atlas_professions_bonus.dds,1,6</Button>
 			<bUseLbD>1</bUseLbD>
@@ -1445,7 +1446,7 @@
 				<YieldType>YIELD_FESTIVE_CLOTHES</YieldType>
 			</YieldsProduced>
 			<YieldsConsumed>
-				<YieldType>YIELD_COLOURED_CLOTH</YieldType>
+				<YieldType>YIELD_CLOTH</YieldType>
 			</YieldsConsumed>
 			<Button>Art/interface/buttons/New_Profession_Buttons/Noble_Tailor.dds</Button>
 			<bUseLbD>1</bUseLbD>
@@ -1523,7 +1524,7 @@
 				<YieldType>YIELD_BAKERY_GOODS</YieldType>
 			</YieldsProduced>
 			<YieldsConsumed>
-				<YieldType>YIELD_BARLEY</YieldType>
+				<YieldType>YIELD_FOOD</YieldType>
 			</YieldsConsumed>
 			<Button>Art/interface/buttons/New_Profession_Buttons/Profession_Baker_Barley_Button.dds</Button>
 			<bUseLbD>1</bUseLbD>
@@ -1602,8 +1603,8 @@
 				<YieldType>YIELD_PADDED_LEATHER_COATS</YieldType>
 			</YieldsProduced>
 			<YieldsConsumed>
-				<YieldType>YIELD_HIDES</YieldType>
-				<YieldType>YIELD_DOWNS</YieldType>
+				<YieldType>YIELD_COATS</YieldType>
+				<YieldType>YIELD_CLOTH</YieldType>
 			</YieldsConsumed>
 			<Button>Art/interface/buttons/New_Profession_Buttons/Padded_Leather_Coats_Trader.dds</Button>
 			<bUseLbD>1</bUseLbD>
@@ -1759,7 +1760,7 @@
 				<YieldType>YIELD_BEER</YieldType>
 			</YieldsProduced>
 			<YieldsConsumed>
-				<YieldType>YIELD_BARLEY</YieldType>
+				<YieldType>YIELD_FOOD</YieldType>
 			</YieldsConsumed>
 			<Button>,Art/colonization_atlas_professions_bonus.dds,1,5</Button>
 			<bUseLbD>1</bUseLbD>
@@ -1994,7 +1995,7 @@
 				<YieldType>YIELD_FURNITURE</YieldType>
 			</YieldsProduced>
 			<YieldsConsumed>
-				<YieldType>YIELD_VALUABLE_WOOD</YieldType>
+				<YieldType>YIELD_LUMBER</YieldType>
 			</YieldsConsumed>
 			<Button>,Art/colonization_atlas_professions_bonus.dds,4,6</Button>
 			<bUseLbD>1</bUseLbD>
@@ -2033,8 +2034,8 @@
 				<YieldType>YIELD_PADDED_FURNITURE</YieldType>
 			</YieldsProduced>
 			<YieldsConsumed>
-				<YieldType>YIELD_VALUABLE_WOOD</YieldType>
-				<YieldType>YIELD_DOWNS</YieldType>
+				<YieldType>YIELD_FURNITURE</YieldType>
+				<YieldType>YIELD_CLOTH</YieldType>
 			</YieldsConsumed>
 			<Button>Art/interface/buttons/New_Profession_Buttons/Padded_Furntiture_Maker.dds</Button>
 			<bUseLbD>1</bUseLbD>
@@ -2192,8 +2193,7 @@
 				<YieldType>YIELD_MUSKETS</YieldType>
 			</YieldsProduced>
 			<YieldsConsumed>
-				<YieldType>YIELD_ORE</YieldType>
-				<YieldType>YIELD_COAL</YieldType>
+				<YieldType>YIELD_TOOLS</YieldType>
 			</YieldsConsumed>
 			<Button>,Art/Colonization_Civilizations_Leaders.dds,1,7</Button>
 			<bUseLbD>1</bUseLbD>
@@ -2232,8 +2232,7 @@
 				<YieldType>YIELD_CANNONS</YieldType>
 			</YieldsProduced>
 			<YieldsConsumed>
-				<YieldType>YIELD_ORE</YieldType>
-				<YieldType>YIELD_COAL</YieldType>
+				<YieldType>YIELD_TOOLS</YieldType>
 			</YieldsConsumed>
 			<Button>,Art/colonization_atlas_professions_bonus.dds,5,6</Button>
 			<bUseLbD>1</bUseLbD>
@@ -3566,10 +3565,6 @@
 					<YieldType>YIELD_MUSKETS</YieldType>
 					<iYieldAmount>50</iYieldAmount>
 				</YieldEquipedNum>
-				<YieldEquipedNum>
-					<YieldType>YIELD_BLACK_POWDER</YieldType>
-					<iYieldAmount>20</iYieldAmount>
-				</YieldEquipedNum>
 			</YieldEquipedNums>
 			<FreePromotions/>
 			<YieldsProduced>
@@ -3614,10 +3609,6 @@
 				<YieldEquipedNum>
 					<YieldType>YIELD_MUSKETS</YieldType>
 					<iYieldAmount>120</iYieldAmount>
-				</YieldEquipedNum>
-				<YieldEquipedNum>
-					<YieldType>YIELD_BLACK_POWDER</YieldType>
-					<iYieldAmount>40</iYieldAmount>
 				</YieldEquipedNum>
 			</YieldEquipedNums>
 			<FreePromotions>
@@ -3673,10 +3664,6 @@
 					<YieldType>YIELD_MUSKETS</YieldType>
 					<iYieldAmount>50</iYieldAmount>
 				</YieldEquipedNum>
-				<YieldEquipedNum>
-					<YieldType>YIELD_BLACK_POWDER</YieldType>
-					<iYieldAmount>20</iYieldAmount>
-				</YieldEquipedNum>
 			</YieldEquipedNums>
 			<FreePromotions/>
 			<YieldsProduced>
@@ -3721,10 +3708,6 @@
 				<YieldEquipedNum>
 					<YieldType>YIELD_MUSKETS</YieldType>
 					<iYieldAmount>120</iYieldAmount>
-				</YieldEquipedNum>
-				<YieldEquipedNum>
-					<YieldType>YIELD_BLACK_POWDER</YieldType>
-					<iYieldAmount>40</iYieldAmount>
 				</YieldEquipedNum>
 			</YieldEquipedNums>
 			<FreePromotions>
@@ -3784,10 +3767,6 @@
 					<YieldType>YIELD_MUSKETS</YieldType>
 					<iYieldAmount>50</iYieldAmount>
 				</YieldEquipedNum>
-				<YieldEquipedNum>
-					<YieldType>YIELD_BLACK_POWDER</YieldType>
-					<iYieldAmount>20</iYieldAmount>
-				</YieldEquipedNum>
 			</YieldEquipedNums>
 			<FreePromotions>
 				<FreePromotion>
@@ -3841,10 +3820,6 @@
 				<YieldEquipedNum>
 					<YieldType>YIELD_MUSKETS</YieldType>
 					<iYieldAmount>50</iYieldAmount>
-				</YieldEquipedNum>
-				<YieldEquipedNum>
-					<YieldType>YIELD_BLACK_POWDER</YieldType>
-					<iYieldAmount>20</iYieldAmount>
 				</YieldEquipedNum>
 			</YieldEquipedNums>
 			<FreePromotions>
@@ -4005,10 +3980,6 @@
 					<YieldType>YIELD_CANNONS</YieldType>
 					<iYieldAmount>50</iYieldAmount>
 				</YieldEquipedNum>
-				<YieldEquipedNum>
-					<YieldType>YIELD_BLACK_POWDER</YieldType>
-					<iYieldAmount>50</iYieldAmount>
-				</YieldEquipedNum>
 			</YieldEquipedNums>
 			<FreePromotions>
 				<FreePromotion>
@@ -4060,10 +4031,6 @@
 					<YieldType>YIELD_CANNONS</YieldType>
 					<iYieldAmount>75</iYieldAmount>
 				</YieldEquipedNum>
-				<YieldEquipedNum>
-					<YieldType>YIELD_BLACK_POWDER</YieldType>
-					<iYieldAmount>75</iYieldAmount>
-				</YieldEquipedNum>
 			</YieldEquipedNums>
 			<FreePromotions>
 				<FreePromotion>
@@ -4113,10 +4080,6 @@
 			<YieldEquipedNums>
 				<YieldEquipedNum>
 					<YieldType>YIELD_CANNONS</YieldType>
-					<iYieldAmount>100</iYieldAmount>
-				</YieldEquipedNum>
-				<YieldEquipedNum>
-					<YieldType>YIELD_BLACK_POWDER</YieldType>
 					<iYieldAmount>100</iYieldAmount>
 				</YieldEquipedNum>
 			</YieldEquipedNums>

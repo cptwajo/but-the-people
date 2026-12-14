@@ -3937,12 +3937,7 @@
 		<NumBuildings/>
 		<NumUnits/>
 		<NumProfessions/>
-		<YieldProduced>
-			<YieldProduce>
-				<YieldType>YIELD_SAILCLOTH</YieldType>
-				<iNumber>101</iNumber>
-			</YieldProduce>
-		</YieldProduced>
+		<YieldProduced/>
 	</AchieveInfo>
 	<AchieveInfo>
 		<Type>ACHIEVE_TEN_GOLD</Type>

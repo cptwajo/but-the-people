@@ -16027,8 +16027,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -16096,8 +16096,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -16171,8 +16171,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -16240,8 +16240,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -16313,8 +16313,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -16382,8 +16382,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -16457,8 +16457,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -16526,8 +16526,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -16745,8 +16745,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -16814,8 +16814,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -17032,8 +17032,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -17101,8 +17101,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -17175,8 +17175,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -17244,8 +17244,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -17461,8 +17461,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -17530,8 +17530,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -17604,8 +17604,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -17673,8 +17673,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -17747,8 +17747,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -17816,8 +17816,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -17890,8 +17890,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -17959,8 +17959,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -18033,8 +18033,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -18102,8 +18102,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -18176,8 +18176,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -18245,8 +18245,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -18319,8 +18319,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -18388,8 +18388,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -18462,8 +18462,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -18531,8 +18531,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -18603,8 +18603,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -18672,8 +18672,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -18746,8 +18746,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -18815,8 +18815,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -19470,8 +19470,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -19539,8 +19539,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -19613,8 +19613,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -19682,8 +19682,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -19899,8 +19899,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -19968,8 +19968,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -20185,8 +20185,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -20254,8 +20254,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -20328,8 +20328,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -20397,8 +20397,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -20614,8 +20614,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -20683,8 +20683,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -20757,8 +20757,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -20826,8 +20826,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -21043,8 +21043,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -21112,8 +21112,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -21186,8 +21186,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -21255,8 +21255,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -21472,8 +21472,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -21541,8 +21541,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -21756,8 +21756,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -21825,8 +21825,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -21900,8 +21900,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -21969,8 +21969,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -22043,8 +22043,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -22112,8 +22112,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -22330,8 +22330,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -22399,8 +22399,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -22475,8 +22475,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -22544,8 +22544,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -22618,8 +22618,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -22687,8 +22687,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -22761,8 +22761,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -22830,8 +22830,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -22904,8 +22904,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -22973,8 +22973,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -23190,8 +23190,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -23259,8 +23259,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -23333,8 +23333,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -23402,8 +23402,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -23619,8 +23619,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -23688,8 +23688,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -24048,8 +24048,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -24117,8 +24117,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -24334,8 +24334,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -24403,8 +24403,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -24910,8 +24910,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -24979,8 +24979,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -25053,8 +25053,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -25122,8 +25122,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -25483,8 +25483,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -25552,8 +25552,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -25767,8 +25767,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -25836,8 +25836,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -25910,8 +25910,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -25979,8 +25979,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -26054,8 +26054,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -26123,8 +26123,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -26340,8 +26340,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -26409,8 +26409,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -26626,8 +26626,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -26695,8 +26695,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -27056,8 +27056,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -27125,8 +27125,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -27488,8 +27488,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -27557,8 +27557,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -27920,8 +27920,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -27989,8 +27989,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -28064,8 +28064,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -28133,8 +28133,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -28641,8 +28641,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -28710,8 +28710,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -28785,8 +28785,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -28854,8 +28854,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -28929,8 +28929,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -28998,8 +28998,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -29218,8 +29218,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -29287,8 +29287,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -29362,8 +29362,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -29431,8 +29431,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -29507,8 +29507,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -29576,8 +29576,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -29652,8 +29652,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -29721,8 +29721,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -29797,8 +29797,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/quest_image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -29866,8 +29866,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
