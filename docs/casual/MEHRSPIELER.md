@@ -46,7 +46,7 @@ Bei Problemen: Windows-Firewall für `Colonization.exe` erlauben (privates Netz)
 
 ## 5. Wenn etwas schiefgeht
 
-- **„Out of Sync“ (OOS):** Spiel speichern, neu laden. Häufig ist das schon die Lösung. Bleibt es, Logs schicken: `Dokumente\My Games\Civilization IV Colonization\Logs\` (bei beiden Spielern; OOS-Logs entstehen, wenn in der INI `LoggingEnabled = 1` steht).
+- **„Out of Sync“ (OOS, rote Meldung „läuft nicht mehr synchron“):** Der Gastgeber speichert sofort, dann laden **alle** den Stand neu (nicht nur der betroffene Spieler; ein einzelner Neubeitritt kann den Fehler wiederholen). Für die Fehlersuche vorher bei **allen** in `CivilizationIV.ini` (Ordner `Dokumente\My Games\Civilization IV Colonization\`) `LoggingEnabled = 1`, `SynchLog = 1` und `RandLog = 1` setzen. Nach einer Meldung: Esc → „Generate OOS debug log“, dann von jedem Rechner den Ordner `Logs` und die Dateien „Desync log for player …“ schicken.
 - **Beitritt geht nicht / andere Version:** Snapshot-Nummer vergleichen, beide Ordner neu entpacken.
 - **Python-Fehler:** `PythonErr.log` im selben Log-Ordner.
 

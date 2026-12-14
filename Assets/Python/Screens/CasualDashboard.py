@@ -131,6 +131,14 @@ def collectItems(iPlayer):
 			elif iFoodDiff > 0 and iFood + iFoodDiff >= city.growthThreshold():
 				items.append((SEV_INFO, sKey + "growth", text("TXT_KEY_CASUAL_HINT_GROWTH", (szName,)), "TXT_KEY_CASUAL_HINT_GROWTH_REC", iCity))
 
+			# unrest: the colony stands still (smoke and fire on the map) - say why and what helps
+			iHappy = city.getCityHappiness()
+			iUnhappy = city.getCityUnHappiness()
+			if city.isOccupation():
+				items.append((SEV_CRITICAL, sKey + "unrest", text("TXT_KEY_CASUAL_HINT_UNREST", (szName, city.getOccupationTimer(), iUnhappy, iHappy)), "TXT_KEY_CASUAL_HINT_UNREST_REC", iCity))
+			elif city.getPopulation() >= 8 and iUnhappy - iHappy >= 5:
+				items.append((SEV_WARNING, sKey + "unhappy", text("TXT_KEY_CASUAL_HINT_UNHAPPY", (szName, iUnhappy, iHappy)), "TXT_KEY_CASUAL_HINT_UNREST_REC", iCity))
+
 			# storage and inputs
 			iCapacity = city.getMaxYieldCapacity()
 			netYields = list(city.calculateNetYieldList())

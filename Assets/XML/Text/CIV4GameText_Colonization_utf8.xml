@@ -6,6 +6,30 @@
 <!-- Game Text - New -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_UNREST_REC</Tag>
+		<English>Build a church or tavern, put a preacher to work, store beer or rum, keep a soldier in the colony.</English>
+		<French>Build a church or tavern, put a preacher to work, store beer or rum, keep a soldier in the colony.</French>
+		<German>Kirche oder Taverne bauen, Prediger einsetzen, Bier oder Rum einlagern, einen Soldaten in der Kolonie lassen.</German>
+		<Italian>Build a church or tavern, put a preacher to work, store beer or rum, keep a soldier in the colony.</Italian>
+		<Spanish>Build a church or tavern, put a preacher to work, store beer or rum, keep a soldier in the colony.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_UNHAPPY</Tag>
+		<English>%s1 is close to unrest (discontent %d2, contentment %d3)</English>
+		<French>%s1 is close to unrest (discontent %d2, contentment %d3)</French>
+		<German>%s1 steht kurz vor Unruhe (Unzufriedenheit %d2, Zufriedenheit %d3)</German>
+		<Italian>%s1 is close to unrest (discontent %d2, contentment %d3)</Italian>
+		<Spanish>%s1 is close to unrest (discontent %d2, contentment %d3)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_UNREST</Tag>
+		<English>%s1 stands still: unrest for %d2 more turn(s) (discontent %d3, contentment %d4)</English>
+		<French>%s1 stands still: unrest for %d2 more turn(s) (discontent %d3, contentment %d4)</French>
+		<German>%s1 steht still: Unruhe noch %d2 Runde(n) (Unzufriedenheit %d3, Zufriedenheit %d4)</German>
+		<Italian>%s1 stands still: unrest for %d2 more turn(s) (discontent %d3, contentment %d4)</Italian>
+		<Spanish>%s1 stands still: unrest for %d2 more turn(s) (discontent %d3, contentment %d4)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_HUGE</Tag>
 		<English>Huge</English>
 		<French>Huge</French>
