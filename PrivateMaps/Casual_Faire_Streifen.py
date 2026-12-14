@@ -25,7 +25,7 @@ localText = CyTranslator()
 # The colonist land is narrow on purpose: the native villages start right behind it, so the
 # first village is about as far from the colony sites as the colonist land is wide.
 BAND_SIZES = [
-	(16, 7, 8),
+	(18, 7, 8),	# 18 rows: three sites 5 rows apart fit with their full two-plot radius
 	(20, 9, 10),
 	(24, 11, 12),
 ]
@@ -57,7 +57,7 @@ SITE_TERRAIN = ["TERRAIN_GRASS", "TERRAIN_PLAINS_FERTILE", "TERRAIN_GRASS"]
 RING_TERRAIN = ["TERRAIN_PLAINS_FERTILE", "TERRAIN_PLAINS_FERTILE", "TERRAIN_GRASS", "TERRAIN_GRASS", "TERRAIN_PLAINS"]
 POOR_TERRAIN = ["TERRAIN_MARSH", "TERRAIN_WETLAND", "TERRAIN_ROCK_STEPPES", "TERRAIN_SHRUBLAND"]
 SEA_FOOD = ["BONUS_FISH", "BONUS_CRAB", "BONUS_SHRIMP"]	# in this order of preference
-LAND_FOOD = ["BONUS_WHEAT", "BONUS_CORN", "BONUS_POTATO", "BONUS_BEANS", "BONUS_CATTLE"]
+LAND_FOOD = ["BONUS_WHEAT", "BONUS_CORN", "BONUS_POTATO", "BONUS_BEANS"]	# no cattle: it gives no food since 0.10
 
 # geometry and template, filled in by setup()
 G = {}
@@ -245,8 +245,12 @@ def setup():
 	G["europe"] = iWidth - EUROPE_W
 	iLand = iBand - CHANNEL
 	G["sites"] = []
+	# cities work a radius of two plots (option TWO_PLOT_CITY_RADIUS, always on, size does not change it):
+	# sites at least 5 rows apart, so neighbouring colonies never share a plot
+	iStep = max(5, int(round(iLand / float(NUM_SITES))))
+	iMid = CHANNEL + iLand // 2
 	for iSite in range(NUM_SITES):
-		G["sites"].append((G["coast"], CHANNEL + (2 * iSite + 1) * iLand // (2 * NUM_SITES)))
+		G["sites"].append((G["coast"], iMid + (iSite - NUM_SITES // 2) * iStep))
 	aColonial, aNative = classifyPlayers()
 	G["tribes"] = (len(aNative) + iBands - 1) // iBands
 	if len(aNative) % iBands != 0:

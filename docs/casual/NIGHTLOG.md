@@ -115,6 +115,7 @@ Hinweise:
 | 19:26 | Ort des Skripts | im Git-Ordner unter Project Files | wandert beim Tausch mit und ist so in beiden Zuständen auffindbar; nicht im Spielpaket |
 | 22:51 | Waren kürzen | stilllegen statt löschen | Waren sind im C++ fest verdrahtet; Löschen bricht die DLL |
 | 23:27 | Schiffe nicht per CivEffect gesperrt | König und Startschiffe (Fleute, Karacke) nutzen sie weiter; neue Schiffe nur über gesperrte Bauvoraussetzung und Kaufpreis -1 verhindert. | Claude | 0.10 |
+| 23:31 | Katastrophe = Ereignis ohne gute Wahl | Ereignisse, bei denen der Spieler wählen kann (z. B. Abenteurer, Kirche), bleiben; nur erzwungene Schäden sind aus. | Claude | 0.10 |
 
 ## Verlauf
 
@@ -176,3 +177,5 @@ Hinweise:
 | 23:05 | Plan 1.0 vervollständigt | Bestandsaufnahme aller Waren, Berufe, Einheiten, Gebäude, Märkte und der Karte; Entscheidungen von wajo eingearbeitet (21 Waren, Afrika-Experten, 2 Fische, Tiere/Wetter/Kriegsstämme weg); offene Punkte selbst entschieden und markiert. | PLAN-1.0.md |
 | 23:27 | 0.9 umgesetzt | Wetter, wilde Tiere, Kriegsstämme raus; Ureinwohner erklären keinen Krieg (DLL); Stämme je Partie eindeutig; weniger Unruhe; Streifenkarte S/M/L mit 2 Fischen an der Hauptstadt; Dashboard erklärt Unruhe. DLL gebaut, nicht im Spiel getestet (Bildschirm gesperrt). | Commits 142e949f, 2d5f7c11 |
 | 23:27 | 0.10 Wirtschaft: 24 Waren | Umbau nach PLAN-1.0.md G1–G7 per wiederholbarem Skript economy_apply.py; stilllegen statt löschen (DLL kennt die Warenliste fest). economy_check.py 0 offene Fälle, XML wohlgeformt. Nicht im Spiel getestet. | economy_apply.py, economy_check.py, 18 XML, 3 Python |
+| 23:31 | Brand in der Stadt geprüft | Spielstand vom 14.12. (Spieler 0): Hauptstadt in Runde 8 mit Unruhe-Zähler 2 bei Zufriedenheit 4 > Unzufriedenheit 2, Gold vorhanden. Damit scheiden Unzufriedenheit, Kriminalität und Hunger aus. Passend: unverteidigte Stadt ab Größe 5 (20 % je Runde, genau 2 Runden), seltener eine Ablehnung gegenüber der Kirche (Hauptstadt, 2 Runden) oder das Ereignis „Abenteurer“ (Verbrecher annehmen). | GameStateDump.log, CvPlayer::checkForMilitiaOrUnrest |
+| 23:31 | Katastrophen aus, Radius geprüft | CHANCE_UNREST 0; 27 Katastrophen-Auslöser aus. Stadtradius wächst nicht (fest 2); Streifenkarte: Plätze ≥5 Reihen auseinander, kleiner Streifen 18 Reihen, keine Rinder mehr. 90 Testkarten fehlerfrei. | GlobalDefinesAlt.xml, CIV4EventTriggerInfos.xml, Casual_Faire_Streifen.py |

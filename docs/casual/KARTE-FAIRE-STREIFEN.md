@@ -20,6 +20,7 @@ Ein Kartenskript für faire Partien unter Freunden. Jede Partie ist neu gewürfe
 
 - **Benutzerdefiniertes Spiel** (im Mehrspieler: Neues Spiel), Karte **Casual_Faire_Streifen**.
 - **Streifengröße** (Kartenoption): Klein, Mittel (Standard) oder Groß. Sie bestimmt, wie viel Land jede Nation bekommt: Kolonistenland 7, 9 oder 11 Felder breit, dahinter das Land der Ureinwohner (8, 10 oder 12). Das erste Dorf liegt damit 7, 9 oder 11 Felder von den Kolonieplätzen entfernt (seit 0.9; vorher bis 22).
+- **Arbeitsradius:** Städte bewirtschaften immer 2 Felder rund um sich (24 Felder), auch große Städte nicht mehr. Die drei vorbereiteten Plätze liegen deshalb mindestens 5 Reihen auseinander, damit sich Nachbarstädte kein Feld teilen. Der kleine Streifen ist dafür 18 statt 16 Reihen hoch (seit 0.10). Rinder liegen nicht mehr als Nahrung an den Plätzen, weil es die Ware nicht mehr gibt.
 - **Fische:** Der mittlere Platz (Hauptstadt, dort kommen die Schiffe an) hat im Stadtradius mindestens 2 Meeresnahrung, meist Fisch; die anderen beiden Plätze mindestens 1. Ein Fischer bearbeitet sie direkt von der Kolonie aus.
 - **Größe** (die normale Kartengröße) bestimmt hier nur, wie viele Ureinwohner-Stämme das Spiel anlegt. Das Spiel füllt die offenen KI-Plätze zuerst mit Ureinwohnern, der Rest sind Kolonialmächte:
 
@@ -52,6 +53,7 @@ Ein Kartenskript für faire Partien unter Freunden. Jede Partie ist neu gewürfe
 - Winzig mit 3 + 3, Streifen Riesig: je 16 Dörfer, alle gleich.
 - Groß mit 4 Kolonialmächten und 8 Stämmen, Streifen Groß: je 10 Dörfer (2 Stämme) an denselben Stellen.
 - Ohne Spiel 200 Karten erzeugt (alle Streifengrößen, 4+4 und 4+8): jedes Mal alle Streifen gleich, auch die Felder für Dörfer.
+- 0.10, ohne Spiel 90 Karten (Klein/Mittel/Groß, 2/4/8 Nationen, 8 Stämme): Plätze in Reihe 5/10/15, 5/11/17 und 6/13/20, keine Überschneidung bei Radius 2; Hauptstadt immer mit mindestens 2 Meeresnahrung.
 - 0.9, ohne Spiel 90 Karten (Klein/Mittel/Groß, 4+4 und 4+8): alle Streifen gleich, Hauptstadtplatz immer mit mindestens 2 Meeresnahrung, nächstes Dorf-Feld 7/9/11 Felder entfernt. Die Größenangaben oben (Groß, Riesig) gelten für Tests vor 0.9.
 - Normal mit 5 Kolonialmächten und 7 Stämmen: Land gleich, Dörfer verschieden (7 lässt sich nicht auf 5 verteilen).
 

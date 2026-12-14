@@ -1007,7 +1007,7 @@
 	</Define>
 	<Define>
 		<DefineName>CHANCE_UNREST</DefineName>
-		<iDefineIntVal>200</iDefineIntVal>
+		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>PRICE_MILITIA</DefineName>
