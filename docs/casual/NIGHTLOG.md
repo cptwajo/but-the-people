@@ -112,6 +112,7 @@ Hinweise:
 | 19:18 | 8 Stämme | Streifengröße Groß oder Riesig empfehlen | bei Klein wenig Platz für 2 Stämme je Streifen |
 | 19:53 | Release-Aktion für Versionen | softprops/action-gh-release statt automatic-releases | die alte Aktion legt einen eigenen Tag an und überschreibt; softprops hängt das Zip an den vorhandenen Tag |
 | 20:07 | Adresse des Gastgebers | nicht im Paket | das Repo ist öffentlich; die Auflösung der Adresse bleibt privat |
+| 19:26 | Ort des Skripts | im Git-Ordner unter Project Files | wandert beim Tausch mit und ist so in beiden Zuständen auffindbar; nicht im Spielpaket |
 
 ## Verlauf
 
@@ -167,3 +168,4 @@ Hinweise:
 | 19:18 | Faire Streifen 4+8 getestet | Im Spiel Groß mit 4 Kolonialmächten und 8 Stämmen: je 10 Dörfer, in allen Streifen an denselben Stellen, PythonErr.log leer. Ohne Spiel 200 Karten (4 Streifengrößen, 4+4 und 4+8): immer 0 Abweichungen. Streifengröße Klein lässt bei 8 Stämmen nur 23 Dorf-Felder je Stamm. | KARTE-FAIRE-STREIFEN.md |
 | 19:53 | Feste Versionsnummern | Tags casual-v* bauen ein bleibendes Release mit eigenem Zip-Namen. Snapshot bleibt zum Ausprobieren. Erste feste Version casual-v0.8. | main.yml, build.yml, INSTALLATION.md |
 | 20:07 | Updater im Paket | Casual-Update.bat/.ps1 getestet in einem Testordner: echter Download von casual-v0.8 (1,2 GB), Ordnertausch mit Sicherung ButThePeople-v0.7, Hilfs-DLLs kopiert; danach 'kein Update nötig'; Git-Ordner und unbekannte Version werden abgelehnt. Erste Version mit Updater: casual-v0.8.1. | Casual-Update.ps1, build.yml |
+| 19:26 | Tausch-Skript für den Entwickler-Rechner | Casual-Tausch in einem Testordner geprüft: Partie (Download 0.8.1), erneut Partie (nichts zu tun), Entwicklung, Partie ohne Download, zurück. Git-Ordner jeweils unversehrt. | Casual-Tausch.ps1 |

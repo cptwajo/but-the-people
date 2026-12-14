@@ -10,3 +10,5 @@ Python 3 (`C:\Users\<Name>\AppData\Local\Programs\Python\Python312\python.exe`).
 | `nl.py` | `python nl.py docs/casual/NIGHTLOG.md --dec "Frage|Entscheidung|Begründung" --log "Punkt|Ergebnis|Commit"` | Entscheidung bzw. Verlaufszeile mit Uhrzeit ins NIGHTLOG |
 
 C++-Dateien (Latin-1, CRLF) nicht mit `sed -i` aus Git Bash bearbeiten: das entfernt die CR. Besser ein kleines Python-Skript mit `io.open(p, encoding='latin-1', newline='')` und exaktem Suchen/Ersetzen mit `assert s.count(alt) == 1`.
+
+- `Casual-Tausch.bat` / `Casual-Tausch.ps1`: tauscht auf dem Entwickler-Rechner den Git-Ordner gegen das Paket der neuesten festen Version und zurück (siehe `docs/casual/MEHRSPIELER.md`).

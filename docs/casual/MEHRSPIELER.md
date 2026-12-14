@@ -14,7 +14,12 @@ Colonization prüft im Mehrspieler die Spieldateien. Schon kleine Unterschiede (
 
 Feste Versionen bleiben erhalten. Daneben gibt es den Snapshot `casual-snapshot`: Er wird bei jedem Push auf `casual` neu gebaut und ersetzt den alten. Er ist nur zum Ausprobieren gedacht, für Partien die feste Version nehmen.
 
-**Für den Entwickler-Rechner (Git-Ordner):** Der selbst gebaute Stand ist nicht byte-gleich mit dem Paket (eigene DLL, Zeilenenden). Für die Partie den Git-Ordner umbenennen (`ButThePeople` → `ButThePeople-dev`), das Paket wie oben entpacken, danach zurücktauschen.
+**Für den Entwickler-Rechner (Git-Ordner):** Der selbst gebaute Stand ist nicht byte-gleich mit dem Paket (eigene DLL, Zeilenenden). Deshalb vor der Partie tauschen: Spiel beenden, `Project Files\casual-tools\Casual-Tausch.bat` doppelklicken.
+
+- **Partie-Modus:** Der Git-Ordner heißt dann `ButThePeople-dev`, unter `ButThePeople` liegt das Paket der neuesten festen Version (beim ersten Mal wird es geladen, 1,2 GB).
+- **Zurück:** dieselbe Datei, jetzt in `Mods\ButThePeople-dev\Project Files\casual-tools\`, noch einmal doppelklicken. Das Paket bleibt als `ButThePeople-paket` liegen; beim nächsten Mal wird es nur neu geladen, wenn es eine neuere Version gibt.
+- Eine bestimmte Version: `Casual-Tausch.bat -Version 0.8.1`. Nur anzeigen: `Casual-Tausch.bat -Mode Status`.
+- Klappt das Umbenennen nicht, hat ein Programm eine Datei aus dem Ordner offen (Editor, Explorer, Konsole, Claude). Schließen und neu starten.
 
 ## 2. Verbindung
 
