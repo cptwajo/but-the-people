@@ -999,7 +999,7 @@
 	</Define>
 	<Define>
 		<DefineName>MIN_CITY_SIZE_MILITIA_OR_UNREST</DefineName>
-		<iDefineIntVal>5</iDefineIntVal>
+		<iDefineIntVal>8</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>CHANCE_MILITIA</DefineName>
@@ -1233,7 +1233,7 @@
 	</Define>
 	<Define>
 		<DefineName>BASE_CHANCE_UNREST_UNHAPPINESS</DefineName>
-		<iDefineIntVal>10</iDefineIntVal>
+		<iDefineIntVal>5</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>BASE_CHANCE_FESTIVITIES_HAPPINESS</DefineName>
@@ -1241,7 +1241,7 @@
 	</Define>
 	<Define>
 		<DefineName>MIN_BALANCE_UNREST_UNHAPPINESS</DefineName>
-		<iDefineIntVal>5</iDefineIntVal>
+		<iDefineIntVal>8</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>MIN_BALANCE_FESTIVITIES_HAPPINESS</DefineName>
@@ -1249,7 +1249,7 @@
 	</Define>
 	<Define>
 		<DefineName>TURNS_UNREST_UNHAPPINESS</DefineName>
-		<iDefineIntVal>3</iDefineIntVal>
+		<iDefineIntVal>1</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>FOUNDING_FATHER_POINTS_FESTIVITIES_HAPPINESS</DefineName>
@@ -1572,7 +1572,7 @@
 	<!-- Crime and Law -->
 	<Define>
 		<DefineName>MIN_POP_CRIME</DefineName>
-		<iDefineIntVal>9</iDefineIntVal>
+		<iDefineIntVal>12</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>POP_DIVISOR_CRIME</DefineName>

@@ -42,8 +42,8 @@
 			<iAIKingUnitThresholdPercent>300</iAIKingUnitThresholdPercent>
 			<iAIAnimalLandMaxPercent>1</iAIAnimalLandMaxPercent>
 			<iAIAnimalSeaMaxPercent>1</iAIAnimalSeaMaxPercent>
-			<iAIAnimalLandNumTurnsNoSpawn>5</iAIAnimalLandNumTurnsNoSpawn>
-			<iAIAnimalSeaNumTurnsNoSpawn>5</iAIAnimalSeaNumTurnsNoSpawn>
+			<iAIAnimalLandNumTurnsNoSpawn>9999</iAIAnimalLandNumTurnsNoSpawn>
+			<iAIAnimalSeaNumTurnsNoSpawn>9999</iAIAnimalSeaNumTurnsNoSpawn>
 			<iKingNumUnitMultiplier>102</iKingNumUnitMultiplier>
 			<iKingGoldThresholdPercent>2</iKingGoldThresholdPercent>
 			<iEuropePriceThresholdMultiplier>200</iEuropePriceThresholdMultiplier>
@@ -214,8 +214,8 @@
 			<iAIKingUnitThresholdPercent>300</iAIKingUnitThresholdPercent>
 			<iAIAnimalLandMaxPercent>1</iAIAnimalLandMaxPercent>
 			<iAIAnimalSeaMaxPercent>1</iAIAnimalSeaMaxPercent>
-			<iAIAnimalLandNumTurnsNoSpawn>5</iAIAnimalLandNumTurnsNoSpawn>
-			<iAIAnimalSeaNumTurnsNoSpawn>5</iAIAnimalSeaNumTurnsNoSpawn>
+			<iAIAnimalLandNumTurnsNoSpawn>9999</iAIAnimalLandNumTurnsNoSpawn>
+			<iAIAnimalSeaNumTurnsNoSpawn>9999</iAIAnimalSeaNumTurnsNoSpawn>
 			<iKingNumUnitMultiplier>102</iKingNumUnitMultiplier>
 			<iKingGoldThresholdPercent>2</iKingGoldThresholdPercent>
 			<iEuropePriceThresholdMultiplier>200</iEuropePriceThresholdMultiplier>
@@ -386,8 +386,8 @@
 			<iAIKingUnitThresholdPercent>250</iAIKingUnitThresholdPercent>
 			<iAIAnimalLandMaxPercent>1</iAIAnimalLandMaxPercent>
 			<iAIAnimalSeaMaxPercent>1</iAIAnimalSeaMaxPercent>
-			<iAIAnimalLandNumTurnsNoSpawn>5</iAIAnimalLandNumTurnsNoSpawn>
-			<iAIAnimalSeaNumTurnsNoSpawn>5</iAIAnimalSeaNumTurnsNoSpawn>
+			<iAIAnimalLandNumTurnsNoSpawn>9999</iAIAnimalLandNumTurnsNoSpawn>
+			<iAIAnimalSeaNumTurnsNoSpawn>9999</iAIAnimalSeaNumTurnsNoSpawn>
 			<iKingNumUnitMultiplier>104</iKingNumUnitMultiplier>
 			<iKingGoldThresholdPercent>2</iKingGoldThresholdPercent>
 			<iEuropePriceThresholdMultiplier>120</iEuropePriceThresholdMultiplier>
@@ -558,8 +558,8 @@
 			<iAIKingUnitThresholdPercent>230</iAIKingUnitThresholdPercent>
 			<iAIAnimalLandMaxPercent>1</iAIAnimalLandMaxPercent>
 			<iAIAnimalSeaMaxPercent>1</iAIAnimalSeaMaxPercent>
-			<iAIAnimalLandNumTurnsNoSpawn>5</iAIAnimalLandNumTurnsNoSpawn>
-			<iAIAnimalSeaNumTurnsNoSpawn>5</iAIAnimalSeaNumTurnsNoSpawn>
+			<iAIAnimalLandNumTurnsNoSpawn>9999</iAIAnimalLandNumTurnsNoSpawn>
+			<iAIAnimalSeaNumTurnsNoSpawn>9999</iAIAnimalSeaNumTurnsNoSpawn>
 			<iKingNumUnitMultiplier>106</iKingNumUnitMultiplier>
 			<iKingGoldThresholdPercent>2</iKingGoldThresholdPercent>
 			<iEuropePriceThresholdMultiplier>100</iEuropePriceThresholdMultiplier>
@@ -730,8 +730,8 @@
 			<iAIKingUnitThresholdPercent>210</iAIKingUnitThresholdPercent>
 			<iAIAnimalLandMaxPercent>1</iAIAnimalLandMaxPercent>
 			<iAIAnimalSeaMaxPercent>1</iAIAnimalSeaMaxPercent>
-			<iAIAnimalLandNumTurnsNoSpawn>5</iAIAnimalLandNumTurnsNoSpawn>
-			<iAIAnimalSeaNumTurnsNoSpawn>5</iAIAnimalSeaNumTurnsNoSpawn>
+			<iAIAnimalLandNumTurnsNoSpawn>9999</iAIAnimalLandNumTurnsNoSpawn>
+			<iAIAnimalSeaNumTurnsNoSpawn>9999</iAIAnimalSeaNumTurnsNoSpawn>
 			<iKingNumUnitMultiplier>108</iKingNumUnitMultiplier>
 			<iKingGoldThresholdPercent>2</iKingGoldThresholdPercent>
 			<iEuropePriceThresholdMultiplier>90</iEuropePriceThresholdMultiplier>
@@ -902,8 +902,8 @@
 			<iAIKingUnitThresholdPercent>200</iAIKingUnitThresholdPercent>
 			<iAIAnimalLandMaxPercent>1</iAIAnimalLandMaxPercent>
 			<iAIAnimalSeaMaxPercent>1</iAIAnimalSeaMaxPercent>
-			<iAIAnimalLandNumTurnsNoSpawn>5</iAIAnimalLandNumTurnsNoSpawn>
-			<iAIAnimalSeaNumTurnsNoSpawn>5</iAIAnimalSeaNumTurnsNoSpawn>
+			<iAIAnimalLandNumTurnsNoSpawn>9999</iAIAnimalLandNumTurnsNoSpawn>
+			<iAIAnimalSeaNumTurnsNoSpawn>9999</iAIAnimalSeaNumTurnsNoSpawn>
 			<iKingNumUnitMultiplier>109</iKingNumUnitMultiplier>
 			<iKingGoldThresholdPercent>2</iKingGoldThresholdPercent>
 			<iEuropePriceThresholdMultiplier>80</iEuropePriceThresholdMultiplier>
@@ -1074,8 +1074,8 @@
 			<iAIKingUnitThresholdPercent>190</iAIKingUnitThresholdPercent>
 			<iAIAnimalLandMaxPercent>1</iAIAnimalLandMaxPercent>
 			<iAIAnimalSeaMaxPercent>1</iAIAnimalSeaMaxPercent>
-			<iAIAnimalLandNumTurnsNoSpawn>5</iAIAnimalLandNumTurnsNoSpawn>
-			<iAIAnimalSeaNumTurnsNoSpawn>5</iAIAnimalSeaNumTurnsNoSpawn>
+			<iAIAnimalLandNumTurnsNoSpawn>9999</iAIAnimalLandNumTurnsNoSpawn>
+			<iAIAnimalSeaNumTurnsNoSpawn>9999</iAIAnimalSeaNumTurnsNoSpawn>
 			<iKingNumUnitMultiplier>110</iKingNumUnitMultiplier>
 			<iKingGoldThresholdPercent>2</iKingGoldThresholdPercent>
 			<iEuropePriceThresholdMultiplier>70</iEuropePriceThresholdMultiplier>
@@ -1246,8 +1246,8 @@
 			<iAIKingUnitThresholdPercent>180</iAIKingUnitThresholdPercent>
 			<iAIAnimalLandMaxPercent>1</iAIAnimalLandMaxPercent>
 			<iAIAnimalSeaMaxPercent>1</iAIAnimalSeaMaxPercent>
-			<iAIAnimalLandNumTurnsNoSpawn>5</iAIAnimalLandNumTurnsNoSpawn>
-			<iAIAnimalSeaNumTurnsNoSpawn>5</iAIAnimalSeaNumTurnsNoSpawn>
+			<iAIAnimalLandNumTurnsNoSpawn>9999</iAIAnimalLandNumTurnsNoSpawn>
+			<iAIAnimalSeaNumTurnsNoSpawn>9999</iAIAnimalSeaNumTurnsNoSpawn>
 			<iKingNumUnitMultiplier>111</iKingNumUnitMultiplier>
 			<iKingGoldThresholdPercent>2</iKingGoldThresholdPercent>
 			<iEuropePriceThresholdMultiplier>60</iEuropePriceThresholdMultiplier>

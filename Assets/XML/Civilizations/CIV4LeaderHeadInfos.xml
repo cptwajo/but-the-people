@@ -6475,7 +6475,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_RAIDERS</TraitType>
@@ -6892,7 +6892,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_GATHERER</TraitType>
@@ -7309,7 +7309,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_FARMERS</TraitType>
@@ -7726,7 +7726,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_PATRIARCH</TraitType>
@@ -8143,7 +8143,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_PATRIARCH</TraitType>
@@ -8560,7 +8560,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_MENTOR</TraitType>
@@ -8977,7 +8977,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_NOMADS</TraitType>
@@ -9394,7 +9394,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_PATRIARCH</TraitType>
@@ -9811,7 +9811,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_PUPIL</TraitType>
@@ -10228,7 +10228,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_CITYBUILDER</TraitType>
@@ -10645,7 +10645,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_MENTOR</TraitType>
@@ -11062,7 +11062,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_PUPIL</TraitType>
@@ -11479,7 +11479,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_PUPIL</TraitType>
@@ -11896,7 +11896,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_RAIDERS</TraitType>
@@ -12313,7 +12313,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_CLIMBER</TraitType>
@@ -12730,7 +12730,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_PUPIL</TraitType>
@@ -13147,7 +13147,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_RAIDERS</TraitType>
@@ -13564,7 +13564,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_MENTOR</TraitType>
@@ -13981,7 +13981,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_PATRIARCH</TraitType>
@@ -14398,7 +14398,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_RAIDERS</TraitType>
@@ -14815,7 +14815,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_PUPIL</TraitType>
@@ -15232,7 +15232,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_TRADER</TraitType>
@@ -15649,7 +15649,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_HUNTERS</TraitType>
@@ -16066,7 +16066,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_HUNTERS</TraitType>
@@ -16483,7 +16483,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_RAIDERS</TraitType>
@@ -16900,7 +16900,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_HUNTERS</TraitType>
@@ -17317,7 +17317,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_PUPIL</TraitType>
@@ -17734,7 +17734,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_FARMERS</TraitType>
@@ -18151,7 +18151,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_FRIENDLY</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_MENTOR</TraitType>
@@ -18568,7 +18568,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_PLEASED</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_PLEASED</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_COASTALWARRIORS</TraitType>
@@ -18985,7 +18985,7 @@
 			<OpenBordersRefuseAttitudeThreshold>NONE</OpenBordersRefuseAttitudeThreshold>
 			<DefensivePactRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</DefensivePactRefuseAttitudeThreshold>
 			<PermanentAllianceRefuseAttitudeThreshold>ATTITUDE_CAUTIOUS</PermanentAllianceRefuseAttitudeThreshold>
-			<NativeRaidAttitudeThreshold>ATTITUDE_ANNOYED</NativeRaidAttitudeThreshold>
+			<NativeRaidAttitudeThreshold>NONE</NativeRaidAttitudeThreshold>
 			<Traits>
 				<Trait>
 					<TraitType>TRAIT_MENTOR</TraitType>

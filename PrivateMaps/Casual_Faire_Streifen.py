@@ -22,14 +22,15 @@ localText = CyTranslator()
 # a map option of its own because the world size also fixes the number of native tribes
 # (tiny 3, small 4, standard 7, large 9, huge 12): pick the world size for the tribes and the
 # strip size for the land.
+# The colonist land is narrow on purpose: the native villages start right behind it, so the
+# first village is about as far from the colony sites as the colonist land is wide.
 BAND_SIZES = [
-	(16, 12, 10),
-	(20, 18, 14),
-	(24, 22, 18),
-	(28, 26, 22),
+	(16, 7, 8),
+	(20, 9, 10),
+	(24, 11, 12),
 ]
 BAND_SIZE_KEYS = ["TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_SMALL", "TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_MEDIUM",
-	"TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_LARGE", "TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_HUGE"]
+	"TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_LARGE"]
 
 CHANNEL = 3		# water rows between two bands (on the colonist side)
 BRIDGE = 3		# land columns in the far west that link the bands
@@ -40,7 +41,10 @@ NUM_SITES = 3
 
 OPTION_SIZE = 0
 OPTION_NATIONS = 1
-DEFAULT_SIZE = 2
+DEFAULT_SIZE = 1
+CAPITAL_SITE = 1	# the middle site, where the ships arrive
+CAPITAL_SEA_FOOD = 2
+SITE_SEA_FOOD = 1
 DEFAULT_NATIONS = 4
 
 COLONIST_TERRAIN = [("TERRAIN_GRASS", 30), ("TERRAIN_PLAINS_FERTILE", 25), ("TERRAIN_PLAINS", 15),
@@ -52,7 +56,7 @@ NATIVE_TERRAIN = [("TERRAIN_GRASS", 20), ("TERRAIN_PLAINS", 18), ("TERRAIN_PLAIN
 SITE_TERRAIN = ["TERRAIN_GRASS", "TERRAIN_PLAINS_FERTILE", "TERRAIN_GRASS"]
 RING_TERRAIN = ["TERRAIN_PLAINS_FERTILE", "TERRAIN_PLAINS_FERTILE", "TERRAIN_GRASS", "TERRAIN_GRASS", "TERRAIN_PLAINS"]
 POOR_TERRAIN = ["TERRAIN_MARSH", "TERRAIN_WETLAND", "TERRAIN_ROCK_STEPPES", "TERRAIN_SHRUBLAND"]
-SEA_FOOD = ["BONUS_FISH", "BONUS_CRAB", "BONUS_SHRIMP"]
+SEA_FOOD = ["BONUS_FISH", "BONUS_CRAB", "BONUS_SHRIMP"]	# in this order of preference
 LAND_FOOD = ["BONUS_WHEAT", "BONUS_CORN", "BONUS_POTATO", "BONUS_BEANS", "BONUS_CATTLE"]
 
 # geometry and template, filled in by setup()
@@ -486,29 +490,54 @@ def afterGeneration():
 	setEurope()
 
 def feedSites():
-	"each prepared site gets a sea food and a land food resource"
+	"""each prepared site gets sea food within the city radius (the capital site two, the
+	others one) and a land food next to it. Sea food goes on coast plots, which a fisherman
+	works straight from the city."""
 	mmap = gc.getMap()
 	aSea = [bonusType(szType) for szType in SEA_FOOD]
 	aLand = [bonusType(szType) for szType in LAND_FOOD]
-	for (sx, sy) in G["sites"]:
+	for iSite in range(len(G["sites"])):
+		(sx, sy) = G["sites"][iSite]
 		mmap.plot(sx, sy).setBonusType(BonusTypes.NO_BONUS)
-		aRing = [mmap.plot(x, y) for (x, y) in ringPlots(sx, sy, 1)]
-		for (aKinds, bWater) in ((aSea, True), (aLand, False)):
-			bHas = False
-			for pPlot in aRing:
-				if pPlot.isWater() == bWater and pPlot.getBonusType() in aKinds:
-					bHas = True
-			if bHas:
+		iWanted = SITE_SEA_FOOD
+		if iSite == CAPITAL_SITE:
+			iWanted = CAPITAL_SEA_FOOD
+		# nearest water plots first, so the food is in the first ring where possible
+		aWater = []
+		for (x, y) in ringPlots(sx, sy, 2):
+			pPlot = mmap.plot(x, y)
+			if pPlot.isWater():
+				aWater.append((max(abs(x - sx), abs(y - sy)), abs(y - sy), x, y))
+		aWater.sort()
+		iHave = 0
+		for (d, dy, x, y) in aWater:
+			if mmap.plot(x, y).getBonusType() in aSea:
+				iHave += 1
+		for eBonus in aSea:
+			if eBonus < 0:
 				continue
-			bDone = False
-			for eBonus in aKinds:
-				if bDone or eBonus < 0:
-					continue
-				for pPlot in aRing:
-					if pPlot.isWater() == bWater and pPlot.getBonusType() == BonusTypes.NO_BONUS and pPlot.canHaveBonus(eBonus, True):
-						pPlot.setBonusType(eBonus)
-						bDone = True
-						break
+			for (d, dy, x, y) in aWater:
+				if iHave >= iWanted:
+					break
+				pPlot = mmap.plot(x, y)
+				if pPlot.getBonusType() == BonusTypes.NO_BONUS and pPlot.canHaveBonus(eBonus, True):
+					pPlot.setBonusType(eBonus)
+					iHave += 1
+		if iHave < iWanted:
+			print "Casual fair strips: site %d has only %d sea food" % (iSite, iHave)
+		aRing = [mmap.plot(x, y) for (x, y) in ringPlots(sx, sy, 1)]
+		bHas = False
+		for pPlot in aRing:
+			if not pPlot.isWater() and pPlot.getBonusType() in aLand:
+				bHas = True
+		for eBonus in aLand:
+			if bHas or eBonus < 0:
+				continue
+			for pPlot in aRing:
+				if not pPlot.isWater() and pPlot.getBonusType() == BonusTypes.NO_BONUS and pPlot.canHaveBonus(eBonus, True):
+					pPlot.setBonusType(eBonus)
+					bHas = True
+					break
 
 def addBonuses():
 	global g_bDefault

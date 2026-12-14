@@ -172,6 +172,54 @@ void CvGame::init(HandicapTypes eHandicap)
 		}
 	}
 
+	// Casual: every native tribe only once, and only peaceful tribes (bAIPlayable).
+	// Runs before the players are set up; uses the synced random number so all machines agree.
+	if (getGameTurn() == 0)
+	{
+		for (PlayerTypes ePlayer = FIRST_PLAYER; ePlayer < NUM_PLAYER_TYPES; ++ePlayer)
+		{
+			const CivilizationTypes eCiv = GC.getInitCore().getCiv(ePlayer);
+			if (eCiv == NO_CIVILIZATION || GC.getCivilizationInfo(eCiv).getCivCategoryTypes() != CIV_CATEGORY_NATIVE)
+				continue;
+			bool bReplace = !GC.getCivilizationInfo(eCiv).isAIPlayable();
+			for (PlayerTypes eOther = FIRST_PLAYER; eOther < ePlayer && !bReplace; ++eOther)
+			{
+				if (GC.getInitCore().getCiv(eOther) == eCiv)
+					bReplace = true;
+			}
+			if (!bReplace)
+				continue;
+			std::vector<CivilizationTypes> aeFree;
+			for (CivilizationTypes eCand = FIRST_CIVILIZATION; eCand < NUM_CIVILIZATION_TYPES; ++eCand)
+			{
+				const CvCivilizationInfo& kCand = GC.getCivilizationInfo(eCand);
+				if (kCand.getCivCategoryTypes() != CIV_CATEGORY_NATIVE || !kCand.isAIPlayable())
+					continue;
+				bool bUsed = false;
+				for (PlayerTypes eOther = FIRST_PLAYER; eOther < NUM_PLAYER_TYPES; ++eOther)
+				{
+					if (GC.getInitCore().getCiv(eOther) == eCand)
+						bUsed = true;
+				}
+				if (!bUsed)
+					aeFree.push_back(eCand);
+			}
+			if (aeFree.empty())
+				continue;
+			const CivilizationTypes eNew = aeFree[getSorenRandNum((int)aeFree.size(), "Casual native civ")];
+			for (LeaderHeadTypes eLeader = FIRST_LEADER; eLeader < NUM_LEADER_TYPES; ++eLeader)
+			{
+				if (GC.getCivilizationInfo(eNew).isLeaders(eLeader))
+				{
+					GC.getInitCore().setCiv(ePlayer, eNew);
+					GC.getInitCore().setLeader(ePlayer, eLeader);
+					GC.getInitCore().setColor(ePlayer, (PlayerColorTypes)GC.getCivilizationInfo(eNew).getDefaultPlayerColor());
+					break;
+				}
+			}
+		}
+	}
+
 	if (getGameTurn() == 0)
 	{
 		iStartTurn = 0;

@@ -3181,7 +3181,7 @@
 			<ArtStyleType>ARTSTYLE_NATIVES_EAST</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_TUPI</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
-			<bAIPlayable>1</bAIPlayable>
+			<bAIPlayable>0</bAIPlayable>
 			<bWaterStart>0</bWaterStart>
 			<bOpenBorders>1</bOpenBorders>
 			<bWaterWorks>1</bWaterWorks>
@@ -5283,7 +5283,7 @@
 			<ArtStyleType>ARTSTYLE_NATIVES_SOUTH</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_AZTEC</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
-			<bAIPlayable>1</bAIPlayable>
+			<bAIPlayable>0</bAIPlayable>
 			<bWaterStart>0</bWaterStart>
 			<bOpenBorders>1</bOpenBorders>
 			<bWaterWorks>1</bWaterWorks>
@@ -7388,7 +7388,7 @@
 			<ArtStyleType>ARTSTYLE_NATIVES_WEST</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_APACHE</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
-			<bAIPlayable>1</bAIPlayable>
+			<bAIPlayable>0</bAIPlayable>
 			<bWaterStart>0</bWaterStart>
 			<bOpenBorders>1</bOpenBorders>
 			<bWaterWorks>1</bWaterWorks>
@@ -10550,7 +10550,7 @@
 			<ArtStyleType>ARTSTYLE_NATIVES_IROQUOIS</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_IROQUOIS</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
-			<bAIPlayable>1</bAIPlayable>
+			<bAIPlayable>0</bAIPlayable>
 			<bWaterStart>0</bWaterStart>
 			<bOpenBorders>1</bOpenBorders>
 			<bWaterWorks>1</bWaterWorks>
@@ -13700,7 +13700,7 @@
 			<ArtStyleType>ARTSTYLE_NATIVES_SHUAR</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_SHUAR</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
-			<bAIPlayable>1</bAIPlayable>
+			<bAIPlayable>0</bAIPlayable>
 			<bWaterStart>0</bWaterStart>
 			<bOpenBorders>1</bOpenBorders>
 			<bWaterWorks>1</bWaterWorks>
@@ -15795,7 +15795,7 @@
 			<ArtStyleType>ARTSTYLE_NATIVES_HURON</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_HURON</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
-			<bAIPlayable>1</bAIPlayable>
+			<bAIPlayable>0</bAIPlayable>
 			<bWaterStart>0</bWaterStart>
 			<bOpenBorders>1</bOpenBorders>
 			<bWaterWorks>1</bWaterWorks>
@@ -18951,7 +18951,7 @@
 			<ArtStyleType>ARTSTYLE_NATIVES_CARIBBEAN</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_CARIBS</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
-			<bAIPlayable>1</bAIPlayable>
+			<bAIPlayable>0</bAIPlayable>
 			<bWaterStart>0</bWaterStart>
 			<bOpenBorders>1</bOpenBorders>
 			<bWaterWorks>1</bWaterWorks>
@@ -22109,7 +22109,7 @@
 			<ArtStyleType>ARTSTYLE_NATIVES_CENTRALAMERICA</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_MACHIPARO</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
-			<bAIPlayable>1</bAIPlayable>
+			<bAIPlayable>0</bAIPlayable>
 			<bWaterStart>0</bWaterStart>
 			<bOpenBorders>1</bOpenBorders>
 			<bWaterWorks>1</bWaterWorks>
@@ -23160,7 +23160,7 @@
 			<ArtStyleType>ARTSTYLE_NATIVES_SOUTH</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_MIXTEC</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
-			<bAIPlayable>1</bAIPlayable>
+			<bAIPlayable>0</bAIPlayable>
 			<bWaterStart>0</bWaterStart>
 			<bOpenBorders>1</bOpenBorders>
 			<bWaterWorks>1</bWaterWorks>
@@ -25265,7 +25265,7 @@
 			<ArtStyleType>ARTSTYLE_NATIVES_WEST</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_COMANCHE</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
-			<bAIPlayable>1</bAIPlayable>
+			<bAIPlayable>0</bAIPlayable>
 			<bWaterStart>0</bWaterStart>
 			<bOpenBorders>1</bOpenBorders>
 			<bWaterWorks>1</bWaterWorks>
@@ -27373,7 +27373,7 @@
 			<ArtStyleType>ARTSTYLE_NATIVES_SHUAR</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_TOROMONA</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
-			<bAIPlayable>1</bAIPlayable>
+			<bAIPlayable>0</bAIPlayable>
 			<bWaterStart>0</bWaterStart>
 			<bOpenBorders>1</bOpenBorders>
 			<bWaterWorks>1</bWaterWorks>
@@ -31581,7 +31581,7 @@
 			<ArtStyleType>ARTSTYLE_NATIVES_SOUTH</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_TARASCANS</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
-			<bAIPlayable>1</bAIPlayable>
+			<bAIPlayable>0</bAIPlayable>
 			<bWaterStart>0</bWaterStart>
 			<bOpenBorders>1</bOpenBorders>
 			<bWaterWorks>1</bWaterWorks>
@@ -32636,7 +32636,7 @@
 			<ArtStyleType>ARTSTYLE_NATIVES_EAST</ArtStyleType>
 			<UnitArtStyleType>UNIT_ARTSTYLE_OMAGUA</UnitArtStyleType>
 			<bPlayable>0</bPlayable>
-			<bAIPlayable>1</bAIPlayable>
+			<bAIPlayable>0</bAIPlayable>
 			<bWaterStart>0</bWaterStart>
 			<bOpenBorders>1</bOpenBorders>
 			<bWaterWorks>1</bWaterWorks>

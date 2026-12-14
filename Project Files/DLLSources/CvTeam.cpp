@@ -525,8 +525,19 @@ bool CvTeam::canChangeWarPeace(TeamTypes eTeam) const
 }
 
 
+// Casual: natives never start a war against a colonial team (peaceful natives in every game)
+static bool casualNativeWarBlocked(const CvTeam& kTeam, TeamTypes eTeam)
+{
+	return kTeam.hasNativePlayer() && !kTeam.hasColonialPlayer() && GET_TEAM(eTeam).hasColonialPlayer();
+}
+
 bool CvTeam::canDeclareWar(TeamTypes eTeam) const
 {
+	if (casualNativeWarBlocked(*this, eTeam))
+	{
+		return false;
+	}
+
 	if (eTeam == getID())
 	{
 		return false;
@@ -622,6 +633,11 @@ void CvTeam::declareWarNoRevolution(TeamTypes eTeam, bool bNewDiplo, WarPlanType
 
 	FAssertMsg(eTeam != NO_TEAM, "eTeam is not assigned a valid value");
 	FAssertMsg(eTeam != getID(), "eTeam is not expected to be equal with getID()");
+
+	if (casualNativeWarBlocked(*this, eTeam))
+	{
+		return;
+	}
 
 	if (!isAtWar(eTeam))
 	{

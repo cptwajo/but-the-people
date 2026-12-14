@@ -4345,10 +4345,10 @@
 			<iMovement>1</iMovement>
 			<iSeeThrough>1</iSeeThrough>
 			<iDefense>0</iDefense>
-			<iAppearance>50</iAppearance>
-			<iDisappearance>7500</iDisappearance>
+			<iAppearance>0</iAppearance>
+			<iDisappearance>10000</iDisappearance>
 			<iTurnDamage>10</iTurnDamage>
-			<bGeneratedEveryRound>1</bGeneratedEveryRound>
+			<bGeneratedEveryRound>0</bGeneratedEveryRound>
 			<iGrowth>0</iGrowth>
 			<bNoCoast>0</bNoCoast>
 			<bOnlyCoastalLand>0</bOnlyCoastalLand>
@@ -4425,10 +4425,10 @@
 			<iMovement>2</iMovement>
 			<iSeeThrough>0</iSeeThrough>
 			<iDefense>15</iDefense>
-			<iAppearance>500</iAppearance>
-			<iDisappearance>2000</iDisappearance>
+			<iAppearance>0</iAppearance>
+			<iDisappearance>10000</iDisappearance>
 			<iTurnDamage>0</iTurnDamage>
-			<bGeneratedEveryRound>1</bGeneratedEveryRound>
+			<bGeneratedEveryRound>0</bGeneratedEveryRound>
 			<iGrowth>0</iGrowth>
 			<bNoCoast>0</bNoCoast>
 			<bOnlyCoastalLand>0</bOnlyCoastalLand>
@@ -4526,10 +4526,10 @@
 			<iMovement>1</iMovement>
 			<iSeeThrough>0</iSeeThrough>
 			<iDefense>-15</iDefense>
-			<iAppearance>500</iAppearance>
-			<iDisappearance>2000</iDisappearance>
+			<iAppearance>0</iAppearance>
+			<iDisappearance>10000</iDisappearance>
 			<iTurnDamage>0</iTurnDamage>
-			<bGeneratedEveryRound>1</bGeneratedEveryRound>
+			<bGeneratedEveryRound>0</bGeneratedEveryRound>
 			<iGrowth>0</iGrowth>
 			<bNoCoast>0</bNoCoast>
 			<bOnlyCoastalLand>0</bOnlyCoastalLand>
@@ -4627,10 +4627,10 @@
 			<iMovement>4</iMovement>
 			<iSeeThrough>1</iSeeThrough>
 			<iDefense>0</iDefense>
-			<iAppearance>250</iAppearance>
-			<iDisappearance>1000</iDisappearance>
+			<iAppearance>0</iAppearance>
+			<iDisappearance>10000</iDisappearance>
 			<iTurnDamage>25</iTurnDamage>
-			<bGeneratedEveryRound>1</bGeneratedEveryRound>
+			<bGeneratedEveryRound>0</bGeneratedEveryRound>
 			<iGrowth>0</iGrowth>
 			<bNoCoast>0</bNoCoast>
 			<bOnlyCoastalLand>0</bOnlyCoastalLand>
@@ -5293,10 +5293,10 @@
 			<iMovement>3</iMovement>
 			<iSeeThrough>1</iSeeThrough>
 			<iDefense>15</iDefense>
-			<iAppearance>250</iAppearance>
-			<iDisappearance>1000</iDisappearance>
+			<iAppearance>0</iAppearance>
+			<iDisappearance>10000</iDisappearance>
 			<iTurnDamage>0</iTurnDamage>
-			<bGeneratedEveryRound>1</bGeneratedEveryRound>
+			<bGeneratedEveryRound>0</bGeneratedEveryRound>
 			<iGrowth>0</iGrowth>
 			<bNoCoast>0</bNoCoast>
 			<bOnlyCoastalLand>0</bOnlyCoastalLand>
@@ -5406,10 +5406,10 @@
 			<iMovement>3</iMovement>
 			<iSeeThrough>1</iSeeThrough>
 			<iDefense>15</iDefense>
-			<iAppearance>250</iAppearance>
-			<iDisappearance>1000</iDisappearance>
+			<iAppearance>0</iAppearance>
+			<iDisappearance>10000</iDisappearance>
 			<iTurnDamage>25</iTurnDamage>
-			<bGeneratedEveryRound>1</bGeneratedEveryRound>
+			<bGeneratedEveryRound>0</bGeneratedEveryRound>
 			<iGrowth>0</iGrowth>
 			<bNoCoast>1</bNoCoast>
 			<bOnlyCoastalLand>0</bOnlyCoastalLand>
@@ -5511,10 +5511,10 @@
 			<iMovement>3</iMovement>
 			<iSeeThrough>1</iSeeThrough>
 			<iDefense>15</iDefense>
-			<iAppearance>250</iAppearance>
-			<iDisappearance>1000</iDisappearance>
+			<iAppearance>0</iAppearance>
+			<iDisappearance>10000</iDisappearance>
 			<iTurnDamage>25</iTurnDamage>
-			<bGeneratedEveryRound>1</bGeneratedEveryRound>
+			<bGeneratedEveryRound>0</bGeneratedEveryRound>
 			<iGrowth>0</iGrowth>
 			<bNoCoast>0</bNoCoast>
 			<bOnlyCoastalLand>0</bOnlyCoastalLand>

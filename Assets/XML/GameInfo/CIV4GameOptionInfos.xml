@@ -145,14 +145,14 @@
 			<Type>GAMEOPTION_NO_WILD_LAND_ANIMALS</Type>
 			<Description>TXT_KEY_GAMEOPTION_NO_WILD_LAND_ANIMALS</Description>
 			<Help>TXT_KEY_GAMEOPTION_NO_WILD_LAND_ANIMALS_HELP</Help>
-			<bDefault>0</bDefault>
+			<bDefault>1</bDefault>
 			<bVisible>1</bVisible>
 		</GameOptionInfo>
 		<GameOptionInfo>
 			<Type>GAMEOPTION_NO_WILD_SEA_ANIMALS</Type>
 			<Description>TXT_KEY_GAMEOPTION_NO_WILD_SEA_ANIMALS</Description>
 			<Help>TXT_KEY_GAMEOPTION_NO_WILD_SEA_ANIMALS_HELP</Help>
-			<bDefault>0</bDefault>
+			<bDefault>1</bDefault>
 			<bVisible>1</bVisible>
 		</GameOptionInfo>
 		<GameOptionInfo>
