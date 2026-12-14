@@ -50,7 +50,7 @@ Die alte Internet-Lobby des Spiels gibt es nicht mehr. Am einfachsten ist ein **
 3. Du trittst bei (**Netzwerk → Einem bestehenden Netzwerk beitreten**). Ihr seht euch beide grün in der Liste.
 4. Fragt Windows beim ersten Spielstart nach der Firewall: **Zugriff zulassen** (private Netzwerke).
 
-Alternative ohne Programm: Der Gastgeber gibt im Router UDP-Port **2056** frei; Mitspieler verbinden sich über **Mehrspieler → Direkte IP-Verbindung** mit seiner öffentlichen IP.
+Eine direkte Verbindung über IP-Adresse bietet Colonization nicht an (das Menü hat nur LAN, Internet, Heißer Stuhl und E-Mail). Deshalb braucht es das virtuelle LAN.
 
 ## 7. Partie starten
 

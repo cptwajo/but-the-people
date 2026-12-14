@@ -23,10 +23,10 @@ Feste Versionen bleiben erhalten. Daneben gibt es den Snapshot `casual-snapshot`
 
 ## 2. Verbindung
 
-Die Internet-Lobby von 2008 (GameSpy) gibt es nicht mehr. Zwei Wege funktionieren:
+Das Mehrspieler-Menü von Colonization hat nur **LAN-Spiele**, **Internet-Spiele**, **Heißer Stuhl** und **Per E-Mail spielen** (im Spiel nachgesehen). Eine „Direkte IP-Verbindung“ wie in Civ IV gibt es **nicht**; eine IP oder Webadresse lässt sich nirgends eingeben, eine Portfreigabe allein reicht also nicht.
 
-- **Virtuelles LAN (am einfachsten):** Beide installieren dasselbe Programm für ein virtuelles Netz, z. B. Radmin VPN oder ZeroTier, und treten demselben Netz bei. Dann im Spiel **Mehrspieler-Partie → LAN-Spiele**: einer erstellt, der andere sieht das Spiel in der Liste.
-- **Direkte IP:** Der Gastgeber gibt im Router den UDP-Port 2056 an seinen Rechner frei und nennt seine öffentliche IP. Der Mitspieler verbindet sich über **Direkte IP-Verbindung** mit der IP-Adresse.
+- **Virtuelles LAN (empfohlen):** Alle installieren dasselbe Programm für ein virtuelles Netz, z. B. Radmin VPN oder ZeroTier, und treten demselben Netz bei. Dann im Spiel **LAN-Spiele**: einer erstellt, die anderen sehen das Spiel in der Liste. Das Programm muss Broadcasts weiterleiten (Radmin VPN und ZeroTier tun das; Tailscale nicht).
+- **Internet-Spiele:** Die Lobby öffnet sich; ob darüber noch Spiele zustande kommen, ist ungetestet (der alte GameSpy-Dienst wurde 2014 abgeschaltet).
 
 Bei Problemen: Windows-Firewall für `Colonization.exe` erlauben (privates Netz).
 
