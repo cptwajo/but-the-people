@@ -9,7 +9,8 @@ Ziel von 1.0: **Eine Partie zu viert läuft ohne „Out of Sync“ bis zur Unabh
 | Nr. | Thema | Befund | Vorschlag | Aufwand | Version |
 | --- | --- | --- | --- | --- | --- |
 | 0 | „Läuft nicht mehr synchron“ | Nur Jochens Rechner weicht ab, bei identischen Dateien | Ursache mit Zufallszahlen-Log finden und beheben | mittel bis groß | 0.9 |
-| 1 | Zu viele Waren und Berufe | 63 Waren, 101 Berufe, 74 Experten | Auf etwa 25 Waren und 45 Berufe kürzen (Liste unten) | groß | 0.10 |
+| 1 | Zu viele Waren und Berufe | 63 Waren, 101 Berufe, 74 Experten | Nah am Original-Colonization: etwa 18 Waren, Bauen nur mit Hämmern (aus Holz) und Werkzeug (Liste unten) | groß | 0.10 |
+| 1c | Europa-Handel und Schiffe zu kompliziert | Viele Schiffstypen, Fischer- und Walboote, Segeltuch für Schiffe | Schiffe wie im Original, ohne Boote; Europa-Handel mit weniger Waren und Knöpfen | mittel bis groß | 0.10 |
 | 1b | Zu viele Befehle | Mehrere Arten von „Gehe zu“, drei Ziele zum Segeln | Ein „Gehe zu“, ein Segelziel Europa | mittel | 0.10 |
 | 2 | „Brise“, „Gewitter“ | Wandernde Kartenfelder, die jede Runde neu entstehen | Ganz abschalten | klein | 0.9 |
 | 3 | Brennende Stadt | Die Stadt steht unter „Besetzung“: Unruhe, Kriminalität oder Kulturaufstand | Ursache im Lagebild anzeigen, auf Casual Unruhe und Kriminalität entschärfen | mittel | 0.9 |
@@ -39,20 +40,29 @@ Ziel von 1.0: **Eine Partie zu viert läuft ohne „Out of Sync“ bis zur Unabh
 
 **Wichtig für die Umsetzung:** Waren sind im C++-Code fest verdrahtet. Sie zu löschen würde die DLL an vielen Stellen brechen. Stattdessen werden sie **stillgelegt**: Kein Feld und kein Beruf erzeugt sie mehr, kein Gebäude verarbeitet sie, sie erscheinen nicht mehr in Europa, im Kolonie-Bildschirm und in den Beratern. Für den Spieler sind sie damit weg. Spielstände von 0.9 sind danach nicht mehr nutzbar.
 
-**Vorschlag, was bleibt (etwa 25 Waren):**
+**Leitlinie (wajo, 14.12.):** deutlich näher am Original-Colonization. Gebäude, Schiffe und alles in der Stadt werden nur mit **Hämmern (aus Holz) und Werkzeug** gebaut. Alles andere, was heute zum Bauen nötig ist, fällt weg, ebenso die Ketten dahinter.
+
+**Vorschlag, was bleibt (etwa 18 Waren, wie im Original plus Bier und Brot):**
 
 | Bereich | Bleibt | Fällt weg |
 | --- | --- | --- |
-| Nahrung | Nahrung, Gerste → Bier und Backwaren („Bier und Brot“), Fisch über Nahrung | Käse, Salz, Rohsalz, Geflügel, Daunen |
-| Bau | Holz, Steine (wenn für Gebäude nötig), Erz → Werkzeug | Lehm, Kohle |
-| Militär | Werkzeug → Musketen, Pferde, Kanonen | Schwarzpulver |
-| Handelsware | Zucker → Rum, Tabak → Zigarren, Baumwolle → Stoff, Felle → Mäntel, Hanf → Segeltuch, Silber | Kaffee, Pfeffer/Gewürze, Wein, Oliven/Öl, Wal, Edelholz/Möbel, Indigo und alle gefärbten Stoffe und Kleider, Wolle, Edelpelz, Häute/Leder, Gold/Edelsteine, Koka, Ahornsirup, Luxusgüter |
-| Vieh | Pferde | Schafe, Rinder, Hühner (und ihre Züchter) |
-| Sonstiges | Handelswaren für Ureinwohner (falls nötig) | Feldarbeiter-Werkzeug, Haushaltswaren |
+| Nahrung | Nahrung (auch aus Fisch), Gerste → Bier und Backwaren („Bier und Brot“) | Käse, Salz, Rohsalz, Geflügel, Daunen |
+| Bauen | Holz → Hämmer, Erz → Werkzeug | Steine, Lehm, Kohle, Hanf, Segeltuch, alle weiteren Baustoffe |
+| Militär | Werkzeug → Musketen, Pferde | Schwarzpulver, Kanonen als Ware |
+| Handelsware | Zucker → Rum, Tabak → Zigarren, Baumwolle → Stoff, Felle → Mäntel, Silber, Handelswaren (nur aus Europa, für Ureinwohner) | Kaffee, Pfeffer/Gewürze, Wein, Oliven/Öl, Wal, Edelholz/Möbel, Indigo und alle gefärbten Stoffe und Kleider, Wolle, Edelpelz, Häute/Leder, Gold/Edelsteine, Koka, Ahornsirup, Luxusgüter |
+| Vieh | Pferde | Schafe, Rinder, Hühner und ihre Züchter |
+| Sonstiges | – | Feldarbeiter-Werkzeug, Haushaltswaren |
 
-- Ergebnis: deutlich mehr als ein Drittel weniger Waren, Berufe und Gebäude.
-- Die Berufe schrumpfen mit: pro verbleibender Ware ein Erzeuger und ein Verarbeiter, dazu die festen (Staatsmann, Prediger, Lehrer, Pionier, Späher, Soldat …). Nationale Experten-Varianten fallen weg.
-- **Entscheidung:** Ist die Liste so richtig? Insbesondere Steine, Silber, Segeltuch und Kanonen.
+- Ergebnis: von 63 auf etwa 18 Waren, weit mehr als ein Drittel weniger. Berufe und Gebäude schrumpfen mit.
+- **Berufe:** pro verbleibender Ware ein Erzeuger und ein Verarbeiter, dazu die festen (Staatsmann, Prediger, Lehrer, Pionier, Späher, Soldat, Dragoner). Das sind etwa 30 statt 101. Nationale Experten-Varianten fallen weg.
+- **Gebäude:** Baukosten nur noch in Hämmern und Werkzeug. Gebäudereihen für weggefallene Waren werden entfernt.
+- **Entscheidung:** Ist die Liste so richtig? Insbesondere: Silber behalten? Kanonen (Artillerie) als baubare Einheit aus Hämmern und Werkzeug behalten?
+
+### 1c. Europa-Handel und Schiffe
+
+- **Schiffe wie im Original:** Karavelle, Handelsschiff, Galeone, Freibeuter, Fregatte. Fischer- und Walboote sowie die vielen nationalen und Zwischen-Typen fallen weg. Fisch gibt es wie im Original über den Fischer an der Küste.
+- **Schiffsbau** nur mit Hämmern und Werkzeug (kein Segeltuch, kein Hanf).
+- **Europa-Handel:** Mit etwa 18 Waren wird der Markt-Bildschirm übersichtlich. Dazu: kaufen und verkaufen mit einem Klick pro Ladung, Afrika und Port Royal entfallen (siehe 1b).
 
 ### 1b. Befehle und Ziele
 
@@ -122,7 +132,7 @@ Vorgehen: Nach dem Umbau aus Punkt 1 werden alle verbleibenden Namen von Einheit
 
 ## Entscheidungen für das Team
 
-1. Ist die Warenliste in Punkt 1 richtig (Steine, Silber, Segeltuch, Kanonen)?
+1. Ist die Warenliste in Punkt 1 richtig (Silber, Kanonen als Einheit)?
 2. Afrika und Port Royal entfernen?
 3. Sollen Tiere, Wetter und kriegerische Stämme nur auf Casual wegfallen oder in jedem Spiel? Vorschlag: in jedem Spiel, denn die Mod ist „Casual“.
 4. Ein Beispiel für den falschen Berufsnamen, der mit „Zimmermeister“ gemeint war.
