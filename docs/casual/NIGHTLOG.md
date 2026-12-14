@@ -113,6 +113,7 @@ Hinweise:
 | 19:53 | Release-Aktion für Versionen | softprops/action-gh-release statt automatic-releases | die alte Aktion legt einen eigenen Tag an und überschreibt; softprops hängt das Zip an den vorhandenen Tag |
 | 20:07 | Adresse des Gastgebers | nicht im Paket | das Repo ist öffentlich; die Auflösung der Adresse bleibt privat |
 | 19:26 | Ort des Skripts | im Git-Ordner unter Project Files | wandert beim Tausch mit und ist so in beiden Zuständen auffindbar; nicht im Spielpaket |
+| 22:51 | Waren kürzen | stilllegen statt löschen | Waren sind im C++ fest verdrahtet; Löschen bricht die DLL |
 
 ## Verlauf
 
@@ -170,3 +171,4 @@ Hinweise:
 | 20:07 | Updater im Paket | Casual-Update.bat/.ps1 getestet in einem Testordner: echter Download von casual-v0.8 (1,2 GB), Ordnertausch mit Sicherung ButThePeople-v0.7, Hilfs-DLLs kopiert; danach 'kein Update nötig'; Git-Ordner und unbekannte Version werden abgelehnt. Erste Version mit Updater: casual-v0.8.1. | Casual-Update.ps1, build.yml |
 | 19:26 | Tausch-Skript für den Entwickler-Rechner | Casual-Tausch in einem Testordner geprüft: Partie (Download 0.8.1), erneut Partie (nichts zu tun), Entwicklung, Partie ohne Download, zurück. Git-Ordner jeweils unversehrt. | Casual-Tausch.ps1 |
 | 21:41 | Direkte IP gibt es nicht | Im Spiel nachgesehen: Mehrspieler-Menü hat nur LAN-Spiele, Internet-Spiele, Heißer Stuhl, Per E-Mail spielen; die LAN-Lobby hat kein Feld für eine IP. Anleitungen korrigiert: virtuelles LAN (Radmin VPN, ZeroTier) ist der Weg. | INSTALLATION.md, MEHRSPIELER.md |
+| 22:51 | OOS-Analyse und Plan 1.0 | Desync-Logs der Partie vom 14.12.: nur Jochens Rechner weicht ab (ab Rundenwechsel 1501→1504), seine Dateien sind identisch mit 0.8.1. Plan für 1.0 aus den Rückmeldungen der Partie angelegt. | PLAN-1.0.md |

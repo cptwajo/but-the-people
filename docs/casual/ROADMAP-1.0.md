@@ -1,5 +1,7 @@
 # Weg zu Version 1.0
 
+> Aktueller Plan nach der ersten Partie zu viert: `PLAN-1.0.md`. Dieses Dokument ist die frühere Analyse.
+
 Stand: 13.12.2026, nach Beta `v0.2.0-beta` und 0.3. Analyse und Vorschläge; was davon umgesetzt wird, entscheidet das Team. Quellen im Code sind mit Datei:Zeile angegeben (Abkürzungen am Ende). Zahlen mit „≈“ sind Schätzungen, die im Spiel geprüft werden müssen.
 
 ## Kurzfassung
