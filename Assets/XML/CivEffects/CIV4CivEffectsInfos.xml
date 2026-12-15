@@ -619,6 +619,56 @@
 	<CivEffectInfo>
 		<Type>CIV_EFFECT_DEFAULT_EUROPEAN</Type>
 		<TagGroupAllow>
+			<AllowBuildingClasses>
+				<AllowBuildingClass>
+					<eBuildingClass>BUILDINGCLASS_GREAT_TOOL_FACTORY</eBuildingClass>
+					<iAllow>-50</iAllow>
+				</AllowBuildingClass>
+				<AllowBuildingClass>
+					<eBuildingClass>BUILDINGCLASS_GREAT_ARSENAL</eBuildingClass>
+					<iAllow>-50</iAllow>
+				</AllowBuildingClass>
+				<AllowBuildingClass>
+					<eBuildingClass>BUILDINGCLASS_GREAT_WHEELWRIGHTS_WORKSHOP</eBuildingClass>
+					<iAllow>-50</iAllow>
+				</AllowBuildingClass>
+				<AllowBuildingClass>
+					<eBuildingClass>BUILDINGCLASS_GREAT_CATHEDRAL</eBuildingClass>
+					<iAllow>-50</iAllow>
+				</AllowBuildingClass>
+				<AllowBuildingClass>
+					<eBuildingClass>BUILDINGCLASS_MINSTER</eBuildingClass>
+					<iAllow>-50</iAllow>
+				</AllowBuildingClass>
+				<AllowBuildingClass>
+					<eBuildingClass>BUILDINGCLASS_GREAT_UNIVERSITY</eBuildingClass>
+					<iAllow>-50</iAllow>
+				</AllowBuildingClass>
+				<AllowBuildingClass>
+					<eBuildingClass>BUILDINGCLASS_GREAT_SHIPYARD</eBuildingClass>
+					<iAllow>-50</iAllow>
+				</AllowBuildingClass>
+				<AllowBuildingClass>
+					<eBuildingClass>BUILDINGCLASS_CITADEL</eBuildingClass>
+					<iAllow>-50</iAllow>
+				</AllowBuildingClass>
+				<AllowBuildingClass>
+					<eBuildingClass>BUILDINGCLASS_GREAT_BASTION</eBuildingClass>
+					<iAllow>-50</iAllow>
+				</AllowBuildingClass>
+				<AllowBuildingClass>
+					<eBuildingClass>BUILDINGCLASS_CUSTOM_OFFICE</eBuildingClass>
+					<iAllow>-50</iAllow>
+				</AllowBuildingClass>
+				<AllowBuildingClass>
+					<eBuildingClass>BUILDINGCLASS_CENTRAL_CITY_MARKET</eBuildingClass>
+					<iAllow>-50</iAllow>
+				</AllowBuildingClass>
+				<AllowBuildingClass>
+					<eBuildingClass>BUILDINGCLASS_TRAIN_STATION</eBuildingClass>
+					<iAllow>-50</iAllow>
+				</AllowBuildingClass>
+			</AllowBuildingClasses>
 			<AllowConqueringCities>
 				<AllowConqueringCity>
 					<eCivCategory>CIV_CATEGORY_COLONIAL</eCivCategory>
@@ -629,6 +679,24 @@
 					<iAllow>1</iAllow>
 				</AllowConqueringCity>
 			</AllowConqueringCities>
+			<AllowUnitClasses>
+				<AllowUnitClass>
+					<eUnitClass>UNITCLASS_TREK</eUnitClass>
+					<iAllow>-50</iAllow>
+				</AllowUnitClass>
+				<AllowUnitClass>
+					<eUnitClass>UNITCLASS_STAGECOACH</eUnitClass>
+					<iAllow>-50</iAllow>
+				</AllowUnitClass>
+				<AllowUnitClass>
+					<eUnitClass>UNITCLASS_CARRIER</eUnitClass>
+					<iAllow>-50</iAllow>
+				</AllowUnitClass>
+				<AllowUnitClass>
+					<eUnitClass>UNITCLASS_TRAIN</eUnitClass>
+					<iAllow>-50</iAllow>
+				</AllowUnitClass>
+			</AllowUnitClasses>
 			<iAllowFoundCity>1</iAllowFoundCity>
 		</TagGroupAllow>
 		<TagGroupCity>

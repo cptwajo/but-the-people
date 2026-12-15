@@ -13114,6 +13114,11 @@ bool CvCity::LbD_try_escape(CvUnit* convUnit, int base, int mod_crim, int mod_se
 
 	//ray Multiplayer Random Fix
 	//int randomValue = rand() % 1000 + 1;
+	// Casual: a chance of 0 means never (the roll below would still succeed on a 0)
+	if (calculatedChance <= 0)
+	{
+		return false;
+	}
 	int randomValue = GC.getGameINLINE().getSorenRandNum(1000, "LbD Escape City");
 
 	// no Success if randomValue larger calculatedChance
@@ -13210,6 +13215,11 @@ bool CvCity::LbD_try_revolt(CvUnit* convUnit, int base, int mod_crim, int mod_sl
 	calculatedChance = calculatedChance * (100 + iLearningByDoingRevoltModifier) / 100 ;
 	// WTP, ray, adding modifiers for other LBD features - END
 
+	// Casual: a chance of 0 means never (the roll below would still succeed on a 0)
+	if (calculatedChance <= 0)
+	{
+		return false;
+	}
 	int randomValue = GC.getGameINLINE().getSorenRandNum(1000, "LbD Revolt Slave");
 
 	// no Success if randomValue larger calculatedChance

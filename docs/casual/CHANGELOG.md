@@ -129,3 +129,10 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Assets/XML/CivEffects/CIV4CivEffectsInfos.xml | Pionier-Aufträge | alle erlaubt | 16 gesperrt: Steinbruch, Lehmgrube, Saline, Weinberg, Sammelstelle, Pflanzerlager, Wüste bewässern, 9× Aufforsten |
 | Assets/XML/Interface/CIV4InterfaceModeInfos.xml | Befehlsleiste | 3× Gehe zu, 3× Straße bauen bis | je 1 (übrige nur noch per Tastenkürzel) |
 | Assets/XML/Text/*.xml | Namen | z. B. Bäcker (Gerste), Westindienfahrer, Indianer, Lederwarenfabrik | Bäcker, Handelsschiff, Ureinwohner, Polstermanufaktur (25 Namen, NAMEN.md) |
+| Assets/XML/GlobalDefinesAlt.xml | MIN_POP_NEG_HEALTH, MIN_POP_NEG_HAPPINESS | 3, 3 | 8, 8 |
+| Assets/XML/GlobalDefinesAlt.xml | LBD_CHANCE_ESCAPE, LBD_CHANCE_REVOLT und 4 Modifikatoren | 5, 3, 3/2/2/2 | alle 0 |
+| Project Files/DLLSources/CvCity.cpp | Flucht und Aufstand bei Chance 0 | gelang bei Würfel 0 | nie |
+| Assets/XML/GlobalDefinesAlt.xml | ENABLE_DOMESTIC_DEMAND_EVENTS | 1 | 0 |
+| Assets/XML/CivEffects/CIV4CivEffectsInfos.xml | DEFAULT_EUROPEAN: Gebäude und Landtransporte | alle erlaubt | 12 Gebäude (4./5. Stufen) und Treck, Postkutsche, Conestoga-Wagen, Fuhrwerk gesperrt |
+| Assets/XML/Buildings/CIV4BuildingInfos.xml | Statue des Gouverneurs braucht | Überregionaler Kolonialmarkt | Städtischer Markt |
+| Assets/XML/GameInfo/CIV4FatherInfos.xml, Events/CIV4EventInfos.xml | Geschenkte Landtransporte | Treck, Postkutsche | Planwagen |

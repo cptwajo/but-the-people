@@ -1,6 +1,6 @@
 # Was ist nach 0.10 noch komplexer als das Grundspiel?
 
-Stand 15.12., nach dem Warenumbau. Vergleich mit dem Original-Colonization (2008). „Vorschlag“ ist Claudes Empfehlung für Casual; nichts davon ist umgesetzt, solange wajo nicht entschieden hat.
+Stand 15.12., nach dem Warenumbau. Vergleich mit dem Original-Colonization (2008). „Vorschlag“ ist Claudes Empfehlung für Casual. **wajo hat am 15.12. alle fünf freigegeben; umgesetzt in 0.10** (Abschnitt „Umsetzung“ unten).
 
 ## Zahlen
 
@@ -45,3 +45,15 @@ Eigene Städte kaufen Waren; dazu Ereignisse, die Nachfrage und Preis schwanken 
 
 ## Was bleibt, weil es Spaß macht
 Afrika und Port Royal, Kombinationswaren, Gründerväter, Zivics, Militär-Varianten (spielen erst bei der Unabhängigkeit eine Rolle), drei Straßenarten.
+
+## Umsetzung (0.10)
+
+| Nr. | Was | Wo |
+| --- | --- | --- |
+| 1 | Gesundheit und Unzufriedenheit durch Einwohner erst ab Größe 8 (vorher 3). Feste und Unruhe aus Unzufriedenheit prüft das Spiel erst ab Größe 16 (doppelter Wert, so in der DLL). Arztpraxis, Krankenhäuser, Brunnen, Friedhof, Taverne bis Oper und die Gerichte bleiben baubar; sie kosten nur Hämmer und Werkzeug und ihre Berufe (Heiler, Unterhalter, Richter) brauchen keine Waren. Die Taverne braucht kein Bier. | `GlobalDefinesAlt.xml` |
+| 2 | 12 Gebäude für Europäer gesperrt; die Statue des Gouverneurs braucht jetzt den Städtischen Markt statt des Überregionalen | `CIV_EFFECT_DEFAULT_EUROPEAN`, `economy_apply.py` slim() |
+| 3 | Flucht und Aufstand: alle Chancen 0, dazu in der DLL „Chance 0 heißt nie“ (vorher gelang es bei Würfel 0 trotzdem) | `GlobalDefinesAlt.xml`, `CvCity.cpp` |
+| 4 | Treck, Postkutsche, Conestoga-Wagen, Fuhrwerk für Europäer gesperrt; Gründervater James Lancaster schenkt Planwagen statt Treck und Postkutsche | `CIV_EFFECT_DEFAULT_EUROPEAN`, `CIV4FatherInfos.xml`, `CIV4EventInfos.xml` |
+| 5 | Nachfrage-Ereignisse im Binnenmarkt aus | `GlobalDefinesAlt.xml` |
+
+Die Ureinwohner sind nicht betroffen: Ihre Gebäude Dorfwall und Chickee hängen an denselben Klassen wie Große Bastion und Zentrales Zollamt, deshalb die Sperre nur für europäische Spieler.

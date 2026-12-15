@@ -239,27 +239,27 @@
 	</Define>
 	<Define>
 		<DefineName>LBD_CHANCE_ESCAPE</DefineName>
-		<iDefineIntVal>5</iDefineIntVal>
+		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>LBD_CHANCE_MOD_ESCAPE_CRIMINAL</DefineName>
-		<iDefineIntVal>3</iDefineIntVal>
+		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>LBD_CHANCE_MOD_ESCAPE_SERVANT</DefineName>
-		<iDefineIntVal>2</iDefineIntVal>
+		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>LBD_CHANCE_REVOLT</DefineName>
-		<iDefineIntVal>3</iDefineIntVal>
+		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>LBD_CHANCE_MOD_REVOLT_CRIMINAL</DefineName>
-		<iDefineIntVal>2</iDefineIntVal>
+		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>LBD_CHANCE_MOD_REVOLT_SLAVE</DefineName>
-		<iDefineIntVal>2</iDefineIntVal>
+		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_FREED_SLAVE</DefineName>
@@ -1083,7 +1083,7 @@
 	</Define>
 	<Define>
 		<DefineName>MIN_POP_NEG_HEALTH</DefineName>
-		<iDefineIntVal>3</iDefineIntVal>
+		<iDefineIntVal>8</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>POP_DIVISOR_NEG_HEALTH</DefineName>
@@ -1213,7 +1213,7 @@
 	<!-- Happiness vs Unhappiness - begin -->
 	<Define>
 		<DefineName>MIN_POP_NEG_HAPPINESS</DefineName>
-		<iDefineIntVal>3</iDefineIntVal>
+		<iDefineIntVal>8</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>POP_DIVISOR_HAPPINESS</DefineName>
@@ -1523,7 +1523,7 @@
 	<!-- DOMESTIC DEMAND EVENTS -->
 	<Define>
 		<DefineName>ENABLE_DOMESTIC_DEMAND_EVENTS</DefineName>
-		<iDefineIntVal>1</iDefineIntVal>
+		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>MIN_CITY_POPULATION_DOMESTIC_DEMAND_EVENTS</DefineName>

@@ -70,6 +70,7 @@ REPLACEMENT = {
 	'SHIP_OF_THE_LINE': 'FRIGATE', 'COLONIAL_MAN_O_WAR': 'FRIGATE', 'FLUYT': 'MERCHANTMAN', 'CARRACK': 'MERCHANTMAN',
 	'WEST_INDIAMAN': 'MERCHANTMAN', 'BIG_COASTAL_SHIP': 'MERCHANTMAN', 'SMALL_COASTAL_SHIP': 'CARAVEL',
 	'FISHING_BOAT': 'CARAVEL', 'WHALING_BOAT': 'CARAVEL',
+	'TREK': 'WAGON_TRAIN', 'STAGECOACH': 'WAGON_TRAIN', 'CARRIER': 'WAGON_TRAIN', 'TRAIN': 'WAGON_TRAIN',
 }
 
 # national experts give way to the general expert of their class (PLAN-1.0.md G3)
@@ -510,6 +511,40 @@ def trait_remap():
 	save(rel, s)
 	log.append('founding father bonuses moved to remaining workshops: %d' % n[0])
 
+# ---------------------------------------------------------------- 12. less depth (KOMPLEXITAET.md 2 and 4), colonial players only
+# 4th and 5th steps of a building chain, and four of six land transports. Locked in DEFAULT_EUROPEAN, not DEFAULT_ALL,
+# because natives use the classes GREAT_BASTION (native wall) and CUSTOM_OFFICE (chickee) for their own buildings.
+SLIM_BUILDING_CLASSES = """GREAT_TOOL_FACTORY GREAT_ARSENAL GREAT_WHEELWRIGHTS_WORKSHOP GREAT_CATHEDRAL MINSTER
+GREAT_UNIVERSITY GREAT_SHIPYARD CITADEL GREAT_BASTION CUSTOM_OFFICE CENTRAL_CITY_MARKET TRAIN_STATION""".split()
+SLIM_UNIT_CLASSES = 'TREK STAGECOACH CARRIER TRAIN'.split()
+
+def slim():
+	rel = 'CivEffects/CIV4CivEffectsInfos.xml'
+	s = load(rel)
+	nl = nl_of(s)
+	m = re.search(r'<CivEffectInfo>\s*<Type>CIV_EFFECT_DEFAULT_EUROPEAN</Type>.*?</CivEffectInfo>', s, re.S)
+	b = m.group(0)
+	def group(outer, inner, key, prefix, items):
+		rows = ''.join('\t\t\t\t<%s>%s\t\t\t\t\t<%s>%s%s</%s>%s\t\t\t\t\t<iAllow>-50</iAllow>%s\t\t\t\t</%s>%s'
+			% (inner, nl, key, prefix, it, key, nl, nl, inner, nl) for it in items)
+		return '\t\t\t<%s>%s%s\t\t\t</%s>%s' % (outer, nl, rows, outer, nl)
+	for outer in ('AllowBuildingClasses', 'AllowUnitClasses'):
+		b = re.sub(r'[ \t]*<%s>.*?</%s>[ \t]*\r?\n' % (outer, outer), '', b, flags=re.S)
+	b = b.replace('\t\t\t<AllowConqueringCities>', group('AllowBuildingClasses', 'AllowBuildingClass', 'eBuildingClass', 'BUILDINGCLASS_', SLIM_BUILDING_CLASSES) + '\t\t\t<AllowConqueringCities>', 1)
+	b = b.replace('\t\t\t<iAllowFoundCity>', group('AllowUnitClasses', 'AllowUnitClass', 'eUnitClass', 'UNITCLASS_', SLIM_UNIT_CLASSES) + '\t\t\t<iAllowFoundCity>', 1)
+	s = s[:m.start()] + b + s[m.end():]
+	save(rel, s)
+	# the governor's statue needed the regional market; the town market will do
+	rel = 'Buildings/CIV4BuildingInfos.xml'
+	s = load(rel)
+	def fn(b, t):
+		if t != 'BUILDING_STATUE_GOVERNOR':
+			return b
+		return b.replace('<BuildingClassType>BUILDINGCLASS_CENTRAL_CITY_MARKET</BuildingClassType>', '<BuildingClassType>BUILDINGCLASS_TOWN_MARKET</BuildingClassType>')
+	s, n = map_entries(s, 'BuildingInfo', fn)
+	save(rel, s)
+	log.append('less depth: colonial players cannot build %d buildings and %d land transports' % (len(SLIM_BUILDING_CLASSES), len(SLIM_UNIT_CLASSES)))
+
 trait_remap()
 goods()
 for rel, tag in [('Terrain/CIV4TerrainInfos.xml', 'TerrainInfo'), ('Terrain/CIV4FeatureInfos.xml', 'FeatureInfo'),
@@ -527,6 +562,7 @@ natives()
 national_experts()
 gifts()
 disabled_list(events())
+slim()
 names()
 for l in log:
 	print(l)

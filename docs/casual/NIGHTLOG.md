@@ -117,6 +117,7 @@ Hinweise:
 | 23:27 | Schiffe nicht per CivEffect gesperrt | König und Startschiffe (Fleute, Karacke) nutzen sie weiter; neue Schiffe nur über gesperrte Bauvoraussetzung und Kaufpreis -1 verhindert. | Claude | 0.10 |
 | 23:31 | Katastrophe = Ereignis ohne gute Wahl | Ereignisse, bei denen der Spieler wählen kann (z. B. Abenteurer, Kirche), bleiben; nur erzwungene Schäden sind aus. | Claude | 0.10 |
 | 08:05 | Truppentransporter | Conestoga-Wagen statt Planwagen | Planwagen ist schon der Name des Wagenzugs | Claude |
+| 08:27 | Sperre der Ausbaustufen | DEFAULT_EUROPEAN statt DEFAULT_ALL | Ureinwohner nutzen die Klassen GREAT_BASTION und CUSTOM_OFFICE für Dorfwall und Chickee | Claude |
 
 ## Verlauf
 
@@ -181,3 +182,4 @@ Hinweise:
 | 23:31 | Brand in der Stadt geprüft | Spielstand vom 14.12. (Spieler 0): Hauptstadt in Runde 8 mit Unruhe-Zähler 2 bei Zufriedenheit 4 > Unzufriedenheit 2, Gold vorhanden. Damit scheiden Unzufriedenheit, Kriminalität und Hunger aus. Passend: unverteidigte Stadt ab Größe 5 (20 % je Runde, genau 2 Runden), seltener eine Ablehnung gegenüber der Kirche (Hauptstadt, 2 Runden) oder das Ereignis „Abenteurer“ (Verbrecher annehmen). | GameStateDump.log, CvPlayer::checkForMilitiaOrUnrest |
 | 23:31 | Katastrophen aus, Radius geprüft | CHANCE_UNREST 0; 27 Katastrophen-Auslöser aus. Stadtradius wächst nicht (fest 2); Streifenkarte: Plätze ≥5 Reihen auseinander, kleiner Streifen 18 Reihen, keine Rinder mehr. 90 Testkarten fehlerfrei. | GlobalDefinesAlt.xml, CIV4EventTriggerInfos.xml, Casual_Faire_Streifen.py |
 | 08:05 | 0.10 fertig gebaut | Pionier-Aufträge ohne Nutzen gesperrt, Befehlsleiste auf ein Gehe zu gekürzt, 25 Namen korrigiert, NAMEN.md und KOMPLEXITAET.md geschrieben. economy_check 0 offene Fälle, xmlcheck 0 Fehler. | CivEffects, InterfaceModeInfos, Text/*, PLAN-1.0.md |
+| 08:27 | Weniger Tiefe (KOMPLEXITAET.md 1-5) | wajo hat alle fünf Vorschläge freigegeben. Stadtwerte ab Größe 8, 12 Ausbaustufen und 4 Landtransporte für Europäer gesperrt, Flucht/Aufstand aus (DLL-Schutz für Chance 0), Nachfrage-Ereignisse aus. Arzt, Krankenhaus, Taverne, Gerichte geprüft: nur Hämmer und Werkzeug, Berufe ohne Warenbedarf. DLL neu gebaut, weil die Defines in der DLL fest einkompiliert werden. | GlobalDefinesAlt, CivEffects, CvCity.cpp, FatherInfos, EventInfos, BuildingInfos |
