@@ -149,3 +149,14 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Assets/XML/GameInfo/CIV4EmphasizeInfo.xml, Text/CIV4GameText_Casual_Roles.xml | Stadtrollen | – | 4 Rollen-Schwerpunkte (Hafen-, Wald-, Pflanzer-, Jäger- und Bergstadt), im Kolonie-Bildschirm unsichtbar |
 | Assets/XML/CivEffects/CIV4CivEffectsInfos.xml | Aufforsten | gesperrt (0.10) | für Menschen wieder erlaubt |
 | Assets/Python/Screens/CasualDashboard.py, Text/CIV4GameText_Casual_Lagebild.xml | Lagebild Einstieg | 7 erste Schritte | ein nächster Schritt mit „zeig mir wo“, Checkliste mit 12 Punkten für Zug 1–20 |
+
+### Version 0.12
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Project Files/DLLSources/CvCityAI.cpp | Bürger-Automatik (Mensch, Stadt mit Rolle) | Wertung wie KI: Nahrung wie jede Ware, 1 Erz reicht dem Schmied | Nahrung nie negativ (Nachlauf), Experte im Beruf +50 %, Rollenware ×1,5, Lager > 90 % ×0,5, Verarbeiter anteilig nach Eingangsware (ab 90 % voll) |
+| Project Files/DLLSources/CvCityAI.cpp | Bauliste-Automatik (Mensch, Stadt mit Rolle) | KI-Reihenfolge mit Einheiten | Wagen falls < 1 je 2 Rollenstädte, Rollen-Gebäude in Reihenfolge, Rathaus, Lager, ab Größe 8 Arzt/Taverne/Brunnen; keine weiteren Einheiten; Werkzeug zu 90 % nötig |
+| Project Files/DLLSources/CvCityAI.cpp, CvPlayerAI.cpp | Pionier-Automatik (Mensch) | kein Waldschutz, kein Aufforsten, Preisgewichte nur bei Spielstart | Mindestwald 5 (Waldstadt 9), Roden nur darüber und bei 1,5-fachem Feldwert, Sonderfelder zuerst, Aufforsten unter dem Minimum, Straße zur Hauptstadt, Preisgewichte jede Runde; break→continue an großen Flüssen |
+| Project Files/DLLSources/CvSelectionGroupAI.cpp | Transport-Vollautomatik (Mensch, Route mit Rollenstadt) | jede Entfernung, jede Menge | Wagen höchstens 12 Felder, Laden erst ab halber Ladung (Werkzeug und Waffen immer) |
+| Assets/Python/Screens/CasualDashboard.py, Text/CIV4GameText_Casual_Lagebild.xml | Lagebild | Hinweise und Einstieg | Plan-Karte je Kolonie (Rolle, vier Bausteine, Voraussetzungen, „Plan bestätigen“, „alle bestätigen“), bis zu drei Entscheidungen, „Ladung für Europa bereit“ |
+| Project Files/DLLSources/CyGame*.cpp | Python-Zugang | – | isCasualSiteCapital („zeig mir wo“ trifft sicher den Hauptstadtplatz) |

@@ -239,6 +239,9 @@ void CvPlayerAI::AI_doTurnPre()
 
 	if (isHuman())
 	{
+		// Casual: yield weights of human players are refreshed every turn as for the AI (Entwurf 6.5 point 5).
+		// Synced turn path (CvPlayer::doTurn) for every player on every machine, no randomness.
+		AI_updateYieldValues();
 		return;
 	}
 

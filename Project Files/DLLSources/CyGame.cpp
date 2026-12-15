@@ -838,6 +838,11 @@ int CyGame::getCasualSiteRole(int /*PlayerTypes*/ ePlayer, int iIndex)
 	return (NULL != m_pGame ? m_pGame->getCasualSiteRole((PlayerTypes) ePlayer, iIndex) : -1);
 }
 
+bool CyGame::isCasualSiteCapital(int /*PlayerTypes*/ ePlayer, int iIndex)
+{
+	return (NULL != m_pGame ? m_pGame->isCasualSiteCapital((PlayerTypes) ePlayer, iIndex) : false);
+}
+
 int CyGame::getCasualSiteMainYield(int /*PlayerTypes*/ ePlayer, int iIndex)
 {
 	return (NULL != m_pGame ? m_pGame->getCasualSiteMainYield((PlayerTypes) ePlayer, iIndex) : -1);

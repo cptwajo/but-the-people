@@ -197,6 +197,7 @@ public:
 	int getCasualSiteCount(int /*PlayerTypes*/ ePlayer);
 	CyPlot* getCasualSitePlot(int /*PlayerTypes*/ ePlayer, int iIndex);
 	int /*CasualRoleTypes*/ getCasualSiteRole(int /*PlayerTypes*/ ePlayer, int iIndex);
+	bool isCasualSiteCapital(int /*PlayerTypes*/ ePlayer, int iIndex);
 	int /*YieldTypes*/ getCasualSiteMainYield(int /*PlayerTypes*/ ePlayer, int iIndex);
 	int getCasualSiteValue(int /*PlayerTypes*/ ePlayer, int iIndex);
 	int getCasualYieldValue(int /*YieldTypes*/ eYield);

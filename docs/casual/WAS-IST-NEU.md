@@ -39,14 +39,14 @@ Im Spiel steht eine Kurzfassung in der Zivilopädie unter **Konzepte → Casual:
 
 ### Hilfen auf der Karte
 
-- **Siedlungsplan:** grünes Feld = vorgeschlagene Hauptstadt, graue Kreise = Nebenkolonien; der Tooltip nennt den Grund. Grundlage ist die Platzbewertung der KI. Liegt noch kein Land mit KI-Wert im Blick (z. B. riesige Karte), bewertet der Plan das gesehene Küstenland nach Erträgen.
+- **Siedlungsplan (neu in 0.11):** grünes Feld = vorgeschlagene Hauptstadt (Hafenstadt mit Fisch und Nahrung), graue Kreise = zwei Nebenkolonien, die sie ergänzen (Waldstadt, Pflanzerstadt oder Jäger- und Bergstadt). Bewertet wird jedes Feld des Gebiets nach Gewinn: Ertrag mit Experte und Modernisierung mal Wert der Ware samt Verarbeitung (Tabak zählt als Zigarren). Der Tooltip nennt Rolle, Hauptware mit Kette, erwarteten Gewinn je Runde und die Waldfelder.
 - **Gute Gründungsplätze (gelbe Kreise):** In den ersten 5 Runden alle guten Plätze auf dem bisher gesehenen Land, unabhängig von der Entfernung. Gedacht zum fairen Aufteilen im Mehrspieler. Kein Vorschlag auf ungesundem Gelände (Sumpf).
 - Alles nur Anzeige; ausblenden unter **Optionen → Spiel → Keine Einheitenempfehlungen**.
 
 ### Lagebild (Feld links oben)
 
 - **Bedienung:** `[-]` klappt es auf eine Zeile zu (die zählt weiter die Hinweise), `[+]` wieder auf. **„Hintergrund“** wechselt zwischen Pergament, durchscheinend und ohne.
-- **Erste Schritte:** 7 Aufgaben für die ersten etwa 30 Runden, hakt sich selbst ab.
+- **Nächster Schritt und Checkliste (neu in 0.11):** oben steht genau ein nächster Schritt mit Knopf **„zeig mir wo“**; darunter eine Checkliste mit 12 Punkten für die ersten 20 Runden, die sich selbst abhakt und je Punkt erklärt, warum. Mit ✕ abschaltbar.
 - **Hinweise** nach Dringlichkeit (Kritisch, Warnung, Info), mit ✕ einzeln ausblendbar:
   - Hunger, Wachstum, volles Lager, fehlende Rohstoffe, gehortete Waffen (lassen die Königsarmee wachsen), Einheiten ohne Befehl, Kolonisten am Kai in Europa, Feinde neben einer Kolonie.
   - **Bauvorschlag** mit Knopf **„bauen“**, wenn eine Kolonie nichts baut oder der Auftrag gleich fertig ist.

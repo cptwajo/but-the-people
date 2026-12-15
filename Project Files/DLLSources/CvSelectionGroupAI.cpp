@@ -11,6 +11,8 @@
 #include "FProfiler.h"
 #include "CvInfos.h"
 #include "CvTradeRoute.h"
+// Casual: city roles for the transport rules in AI_tradeRoutes
+#include "CasualEconomy.h"
 //TAC Whaling, ray
 #include "CvDLLInterfaceIFaceBase.h"
 //End TAC Whaling, ray
@@ -906,6 +908,38 @@ void CvSelectionGroupAI::processTradeRoute(CvTradeRoute* pRoute, std::map<IDInfo
 	cityValues[pRoute->getDestinationCity()] = 0;
 }
 
+// Casual: transport rules for automated human transports (docs/casual/ENTWURF-1.0.md 6.4).
+// They only apply to routes whose source or destination city has a confirmed role.
+static bool casualRouteHasRole(const CvTradeRoute* pRoute)
+{
+	const CvCity* pSourceCity = ::getCity(pRoute->getSourceCity());
+	const CvCity* pDestinationCity = ::getCity(pRoute->getDestinationCity());
+	return (CasualEconomy::getCityRole(pSourceCity) != NO_CASUAL_ROLE) || (CasualEconomy::getCityRole(pDestinationCity) != NO_CASUAL_ROLE);
+}
+
+// Casual: land transports do not serve role routes longer than 12 plots (straight line)
+static bool casualRouteTooFarForLand(const CvTradeRoute* pRoute)
+{
+	const int CASUAL_MAX_LAND_ROUTE_DISTANCE = 12;
+	const CvCity* pSourceCity = ::getCity(pRoute->getSourceCity());
+	const CvCity* pDestinationCity = ::getCity(pRoute->getDestinationCity());
+	if (pSourceCity == NULL || pDestinationCity == NULL)
+	{
+		return false;
+	}
+	return stepDistance(pSourceCity->getX_INLINE(), pSourceCity->getY_INLINE(), pDestinationCity->getX_INLINE(), pDestinationCity->getY_INLINE()) > CASUAL_MAX_LAND_ROUTE_DISTANCE;
+}
+
+// Casual: below half a cargo slot nothing is loaded, except tools, muskets and cannons
+static bool casualLoadTooSmall(YieldTypes eYield, int iAmount)
+{
+	if (eYield == YIELD_TOOLS || eYield == YIELD_MUSKETS || eYield == YIELD_CANNONS)
+	{
+		return false;
+	}
+	return iAmount * 2 < GC.getGameINLINE().getCargoYieldCapacity();
+}
+
 bool CvSelectionGroupAI::AI_tradeRoutes()
 {
 	PROFILE_FUNC();
@@ -928,6 +962,9 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 	// R&R mod, vetiarvind, max yield import limit - start
 	const bool bIgnoreDanger = getIgnoreDangerStatus();
 	// R&R mod, vetiarvind, max yield import limit - end
+
+	// Casual: the casual transport rules only concern fully automated transports of human players
+	const bool bCasualRules = isHuman() && (getAutomateType() == AUTOMATE_TRANSPORT_FULL);
 
 	// Erik: We need to determine if we're dealing with a coastal transport
 	bool bCoastalTransport = false;
@@ -977,6 +1014,10 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 
 			// Erik: Coastal transports cannot have europe as their destination
 			if (bCoastalTransport && (pRoute->getDestinationCity().eOwner != getOwnerINLINE() || (pRoute->getDestinationCity() == kEurope)))
+				continue;
+
+			// Casual: wagons do not serve role routes longer than 12 plots
+			if (bCasualRules && (getDomainType() == DOMAIN_LAND) && casualRouteHasRole(pRoute) && casualRouteTooFarForLand(pRoute))
 				continue;
 
 			CvCity* pSourceCity = ::getCity(pRoute->getSourceCity());
@@ -1182,6 +1223,12 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 				bNoRoute = false;
 			}
 
+			// Casual: a role route is not worth a trip below half a cargo slot (tools and weapons excepted)
+			if (bCasualRules && (iAmount > 0) && casualRouteHasRole(routes[i]) && casualLoadTooSmall(eYield, iAmount))
+			{
+				iAmount = 0;
+			}
+
 			// R&R mod, vetiarvind, max yield import limit - end
 			if (iAmount > 0)
 			{
@@ -1330,6 +1377,12 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 						// Erik: If the destination can be reached in the same turn, subtract a turn
 						turnsToReach = std::max(0, turnsToReach - 1);
 						iAmount = estimateYieldsToLoad(pDestinationCity, iAmount, eYield, turnsToReach, aiYieldsLoaded[eYield]);
+					}
+
+					// Casual: do not start loading a role route below half a cargo slot (tools and weapons excepted)
+					if (bCasualRules && (iAmount > 0) && casualRouteHasRole(routes[i]) && casualLoadTooSmall(eYield, iAmount))
+					{
+						iAmount = 0;
 					}
 
 					// R&R mod, vetiarvind, max yield import limit - end

@@ -229,6 +229,11 @@ protected:
 
 	int m_iWorkforceHack; //Does not need to be serialized.
 
+	// Casual: citizen rules for human cities with a confirmed role (Entwurf 6.2).
+	// Only valid while AI_assignWorkingPlots runs, never saved.
+	bool m_bCasualCitizenRules;
+	bool m_abCasualRoleYield[NUM_YIELD_TYPES];
+
 	IDInfo m_routeToCity;
 
 	EnumMap<YieldTypes,int> m_em_iEmphasizeYieldCount;
@@ -308,6 +313,17 @@ protected:
 
 	void AI_assignCityPlot();
 	int AI_getTransportMaxTurns(UnitClassTypes eUnitClassType) const;
+
+	// Casual: helpers for human cities (Entwurf 6.2, 6.3, 6.5)
+	void AI_casualUpdateCitizenRules();
+	int AI_casualCitizenValue(ProfessionTypes eProfession, const CvUnit& kUnit, const CvUnit* pDisplaceUnit, YieldTypes eYield, int iValue) const;
+	int AI_casualInputCoverPercent(ProfessionTypes eProfession, const CvUnit& kUnit, const CvUnit* pDisplaceUnit, int iInputPerYield) const;
+	int AI_casualBasicNeedBonus(ProfessionTypes eProfession, const CvUnit& kUnit, const CvUnit* pDisplaceUnit) const;
+	void AI_casualFoodFollowUp();
+	bool AI_casualChooseProduction();
+	bool AI_casualToolsReady(int iToolsNeeded) const;
+	bool AI_casualReforestTarget(const CvPlot* pPlot) const;
+	int AI_casualPendingForestClears(const CvPlot* pExcludePlot) const;
 
 	// added so under cheat mode we can call protected functions for testing
 	friend class CvGameTextMgr;

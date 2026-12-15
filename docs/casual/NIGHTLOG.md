@@ -120,6 +120,7 @@ Hinweise:
 | 08:27 | Sperre der Ausbaustufen | DEFAULT_EUROPEAN statt DEFAULT_ALL | Ureinwohner nutzen die Klassen GREAT_BASTION und CUSTOM_OFFICE für Dorfwall und Chickee | Claude |
 | 09:00 | Marinehafen | bleibt gesperrt | Werft baut alle Schiffe, 20 Liegeplätze reichen für Casual | Claude |
 | 10:16 | Silber | zählt mit Rohpreis | roh mehr wert als Silberwaren laut Preistabelle | Agent/Claude |
+| 10:40 | Build-Prüfung | gc.getInfoTypeForString mit festem Text ist im Build verboten; YieldTypes.YIELD_TOOLS benutzt | python_enum_check.pl bricht sonst den Bau ab | Claude |
 
 ## Verlauf
 
@@ -187,3 +188,4 @@ Hinweise:
 | 08:27 | Weniger Tiefe (KOMPLEXITAET.md 1-5) | wajo hat alle fünf Vorschläge freigegeben. Stadtwerte ab Größe 8, 12 Ausbaustufen und 4 Landtransporte für Europäer gesperrt, Flucht/Aufstand aus (DLL-Schutz für Chance 0), Nachfrage-Ereignisse aus. Arzt, Krankenhaus, Taverne, Gerichte geprüft: nur Hämmer und Werkzeug, Berufe ohne Warenbedarf. DLL neu gebaut, weil die Defines in der DLL fest einkompiliert werden. | GlobalDefinesAlt, CivEffects, CvCity.cpp, FatherInfos, EventInfos, BuildingInfos |
 | 09:00 | Treck zurück | wajo wünscht einen Wagen mit 4 Plätzen; Treck (4 Plätze, braucht Sägewerk) wieder erlaubt. | CivEffects, FatherInfos, economy_apply.py |
 | 10:16 | 0.11 gebaut (Aufgaben 1–3 aus UMSETZUNG-1.0.md) | Drei Opus-Agenten parallel. DLL gebaut. Prüfskripte fehlerfrei, Python nur per Durchsicht auf 2.4 geprüft. Nicht umgesetzt: Aufschlag für Kombinationswaren, eigene Streifen-Regel. Nichts im Spiel getestet. | siehe CHANGELOG 0.11 |
+| 10:40 | 0.12 gebaut (Aufgaben 4–8 aus UMSETZUNG-1.0.md) | Drei Opus-Agenten parallel, dazu unabhängige Prüfung von 0.11 (kein Sync-/Absturzfund, drei Kleinigkeiten). DLL-Bau samt Python-Prüfung fehlerfrei. Abweichungen: Nahrungsüberschuss +2 nicht umgesetzt (nur ≥ 0); Transportregeln nur bei Vollautomatik; Ein-/Ausfuhr kennt keine Einfuhrschwelle 50, gesetzt wird der Sollbestand 90. Nichts im Spiel getestet. | siehe CHANGELOG 0.12 |

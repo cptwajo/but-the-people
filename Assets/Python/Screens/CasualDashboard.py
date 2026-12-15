@@ -556,8 +556,11 @@ def casualSitePlot(iPlayer, bCapitalSite):
 			iRole = -1
 			if bRole:
 				iRole = game.getCasualSiteRole(iPlayer, i)
-			# role 0 is the port city, the plan's capital
-			if bCapitalSite == (iRole == 0):
+			# role 0 is the port city, usually the plan's capital; newer DLLs say it exactly
+			bIsCapital = (iRole == 0)
+			if hasattr(game, "isCasualSiteCapital"):
+				bIsCapital = game.isCasualSiteCapital(iPlayer, i)
+			if bCapitalSite == bIsCapital:
 				return plot
 			if fallback is None:
 				fallback = plot
@@ -724,6 +727,854 @@ def collectKpis(iActivePlayer):
 	return rows[:5]
 
 
+## ---- plan cards (ENTWURF 6.1) and decisions (ENTWURF 7.4) ----
+## Everything here is computed from the game state on every draw; nothing is stored in the save.
+## Only "confirm plan" changes the game, and only through CyMessageControl().sendDoTask.
+
+DASH_CARD = 31013		# clickable part of a plan card; data2 indexes g_cardActions
+DASH_DECIDE = 31014		# decision line; data2 indexes g_decisions
+DASH_CITIES_TOGGLE = 31015	# fold the plan cards
+
+NUM_ROLES = 4	# 0 port, 1 forest, 2 plantation, 3 hunting and mining; -1 none
+ROLE_FOREST = 1
+ROLE_KEYS = ["TXT_KEY_CASUAL_ROLE_PORT", "TXT_KEY_CASUAL_ROLE_FOREST", "TXT_KEY_CASUAL_ROLE_PLANTATION", "TXT_KEY_CASUAL_ROLE_MINING"]
+ROLE_EMPHASIZE = ["EMPHASIZE_CASUAL_ROLE_PORT", "EMPHASIZE_CASUAL_ROLE_FOREST", "EMPHASIZE_CASUAL_ROLE_PLANTATION", "EMPHASIZE_CASUAL_ROLE_MINING"]
+MOD_CITIZENS = 0
+MOD_BUILD = 1
+MOD_EXPORT = 2
+MOD_SUPPLY = 3
+MODULE_KEYS = ["TXT_KEY_CASUAL_CARD_MOD_CITIZENS", "TXT_KEY_CASUAL_CARD_MOD_BUILD", "TXT_KEY_CASUAL_CARD_MOD_EXPORT", "TXT_KEY_CASUAL_CARD_MOD_SUPPLY"]
+MODULE_DEFAULT = [True, True, True, False]
+PLAN_KEEP = 50			# a colony keeps its own need + 50 before wagons take the surplus (ENTWURF 6.4)
+PLAN_FILL = 90			# imports fill up to 90 of the target 100 (ENTWURF 5.7)
+PLAN_CAPITAL_TOOLS = 100	# the capital keeps this many tools for its own build list when it hands tools on
+PLAN_STORAGE_PCT = 80		# a good above this share of the storage asks for a new proposal
+PLAN_MIN_FOREST = 5		# forest fields every colony keeps (ENTWURF 6.5)
+PLAN_MIN_FOREST_ROLE = 9	# forest fields of a forest city
+PLAN_LINK_PLOTS = 600		# the road search gives up after this many plots
+PLAN_NO_HUB = ["YIELD_FOOD", "YIELD_HORSES", "YIELD_LUMBER", "YIELD_STONE", "YIELD_TOOLS"]	# never moved by the hub model
+DECIDE_MAX = 3
+DECIDE_OVERFLOW_PCT = 90
+DECIDE_CARGO_GOLD = 300		# cargo for Europe is reported from this value on
+DECIDE_CARGO_SKIP = ["YIELD_FOOD", "YIELD_HORSES", "YIELD_LUMBER", "YIELD_STONE", "YIELD_TOOLS", "YIELD_MUSKETS", "YIELD_CANNONS", "YIELD_BLADES"]
+DECIDE_CHAIN_MAX = 6		# a workshop processes about this much per turn
+
+g_bCitiesExpanded = True
+g_iCardOpen = None	# None: open the first card that needs attention; -1: all closed; else the city id
+g_iCardShown = -1	# city whose card the last draw showed open
+g_modules = {}		# city id -> [citizens, build list, pick up surplus, supply] chosen before confirming (memory only)
+g_roleChoice = {}	# city id -> role picked with "change role" (memory only)
+g_sentTurn = {}		# city id -> turn its plan was sent; the automatic opening skips it until the network applied it
+g_plans = []		# plans of the last draw
+g_cardActions = []	# (action, city id, argument, help text) of the clickable card parts
+g_decisions = []	# (text, plot x, plot y) of the last draw
+g_linkCache = {}	# city id -> linked to the capital by road or coast; valid during g_linkTurn
+g_linkTurn = -1
+g_chainOut = None	# raw yield -> processed yield, built on first use
+
+
+def cut(szText, iMax):
+	if len(szText) > iMax:
+		return szText[:max(8, iMax - 2)] + u".."
+	return szText
+
+
+def cityInt(city, szFunc, iDefault):
+	"""city.<szFunc>() when this game version has it, else iDefault."""
+	if not hasattr(city, szFunc):
+		return iDefault
+	try:
+		return getattr(city, szFunc)()
+	except:
+		return iDefault
+
+
+def yieldMade(city, iYield):
+	try:
+		return city.getRawYieldProduced(iYield)
+	except:
+		return 0
+
+
+def yieldUsed(city, iYield):
+	try:
+		return city.getRawYieldConsumed(iYield)
+	except:
+		return 0
+
+
+def roleEmphasizeIds():
+	"""Emphasize ids of the four roles, or None when this game version lacks one of them."""
+	ids = []
+	for szType in ROLE_EMPHASIZE:
+		iType = gc.getInfoTypeForString(szType)
+		if iType < 0:
+			return None
+		ids.append(iType)
+	return ids
+
+
+def planDllReady(city):
+	for szFunc in ("getCasualRole", "getCasualSuggestedRole", "AI_isEmphasize"):
+		if not hasattr(city, szFunc):
+			return False
+	return roleEmphasizeIds() is not None
+
+
+def roleName(iRole):
+	if 0 <= iRole < NUM_ROLES:
+		return text(ROLE_KEYS[iRole], ())
+	return text("TXT_KEY_CASUAL_CARD_NO_ROLE", ())
+
+
+def chainOutput(iYield):
+	"""Processed good made from a raw good (tobacco -> cigars), or -1."""
+	global g_chainOut
+	if g_chainOut is None:
+		chain = {}
+		for iProfession in range(gc.getNumProfessionInfos()):
+			info = gc.getProfessionInfo(iProfession)
+			if not info.isCitizen() or info.getNumYieldsConsumed() < 1 or info.getNumYieldsProduced() < 1:
+				continue
+			iIn = info.getYieldsConsumed(0)
+			iOut = info.getYieldsProduced(0)
+			if iIn >= 0 and iOut >= 0 and iIn != iOut and gc.getYieldInfo(iOut).isCargo() and not chain.has_key(iIn):
+				chain[iIn] = iOut
+		g_chainOut = chain
+	if g_chainOut.has_key(iYield):
+		return g_chainOut[iYield]
+	return -1
+
+
+def roleText(iRole, iMain):
+	szRole = roleName(iRole)
+	if iRole < 0 or iMain < 0:
+		return szRole
+	szMain = gc.getYieldInfo(iMain).getDescription()
+	iOut = chainOutput(iMain)
+	if iOut >= 0:
+		return text("TXT_KEY_CASUAL_CARD_ROLE_CHAIN", (szRole, szMain, gc.getYieldInfo(iOut).getDescription()))
+	return text("TXT_KEY_CASUAL_CARD_ROLE_MAIN", (szRole, szMain))
+
+
+def roleBuildings(player, city):
+	"""Building types of the city's role list (confirmed role, else the suggested one), in build order."""
+	result = []
+	if not hasattr(city, "getCasualRoleBuildingCount") or not hasattr(city, "getCasualRoleBuilding"):
+		return result
+	try:
+		civ = gc.getCivilizationInfo(player.getCivilizationType())
+		for i in range(city.getCasualRoleBuildingCount()):
+			iClass = city.getCasualRoleBuilding(i)
+			if iClass < 0:
+				continue
+			iBuilding = civ.getCivilizationBuildings(iClass)
+			if iBuilding >= 0:
+				result.append(iBuilding)
+	except:
+		return []
+	return result
+
+
+def specialProfessions(specials):
+	"""Citizen professions working in one of the given special buildings (dict special building -> 1)."""
+	result = []
+	for iProfession in range(gc.getNumProfessionInfos()):
+		info = gc.getProfessionInfo(iProfession)
+		if info.isCitizen() and specials.has_key(info.getSpecialBuilding()):
+			result.append(iProfession)
+	return result
+
+
+def roleInputs(city, buildings):
+	"""Goods the role buildings the colony already has consume (ore for the blacksmith and so on)."""
+	specials = {}
+	for iBuilding in buildings:
+		if city.isHasBuilding(iBuilding):
+			iSpecial = gc.getBuildingInfo(iBuilding).getSpecialBuildingType()
+			if iSpecial >= 0:
+				specials[iSpecial] = 1
+	inputs = []
+	for iProfession in specialProfessions(specials):
+		info = gc.getProfessionInfo(iProfession)
+		for j in range(info.getNumYieldsConsumed()):
+			iYield = info.getYieldsConsumed(j)
+			if iYield >= 0 and iYield not in inputs:
+				inputs.append(iYield)
+	return inputs
+
+
+def countShips(player):
+	iShips = 0
+	(unit, iter) = player.firstUnit()
+	while unit:
+		if not unit.isNone() and unit.getDomainType() == DomainTypes.DOMAIN_SEA and unit.cargoSpace() > 0:
+			iShips += 1
+		(unit, iter) = player.nextUnit(iter)
+	return iShips
+
+
+def wagonOffer(player, city, capital):
+	"""(unit name, colony name, hammers, tools) of a wagon the colony or the capital can build now, or None."""
+	civ = gc.getCivilizationInfo(player.getCivilizationType())
+	iTools = int(YieldTypes.YIELD_TOOLS)
+	for szClass in ("UNITCLASS_WAGON_TRAIN", "UNITCLASS_OXCART"):
+		iClass = gc.getInfoTypeForString(szClass)
+		if iClass < 0:
+			continue
+		iUnit = civ.getCivilizationUnits(iClass)
+		if iUnit < 0:
+			continue
+		for builder in (city, capital):
+			if builder is not None and builder.canTrain(iUnit, False, False):
+				info = gc.getUnitInfo(iUnit)
+				iToolCost = 0
+				if iTools >= 0:
+					iToolCost = info.getYieldCost(iTools)
+				return (info.getDescription(), builder.getName(), info.getYieldCost(YieldTypes.YIELD_HAMMERS), iToolCost)
+	return None
+
+
+def linkedToCapital(iPlayer, city, capital):
+	"""True when both colonies lie on the coast or a road runs from the colony to the capital (cached per turn)."""
+	global g_linkTurn
+	iTurn = gc.getGame().getGameTurn()
+	if iTurn != g_linkTurn:
+		g_linkCache.clear()
+		g_linkTurn = iTurn
+	iCity = city.getID()
+	if g_linkCache.has_key(iCity):
+		return g_linkCache[iCity]
+	bLinked = searchLink(iPlayer, city, capital)
+	g_linkCache[iCity] = bLinked
+	return bLinked
+
+
+def searchLink(iPlayer, city, capital):
+	if city.getID() == capital.getID():
+		return True
+	iMinWater = 0
+	try:
+		iMinWater = gc.getMIN_WATER_SIZE_FOR_OCEAN()
+	except:
+		pass
+	if city.isCoastal(iMinWater) and capital.isCoastal(iMinWater):
+		return True
+	if city.plot().getArea() != capital.plot().getArea():
+		return False
+	# breadth-first search along roads (own colonies count as road), bounded
+	target = (capital.getX(), capital.getY())
+	start = (city.getX(), city.getY())
+	visited = {start: 1}
+	queue = [start]
+	i = 0
+	while i < len(queue) and len(visited) < PLAN_LINK_PLOTS:
+		(iX, iY) = queue[i]
+		i += 1
+		for iDX in (-1, 0, 1):
+			for iDY in (-1, 0, 1):
+				if iDX == 0 and iDY == 0:
+					continue
+				plot = plotXY(iX, iY, iDX, iDY)
+				if not plot or plot.isNone():
+					continue
+				key = (plot.getX(), plot.getY())
+				if visited.has_key(key):
+					continue
+				if key == target:
+					return True
+				visited[key] = 1
+				if plot.isWater():
+					continue
+				if plot.getRouteType() < 0 and not (plot.isCity() and plot.getOwner() == iPlayer):
+					continue
+				queue.append(key)
+	return False
+
+
+def planModules(city, iConfirmed):
+	iCity = city.getID()
+	if g_modules.has_key(iCity):
+		return g_modules[iCity]
+	mods = list(MODULE_DEFAULT)
+	if iConfirmed >= 0:
+		mods[MOD_BUILD] = city.isProductionAutomated()
+	return mods
+
+
+def cityPlan(player, iPlayer, city, capital, iWagons, iSatellites, iShips):
+	"""Plan card data of one colony (dict)."""
+	iCity = city.getID()
+	plan = {}
+	plan["id"] = iCity
+	plan["name"] = city.getName()
+	plan["size"] = city.getPopulation()
+	plan["capital"] = capital is not None and capital.getID() == iCity
+	plan["ok"] = planDllReady(city)
+	plan["confirmed"] = -1
+	plan["suggested"] = -1
+	plan["dllRole"] = -1
+	plan["role"] = -1
+	plan["main"] = -1
+	plan["modules"] = list(MODULE_DEFAULT)
+	plan["missing"] = []
+	plan["next"] = []
+	plan["triggers"] = []
+	plan["running"] = False
+	if not plan["ok"]:
+		return plan
+
+	iConfirmed = cityInt(city, "getCasualRole", -1)
+	iSuggested = cityInt(city, "getCasualSuggestedRole", -1)
+	iDllRole = iSuggested
+	if iConfirmed >= 0:
+		iDllRole = iConfirmed
+	if g_roleChoice.has_key(iCity) and g_roleChoice[iCity] == iConfirmed:
+		# the choice arrived in the game
+		del g_roleChoice[iCity]
+	iRole = iDllRole
+	if g_roleChoice.has_key(iCity):
+		iRole = g_roleChoice[iCity]
+	plan["confirmed"] = iConfirmed
+	plan["suggested"] = iSuggested
+	plan["dllRole"] = iDllRole
+	plan["role"] = iRole
+	if iRole == iDllRole:
+		plan["main"] = cityInt(city, "getCasualMainYield", -1)
+	plan["modules"] = planModules(city, iConfirmed)
+
+	# prerequisites, each with the way to get it
+	missing = plan["missing"]
+	if not plan["capital"] and capital is not None:
+		iNeed = (iSatellites + 1) / 2
+		if iWagons < iNeed:
+			offer = wagonOffer(player, city, capital)
+			if offer is None:
+				missing.append(text("TXT_KEY_CASUAL_CARD_NEED_WAGON_NOWHERE", (iWagons, iNeed)))
+			else:
+				missing.append(text("TXT_KEY_CASUAL_CARD_NEED_WAGON", (iWagons, iNeed, offer[0], offer[1], offer[2], offer[3])))
+		if not linkedToCapital(iPlayer, city, capital):
+			missing.append(text("TXT_KEY_CASUAL_CARD_NEED_LINK", (capital.getName(),)))
+	if plan["capital"] and iShips <= 0:
+		missing.append(text("TXT_KEY_CASUAL_CARD_NEED_SHIP", ()))
+	iMinForest = PLAN_MIN_FOREST
+	if iRole == ROLE_FOREST:
+		iMinForest = PLAN_MIN_FOREST_ROLE
+	iForest = cityInt(city, "getCasualForestPlots", -1)
+	if iForest >= 0 and iForest < iMinForest:
+		missing.append(text("TXT_KEY_CASUAL_CARD_NEED_FOREST", (iForest, iMinForest)))
+
+	# next buildings of the role (the list belongs to the game's role, not to a role picked here)
+	iNewBuilding = -1
+	if iRole == iDllRole:
+		for iBuilding in roleBuildings(player, city):
+			if city.isHasBuilding(iBuilding):
+				continue
+			if len(plan["next"]) < 3:
+				plan["next"].append(gc.getBuildingInfo(iBuilding).getDescription())
+			if iNewBuilding < 0 and city.getProductionBuilding() != iBuilding and city.canConstruct(iBuilding, False, False, False):
+				iNewBuilding = iBuilding
+
+	# reasons for a new proposal (only for a confirmed plan)
+	if iConfirmed >= 0:
+		triggers = plan["triggers"]
+		if iNewBuilding >= 0 and not city.isProductionAutomated():
+			triggers.append(text("TXT_KEY_CASUAL_CARD_T_BUILD", (gc.getBuildingInfo(iNewBuilding).getDescription(),)))
+		iCapacity = city.getMaxYieldCapacity()
+		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+			info = gc.getYieldInfo(iYield)
+			if not info.isCargo() or info.isIgnoredForStorageCapacity():
+				continue
+			if iCapacity > 0 and city.getYieldStored(iYield) * 100 > iCapacity * PLAN_STORAGE_PCT:
+				triggers.append(text("TXT_KEY_CASUAL_CARD_T_STORAGE", (info.getDescription(),)))
+				break
+		if city.foodDifference() < 0:
+			triggers.append(text("TXT_KEY_CASUAL_CARD_T_FOOD", ()))
+		if enemyNear(city, iPlayer, 2):
+			triggers.append(text("TXT_KEY_CASUAL_CARD_T_ENEMY", ()))
+		if len(missing) > 0:
+			triggers.append(text("TXT_KEY_CASUAL_CARD_T_MISSING", ()))
+		plan["running"] = len(triggers) == 0 and iRole == iConfirmed
+	return plan
+
+
+def collectPlans(iPlayer):
+	"""Plan cards of all own colonies, the capital first."""
+	player = gc.getPlayer(iPlayer)
+	capital = validCapital(player)
+	iWagons = 0
+	for iClass in typeList(GUIDE_WAGONS):
+		iWagons += player.getUnitClassCount(iClass)
+	iShips = countShips(player)
+	iSatellites = max(0, player.getNumCities() - 1)
+	plans = []
+	(city, iter) = player.firstCity(False)
+	while city:
+		if not city.isNone():
+			try:
+				plan = cityPlan(player, iPlayer, city, capital, iWagons, iSatellites, iShips)
+				if plan["capital"]:
+					plans.insert(0, plan)
+				else:
+					plans.append(plan)
+			except:
+				CvUtil.pyPrint("Casual plan card failed")
+		(city, iter) = player.nextCity(iter, False)
+	return plans
+
+
+def addTask(tasks, sent, iCity, eTask, iYield, iValue):
+	"""Queue a game command once per click (several colonies may ask the capital for the same good)."""
+	key = (iCity, int(eTask), iYield)
+	if sent.has_key(key):
+		return
+	sent[key] = 1
+	tasks.append((iCity, eTask, iYield, iValue, False))
+
+
+def tradeTasks(player, city, capital, plan, sent):
+	"""Import/export/level changes of the hub model (ENTWURF 6.4 and 5.7); only what differs from now."""
+	tasks = []
+	mods = plan["modules"]
+	iCity = city.getID()
+	bSatellite = capital is not None and capital.getID() != iCity
+	noHub = typeList(PLAN_NO_HUB)
+	iTools = int(YieldTypes.YIELD_TOOLS)
+	netList = list(city.calculateNetYieldList())
+
+	# supply: inputs of the role buildings, tools for the build list
+	needs = []
+	if mods[MOD_SUPPLY]:
+		inputs = []
+		if plan["role"] == plan["dllRole"]:
+			inputs = roleInputs(city, roleBuildings(player, city))
+		for iYield in inputs:
+			if iYield in noHub or not gc.getYieldInfo(iYield).isCargo() or city.isExport(iYield):
+				continue
+			iMade = yieldMade(city, iYield)
+			iUsed = yieldUsed(city, iYield)
+			# the colony makes 90 % of what it uses itself: nothing to bring (ENTWURF 5.7)
+			if iUsed > 0 and iMade * 10 >= iUsed * 9:
+				continue
+			if iUsed <= 0 and iMade > 0:
+				continue
+			needs.append(iYield)
+		if mods[MOD_BUILD] and bSatellite and iTools >= 0 and not city.isExport(iTools):
+			needs.append(iTools)
+		for iYield in needs:
+			if not city.isImport(iYield):
+				addTask(tasks, sent, iCity, TaskTypes.TASK_YIELD_IMPORT, iYield, 1)
+			if city.getMaintainLevel(iYield) < PLAN_FILL:
+				addTask(tasks, sent, iCity, TaskTypes.TASK_YIELD_LEVEL, iYield, PLAN_FILL)
+		# tools come from the capital (bought in Europe); it keeps enough for its own build list
+		if iTools >= 0 and iTools in needs and bSatellite and not capital.isImport(iTools):
+			if not capital.isExport(iTools):
+				addTask(tasks, sent, capital.getID(), TaskTypes.TASK_YIELD_EXPORT, iTools, 1)
+			if capital.getMaintainLevel(iTools) < PLAN_CAPITAL_TOOLS:
+				addTask(tasks, sent, capital.getID(), TaskTypes.TASK_YIELD_LEVEL, iTools, PLAN_CAPITAL_TOOLS)
+
+	# pick up surplus: the colony exports what lies above its own need + 50, the capital imports it
+	if mods[MOD_EXPORT] and bSatellite:
+		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+			if iYield in noHub or iYield in needs or not gc.getYieldInfo(iYield).isCargo():
+				continue
+			# never both ways, and never into a capital that ships the good on itself
+			if city.isImport(iYield) or capital.isExport(iYield):
+				continue
+			iKeep = PLAN_KEEP + max(0, yieldUsed(city, iYield))
+			if netList[iYield] <= 0 and city.getYieldStored(iYield) <= iKeep:
+				continue
+			if not city.isExport(iYield):
+				addTask(tasks, sent, iCity, TaskTypes.TASK_YIELD_EXPORT, iYield, 1)
+			if city.getMaintainLevel(iYield) != iKeep:
+				addTask(tasks, sent, iCity, TaskTypes.TASK_YIELD_LEVEL, iYield, iKeep)
+			if not capital.isImport(iYield):
+				addTask(tasks, sent, capital.getID(), TaskTypes.TASK_YIELD_IMPORT, iYield, 1)
+	return tasks
+
+
+def confirmPlan(plan, sent):
+	"""Send the plan of one colony as synced city tasks; True when it was sent."""
+	if not plan["ok"] or plan["role"] < 0 or plan["role"] >= NUM_ROLES:
+		return False
+	emph = roleEmphasizeIds()
+	if emph is None:
+		return False
+	iPlayer = gc.getGame().getActivePlayer()
+	player = gc.getPlayer(iPlayer)
+	city = player.getCity(plan["id"])
+	if city is None or city.isNone():
+		return False
+	capital = validCapital(player)
+	iCity = city.getID()
+	iRole = plan["role"]
+	mods = plan["modules"]
+
+	# build the whole command list first: an error must not leave half a plan behind
+	commands = []
+	# the three other role switches off first, then the role on
+	for k in range(NUM_ROLES):
+		if k != iRole and city.AI_isEmphasize(emph[k]):
+			commands.append((iCity, TaskTypes.TASK_SET_EMPHASIZE, emph[k], 0, False))
+	if not city.AI_isEmphasize(emph[iRole]):
+		commands.append((iCity, TaskTypes.TASK_SET_EMPHASIZE, emph[iRole], 0, True))
+	if mods[MOD_CITIZENS]:
+		commands.append((iCity, TaskTypes.TASK_SET_ALL_CITIZENS_AUTOMATED, 1, 0, False))
+	# build list on or off; never with the modifiers that clear the build queue
+	bBuild = mods[MOD_BUILD]
+	if bBuild != city.isProductionAutomated():
+		commands.append((iCity, TaskTypes.TASK_SET_AUTOMATED_PRODUCTION, 0, 0, bBuild))
+	commands.extend(tradeTasks(player, city, capital, plan, sent))
+
+	for (iTarget, eTask, iData1, iData2, bOption) in commands:
+		CyMessageControl().sendDoTask(iTarget, eTask, iData1, iData2, bOption, False, False, False)
+	g_sentTurn[iCity] = gc.getGame().getGameTurn()
+	return True
+
+
+def findPlan(iCity):
+	for plan in g_plans:
+		if plan["id"] == iCity:
+			return plan
+	return None
+
+
+def lookAtCity(iCity):
+	city = gc.getPlayer(gc.getGame().getActivePlayer()).getCity(iCity)
+	if city is not None and not city.isNone():
+		CyCamera().JustLookAtPlot(city.plot())
+
+
+def openCardId(plans):
+	"""City whose card is shown open: the player's choice, else the first one that needs attention."""
+	if g_iCardOpen is not None:
+		return g_iCardOpen
+	iTurn = gc.getGame().getGameTurn()
+	for plan in plans:
+		iCity = plan["id"]
+		if g_sentTurn.has_key(iCity) and g_sentTurn[iCity] == iTurn:
+			continue
+		if plan["ok"] and not plan["running"]:
+			return iCity
+	return -1
+
+
+def planStatus(plan):
+	"""(status text, colour) of a card: suggestion, own choice, running, please check."""
+	if not plan["ok"]:
+		return (text("TXT_KEY_CASUAL_CARD_ST_OLD", ()), u"<color=170,170,170>")
+	if plan["role"] < 0:
+		return (text("TXT_KEY_CASUAL_CARD_ST_NOROLE", ()), u"<color=230,230,230>")
+	szRole = roleText(plan["role"], plan["main"])
+	if plan["confirmed"] >= 0 and plan["role"] == plan["confirmed"]:
+		if plan["running"]:
+			return (text("TXT_KEY_CASUAL_CARD_ST_RUNNING", (szRole,)), u"<color=120,230,120>")
+		return (text("TXT_KEY_CASUAL_CARD_ST_CHECK", (szRole,)), u"<color=255,170,40>")
+	if plan["role"] != plan["suggested"]:
+		return (text("TXT_KEY_CASUAL_CARD_ST_CHOICE", (szRole,)), u"<color=230,230,230>")
+	return (text("TXT_KEY_CASUAL_CARD_ST_SUGGEST", (szRole,)), u"<color=230,230,230>")
+
+
+def cardAction(szAction, iCity, iArg, szHelp):
+	g_cardActions.append((szAction, iCity, iArg, szHelp))
+	return len(g_cardActions) - 1
+
+
+def cityRows(plans, iOpen, iTx, iRx):
+	"""Rows of the plan section; a row is a list of (x, justify, markup, data1, data2)."""
+	del g_cardActions[:]
+	rows = []
+	iInner = iRx - iTx
+	iChars = max(20, (iInner - 20) / 8)
+	iSmallChars = max(24, (iInner - 20) / 7)
+	iHalfChars = max(8, (iInner / 2 - 30) / 8)
+	bAnyOk = False
+	for plan in plans:
+		iCity = plan["id"]
+		if plan["ok"] and plan["role"] >= 0:
+			bAnyOk = True
+		(szStatus, szColor) = planStatus(plan)
+		szHead = text("TXT_KEY_CASUAL_CARD_HEAD", (plan["name"], plan["size"], szStatus))
+		iA = cardAction("open", iCity, 0, szColor + szHead + u"</color>\n" + text("TXT_KEY_CASUAL_CARD_OPEN_HELP", ()))
+		if iCity != iOpen:
+			# closed card: one line
+			rows.append([(iTx, CvUtil.FONT_LEFT_JUSTIFY, u"<font=3>" + szColor + u"[+] " + cut(szHead, iChars - 4) + u"</color></font>", DASH_CARD, iA)])
+			continue
+		# open card: name and size, then the role (wrapped, at most two lines)
+		szOpen = text("TXT_KEY_CASUAL_CARD_HEAD_OPEN", (plan["name"], plan["size"]))
+		rows.append([(iTx, CvUtil.FONT_LEFT_JUSTIFY, u"<font=3><color=255,255,255>[-] " + cut(szOpen, iChars - 4) + u"</color></font>", DASH_CARD, iA)])
+		iIx = iTx + 18
+		iLook = cardAction("look", iCity, 0, szStatus + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()))
+		for szLine in wrapText(szStatus, iSmallChars - 2)[:2]:
+			rows.append([(iIx, CvUtil.FONT_LEFT_JUSTIFY, u"<font=2>" + szColor + szLine + u"</color></font>", DASH_CARD, iLook)])
+		if not plan["ok"]:
+			szLine = text("TXT_KEY_CASUAL_CARD_OLD", ())
+			rows.append([(iIx, CvUtil.FONT_LEFT_JUSTIFY, u"<font=2><color=175,175,175>" + cut(szLine, iSmallChars - 2) + u"</color></font>", DASH_CARD, cardAction("look", iCity, 0, szLine))])
+			continue
+		# the four modules, two per row
+		mods = plan["modules"]
+		for iRow in range(2):
+			row = []
+			for iCol in range(2):
+				iMod = 2 * iRow + iCol
+				szBox = u"<color=200,200,200>[  ]</color> "
+				if mods[iMod]:
+					szBox = u"<color=120,230,120>[x]</color> "
+				szLabel = cut(text(MODULE_KEYS[iMod], ()), iHalfChars)
+				iA = cardAction("module", iCity, iMod, text(MODULE_KEYS[iMod] + "_HELP", ()))
+				row.append((iIx + iCol * (iInner - 18) / 2, CvUtil.FONT_LEFT_JUSTIFY, u"<font=3>" + szBox + szLabel + u"</font>", DASH_CARD, iA))
+			rows.append(row)
+		# missing prerequisites with the way to get them
+		for szMissing in plan["missing"][:3]:
+			szLine = text("TXT_KEY_CASUAL_CARD_MISSING", (szMissing,))
+			iA = cardAction("look", iCity, 0, szLine + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()))
+			rows.append([(iIx, CvUtil.FONT_LEFT_JUSTIFY, u"<font=2><color=255,170,40>" + cut(szLine, iSmallChars - 2) + u"</color></font>", DASH_CARD, iA)])
+		if len(plan["next"]) > 0:
+			szLine = text("TXT_KEY_CASUAL_CARD_NEXT", (u", ".join(plan["next"]),))
+			iA = cardAction("look", iCity, 0, szLine + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()))
+			rows.append([(iIx, CvUtil.FONT_LEFT_JUSTIFY, u"<font=2><color=175,175,175>" + cut(szLine, iSmallChars - 2) + u"</color></font>", DASH_CARD, iA)])
+		if plan["confirmed"] >= 0 and len(plan["triggers"]) > 0:
+			szLine = text("TXT_KEY_CASUAL_CARD_WHY_NEW", (u", ".join(plan["triggers"]),))
+			iA = cardAction("look", iCity, 0, szLine + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()))
+			rows.append([(iIx, CvUtil.FONT_LEFT_JUSTIFY, u"<font=2><color=255,220,120>" + cut(szLine, iSmallChars - 2) + u"</color></font>", DASH_CARD, iA)])
+		# buttons
+		szConfirmColor = u"<color=120,230,120>"
+		if plan["role"] < 0:
+			szConfirmColor = u"<color=150,150,150>"
+		iNextRole = (plan["role"] + 1) % NUM_ROLES
+		row = []
+		iA = cardAction("confirm", iCity, 0, text("TXT_KEY_CASUAL_CARD_CONFIRM_HELP", ()))
+		row.append((iIx, CvUtil.FONT_LEFT_JUSTIFY, u"<font=3>" + szConfirmColor + u"[ " + cut(text("TXT_KEY_CASUAL_CARD_CONFIRM", ()), iHalfChars + 2) + u" ]</color></font>", DASH_CARD, iA))
+		iA = cardAction("role", iCity, 0, text("TXT_KEY_CASUAL_CARD_CHANGE_HELP", (roleName(iNextRole),)))
+		row.append((iRx, CvUtil.FONT_RIGHT_JUSTIFY, u"<font=3><color=255,220,120>[ " + cut(text("TXT_KEY_CASUAL_CARD_CHANGE", ()), iHalfChars) + u" ]</color></font>", DASH_CARD, iA))
+		rows.append(row)
+	if bAnyOk:
+		iA = cardAction("all", -1, 0, text("TXT_KEY_CASUAL_CARD_ALL_HELP", ()))
+		rows.append([(iTx, CvUtil.FONT_LEFT_JUSTIFY, u"<font=3><color=120,230,120>[ " + cut(text("TXT_KEY_CASUAL_CARD_ALL", ()), iChars - 4) + u" ]</color></font>", DASH_CARD, iA)])
+	return rows
+
+
+def cardClick(action):
+	"""Click on a plan card; True when the panel must be redrawn."""
+	global g_iCardOpen
+	(szAction, iCity, iArg, szHelp) = action
+	if szAction == "open":
+		if g_iCardShown == iCity:
+			g_iCardOpen = -1
+		else:
+			g_iCardOpen = iCity
+			lookAtCity(iCity)
+		return True
+	if szAction == "look":
+		lookAtCity(iCity)
+		return False
+	if szAction == "all":
+		sent = {}
+		for plan in g_plans:
+			if plan["ok"] and plan["role"] >= 0:
+				try:
+					confirmPlan(plan, sent)
+				except:
+					CvUtil.pyPrint("Casual plan: confirming a colony failed")
+		g_iCardOpen = None
+		return True
+	plan = findPlan(iCity)
+	if plan is None:
+		return True
+	if szAction == "module" and 0 <= iArg < len(MODULE_DEFAULT):
+		mods = list(plan["modules"])
+		mods[iArg] = not mods[iArg]
+		g_modules[iCity] = mods
+		return True
+	if szAction == "role":
+		g_roleChoice[iCity] = (plan["role"] + 1) % NUM_ROLES
+		return True
+	if szAction == "confirm":
+		if confirmPlan(plan, {}):
+			# the next card that needs attention opens by itself
+			g_iCardOpen = None
+		return True
+	return False
+
+
+## decisions: at most DECIDE_MAX lines, one sentence each with its reason
+
+def casualYieldValue(iYield):
+	"""Gold per unit x100 from the profit model, or 0 without the new DLL."""
+	game = gc.getGame()
+	if not hasattr(game, "getCasualYieldValue"):
+		return 0
+	try:
+		return game.getCasualYieldValue(iYield)
+	except:
+		return 0
+
+
+def decideOverflow(iPlayer, player, capital):
+	best = None
+	iBest = DECIDE_OVERFLOW_PCT * 100
+	(city, iter) = player.firstCity(False)
+	while city:
+		if not city.isNone():
+			iCapacity = city.getMaxYieldCapacity()
+			for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+				info = gc.getYieldInfo(iYield)
+				if iCapacity <= 0 or not info.isCargo() or info.isIgnoredForStorageCapacity():
+					continue
+				iStored = city.getYieldStored(iYield)
+				iShare = iStored * 10000 / iCapacity
+				if iShare >= iBest:
+					iBest = iShare + 1
+					best = (text("TXT_KEY_CASUAL_DECIDE_OVERFLOW", (city.getName(), info.getDescription(), iStored, iCapacity)), city.getX(), city.getY())
+		(city, iter) = player.nextCity(iter, False)
+	return best
+
+
+def decideCargo(iPlayer, player, capital):
+	if capital is None:
+		return None
+	skip = typeList(DECIDE_CARGO_SKIP)
+	iValue = 0
+	for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+		if iYield in skip or not gc.getYieldInfo(iYield).isCargo():
+			continue
+		iStored = capital.getYieldStored(iYield)
+		if iStored > 0:
+			iValue += iStored * casualYieldValue(iYield)
+	iValue = iValue / 100
+	if iValue < DECIDE_CARGO_GOLD:
+		return None
+	return (text("TXT_KEY_CASUAL_DECIDE_CARGO", (capital.getName(), iValue)), capital.getX(), capital.getY())
+
+
+def decideSite(iPlayer, player, capital):
+	game = gc.getGame()
+	for szFunc in ("getCasualSiteCount", "getCasualSitePlot", "getCasualSiteRole", "getCasualSiteMainYield", "getCasualSiteValue"):
+		if not hasattr(game, szFunc):
+			return None
+	for i in range(game.getCasualSiteCount(iPlayer)):
+		plot = game.getCasualSitePlot(iPlayer, i)
+		if plot is None or plot.isNone() or plot.isCity():
+			continue
+		if plot.getOwner() >= 0 and plot.getOwner() != iPlayer:
+			continue
+		(colony, iDist) = nearestColony(player, plot.getX(), plot.getY())
+		if colony is None:
+			return None
+		iRole = game.getCasualSiteRole(iPlayer, i)
+		iMain = game.getCasualSiteMainYield(iPlayer, i)
+		iValue = game.getCasualSiteValue(iPlayer, i)
+		if iMain >= 0:
+			szText = text("TXT_KEY_CASUAL_DECIDE_SITE", (iDist, colony.getName(), roleName(iRole), gc.getYieldInfo(iMain).getDescription(), iValue))
+		else:
+			szText = text("TXT_KEY_CASUAL_DECIDE_SITE_NOMAIN", (iDist, colony.getName(), roleName(iRole), iValue))
+		return (szText, plot.getX(), plot.getY())
+	return None
+
+
+def decideExpert(iPlayer, player, capital):
+	"""Expert for the main good of a colony where a non-expert does that job; the best gain per turn."""
+	civ = gc.getCivilizationInfo(player.getCivilizationType())
+	iColonist = UnitClassTypes.UNITCLASS_COLONIST
+	best = None
+	iBestGain = 0
+	(city, iter) = player.firstCity(False)
+	while city:
+		if not city.isNone():
+			iMain = cityInt(city, "getCasualMainYield", -1)
+			iValue = 0
+			if iMain >= 0:
+				iValue = casualYieldValue(iMain)
+			if iValue > 0:
+				iWorkers = 0
+				iExpertClass = -1
+				for i in range(city.getPopulation()):
+					unit = city.getPopulationUnitByIndex(i)
+					if not unit or unit.isNone():
+						continue
+					iProfession = unit.getProfession()
+					if not professionMakes(iProfession, iMain):
+						continue
+					iWorkers += 1
+					iExpert = gc.getProfessionInfo(iProfession).LbD_getExpert()
+					if iExpertClass < 0 and iExpert >= 0 and iExpert != iColonist and unit.getUnitClassType() != iExpert:
+						iExpertClass = iExpert
+				if iExpertClass >= 0 and iWorkers > 0:
+					# an expert makes about twice what a colonist makes in that job
+					iGain = max(1, yieldMade(city, iMain) / iWorkers) * iValue / 100
+					iUnit = civ.getCivilizationUnits(iExpertClass)
+					iPrice = -1
+					if iUnit >= 0:
+						iPrice = player.getEuropeUnitBuyPrice(iUnit)
+					if iPrice > 0 and iGain > iBestGain:
+						iBestGain = iGain
+						best = (text("TXT_KEY_CASUAL_DECIDE_EXPERT", (gc.getUnitInfo(iUnit).getDescription(), city.getName(), iPrice, iGain)), city.getX(), city.getY())
+		(city, iter) = player.nextCity(iter, False)
+	return best
+
+
+def decideChain(iPlayer, player, capital):
+	"""A colony sells its main good raw although a workshop could process it."""
+	best = None
+	iBestGain = 0
+	(city, iter) = player.firstCity(False)
+	while city:
+		if not city.isNone():
+			iMain = cityInt(city, "getCasualMainYield", -1)
+			iOut = -1
+			if iMain >= 0:
+				iOut = chainOutput(iMain)
+			iMade = 0
+			if iOut >= 0:
+				iMade = yieldMade(city, iMain)
+			if iMade > 0:
+				# special buildings whose workers process the main good
+				specials = {}
+				for iProfession in range(gc.getNumProfessionInfos()):
+					info = gc.getProfessionInfo(iProfession)
+					if not info.isCitizen() or info.getSpecialBuilding() < 0:
+						continue
+					for j in range(info.getNumYieldsConsumed()):
+						if info.getYieldsConsumed(j) == iMain:
+							specials[info.getSpecialBuilding()] = 1
+				bHas = False
+				iSuggest = -1
+				for iBuilding in range(gc.getNumBuildingInfos()):
+					if not specials.has_key(gc.getBuildingInfo(iBuilding).getSpecialBuildingType()):
+						continue
+					if city.isHasBuilding(iBuilding):
+						bHas = True
+						break
+					if iSuggest < 0 and city.canConstruct(iBuilding, False, False, False):
+						iSuggest = iBuilding
+				if not bHas and iSuggest >= 0:
+					iGain = min(iMade, DECIDE_CHAIN_MAX) * (casualYieldValue(iOut) - casualYieldValue(iMain)) / 100
+					if iGain > iBestGain:
+						iBestGain = iGain
+						best = (text("TXT_KEY_CASUAL_DECIDE_CHAIN", (city.getName(), gc.getYieldInfo(iMain).getDescription(), gc.getBuildingInfo(iSuggest).getDescription(), gc.getYieldInfo(iOut).getDescription(), iGain)), city.getX(), city.getY())
+		(city, iter) = player.nextCity(iter, False)
+	return best
+
+
+def collectDecisions(iPlayer):
+	player = gc.getPlayer(iPlayer)
+	if player.getNumCities() <= 0:
+		return []
+	capital = validCapital(player)
+	lines = []
+	for func in (decideOverflow, decideCargo, decideSite, decideExpert, decideChain):
+		if len(lines) >= DECIDE_MAX:
+			break
+		try:
+			line = func(iPlayer, player, capital)
+		except:
+			line = None
+			CvUtil.pyPrint("Casual decisions: one line failed")
+		if line is not None:
+			lines.append(line)
+	return lines
+
+
 def clear(screen):
 	global g_widgets
 	for szName in g_widgets:
@@ -738,7 +1589,7 @@ def addText(screen, szName, szText, iJustify, iX, iY, iData1, iData2):
 
 def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 	"""Redraw the panel. iTop/iBottom: free vertical band on the left map edge (event panels use the right edge)."""
-	global g_items, g_counts, g_szGuideNext
+	global g_items, g_counts, g_szGuideNext, g_plans, g_decisions, g_iCardShown
 	clear(screen)
 	iPlayer = gc.getGame().getActivePlayer()
 	if not bVisible or iPlayer < 0 or gc.getPlayer(iPlayer).getParent() == PlayerTypes.NO_PLAYER:
@@ -810,7 +1661,56 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 	iNoteLines = 2	# a note and its recommendation
 	if bCompact:
 		iNoteLines = 1	# recommendation only in the tooltip
-	iFixedLines = 1 + iGuideLines + iKpiLines
+	iTx = iX + iPad
+	iRx = iX + iWidth - iPad
+
+	# plan cards and decisions (new DLL); a failure here must never cost the notes
+	plans = []
+	decisions = []
+	try:
+		plans = collectPlans(iPlayer)
+	except:
+		CvUtil.pyPrint("Casual plan cards failed")
+		plans = []
+	try:
+		decisions = collectDecisions(iPlayer)
+	except:
+		CvUtil.pyPrint("Casual decisions failed")
+		decisions = []
+	g_plans = plans
+	g_iCardShown = -1
+	del g_cardActions[:]
+	iFree = (iBottom - iTop - 2 * iPad) / iLine - (1 + iGuideLines + iKpiLines) - 1 - iNoteLines
+	iCityHead = 0
+	if len(plans) > 0:
+		iCityHead = 1
+	if iFree - iCityHead - (1 + len(decisions)) < 2:
+		decisions = []
+	iDecLines = 0
+	if len(decisions) > 0:
+		iDecLines = 1 + len(decisions)
+	g_decisions = decisions
+	planRows = []
+	if g_bCitiesExpanded and len(plans) > 0:
+		try:
+			iOpen = openCardId(plans)
+			planRows = cityRows(plans, iOpen, iTx, iRx)
+			iBudget = iFree - iCityHead - iDecLines
+			if len(planRows) > iBudget:
+				# the open card goes first so it stays whole; the other colonies are cut
+				ordered = [plan for plan in plans if plan["id"] == iOpen] + [plan for plan in plans if plan["id"] != iOpen]
+				planRows = cityRows(ordered, iOpen, iTx, iRx)
+				if iBudget <= 1:
+					planRows = []
+				else:
+					planRows = planRows[:iBudget - 1]
+					planRows.append([(iTx, CvUtil.FONT_LEFT_JUSTIFY, u"<font=2><color=175,175,175>" + text("TXT_KEY_CASUAL_CARD_MORE", ()) + u"</color></font>", DASH_CITIES_TOGGLE, -1)])
+			g_iCardShown = iOpen
+		except:
+			CvUtil.pyPrint("Casual plan rows failed")
+			planRows = []
+	iPlanLines = iCityHead + len(planRows) + iDecLines
+	iFixedLines = 1 + iGuideLines + iKpiLines + iPlanLines
 	iMaxItems = max(1, ((iBottom - iTop - 2 * iPad) / iLine - iFixedLines - 1) / iNoteLines)
 	shown = g_items[:iMaxItems]
 	iLines = iFixedLines + max(1, iNoteLines * len(shown)) + 1	# + gap before the comparison
@@ -867,6 +1767,36 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 					szLine = u"<color=200,200,200>[  ]</color> <color=210,210,210>" + szLabel + "</color>"
 				addText(screen, PREFIX + "Check" + str(i), szFont + szLine + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iTx + 8, iCy, DASH_GUIDE, i)
 				iCy += iLine
+
+	# plan cards of the colonies (ENTWURF 6.1)
+	if len(plans) > 0:
+		iRunning = 0
+		iCheck = 0
+		for plan in plans:
+			if plan["running"]:
+				iRunning += 1
+			elif plan["ok"]:
+				iCheck += 1
+		szFold = u"[+] "
+		if g_bCitiesExpanded:
+			szFold = u"[-] "
+		addText(screen, PREFIX + "Cities", szFont + u"<color=255,220,120>" + szFold + text("TXT_KEY_CASUAL_CARD_TITLE", (iRunning, iCheck)) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_CITIES_TOGGLE, -1)
+		iCy += iLine
+		for r in range(len(planRows)):
+			row = planRows[r]
+			for s in range(len(row)):
+				(iSx, iJustify, szMarkup, iData1, iData2) = row[s]
+				addText(screen, PREFIX + "Card" + str(r) + "_" + str(s), szMarkup, iJustify, iSx, iCy, iData1, iData2)
+			iCy += iLine
+
+	# decisions, at most three (ENTWURF 7.4)
+	if len(decisions) > 0:
+		iDecChars = max(24, (iRx - iTx - 20) / 7)
+		addText(screen, PREFIX + "Decide", szFont + u"<color=255,220,120>" + text("TXT_KEY_CASUAL_DECIDE_TITLE", ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_DECIDE, -1)
+		iCy += iLine
+		for i in range(len(decisions)):
+			addText(screen, PREFIX + "Decide" + str(i), u"<font=2><color=120,190,255>i</color> <color=230,230,230>" + cut(decisions[i][0], iDecChars - 2) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_DECIDE, i)
+			iCy += iLine
 
 	# notes, most urgent first
 	if len(shown) == 0:
@@ -938,7 +1868,24 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 
 def handleClick(iData1, iData2):
 	"""Returns True when the panel must be redrawn."""
-	global g_bExpanded, g_bGuideHidden, g_bKpiExpanded, g_iBackground, g_iCheckExpanded
+	global g_bExpanded, g_bGuideHidden, g_bKpiExpanded, g_iBackground, g_iCheckExpanded, g_bCitiesExpanded
+	if iData1 == DASH_CITIES_TOGGLE:
+		g_bCitiesExpanded = not g_bCitiesExpanded
+		return True
+	if iData1 == DASH_CARD:
+		if 0 <= iData2 < len(g_cardActions):
+			try:
+				return cardClick(g_cardActions[iData2])
+			except:
+				CvUtil.pyPrint("Casual plan: click failed")
+		return True
+	if iData1 == DASH_DECIDE:
+		if 0 <= iData2 < len(g_decisions):
+			(szText, iPlotX, iPlotY) = g_decisions[iData2]
+			plot = gc.getMap().plot(iPlotX, iPlotY)
+			if plot is not None and not plot.isNone():
+				CyCamera().JustLookAtPlot(plot)
+		return False
 	if iData1 == DASH_GUIDE_SHOW:
 		if g_szGuideNext is not None:
 			try:
@@ -1009,7 +1956,7 @@ def handleClick(iData1, iData2):
 
 
 def isDashWidget(iData1):
-	return iData1 in (DASH_TOGGLE, DASH_CLEAR, DASH_DISMISS, DASH_ITEM, DASH_KPI, DASH_GUIDE, DASH_GUIDE_HIDE, DASH_ROUTE, DASH_BUILD, DASH_BG, DASH_KPI_TOGGLE, DASH_GUIDE_SHOW, DASH_CHECK_TOGGLE)
+	return iData1 in (DASH_TOGGLE, DASH_CLEAR, DASH_DISMISS, DASH_ITEM, DASH_KPI, DASH_GUIDE, DASH_GUIDE_HIDE, DASH_ROUTE, DASH_BUILD, DASH_BG, DASH_KPI_TOGGLE, DASH_GUIDE_SHOW, DASH_CHECK_TOGGLE, DASH_CARD, DASH_DECIDE, DASH_CITIES_TOGGLE)
 
 
 def getHelp(iData1, iData2):
@@ -1029,6 +1976,14 @@ def getHelp(iData1, iData2):
 		return text("TXT_KEY_CASUAL_LAGE_HIDE_HELP", ())
 	if iData1 == DASH_CHECK_TOGGLE:
 		return text("TXT_KEY_CASUAL_LAGE_CHECK_HELP", ())
+	if iData1 == DASH_CITIES_TOGGLE:
+		return text("TXT_KEY_CASUAL_CARD_TITLE_HELP", ())
+	if iData1 == DASH_CARD and 0 <= iData2 < len(g_cardActions):
+		return g_cardActions[iData2][3]
+	if iData1 == DASH_DECIDE:
+		if 0 <= iData2 < len(g_decisions):
+			return g_decisions[iData2][0] + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ())
+		return text("TXT_KEY_CASUAL_DECIDE_HELP", ())
 	if iData1 == DASH_GUIDE and 0 <= iData2 < len(GUIDE_STEPS):
 		szKey = "TXT_KEY_CASUAL_LAGE_" + GUIDE_STEPS[iData2]
 		return u"<color=255,220,120>" + text(szKey, ()) + u"</color>\n" + text(szKey + "_DO", ()) + u"\n" + text("TXT_KEY_CASUAL_LAGE_WHY", (text(szKey + "_WHY", ()),)) + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ())

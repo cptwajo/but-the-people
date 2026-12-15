@@ -345,4 +345,413 @@
 		<Italian>Click: show on the map.</Italian>
 		<Spanish>Click: show on the map.</Spanish>
 	</TEXT>
+	<!-- Casual 0.12: plan cards and decisions -->
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_TITLE</Tag>
+		<English>Colony plans: %d1 running, %d2 to check</English>
+		<French>Colony plans: %d1 running, %d2 to check</French>
+		<German>Stadtpläne: %d1 laufen, %d2 zu prüfen</German>
+		<Italian>Colony plans: %d1 running, %d2 to check</Italian>
+		<Spanish>Colony plans: %d1 running, %d2 to check</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_TITLE_HELP</Tag>
+		<English>Open or close the plans of your colonies. Each colony gets a role; after 'Confirm plan' the game places the colonists, picks the buildings and moves the goods for you.</English>
+		<French>Open or close the plans of your colonies. Each colony gets a role; after 'Confirm plan' the game places the colonists, picks the buildings and moves the goods for you.</French>
+		<German>Pläne deiner Städte auf- oder zuklappen. Jede Stadt bekommt eine Rolle; nach 'Plan bestätigen' verteilt das Spiel die Bürger, wählt die Bauten und bewegt die Waren für dich.</German>
+		<Italian>Open or close the plans of your colonies. Each colony gets a role; after 'Confirm plan' the game places the colonists, picks the buildings and moves the goods for you.</Italian>
+		<Spanish>Open or close the plans of your colonies. Each colony gets a role; after 'Confirm plan' the game places the colonists, picks the buildings and moves the goods for you.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_HEAD</Tag>
+		<English>%s1 (%d2): %s3</English>
+		<French>%s1 (%d2): %s3</French>
+		<German>%s1 (%d2): %s3</German>
+		<Italian>%s1 (%d2): %s3</Italian>
+		<Spanish>%s1 (%d2): %s3</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_HEAD_OPEN</Tag>
+		<English>%s1 (size %d2)</English>
+		<French>%s1 (size %d2)</French>
+		<German>%s1 (Größe %d2)</German>
+		<Italian>%s1 (size %d2)</Italian>
+		<Spanish>%s1 (size %d2)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_ST_SUGGEST</Tag>
+		<English>suggestion %s1</English>
+		<French>suggestion %s1</French>
+		<German>Vorschlag %s1</German>
+		<Italian>suggestion %s1</Italian>
+		<Spanish>suggestion %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_ST_CHOICE</Tag>
+		<English>your choice %s1, not confirmed yet</English>
+		<French>your choice %s1, not confirmed yet</French>
+		<German>deine Wahl %s1, noch nicht bestätigt</German>
+		<Italian>your choice %s1, not confirmed yet</Italian>
+		<Spanish>your choice %s1, not confirmed yet</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_ST_RUNNING</Tag>
+		<English>%s1 - running</English>
+		<French>%s1 - running</French>
+		<German>%s1 - läuft</German>
+		<Italian>%s1 - running</Italian>
+		<Spanish>%s1 - running</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_ST_CHECK</Tag>
+		<English>%s1 - please check</English>
+		<French>%s1 - please check</French>
+		<German>%s1 - bitte prüfen</German>
+		<Italian>%s1 - please check</Italian>
+		<Spanish>%s1 - please check</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_ST_NOROLE</Tag>
+		<English>no suggestion yet - pick a role with 'Change role'</English>
+		<French>no suggestion yet - pick a role with 'Change role'</French>
+		<German>noch kein Vorschlag - Rolle mit 'Rolle ändern' wählen</German>
+		<Italian>no suggestion yet - pick a role with 'Change role'</Italian>
+		<Spanish>no suggestion yet - pick a role with 'Change role'</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_ST_OLD</Tag>
+		<English>plans need the new game version</English>
+		<French>plans need the new game version</French>
+		<German>Pläne brauchen die neue Spielversion</German>
+		<Italian>plans need the new game version</Italian>
+		<Spanish>plans need the new game version</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_OLD</Tag>
+		<English>This game version cannot store city roles. Nothing is sent; update the mod on all computers.</English>
+		<French>This game version cannot store city roles. Nothing is sent; update the mod on all computers.</French>
+		<German>Diese Spielversion kann keine Stadtrollen speichern. Es wird nichts gesendet; bitte die Mod auf allen Rechnern aktualisieren.</German>
+		<Italian>This game version cannot store city roles. Nothing is sent; update the mod on all computers.</Italian>
+		<Spanish>This game version cannot store city roles. Nothing is sent; update the mod on all computers.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_ROLE_CHAIN</Tag>
+		<English>%s1 (%s2 -&gt; %s3)</English>
+		<French>%s1 (%s2 -&gt; %s3)</French>
+		<German>%s1 (%s2 -&gt; %s3)</German>
+		<Italian>%s1 (%s2 -&gt; %s3)</Italian>
+		<Spanish>%s1 (%s2 -&gt; %s3)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_ROLE_MAIN</Tag>
+		<English>%s1 (%s2)</English>
+		<French>%s1 (%s2)</French>
+		<German>%s1 (%s2)</German>
+		<Italian>%s1 (%s2)</Italian>
+		<Spanish>%s1 (%s2)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_NO_ROLE</Tag>
+		<English>no role</English>
+		<French>no role</French>
+		<German>keine Rolle</German>
+		<Italian>no role</Italian>
+		<Spanish>no role</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_MOD_CITIZENS</Tag>
+		<English>Citizens</English>
+		<French>Citizens</French>
+		<German>Bürger</German>
+		<Italian>Citizens</Italian>
+		<Spanish>Citizens</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_MOD_BUILD</Tag>
+		<English>Build list</English>
+		<French>Build list</French>
+		<German>Bauliste</German>
+		<Italian>Build list</Italian>
+		<Spanish>Build list</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_MOD_EXPORT</Tag>
+		<English>Pick up</English>
+		<French>Pick up</French>
+		<German>Abholen</German>
+		<Italian>Pick up</Italian>
+		<Spanish>Pick up</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_MOD_SUPPLY</Tag>
+		<English>Supply</English>
+		<French>Supply</French>
+		<German>Nachschub</German>
+		<Italian>Supply</Italian>
+		<Spanish>Supply</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_MOD_CITIZENS_HELP</Tag>
+		<English>Place citizens: the game puts the colonists on fields and in buildings itself - food first, experts in their trade, the role's goods preferred. Click to switch on or off; it counts once you click 'Confirm plan'.</English>
+		<French>Place citizens: the game puts the colonists on fields and in buildings itself - food first, experts in their trade, the role's goods preferred. Click to switch on or off; it counts once you click 'Confirm plan'.</French>
+		<German>Bürger verteilen: Das Spiel setzt die Kolonisten selbst auf Felder und in Gebäude - Nahrung zuerst, Experten in ihren Beruf, Waren der Rolle bevorzugt. Klick schaltet ein oder aus; es gilt, sobald du 'Plan bestätigen' klickst.</German>
+		<Italian>Place citizens: the game puts the colonists on fields and in buildings itself - food first, experts in their trade, the role's goods preferred. Click to switch on or off; it counts once you click 'Confirm plan'.</Italian>
+		<Spanish>Place citizens: the game puts the colonists on fields and in buildings itself - food first, experts in their trade, the role's goods preferred. Click to switch on or off; it counts once you click 'Confirm plan'.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_MOD_BUILD_HELP</Tag>
+		<English>Build list: the game builds the role's buildings in a sensible order (the automatic build list). Your current build order stays. Click to switch on or off; it counts once you click 'Confirm plan'.</English>
+		<French>Build list: the game builds the role's buildings in a sensible order (the automatic build list). Your current build order stays. Click to switch on or off; it counts once you click 'Confirm plan'.</French>
+		<German>Bauliste: Das Spiel baut die Gebäude der Rolle in sinnvoller Reihenfolge (automatische Bauliste). Dein aktueller Bauauftrag bleibt. Klick schaltet ein oder aus; es gilt, sobald du 'Plan bestätigen' klickst.</German>
+		<Italian>Build list: the game builds the role's buildings in a sensible order (the automatic build list). Your current build order stays. Click to switch on or off; it counts once you click 'Confirm plan'.</Italian>
+		<Spanish>Build list: the game builds the role's buildings in a sensible order (the automatic build list). Your current build order stays. Click to switch on or off; it counts once you click 'Confirm plan'.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_MOD_EXPORT_HELP</Tag>
+		<English>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships on full automation then carry them. Click to switch on or off; it counts once you click 'Confirm plan'.</English>
+		<French>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships on full automation then carry them. Click to switch on or off; it counts once you click 'Confirm plan'.</French>
+		<German>Überschuss abholen: Waren über dem Eigenbedarf + 50 werden zur Ausfuhr markiert, die Hauptstadt führt sie ein. Wagen und Schiffe mit Vollautomatik fahren sie dann. Klick schaltet ein oder aus; es gilt, sobald du 'Plan bestätigen' klickst.</German>
+		<Italian>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships on full automation then carry them. Click to switch on or off; it counts once you click 'Confirm plan'.</Italian>
+		<Spanish>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships on full automation then carry them. Click to switch on or off; it counts once you click 'Confirm plan'.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_MOD_SUPPLY_HELP</Tag>
+		<English>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list, up to 90. Click to switch on or off; it counts once you click 'Confirm plan'.</English>
+		<French>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list, up to 90. Click to switch on or off; it counts once you click 'Confirm plan'.</French>
+		<German>Nachschub: Die Stadt führt ein, was ihre Werkstätten verbrauchen (zum Beispiel Erz für die Schmiede), und Werkzeug für ihre Bauliste, bis 90. Klick schaltet ein oder aus; es gilt, sobald du 'Plan bestätigen' klickst.</German>
+		<Italian>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list, up to 90. Click to switch on or off; it counts once you click 'Confirm plan'.</Italian>
+		<Spanish>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list, up to 90. Click to switch on or off; it counts once you click 'Confirm plan'.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_MISSING</Tag>
+		<English>Missing: %s1</English>
+		<French>Missing: %s1</French>
+		<German>Fehlt: %s1</German>
+		<Italian>Missing: %s1</Italian>
+		<Spanish>Missing: %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_NEED_WAGON</Tag>
+		<English>wagons for transport (%d1 of %d2) - build a %s3 in %s4 (%d5 hammers, %d6 tools)</English>
+		<French>wagons for transport (%d1 of %d2) - build a %s3 in %s4 (%d5 hammers, %d6 tools)</French>
+		<German>Wagen für den Abtransport (%d1 von %d2) - %s3 in %s4 bauen (%d5 Hämmer, %d6 Werkzeug)</German>
+		<Italian>wagons for transport (%d1 of %d2) - build a %s3 in %s4 (%d5 hammers, %d6 tools)</Italian>
+		<Spanish>wagons for transport (%d1 of %d2) - build a %s3 in %s4 (%d5 hammers, %d6 tools)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_NEED_WAGON_NOWHERE</Tag>
+		<English>wagons for transport (%d1 of %d2) - no colony can build one yet</English>
+		<French>wagons for transport (%d1 of %d2) - no colony can build one yet</French>
+		<German>Wagen für den Abtransport (%d1 von %d2) - noch kann keine Stadt einen bauen</German>
+		<Italian>wagons for transport (%d1 of %d2) - no colony can build one yet</Italian>
+		<Spanish>wagons for transport (%d1 of %d2) - no colony can build one yet</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_NEED_LINK</Tag>
+		<English>a road or coast link to %s1 - let a pioneer build a road</English>
+		<French>a road or coast link to %s1 - let a pioneer build a road</French>
+		<German>Straße oder Küste bis %s1 - einen Pionier eine Straße bauen lassen</German>
+		<Italian>a road or coast link to %s1 - let a pioneer build a road</Italian>
+		<Spanish>a road or coast link to %s1 - let a pioneer build a road</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_NEED_SHIP</Tag>
+		<English>a ship for trade with Europe - buy one in the Europe screen</English>
+		<French>a ship for trade with Europe - buy one in the Europe screen</French>
+		<German>ein Schiff für den Handel mit Europa - im Europa-Bildschirm kaufen</German>
+		<Italian>a ship for trade with Europe - buy one in the Europe screen</Italian>
+		<Spanish>a ship for trade with Europe - buy one in the Europe screen</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_NEED_FOREST</Tag>
+		<English>forest: %d1 of %d2 fields - let a pioneer plant forest</English>
+		<French>forest: %d1 of %d2 fields - let a pioneer plant forest</French>
+		<German>Wald: %d1 von %d2 Feldern - einen Pionier aufforsten lassen</German>
+		<Italian>forest: %d1 of %d2 fields - let a pioneer plant forest</Italian>
+		<Spanish>forest: %d1 of %d2 fields - let a pioneer plant forest</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_NEXT</Tag>
+		<English>Next buildings: %s1</English>
+		<French>Next buildings: %s1</French>
+		<German>Nächste Bauten: %s1</German>
+		<Italian>Next buildings: %s1</Italian>
+		<Spanish>Next buildings: %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_WHY_NEW</Tag>
+		<English>New proposal because: %s1</English>
+		<French>New proposal because: %s1</French>
+		<German>Neuer Vorschlag, weil: %s1</German>
+		<Italian>New proposal because: %s1</Italian>
+		<Spanish>New proposal because: %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_T_BUILD</Tag>
+		<English>%s1 can be built now</English>
+		<French>%s1 can be built now</French>
+		<German>%s1 jetzt baubar</German>
+		<Italian>%s1 can be built now</Italian>
+		<Spanish>%s1 can be built now</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_T_STORAGE</Tag>
+		<English>%s1 storage over 80 percent</English>
+		<French>%s1 storage over 80 percent</French>
+		<German>Lager %s1 über 80 Prozent</German>
+		<Italian>%s1 storage over 80 percent</Italian>
+		<Spanish>%s1 storage over 80 percent</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_T_FOOD</Tag>
+		<English>food is running short</English>
+		<French>food is running short</French>
+		<German>Nahrung reicht nicht</German>
+		<Italian>food is running short</Italian>
+		<Spanish>food is running short</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_T_ENEMY</Tag>
+		<English>enemy in sight</English>
+		<French>enemy in sight</French>
+		<German>Feind in Sicht</German>
+		<Italian>enemy in sight</Italian>
+		<Spanish>enemy in sight</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_T_MISSING</Tag>
+		<English>something is missing</English>
+		<French>something is missing</French>
+		<German>etwas fehlt</German>
+		<Italian>something is missing</Italian>
+		<Spanish>something is missing</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_CONFIRM</Tag>
+		<English>Confirm plan</English>
+		<French>Confirm plan</French>
+		<German>Plan bestätigen</German>
+		<Italian>Confirm plan</Italian>
+		<Spanish>Confirm plan</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_CONFIRM_HELP</Tag>
+		<English>Confirm plan: sets the role of this colony and switches on the ticked parts. All players see the same. Changes only what differs from now; you can change anything by hand later.</English>
+		<French>Confirm plan: sets the role of this colony and switches on the ticked parts. All players see the same. Changes only what differs from now; you can change anything by hand later.</French>
+		<German>Plan bestätigen: setzt die Rolle dieser Stadt und schaltet die angehakten Teile ein. Alle Spieler sehen dasselbe. Geändert wird nur, was abweicht; von Hand kannst du später alles ändern.</German>
+		<Italian>Confirm plan: sets the role of this colony and switches on the ticked parts. All players see the same. Changes only what differs from now; you can change anything by hand later.</Italian>
+		<Spanish>Confirm plan: sets the role of this colony and switches on the ticked parts. All players see the same. Changes only what differs from now; you can change anything by hand later.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_CHANGE</Tag>
+		<English>Change role</English>
+		<French>Change role</French>
+		<German>Rolle ändern</German>
+		<Italian>Change role</Italian>
+		<Spanish>Change role</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_CHANGE_HELP</Tag>
+		<English>Change role: next is %s1. Nothing is sent until you click 'Confirm plan'.</English>
+		<French>Change role: next is %s1. Nothing is sent until you click 'Confirm plan'.</French>
+		<German>Rolle ändern: als Nächstes %s1. Gesendet wird erst mit 'Plan bestätigen'.</German>
+		<Italian>Change role: next is %s1. Nothing is sent until you click 'Confirm plan'.</Italian>
+		<Spanish>Change role: next is %s1. Nothing is sent until you click 'Confirm plan'.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_ALL</Tag>
+		<English>Confirm all colonies</English>
+		<French>Confirm all colonies</French>
+		<German>Alle Städte bestätigen</German>
+		<Italian>Confirm all colonies</Italian>
+		<Spanish>Confirm all colonies</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_ALL_HELP</Tag>
+		<English>Confirm the plan of every colony with the role and parts shown on its card.</English>
+		<French>Confirm the plan of every colony with the role and parts shown on its card.</French>
+		<German>Den Plan jeder Stadt bestätigen, mit der Rolle und den Teilen, die auf ihrer Karte stehen.</German>
+		<Italian>Confirm the plan of every colony with the role and parts shown on its card.</Italian>
+		<Spanish>Confirm the plan of every colony with the role and parts shown on its card.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_OPEN_HELP</Tag>
+		<English>Click: open or close the plan of this colony.</English>
+		<French>Click: open or close the plan of this colony.</French>
+		<German>Klick: Plan dieser Stadt auf- oder zuklappen.</German>
+		<Italian>Click: open or close the plan of this colony.</Italian>
+		<Spanish>Click: open or close the plan of this colony.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_MORE</Tag>
+		<English>More colonies: close the checklist or a card to see them.</English>
+		<French>More colonies: close the checklist or a card to see them.</French>
+		<German>Weitere Städte: Checkliste oder eine Karte zuklappen, dann siehst du sie.</German>
+		<Italian>More colonies: close the checklist or a card to see them.</Italian>
+		<Spanish>More colonies: close the checklist or a card to see them.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_TITLE</Tag>
+		<English>Decisions</English>
+		<French>Decisions</French>
+		<German>Entscheidungen</German>
+		<Italian>Decisions</Italian>
+		<Spanish>Decisions</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_HELP</Tag>
+		<English>The most useful decisions right now, with the reason. Click a line to see the place on the map.</English>
+		<French>The most useful decisions right now, with the reason. Click a line to see the place on the map.</French>
+		<German>Die lohnendsten Entscheidungen im Moment, mit Begründung. Klick auf eine Zeile zeigt den Ort auf der Karte.</German>
+		<Italian>The most useful decisions right now, with the reason. Click a line to see the place on the map.</Italian>
+		<Spanish>The most useful decisions right now, with the reason. Click a line to see the place on the map.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_SITE</Tag>
+		<English>Next colony: the grey square %d1 fields from %s2, as %s3 for %s4 - about %d5 gold per turn.</English>
+		<French>Next colony: the grey square %d1 fields from %s2, as %s3 for %s4 - about %d5 gold per turn.</French>
+		<German>Nächste Stadt: das graue Feld %d1 Felder von %s2, als %s3 für %s4 - etwa %d5 Gold je Runde.</German>
+		<Italian>Next colony: the grey square %d1 fields from %s2, as %s3 for %s4 - about %d5 gold per turn.</Italian>
+		<Spanish>Next colony: the grey square %d1 fields from %s2, as %s3 for %s4 - about %d5 gold per turn.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_SITE_NOMAIN</Tag>
+		<English>Next colony: the grey square %d1 fields from %s2, as %s3 - about %d4 gold per turn.</English>
+		<French>Next colony: the grey square %d1 fields from %s2, as %s3 - about %d4 gold per turn.</French>
+		<German>Nächste Stadt: das graue Feld %d1 Felder von %s2, als %s3 - etwa %d4 Gold je Runde.</German>
+		<Italian>Next colony: the grey square %d1 fields from %s2, as %s3 - about %d4 gold per turn.</Italian>
+		<Spanish>Next colony: the grey square %d1 fields from %s2, as %s3 - about %d4 gold per turn.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_EXPERT</Tag>
+		<English>Buy: %s1 for %s2 (about %d3 gold in Europe) - brings about +%d4 gold per turn.</English>
+		<French>Buy: %s1 for %s2 (about %d3 gold in Europe) - brings about +%d4 gold per turn.</French>
+		<German>Kaufen: %s1 für %s2 (etwa %d3 Gold in Europa) - bringt etwa +%d4 Gold je Runde.</German>
+		<Italian>Buy: %s1 for %s2 (about %d3 gold in Europe) - brings about +%d4 gold per turn.</Italian>
+		<Spanish>Buy: %s1 for %s2 (about %d3 gold in Europe) - brings about +%d4 gold per turn.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_CHAIN</Tag>
+		<English>%s1 sells %s2 unprocessed: a %s3 turns it into %s4 - about +%d5 gold per turn.</English>
+		<French>%s1 sells %s2 unprocessed: a %s3 turns it into %s4 - about +%d5 gold per turn.</French>
+		<German>%s1 verkauft %s2 unverarbeitet: %s3 macht daraus %s4 - etwa +%d5 Gold je Runde.</German>
+		<Italian>%s1 sells %s2 unprocessed: a %s3 turns it into %s4 - about +%d5 gold per turn.</Italian>
+		<Spanish>%s1 sells %s2 unprocessed: a %s3 turns it into %s4 - about +%d5 gold per turn.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_OVERFLOW</Tag>
+		<English>%s1: %s2 storage is almost full (%d3 of %d4) - ship it out or sell it, or it is lost.</English>
+		<French>%s1: %s2 storage is almost full (%d3 of %d4) - ship it out or sell it, or it is lost.</French>
+		<German>%s1: Lager %s2 fast voll (%d3 von %d4) - abtransportieren oder verkaufen, sonst geht es verloren.</German>
+		<Italian>%s1: %s2 storage is almost full (%d3 of %d4) - ship it out or sell it, or it is lost.</Italian>
+		<Spanish>%s1: %s2 storage is almost full (%d3 of %d4) - ship it out or sell it, or it is lost.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_CARGO</Tag>
+		<English>%s1: cargo for Europe is ready (worth about %d2 gold) - send a ship.</English>
+		<French>%s1: cargo for Europe is ready (worth about %d2 gold) - send a ship.</French>
+		<German>%s1: Ladung für Europa bereit (Wert etwa %d2 Gold) - ein Schiff hinschicken.</German>
+		<Italian>%s1: cargo for Europe is ready (worth about %d2 gold) - send a ship.</Italian>
+		<Spanish>%s1: cargo for Europe is ready (worth about %d2 gold) - send a ship.</Spanish>
+	</TEXT>
 </Civ4GameText>
