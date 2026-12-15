@@ -429,7 +429,9 @@ void CvCityAI::AI_assignWorkingPlots()
 
 	// Casual: basic needs (Entwurf 6.2 rule 5) as a separate step after the assignment, independent of the
 	// value scale; then the food follow-up (rule 1, food first); then the rules end with this assignment
-	if (m_bCasualCitizenRules)
+	// Casual 0.19: also for young human colonies without a role (below size 4), so that a new colony is fed,
+	// gets its lumberjack and carpenter and does not put its only citizen into the town hall
+	if (m_bCasualCitizenRules || (isHuman() && getPopulation() < CASUAL_STATESMAN_MIN_POP))
 	{
 		AI_casualBasicNeedsFollowUp();
 		AI_casualFoodFollowUp();
@@ -4189,6 +4191,12 @@ int CvCityAI::AI_citizenProfessionValue(
 		combined += vals[j].iNetValue;
 
 	// Casual: rule 5 (basic supply) is no longer a bonus here but AI_casualBasicNeedsFollowUp after the assignment
+
+	// Casual 0.19: human cities below size 4 take a statesman only as the last resort (Entwurf 6.2 rule 5). The old
+	// estimate values a bell at about 13.75 (0 % rebels) and a food at 5, so a size 1 colony put its only citizen
+	// into the new town hall.
+	if (combined > 0 && isHuman() && getPopulation() < CASUAL_STATESMAN_MIN_POP && !kProfInfo.isWorkPlot() && casualProfessionProduces(kProfInfo, YIELD_BELLS))
+		return 1;
 
 	return branchless::max(0, combined);
 }

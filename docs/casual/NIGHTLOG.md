@@ -130,6 +130,7 @@ Hinweise:
 | 16:54 | Warenleiste nicht im laufenden Bildschirm neu aufbauen | nur beim Laden eines Spiels | gleichnamige Widgets lassen sich nicht sicher löschen | gestrichene Ware im Lager erscheint erst nach dem Laden |
 | 17:44 | Königsheer über REDUCED_REF_PERCENT 30 verkleinert | statt Einheitenstärken zu ändern | trifft nur neue Spiele mit der Option, kein Eingriff in Kämpfe | Landeziele der Könige und Nahrungsregel unverändert |
 | 18:08 | Hauptstadt-Vorschlag wechselt nur, wenn dort nicht mehr gegründet werden kann | statt bei 20 % besserem Platz | der Vorschlag sprang zwischen zwei Runden | CvGame.cpp |
+| 18:26 | Kolonien unter Größe 4 ohne Rolle bekommen die Nahrungs- und Holz-Schritte | weicht von 'ohne Rolle exakt wie bisher' ab | ein Bürger als Staatsmann bei Größe 1 lässt die Kolonie stehen | nur Menschen, ab Größe 4 unverändert |
 
 ## Verlauf
 
@@ -208,3 +209,4 @@ Hinweise:
 | 16:54 | Prüfrunden E und F | Runde E (Mehrspieler) ohne bestätigte OOS-Quelle; Runde F (Schlussprüfung des Diffs) ohne Absturz- oder Ladefehler. Funde behoben, Prüfsummen-Werkzeug im Mod-Ordner, Build 1260. | siehe CHANGELOG 0.16 |
 | 17:44 | Spielsitzung und Prüfrunde G | Build 1260 im Spiel geprüft (Gründung, Kolonie-Bildschirm, Import, Berater, Colopädie, Europa, Afrika; kein Python-Fehler). Sechs Funde daraus und die Funde der Runde G (spätes Spiel, Unabhängigkeit; Rechenmodell) behoben. Build 1280; lädt fehlerfrei, im Spiel noch nicht gesehen (Renderer-Fehler bei ausgeschaltetem Bildschirm). | siehe CHANGELOG 0.17 |
 | 18:08 | Zweite Spielsitzung und Prüfung von 0.17 | Build 1280 im Spiel: Gründungstext, Kolonie-Bildschirm ohne Hilfe-Fenster, Schwerpunkt-Liste, Options-Warnung bestätigt; kein Python-Fehler. Funde (grünes Feld sprang, Warte-Schritt erschien nicht, Pionier ohne Rückmeldung, abgeschnittene Hinweise, Königsheer im Krieg zu niedrig gezählt) behoben. Build 1290 lädt fehlerfrei, im Spiel noch nicht gesehen. | siehe CHANGELOG 0.18 |
+| 18:26 | Dritte Spielsitzung | Build 1290 im Spiel: stabiles grünes Feld, Hinweise bei falscher und richtiger Einheit, kürzeres Lagebild bestätigt; neun Runden ohne Python-Fehler. Fund: einziger Bürger wurde Staatsmann, weil die Casual-Regeln ohne Rolle nicht liefen. Behoben, Build 1300; im Spiel noch nicht gesehen. | CvCityAI.cpp |

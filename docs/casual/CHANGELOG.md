@@ -324,3 +324,9 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Schwerpunkt-Liste FR/IT/ES | `Assets/XML/Text/CIV4GameText_Colonization_utf8.xml` `TXT_KEY_EMPHASIZED`, `_DEEMPHASIZED`, `_EMPHASIS_NEUTRAL` | nur Symbol | mit Warenname `%s2` wie EN/DE |
 | Dokumentation | `docs/casual/WAS-IST-NEU.md`, `TESTPARTIE.md`, `BTP-UNTERSCHIEDE.md` | „halbiert“, „50 je Soldat“, 17 Landeinheiten | 30 % (etwa 12 Landeinheiten je König), Ausrüstung je Tempo (17 auf Casual S, 25 auf Casual) |
 | DLL-Build | `Project Files/DLLSources/CasualVersion.h` `CASUAL_DLL_BUILD` | 1280 | 1290 |
+
+### Version 0.19
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Junge Kolonie ohne Rolle: Bürger | Project Files/DLLSources/CvCityAI.cpp (AI_assignWorkingPlots, AI_citizenProfessionValue), CasualVersion.h | alte Bewertung (Glocke ≈ 13,75, Nahrung 5): der einzige Bürger ging nach dem Gemeindehaus als Staatsmann ins Rathaus, kein Nahrungs- oder Holzfeld | menschliche Städte unter Größe 4: Staatsmann nur als letzte Wahl; Städte ohne Rolle unter Größe 4 bekommen die Regeln 1 und 5 (Nahrung bis +2, Holzfäller, Zimmermann); ab Größe 4 ohne Rolle wie bisher; Build 1300 |
