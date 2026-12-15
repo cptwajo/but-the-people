@@ -23,7 +23,8 @@ namespace
 	const int TARGET_POP_OTHER = 10;
 	const int PORT_MIN_SEA_FOOD_PLOTS = 2;		// capital: at least 2 sea food plots ...
 	const int PORT_SEA_FOOD_MIN = 2;			// ... with nature food >= 2 (fish, reef, ...)
-	const int ROLE_BUILDINGS_MAX = 16;
+	const int ROLE_BUILDINGS_MAX = 24;
+	const int SEA_FOOD_BUILDING_MIN_PLOTS = 2;	// Casual: landing stage/dock for any role only with >= 2 workable water plots
 
 	// Casual: combination goods (Entwurf 5.2 leaves the size of the bonus open)
 	const int COMBINATION_BONUS_PERCENT = 25;	// the goods of a site that complete a combination count +25 %
@@ -661,11 +662,97 @@ namespace
 		return iProfessions > 0;
 	}
 
-	void casualBuildingList(CasualRoleTypes eRole, YieldTypes eMainYield, std::vector<BuildingClassTypes>& aeList)
+	// Casual: the building of eClass for the city's civilization (or the default one)
+	BuildingTypes casualCityBuilding(const CvCity* pCity, const char* szClass)
+	{
+		const int iClass = GC.getInfoTypeForString(szClass, true);
+		if (pCity == NULL || iClass < 0 || iClass >= GC.getNumBuildingClassInfos())
+		{
+			return NO_BUILDING;
+		}
+		BuildingTypes eBuilding = GC.getCivilizationInfo(pCity->getCivilizationType()).getCivilizationBuildings((BuildingClassTypes)iClass);
+		if (eBuilding == NO_BUILDING)
+		{
+			eBuilding = (BuildingTypes)GC.getBuildingClassInfo((BuildingClassTypes)iClass).getDefaultBuildingIndex();
+		}
+		return eBuilding;
+	}
+
+	// Casual: work area plot of pCity the city can use: not the city plot, not owned by somebody else
+	// (same rule as evaluateSite: foreign plots beyond the inner ring, native land included, are lost),
+	// not worked by another colony, not impassable
+	bool casualIsCityWorkPlot(const CvCity* pCity, const CvPlot* pLoopPlot, int iDX, int iDY)
+	{
+		if (pLoopPlot == NULL || pLoopPlot->isCity() || pLoopPlot->isImpassable())
+		{
+			return false;
+		}
+		const PlayerTypes eOwner = pCity->getOwnerINLINE();
+		const PlayerTypes eLoopOwner = pLoopPlot->getOwnerINLINE();
+		if (eLoopOwner != NO_PLAYER && eLoopOwner != eOwner && (casualIsOtherOwner(pLoopPlot, eOwner) || std::max(abs(iDX), abs(iDY)) > 1))
+		{
+			return false;
+		}
+		const CvCity* pWorking = pLoopPlot->getWorkingCity();
+		return pWorking == NULL || pWorking == pCity;
+	}
+
+	// Casual: workable plots of the city, land or water
+	int casualCityWorkPlots(const CvCity* pCity, bool bWater)
+	{
+		if (pCity == NULL)
+		{
+			return 0;
+		}
+		int iCount = 0;
+		for (int iDX = -CITY_RADIUS; iDX <= CITY_RADIUS; ++iDX)
+		{
+			for (int iDY = -CITY_RADIUS; iDY <= CITY_RADIUS; ++iDY)
+			{
+				if (iDX == 0 && iDY == 0)
+				{
+					continue;
+				}
+				const CvPlot* pLoopPlot = plotXY(pCity->getX_INLINE(), pCity->getY_INLINE(), iDX, iDY);
+				if (casualIsCityWorkPlot(pCity, pLoopPlot, iDX, iDY) && pLoopPlot->isWater() == bWater)
+				{
+					++iCount;
+				}
+			}
+		}
+		return iCount;
+	}
+
+	// Casual: plain coast gives sea food only with the landing stage/dock (CvPlot::calculateYield adds the
+	// city's SeaPlotYield to every passable water plot for food). Worth it once >= 2 such plots can be worked.
+	bool casualWantsSeaFoodBuildings(const CvCity* pCity)
+	{
+		return pCity != NULL && pCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN())
+			&& casualCityWorkPlots(pCity, true) >= SEA_FOOD_BUILDING_MIN_PLOTS;
+	}
+
+	// Casual: the city has the building of the class (or a higher tier of it)
+	bool casualCityHas(const CvCity* pCity, const char* szClass)
+	{
+		const BuildingTypes eBuilding = casualCityBuilding(pCity, szClass);
+		return eBuilding != NO_BUILDING && pCity->isHasConceptualBuilding(eBuilding);
+	}
+
+	// Casual: pCity may be NULL (list of a role without a city: the city dependent entries are left out,
+	// except the second step of the main good, which then just follows its first step in the list)
+	void casualBuildingList(CasualRoleTypes eRole, YieldTypes eMainYield, const CvCity* pCity, std::vector<BuildingClassTypes>& aeList)
 	{
 		aeList.clear();
 		const char* aszNames[ROLE_BUILDINGS_MAX];
 		int iNum = 0;
+		// Casual: landing stage and dock right after the carpenter for coastal cities of every role
+		const bool bSeaFood = (eRole != CASUAL_ROLE_PORT) && casualWantsSeaFoodBuildings(pCity);
+		// Casual: second step of cotton: the tailor (festive clothes) once the weaver tier stands
+		const bool bTailor = (eMainYield == YIELD_COTTON || eMainYield == YIELD_CLOTH)
+			&& (pCity == NULL || casualCityHas(pCity, "BUILDINGCLASS_WEAVERS_HOUSE"));
+		// Casual: combination good lined coats (coats + cloth) only where the hub rule brings both inputs
+		// (the capital imports what the satellites export, CasualDashboard.py planTasks)
+		const bool bLeatherPadder = (pCity != NULL) && pCity->isImport(YIELD_COATS) && pCity->isImport(YIELD_CLOTH);
 
 		// processor chain of the main good: house, shop, factory
 		const char* aszProcessor[3] = { NULL, NULL, NULL };
@@ -681,6 +768,13 @@ namespace
 		default: break;
 		}
 
+		if (bSeaFood)
+		{
+			aszNames[iNum++] = "BUILDINGCLASS_CARPENTER_SHOP";
+			aszNames[iNum++] = "BUILDINGCLASS_LANDING_STAGE";
+			aszNames[iNum++] = "BUILDINGCLASS_DOCK";
+		}
+
 		switch (eRole)
 		{
 		case CASUAL_ROLE_PORT:
@@ -692,11 +786,22 @@ namespace
 			aszNames[iNum++] = "BUILDINGCLASS_CITYHALL";
 			aszNames[iNum++] = "BUILDINGCLASS_SCHOOLHOUSE";
 			aszNames[iNum++] = "BUILDINGCLASS_CHURCH";
+			// Casual: provisions (bakery goods) for pioneers and scouts
+			aszNames[iNum++] = "BUILDINGCLASS_BAKER_HOUSE";
 			aszNames[iNum++] = "BUILDINGCLASS_DRYDOCK";
 			if (aszProcessor[0] != NULL)
 			{
 				aszNames[iNum++] = aszProcessor[0];
 				aszNames[iNum++] = aszProcessor[1];
+			}
+			if (bTailor)
+			{
+				aszNames[iNum++] = "BUILDINGCLASS_TAILOR_HOUSE";
+			}
+			aszNames[iNum++] = "BUILDINGCLASS_MARKET";
+			if (bLeatherPadder)
+			{
+				aszNames[iNum++] = "BUILDINGCLASS_LEATHER_PADDER_HOUSE";
 			}
 			aszNames[iNum++] = "BUILDINGCLASS_PRINTING_PRESS";
 			break;
@@ -719,6 +824,11 @@ namespace
 				aszNames[iNum++] = aszProcessor[1];
 				aszNames[iNum++] = aszProcessor[2];
 			}
+			if (bTailor)
+			{
+				aszNames[iNum++] = "BUILDINGCLASS_TAILOR_HOUSE";
+				aszNames[iNum++] = "BUILDINGCLASS_TAILOR_SHOP";
+			}
 			aszNames[iNum++] = "BUILDINGCLASS_MARKET";
 			break;
 		case CASUAL_ROLE_MINING:
@@ -739,6 +849,7 @@ namespace
 			break;
 		}
 
+		FAssert(iNum <= ROLE_BUILDINGS_MAX);
 		for (int i = 0; i < iNum; ++i)
 		{
 			const BuildingClassTypes eClass = (BuildingClassTypes)GC.getInfoTypeForString(aszNames[i], true);
@@ -866,6 +977,22 @@ namespace CasualEconomy
 		return (eRole == CASUAL_ROLE_FOREST) ? MIN_FOREST_FOREST_CITY : MIN_FOREST_DEFAULT;
 	}
 
+	int workableLandPlots(const CvCity* pCity)
+	{
+		return casualCityWorkPlots(pCity, false);
+	}
+
+	int cityMinForestPlots(const CvCity* pCity)
+	{
+		const int iConfigured = minForestPlots(pCity != NULL ? getCityRole(pCity) : NO_CASUAL_ROLE);
+		if (pCity == NULL)
+		{
+			return iConfigured;
+		}
+		// Casual: a city with few land plots could never reach the minimum (island): at most half of them
+		return std::min(iConfigured, workableLandPlots(pCity) / 2);
+	}
+
 	bool evaluateSite(const CvPlot* pCenter, PlayerTypes ePlayer, int iTargetPop, int iFlags, SiteInfo& kInfo)
 	{
 		kInfo.iValue = 0;
@@ -873,6 +1000,7 @@ namespace CasualEconomy
 		kInfo.iForestPlots = 0;
 		kInfo.iPopulation = 0;
 		kInfo.iForeignPlots = 0;
+		kInfo.iLandPlots = 0;
 		kInfo.eRole = NO_CASUAL_ROLE;
 		kInfo.eMainYield = NO_YIELD;
 		for (int i = 0; i < NUM_YIELD_TYPES; ++i)
@@ -957,7 +1085,21 @@ namespace CasualEconomy
 		}
 
 		// minimum forest: clear only where the value rises by half, and only above the minimum
-		const int iMinForest = (iForest >= MIN_FOREST_FOREST_CITY) ? MIN_FOREST_FOREST_CITY : MIN_FOREST_DEFAULT;
+		int iMinForest = (iForest >= MIN_FOREST_FOREST_CITY) ? MIN_FOREST_FOREST_CITY : MIN_FOREST_DEFAULT;
+		// Casual: as cityMinForestPlots - at most half of the land plots of the work area
+		{
+			int iLandPlots = 0;
+			for (uint i = 0; i < aPlots.size(); ++i)
+			{
+				const CvPlot* pLoopPlot = GC.getMap().plotByIndexINLINE(aPlots[i].iIndex);
+				if (pLoopPlot != NULL && !pLoopPlot->isWater() && !pLoopPlot->isImpassable())
+				{
+					++iLandPlots;
+				}
+			}
+			iMinForest = std::min(iMinForest, iLandPlots / 2);
+			kInfo.iLandPlots = iLandPlots;
+		}
 		std::vector<CasualClearCandidate> aClear;
 		for (uint i = 0; i < aPlots.size(); ++i)
 		{
@@ -1288,17 +1430,17 @@ namespace CasualEconomy
 		return NO_CASUAL_ROLE;
 	}
 
-	int roleBuildingCount(CasualRoleTypes eRole, YieldTypes eMainYield)
+	int roleBuildingCount(CasualRoleTypes eRole, YieldTypes eMainYield, const CvCity* pCity)
 	{
 		std::vector<BuildingClassTypes> aeList;
-		casualBuildingList(eRole, eMainYield, aeList);
+		casualBuildingList(eRole, eMainYield, pCity, aeList);
 		return (int)aeList.size();
 	}
 
-	BuildingClassTypes roleBuilding(CasualRoleTypes eRole, YieldTypes eMainYield, int iIndex)
+	BuildingClassTypes roleBuilding(CasualRoleTypes eRole, YieldTypes eMainYield, int iIndex, const CvCity* pCity)
 	{
 		std::vector<BuildingClassTypes> aeList;
-		casualBuildingList(eRole, eMainYield, aeList);
+		casualBuildingList(eRole, eMainYield, pCity, aeList);
 		if (iIndex < 0 || iIndex >= (int)aeList.size())
 		{
 			return NO_BUILDINGCLASS;

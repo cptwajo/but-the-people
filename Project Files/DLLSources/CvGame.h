@@ -66,6 +66,8 @@ public:
 	int getCasualSiteValue(PlayerTypes ePlayer, int iIndex) const;		// expected gold per turn at target size
 	bool isCasualSiteCapital(PlayerTypes ePlayer, int iIndex) const;
 	int getCasualSiteForest(PlayerTypes ePlayer, int iIndex) const;
+	int getCasualSiteMinForest(PlayerTypes ePlayer, int iIndex) const;	// Casual: min(role minimum, land plots / 2)
+	int getCasualSameAreaCities(PlayerTypes ePlayer) const;	// Casual: largest number of the player's cities on one land area
 	int getCasualSiteTargetPop(PlayerTypes ePlayer, int iIndex) const;
 	int getCasualSiteForeignPlots(PlayerTypes ePlayer, int iIndex) const;	// Casual: work area plots owned by others the city cannot use
 	bool isCasualLandSighted(PlayerTypes ePlayer) const;	// Casual: a land plot of the plan region is revealed to the player

@@ -1686,7 +1686,8 @@ int CyCity::getCasualForestPlots() const
 
 int CyCity::getCasualMinForest() const
 {
-	return CasualEconomy::minForestPlots(m_pCity ? CasualEconomy::getCityRole(m_pCity) : NO_CASUAL_ROLE);
+	// Casual: same function as the pioneers (capped by half the workable land plots)
+	return CasualEconomy::cityMinForestPlots(m_pCity);
 }
 
 // buildings of the confirmed role, or of the suggested one while none is confirmed
@@ -1703,7 +1704,7 @@ int CyCity::getCasualRoleBuildingCount() const
 	{
 		eRole = eConfirmed;
 	}
-	return CasualEconomy::roleBuildingCount(eRole, eMain);
+	return CasualEconomy::roleBuildingCount(eRole, eMain, m_pCity);
 }
 
 int /*BuildingClassTypes*/ CyCity::getCasualRoleBuilding(int iIndex) const
@@ -1719,6 +1720,6 @@ int /*BuildingClassTypes*/ CyCity::getCasualRoleBuilding(int iIndex) const
 	{
 		eRole = eConfirmed;
 	}
-	return CasualEconomy::roleBuilding(eRole, eMain, iIndex);
+	return CasualEconomy::roleBuilding(eRole, eMain, iIndex, m_pCity);
 }
 

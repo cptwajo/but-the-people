@@ -1527,6 +1527,7 @@ namespace
 		int iTargetPop;
 		int iCombination;	// YieldTypes: combination good this site completes (Entwurf 5.2), NO_YIELD if none
 		int iForeignPlots;	// Casual: work area plots owned by others (natives beyond the inner ring included)
+		int iLandPlots;		// Casual: usable land plots of the work area (caps the forest minimum)
 	};
 
 	// Casual: plan rules
@@ -1535,6 +1536,7 @@ namespace
 	const int CASUAL_PLAN_MIN_SPACING = 5;		// no shared work plots with radius 2
 	const int CASUAL_PLAN_MAX_TO_CAPITAL = 8;	// transport: at most 8 plots from the capital, or on the coast
 	const int CASUAL_PLAN_MIN_SITES = 3;		// capital + 2
+	const int CASUAL_PLAN_MIN_OWN_AREA_SITES = 2;	// Casual: fewer further sites on the capital's landmass: port sites on other land areas too
 	const int CASUAL_PLAN_MAX_SITES = 5;		// 4th and 5th once the first ones stand
 	const int CASUAL_PLAN_KNOWN_GOOD_PERCENT = 50;	// a good the plan already has counts half
 	const int CASUAL_PLAN_MISSING_ROLE_PERCENT = 150;	// a role the plan still lacks counts +50 %
@@ -2013,6 +2015,7 @@ namespace
 		kSite.iTargetPop = iTargetPop;
 		kSite.iCombination = (int)eCombination;
 		kSite.iForeignPlots = kInfo.iForeignPlots;
+		kSite.iLandPlots = kInfo.iLandPlots;
 		aSites.push_back(kSite);
 	}
 
@@ -2222,38 +2225,64 @@ namespace
 			return;
 		}
 
-		// candidates: land of the capital's landmass in the region, rated once
+		// candidates: land of the capital's landmass in the region, rated once.
+		// Casual: if that landmass offers fewer than CASUAL_PLAN_MIN_OWN_AREA_SITES further sites (island map),
+		// a second pass also takes port sites (coast with ship access, CasualEconomy SITE_REQUIRE_PORT) on the
+		// other land areas of the region. Display only: nothing here writes game state.
 		const int iArea = pCapitalPlot->getArea();
 		const int iTargetPop = CasualEconomy::targetPop(false);
 		std::vector<CasualCandidateSite> aCandidates;
-		for (int iDX = -CASUAL_PLAN_REGION; iDX <= CASUAL_PLAN_REGION; ++iDX)
+		for (int iPass = 0; iPass < 2; ++iPass)
 		{
-			for (int iDY = -CASUAL_PLAN_REGION; iDY <= CASUAL_PLAN_REGION; ++iDY)
+			if (iPass == 1)
 			{
-				const CvPlot* pLoopPlot = plotXY(pCenter->getX_INLINE(), pCenter->getY_INLINE(), iDX, iDY);
-				if (pLoopPlot == NULL || pLoopPlot->isWater() || pLoopPlot->getArea() != iArea || !casualCandidate(pLoopPlot, ePlayer))
+				// Casual: further sites of the own landmass that can stand together (greedy, in plot order)
+				std::vector<int> aiSpaced;
+				for (uint i = 0; i < aCandidates.size() && (int)aiSpaced.size() < CASUAL_PLAN_MIN_OWN_AREA_SITES; ++i)
 				{
-					continue;
+					const CvPlot* pPlot = GC.getMap().plotByIndexINLINE(aCandidates[i].iPlotIndex);
+					if (!casualNearAny(pPlot, aiSpaced, CASUAL_PLAN_MIN_SPACING))
+					{
+						aiSpaced.push_back(aCandidates[i].iPlotIndex);
+					}
 				}
-				// stripe map: only the player's own stripe
-				if (!casualInOwnStripe(pLoopPlot, ePlayer))
+				if ((int)aiSpaced.size() >= CASUAL_PLAN_MIN_OWN_AREA_SITES)
 				{
-					continue;
+					break;
 				}
-				if (stepDistance(pCapitalPlot->getX_INLINE(), pCapitalPlot->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) > CASUAL_PLAN_MAX_TO_CAPITAL
-					&& !pLoopPlot->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+			}
+			for (int iDX = -CASUAL_PLAN_REGION; iDX <= CASUAL_PLAN_REGION; ++iDX)
+			{
+				for (int iDY = -CASUAL_PLAN_REGION; iDY <= CASUAL_PLAN_REGION; ++iDY)
 				{
-					continue;
-				}
-				if (casualColonyNear(pLoopPlot, CASUAL_PLAN_MIN_SPACING - 1) || casualNearAny(pLoopPlot, aiClaimed, CASUAL_PLAN_MIN_SPACING) || casualNearAny(pLoopPlot, aiOwn, CASUAL_PLAN_MIN_SPACING))
-				{
-					continue;
-				}
-				CasualCandidateSite kCandidate;
-				kCandidate.iPlotIndex = GC.getMap().plotNumINLINE(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
-				if (CasualEconomy::evaluateSite(pLoopPlot, ePlayer, iTargetPop, CasualEconomy::SITE_CHECK_CONDITIONS, kCandidate.kInfo))
-				{
-					aCandidates.push_back(kCandidate);
+					const CvPlot* pLoopPlot = plotXY(pCenter->getX_INLINE(), pCenter->getY_INLINE(), iDX, iDY);
+					if (pLoopPlot == NULL || pLoopPlot->isWater() || (pLoopPlot->getArea() != iArea) != (iPass == 1) || !casualCandidate(pLoopPlot, ePlayer))
+					{
+						continue;
+					}
+					// stripe map: only the player's own stripe
+					if (!casualInOwnStripe(pLoopPlot, ePlayer))
+					{
+						continue;
+					}
+					if (stepDistance(pCapitalPlot->getX_INLINE(), pCapitalPlot->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE()) > CASUAL_PLAN_MAX_TO_CAPITAL
+						&& !pLoopPlot->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+					{
+						continue;
+					}
+					if (casualColonyNear(pLoopPlot, CASUAL_PLAN_MIN_SPACING - 1) || casualNearAny(pLoopPlot, aiClaimed, CASUAL_PLAN_MIN_SPACING) || casualNearAny(pLoopPlot, aiOwn, CASUAL_PLAN_MIN_SPACING))
+					{
+						continue;
+					}
+					CasualCandidateSite kCandidate;
+					kCandidate.iPlotIndex = GC.getMap().plotNumINLINE(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+					// Casual: other land areas only as port (reachable by ship, sea food not required)
+					const int iSiteFlags = (iPass == 0) ? (int)CasualEconomy::SITE_CHECK_CONDITIONS
+						: (int)(CasualEconomy::SITE_CHECK_CONDITIONS | CasualEconomy::SITE_REQUIRE_PORT | CasualEconomy::SITE_RELAX_SEA_FOOD);
+					if (CasualEconomy::evaluateSite(pLoopPlot, ePlayer, iTargetPop, iSiteFlags, kCandidate.kInfo))
+					{
+						aCandidates.push_back(kCandidate);
+					}
 				}
 			}
 		}
@@ -2431,6 +2460,17 @@ int CvGame::getCasualSiteForest(PlayerTypes ePlayer, int iIndex) const
 	return (pSite != NULL) ? pSite->iForest : 0;
 }
 
+// Casual: forest minimum of the site, capped like CasualEconomy::cityMinForestPlots (half the land plots)
+int CvGame::getCasualSiteMinForest(PlayerTypes ePlayer, int iIndex) const
+{
+	const CasualSite* pSite = casualGetSite(ePlayer, iIndex);
+	if (pSite == NULL)
+	{
+		return 0;
+	}
+	return std::min(CasualEconomy::minForestPlots((CasualRoleTypes)pSite->iRole), pSite->iLandPlots / 2);
+}
+
 int CvGame::getCasualSiteTargetPop(PlayerTypes ePlayer, int iIndex) const
 {
 	const CasualSite* pSite = casualGetSite(ePlayer, iIndex);
@@ -2451,6 +2491,28 @@ int CvGame::getCasualSiteForeignPlots(PlayerTypes ePlayer, int iIndex) const
 }
 
 // Casual: true once a land plot of the plan region is revealed to the player (display only)
+// Casual: largest number of the player's cities sharing one land area (wagons only help on one landmass).
+// Read-only, no randomness.
+int CvGame::getCasualSameAreaCities(PlayerTypes ePlayer) const
+{
+	if (ePlayer <= NO_PLAYER || ePlayer >= MAX_PLAYERS)
+	{
+		return 0;
+	}
+	const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	int iBest = 0;
+	int iLoop;
+	for (const CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+	{
+		const CvArea* pArea = pLoopCity->area();
+		if (pArea != NULL)
+		{
+			iBest = std::max(iBest, pArea->getCitiesPerPlayer(ePlayer));
+		}
+	}
+	return iBest;
+}
+
 bool CvGame::isCasualLandSighted(PlayerTypes ePlayer) const
 {
 	return casualLandSighted(ePlayer);

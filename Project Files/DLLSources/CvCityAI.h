@@ -330,6 +330,8 @@ protected:
 	void AI_casualFoodFollowUp();
 	bool AI_casualIsFoodSurplusProtected(const CvUnit& kUnit) const; // Casual: +2 step must not move this citizen
 	bool AI_casualChooseProduction();
+	bool AI_casualDefenceThreat() const; // Casual: declaration, enemy land unit or loaded enemy ship near the city
+	bool AI_casualIsDefenceProduction() const; // Casual: the queue makes a fortification or an artillery
 	bool AI_casualToolsReady(int iToolsNeeded) const;
 	bool AI_casualReforestTarget(const CvPlot* pPlot) const;
 	const CvPlot* AI_casualFindReforestTarget() const;

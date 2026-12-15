@@ -3277,7 +3277,7 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 			szString.append(NEWLINE);
 			szString.append(gDLL->getText("TXT_KEY_CASUAL_PLAN_PROFIT", kGame.getCasualSiteTargetPop(eActive, iSite), kGame.getCasualSiteValue(eActive, iSite)));
 			szString.append(NEWLINE);
-			szString.append(gDLL->getText("TXT_KEY_CASUAL_PLAN_FOREST", kGame.getCasualSiteForest(eActive, iSite), CasualEconomy::minForestPlots((CasualRoleTypes)iRole)));
+			szString.append(gDLL->getText("TXT_KEY_CASUAL_PLAN_FOREST", kGame.getCasualSiteForest(eActive, iSite), kGame.getCasualSiteMinForest(eActive, iSite)));
 			// Casual: work area plots owned by others (natives beyond the inner ring) are not counted
 			const int iForeignPlots = kGame.getCasualSiteForeignPlots(eActive, iSite);
 			if (iForeignPlots > 0)

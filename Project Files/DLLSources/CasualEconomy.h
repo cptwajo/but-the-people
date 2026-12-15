@@ -26,13 +26,16 @@ namespace CasualEconomy
 	int plotValue(const CvPlot* pPlot, PlayerTypes ePlayer, YieldTypes* peBestYield, bool bKeepFeature); // best yield with expert + best allowed improvement, x100
 	bool isForestPlot(const CvPlot* pPlot);                   // nature lumber >= 3 with feature
 	int countForestPlots(const CvPlot* pCenter, PlayerTypes ePlayer);
-	int minForestPlots(CasualRoleTypes eRole);                // 9 for FOREST, else 5
+	int minForestPlots(CasualRoleTypes eRole);                // 9 for FOREST, else 5 (configured minimum)
+	int workableLandPlots(const CvCity* pCity);               // Casual: land plots of the work area the city can use
+	int cityMinForestPlots(const CvCity* pCity);              // Casual: min(configured minimum, workable land plots / 2); used by the pioneers and Python
 	int siteValue(const CvPlot* pCenter, PlayerTypes ePlayer, int iTargetPop, CasualRoleTypes* peRole, YieldTypes* peMainYield); // Entwurf 5.3/5.4; 0 = not a site
 	CasualRoleTypes suggestRole(const CvCity* pCity, YieldTypes* peMainYield);
 	CasualRoleTypes getCityRole(const CvCity* pCity);         // from the four emphasize flags, lowest index wins
 	EmphasizeTypes roleEmphasize(CasualRoleTypes eRole);      // looked up by type string, cached
-	int roleBuildingCount(CasualRoleTypes eRole, YieldTypes eMainYield);
-	BuildingClassTypes roleBuilding(CasualRoleTypes eRole, YieldTypes eMainYield, int iIndex); // Entwurf 5.4, by type string
+	// Casual: pCity (optional) adds the city dependent entries: landing stage/dock for coastal cities, tailor, leather padder
+	int roleBuildingCount(CasualRoleTypes eRole, YieldTypes eMainYield, const CvCity* pCity = NULL);
+	BuildingClassTypes roleBuilding(CasualRoleTypes eRole, YieldTypes eMainYield, int iIndex, const CvCity* pCity = NULL); // Entwurf 5.4, by type string
 
 	// Casual: helpers for the settlement plan and its display (not part of the shared interface above)
 	int targetPop(bool bCapital);                             // 16 for the capital, 10 otherwise
@@ -54,6 +57,7 @@ namespace CasualEconomy
 		int iForestPlots;	// forest plots that stay
 		int iPopulation;	// citizens the food supports, at most the target size
 		int iForeignPlots;	// Casual: work area plots owned by others that the city cannot use (natives beyond radius 1)
+		int iLandPlots;		// Casual: usable land plots of the work area (the forest minimum is at most half of them)
 		CasualRoleTypes eRole;
 		YieldTypes eMainYield;
 		int aiYieldValue[NUM_YIELD_TYPES];

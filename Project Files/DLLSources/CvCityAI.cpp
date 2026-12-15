@@ -43,7 +43,9 @@ namespace
 	const int CASUAL_FULL_STORAGE_VALUE_PERCENT = 50;	// ... counts half
 	const int CASUAL_EXPERT_PERCENT = 150;			// an expert in his own profession: fixed surcharge of 50 %
 	const int CASUAL_INPUT_COVERED_PERCENT = 90;	// 90 % rule: an input covered to 90 % counts as fully covered
-	const int CASUAL_STATESMAN_MIN_POP = 6;
+	const int CASUAL_STATESMAN_MIN_POP = 4;			// Casual: one statesman from size 4 (was 6) ...
+	const int CASUAL_STATESMAN_POP_STEP = 6;		// ... plus one per 6 population ...
+	const int CASUAL_STATESMAN_REBEL_TARGET = 50;	// ... while the city's own rebel percentage is below 50 %
 	const int CASUAL_LUMBER_MIN_STOCK = 30;			// Casual: below this stock and without lumber production a lumberjack is placed (rule 5)
 	const int CASUAL_WAGON_MIN_POP = 3;				// Casual: no wagon from cities below size 3
 	const int CASUAL_TOOLS_RESERVE = 20;			// Casual: tools kept for the next pioneer/settler ...
@@ -52,7 +54,8 @@ namespace
 	const int CASUAL_PREREQ_DEPTH = 3;				// Casual: build list resolves missing prerequisites this deep
 	const int CASUAL_FOREST_MIN_POP = 3;			// Casual: minimum forest / reforestation only from size 3
 	const int CASUAL_GENERAL_BUILDINGS_MIN_POP = 8;	// medical office, tavern, well from size 8
-	const int CASUAL_THREAT_RANGE = 3;				// Casual: an enemy land unit this close puts the defence chain first
+	const int CASUAL_THREAT_RANGE = 5;				// Casual: an enemy land unit this close puts the defence chain first (was 3)
+	const int CASUAL_THREAT_SEA_RANGE = 6;			// Casual: an enemy ship with cargo this close, too
 	const int CASUAL_FOOD_SURPLUS_TARGET = 2;		// Casual: food surplus aimed for below the target size (rule 1)
 
 	// Casual: pioneers (Entwurf 6.5)
@@ -5665,7 +5668,7 @@ void CvCityAI::AI_bestPlotBuild(const CvPlot* pPlot, int* piBestValue, BuildType
 	if (bCasualForestRules)
 	{
 		const int iForest = CasualEconomy::countForestPlots(plot(), getOwnerINLINE()) - AI_casualPendingForestClears(pPlot);
-		const int iMinForest = CasualEconomy::minForestPlots(CasualEconomy::getCityRole(this));
+		const int iMinForest = CasualEconomy::cityMinForestPlots(this); // Casual: capped by the land plots (islands)
 		bCasualBelowMinForest = (iForest < iMinForest);
 		bCasualForestPlot = CasualEconomy::isForestPlot(pPlot);
 		if (bCasualForestPlot && iForest > iMinForest)
@@ -6919,7 +6922,7 @@ void CvCityAI::AI_casualUpdateCitizenRules()
 
 	// Casual: keep the tools while the build queue or a buildable building of the role list needs them
 	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(getCivilizationType());
-	const int iNumBuildings = CasualEconomy::roleBuildingCount(eRole, eMainYield);
+	const int iNumBuildings = CasualEconomy::roleBuildingCount(eRole, eMainYield, this);
 	int iToolsNeeded = 0;
 	if (isProduction())
 	{
@@ -6931,7 +6934,7 @@ void CvCityAI::AI_casualUpdateCitizenRules()
 	}
 	for (int i = 0; i < iNumBuildings; ++i)
 	{
-		const BuildingClassTypes eClass = CasualEconomy::roleBuilding(eRole, eMainYield, i);
+		const BuildingClassTypes eClass = CasualEconomy::roleBuilding(eRole, eMainYield, i, this);
 		if (eClass == NO_BUILDINGCLASS)
 		{
 			continue;
@@ -6969,6 +6972,39 @@ void CvCityAI::AI_casualUpdateCitizenRules()
 	}
 
 	m_bCasualKeepTools = (iToolsNeeded > 0 && getYieldStored(YIELD_TOOLS) <= iToolsNeeded);
+
+	// Casual: after the declaration of independence the defence goods count as goods of the role: in a city
+	// that can make muskets the chain ore -> tools -> muskets, in a city that already breeds horses the horses.
+	// The tools reserve for the build list then only holds while a fortification or an artillery is built,
+	// so that it does not starve the gunsmith.
+	if (GET_TEAM(getTeam()).isInRevolution())
+	{
+		bool bMuskets = false;
+		for (int iProf = 0; iProf < GC.getNumProfessionInfos() && !bMuskets; ++iProf)
+		{
+			const CvProfessionInfo& kProfession = GC.getProfessionInfo((ProfessionTypes)iProf);
+			if (kProfession.isCitizen() && !kProfession.isWorkPlot() && kCiv.isValidProfession((ProfessionTypes)iProf)
+				&& casualProfessionProduces(kProfession, YIELD_MUSKETS)
+				&& kProfession.getSpecialBuilding() != NO_SPECIALBUILDING && isHasSpecialBuilding(kProfession.getSpecialBuilding()))
+			{
+				bMuskets = true;
+			}
+		}
+		if (bMuskets)
+		{
+			m_abCasualRoleYield[YIELD_MUSKETS] = true;
+			m_abCasualRoleYield[YIELD_TOOLS] = true;
+			m_abCasualRoleYield[YIELD_ORE] = true;
+			if (m_bCasualKeepTools && !AI_casualIsDefenceProduction())
+			{
+				m_bCasualKeepTools = false;
+			}
+		}
+		if (getYieldStored(YIELD_HORSES) > 0 && getRawYieldProduced(YIELD_HORSES) > 0)
+		{
+			m_abCasualRoleYield[YIELD_HORSES] = true;
+		}
+	}
 
 	m_bCasualCitizenRules = true;
 }
@@ -7358,29 +7394,7 @@ bool CvCityAI::AI_casualChooseProduction()
 	// the defence chain (stockade -> fort -> fortress, the buildings sharing the stockade's special building
 	// type, by priority) comes first. One tier at a time, tools rule as for the other buildings.
 	{
-		bool bThreat = GET_TEAM(getTeam()).isInRevolution();
-		for (int iDX = -CASUAL_THREAT_RANGE; iDX <= CASUAL_THREAT_RANGE && !bThreat; ++iDX)
-		{
-			for (int iDY = -CASUAL_THREAT_RANGE; iDY <= CASUAL_THREAT_RANGE && !bThreat; ++iDY)
-			{
-				const CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
-				if (pLoopPlot == NULL || !pLoopPlot->isVisible(getTeam(), false))
-				{
-					continue;
-				}
-				CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
-				while (pUnitNode != NULL)
-				{
-					const CvUnit* pLoopUnit = pLoopPlot->getUnitNodeLoop(pUnitNode);
-					if (pLoopUnit != NULL && pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->canAttack()
-						&& ::atWar(pLoopUnit->getTeam(), getTeam()))
-					{
-						bThreat = true;
-						break;
-					}
-				}
-			}
-		}
+		const bool bThreat = AI_casualDefenceThreat();
 		const int iStockadeClass = GC.getInfoTypeForString("BUILDINGCLASS_STOCKADE", true);
 		if (bThreat && iStockadeClass >= 0 && iStockadeClass < GC.getNumBuildingClassInfos())
 		{
@@ -7419,28 +7433,95 @@ bool CvCityAI::AI_casualChooseProduction()
 				}
 			}
 		}
+		// Casual: after the fortification step one artillery per city, if the armory allows it (canTrain)
+		// and the city makes hammers; tools rule as for the buildings
+		if (bThreat && getRawYieldProduced(YIELD_HAMMERS) > 0)
+		{
+			const int aiArtilleryClass[2] = { GC.getInfoTypeForString("UNITCLASS_LIGHT_ARTILLERY", true), GC.getInfoTypeForString("UNITCLASS_HEAVY_ARTILLERY", true) };
+			int iArtillery = 0;
+			CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
+			while (pUnitNode != NULL)
+			{
+				const CvUnit* pLoopUnit = plot()->getUnitNodeLoop(pUnitNode);
+				if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getOwnerINLINE()
+					&& ((int)pLoopUnit->getUnitClassType() == aiArtilleryClass[0] || (int)pLoopUnit->getUnitClassType() == aiArtilleryClass[1]))
+				{
+					++iArtillery;
+				}
+			}
+			for (int i = 0; i < 2 && iArtillery == 0; ++i)
+			{
+				if (aiArtilleryClass[i] < 0 || aiArtilleryClass[i] >= GC.getNumUnitClassInfos())
+				{
+					continue;
+				}
+				const UnitTypes eArtillery = kCiv.getCivilizationUnits((UnitClassTypes)aiArtilleryClass[i]);
+				if (eArtillery == NO_UNIT || !canTrain(eArtillery))
+				{
+					continue;
+				}
+				const int iTools = getYieldProductionNeeded(eArtillery, YIELD_TOOLS);
+				if (!AI_casualToolsReady(iTools)
+					|| (getUnitProduction(eArtillery) >= getYieldProductionNeeded(eArtillery, YIELD_HAMMERS) && getYieldStored(YIELD_TOOLS) < iTools))
+				{
+					continue;
+				}
+				return AI_chooseUnit(eArtillery, (UnitAITypes)GC.getUnitInfo(eArtillery).getDefaultUnitAIType());
+			}
+		}
 	}
 
-	// transport is a precondition of the role plan (Entwurf 6.1, 6.4); never forced in a city below size 3
-	if (getPopulation() >= CASUAL_WAGON_MIN_POP)
+	// transport is a precondition of the role plan (Entwurf 6.1, 6.4); never forced in a city below size 3.
+	// Casual: a wagon only serves its own landmass: count the role cities and transports of this city's land
+	// area, and build none if no other own or teammate city stands on it (island)
+	const CvArea* pCasualArea = area();
+	bool bCasualAreaPartner = false;
+	if (pCasualArea != NULL)
+	{
+		for (int iPlayer = 0; iPlayer < MAX_PLAYERS && !bCasualAreaPartner; ++iPlayer)
+		{
+			const CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+			if (!kLoopPlayer.isAlive() || kLoopPlayer.getTeam() != getTeam())
+			{
+				continue;
+			}
+			const int iCities = pCasualArea->getCitiesPerPlayer((PlayerTypes)iPlayer) - ((iPlayer == (int)getOwnerINLINE()) ? 1 : 0);
+			if (iCities > 0)
+			{
+				bCasualAreaPartner = true;
+			}
+		}
+	}
+	if (getPopulation() >= CASUAL_WAGON_MIN_POP && bCasualAreaPartner)
 	{
 		int iRoleCities = 0;
 		int iLoop;
 		for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
 		{
-			if (CasualEconomy::getCityRole(pLoopCity) != NO_CASUAL_ROLE)
+			if (pLoopCity->area() == pCasualArea && CasualEconomy::getCityRole(pLoopCity) != NO_CASUAL_ROLE)
 			{
 				++iRoleCities;
 			}
 		}
-		// Casual: every land transport counts (oxcart, wagon train, trek, ...), owned or in production
+		// Casual: every land transport counts (oxcart, wagon train, trek, ...): on this land area, or in
+		// production in a city of this land area
 		int iTransports = 0;
-		for (int iClass = 0; iClass < GC.getNumUnitClassInfos(); ++iClass)
+		for (CvUnit* pLoopUnit = kPlayer.firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iLoop))
 		{
-			const UnitTypes eUnit = kCiv.getCivilizationUnits((UnitClassTypes)iClass);
-			if (eUnit != NO_UNIT && GC.getUnitInfo(eUnit).getDefaultUnitAIType() == UNITAI_WAGON && GC.getUnitInfo(eUnit).getDomainType() == DOMAIN_LAND)
+			const CvUnitInfo& kUnitInfo = GC.getUnitInfo(pLoopUnit->getUnitType());
+			if (kUnitInfo.getDefaultUnitAIType() == UNITAI_WAGON && kUnitInfo.getDomainType() == DOMAIN_LAND
+				&& pLoopUnit->plot() != NULL && pLoopUnit->area() == pCasualArea)
 			{
-				iTransports += kPlayer.getUnitClassCountPlusMaking((UnitClassTypes)iClass);
+				++iTransports;
+			}
+		}
+		for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+		{
+			const UnitTypes eMaking = pLoopCity->getProductionUnit();
+			if (pLoopCity->area() == pCasualArea && eMaking != NO_UNIT
+				&& GC.getUnitInfo(eMaking).getDefaultUnitAIType() == UNITAI_WAGON && GC.getUnitInfo(eMaking).getDomainType() == DOMAIN_LAND)
+			{
+				++iTransports;
 			}
 		}
 		if (iTransports < iRoleCities / 2)
@@ -7477,20 +7558,22 @@ bool CvCityAI::AI_casualChooseProduction()
 	std::vector<BuildingClassTypes> aeClasses;
 	YieldTypes eMainYield = NO_YIELD;
 	CasualEconomy::suggestRole(this, &eMainYield);
-	const int iNumRole = CasualEconomy::roleBuildingCount(eRole, eMainYield);
+	const int iNumRole = CasualEconomy::roleBuildingCount(eRole, eMainYield, this);
 	for (int i = 0; i < iNumRole; ++i)
 	{
-		const BuildingClassTypes eClass = CasualEconomy::roleBuilding(eRole, eMainYield, i);
+		const BuildingClassTypes eClass = CasualEconomy::roleBuilding(eRole, eMainYield, i, this);
 		if (eClass != NO_BUILDINGCLASS)
 		{
 			aeClasses.push_back(eClass);
 		}
 	}
-	const char* aszGeneral[9] = {
+	// Casual: printing press and newspaper (bells for the rebel sentiment) right after the warehouse
+	const char* aszGeneral[11] = {
 		"BUILDINGCLASS_VILLAGEHALL", "BUILDINGCLASS_TOWNHALL", "BUILDINGCLASS_CITYHALL",
-		"BUILDINGCLASS_WAREHOUSE", "BUILDINGCLASS_WAREHOUSE_EXPANSION", "BUILDINGCLASS_WAREHOUSE_EXPANSION_2",
+		"BUILDINGCLASS_WAREHOUSE", "BUILDINGCLASS_PRINTING_PRESS", "BUILDINGCLASS_NEWSPAPER",
+		"BUILDINGCLASS_WAREHOUSE_EXPANSION", "BUILDINGCLASS_WAREHOUSE_EXPANSION_2",
 		"BUILDINGCLASS_MEDICAL_OFFICE", "BUILDINGCLASS_TAVERN", "BUILDINGCLASS_VILLAGE_WELL" };
-	const int iNumGeneral = (getPopulation() >= CASUAL_GENERAL_BUILDINGS_MIN_POP) ? 9 : 6;
+	const int iNumGeneral = (getPopulation() >= CASUAL_GENERAL_BUILDINGS_MIN_POP) ? 11 : 8;
 	for (int i = 0; i < iNumGeneral; ++i)
 	{
 		const int iClass = GC.getInfoTypeForString(aszGeneral[i], true);
@@ -7522,6 +7605,71 @@ bool CvCityAI::AI_casualChooseProduction()
 		}
 		pushOrder(ORDER_CONSTRUCT, eBuilding, -1, false, false, false);
 		return true;
+	}
+	return false;
+}
+
+// Casual: defence threat of a role city: independence declared, a visible enemy land unit able to attack within
+// CASUAL_THREAT_RANGE plots, or a visible enemy ship with cargo within CASUAL_THREAT_SEA_RANGE. Read-only.
+bool CvCityAI::AI_casualDefenceThreat() const
+{
+	if (GET_TEAM(getTeam()).isInRevolution())
+	{
+		return true;
+	}
+	const int iRange = std::max(CASUAL_THREAT_RANGE, CASUAL_THREAT_SEA_RANGE);
+	for (int iDX = -iRange; iDX <= iRange; ++iDX)
+	{
+		for (int iDY = -iRange; iDY <= iRange; ++iDY)
+		{
+			const CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || !pLoopPlot->isVisible(getTeam(), false))
+			{
+				continue;
+			}
+			const int iDist = std::max(std::abs(iDX), std::abs(iDY));
+			CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
+			while (pUnitNode != NULL)
+			{
+				const CvUnit* pLoopUnit = pLoopPlot->getUnitNodeLoop(pUnitNode);
+				if (pLoopUnit == NULL || !::atWar(pLoopUnit->getTeam(), getTeam()))
+				{
+					continue;
+				}
+				if (pLoopUnit->getDomainType() == DOMAIN_LAND && iDist <= CASUAL_THREAT_RANGE && pLoopUnit->canAttack())
+				{
+					return true;
+				}
+				if (pLoopUnit->getDomainType() == DOMAIN_SEA && iDist <= CASUAL_THREAT_SEA_RANGE && pLoopUnit->hasCargo())
+				{
+					return true;
+				}
+			}
+		}
+	}
+	return false;
+}
+
+// Casual: the production queue makes a building of the defence chain (stockade special building) or an artillery.
+bool CvCityAI::AI_casualIsDefenceProduction() const
+{
+	const BuildingTypes eBuilding = getProductionBuilding();
+	if (eBuilding != NO_BUILDING)
+	{
+		const int iStockadeClass = GC.getInfoTypeForString("BUILDINGCLASS_STOCKADE", true);
+		if (iStockadeClass < 0 || iStockadeClass >= GC.getNumBuildingClassInfos())
+		{
+			return false;
+		}
+		const BuildingTypes eStockade = (BuildingTypes)GC.getBuildingClassInfo((BuildingClassTypes)iStockadeClass).getDefaultBuildingIndex();
+		return eStockade != NO_BUILDING && GC.getBuildingInfo(eStockade).getSpecialBuildingType() != NO_SPECIALBUILDING
+			&& GC.getBuildingInfo(eBuilding).getSpecialBuildingType() == GC.getBuildingInfo(eStockade).getSpecialBuildingType();
+	}
+	const UnitTypes eUnit = getProductionUnit();
+	if (eUnit != NO_UNIT)
+	{
+		const int iClass = (int)GC.getUnitInfo(eUnit).getUnitClassType();
+		return iClass == GC.getInfoTypeForString("UNITCLASS_LIGHT_ARTILLERY", true) || iClass == GC.getInfoTypeForString("UNITCLASS_HEAVY_ARTILLERY", true);
 	}
 	return false;
 }
@@ -7669,6 +7817,14 @@ ProfessionTypes CvCityAI::AI_casualNextBasicNeed() const
 		const ProfessionTypes eStatesman = AI_casualIndoorProfession(YIELD_BELLS);
 		if (eStatesman != NO_PROFESSION)
 		{
+			// Casual: one statesman from size 4, plus one per 6 population while the city's own rebel
+			// percentage is below 50 % (a full town hall stops the move: AI_casualPickCitizen finds nobody)
+			int iWanted = 1;
+			if (getRebelPercent() < CASUAL_STATESMAN_REBEL_TARGET)
+			{
+				iWanted += getPopulation() / CASUAL_STATESMAN_POP_STEP;
+			}
+			int iStatesmen = 0;
 			for (uint iUnit = 0; iUnit < m_aPopulationUnits.size(); ++iUnit)
 			{
 				const CvUnit* pLoopUnit = m_aPopulationUnits[iUnit];
@@ -7677,11 +7833,14 @@ ProfessionTypes CvCityAI::AI_casualNextBasicNeed() const
 					const CvProfessionInfo& kLoopProfession = GC.getProfessionInfo(pLoopUnit->getProfession());
 					if (!kLoopProfession.isWorkPlot() && casualProfessionProduces(kLoopProfession, YIELD_BELLS))
 					{
-						return NO_PROFESSION;
+						++iStatesmen;
 					}
 				}
 			}
-			return eStatesman;
+			if (iStatesmen < iWanted)
+			{
+				return eStatesman;
+			}
 		}
 	}
 	return NO_PROFESSION;

@@ -125,6 +125,7 @@ Hinweise:
 | 11:54 | Piraten | aus | feindliche Fregatte ohne Dialog passt nicht zu Koop-Casual | Claude, wajo kann widersprechen |
 | 11:54 | Fairer Start | jede Nation zweiter Gründer | gleich und großzügig statt wegnehmen | Claude, wajo kann widersprechen |
 | 13:11 | Sperren im DLL erzwingen | canConstruct/canTrain prüfen CivEffect | sonst sind gestrichene Gebäude baubar | gilt für alle Spieler |
+| 15:10 | Keine automatische Garnison | Soldaten stellen die Spieler selbst auf | Bürger während der Zuteilung aus der Stadt zu nehmen ist riskant | Lagebild zeigt Verteidigungs-Checkliste |
 
 ## Verlauf
 
@@ -198,3 +199,4 @@ Hinweise:
 | 11:54 | Partie im Code durchgegangen (4 Spieler, 4 Stämme) | Vier Opus-Agenten: Runden 1–20, Runden 20–100, Ureinwohner/König/Spielende, Mehrspieler-Zug. Kein Sync-/Absturzfund; rund 30 Logik- und Bedienfunde, von drei Agenten behoben. DLL gebaut, Prüfskripte fehlerfrei, 81 Testkarten fehlerfrei. Nichts im Spiel getestet. | siehe CHANGELOG 0.12 |
 | 12:06 | Schlussprüfung und Siedlungsgründer-Zeile | Unabhängige Prüfung des Korrektur-Commits: kein Sync-/Absturzfund, ein bestätigter Fehler (Tabellen beim Laden) behoben. Lagebild nennt jetzt, was für die nächste Kolonie fehlt (Wunsch wajo). DLL neu gebaut. | CvGameAI.cpp, CvCityAI.cpp, CasualDashboard.py |
 | 13:11 | Runde 2: Prüfungen aller Gebäude, Waren, Optionen, zweite Partie; erster Start im Spiel | Sechs Opus-Prüfungen und vier Korrektur-Agenten. Erster echter Spielstart fand einen Ladefehler (Elementreihenfolge bei zwei Pflanzern, seit 0.10), behoben. Danach Hauptmenü, Spielstart auf der Streifenkarte, Koloniegründung, Kolonie-Bildschirm und alle 16 Schaltflächen der Leiste ohne Python-Fehler. Hilfetexte noch in Arbeit. | siehe CHANGELOG 0.13 |
+| 15:10 | Prüfrunden A und B | Runde A (Inselkarte, alle Ketten und Gebäude) und Runde B (große Karte bis Kriegsende) mit Opus; Funde behoben, DLL Build 1230. Wichtigster Fund: verstecktes 40-Runden-Limit nach der Unabhängigkeitserklärung. Automatische Garnison bewusst nicht gebaut (Risiko). | siehe CHANGELOG 0.14 |

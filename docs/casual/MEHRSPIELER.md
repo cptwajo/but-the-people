@@ -81,9 +81,18 @@ Was „ein Team“ im Spiel bedeutet (so steht es im Code der DLL):
 
 **Empfehlung für Koop: alle vier in ein Team.**
 
+## Unabhängigkeit: was vorher zu tun ist
+
+Das Lagebild zeigt ab 30 % Rebellen im Team den Abschnitt „Unabhängigkeit“ (je Spieler seine eigene Verteidigung), ab 40 % auch die Folgen der Erklärung. Vor dem Klick im Kontinentalkongress sollten **alle vier**:
+
+1. **Schiffe heimholen.** Alles, was in Europa oder Afrika ist oder dorthin segelt, geht bei der Erklärung verloren.
+2. **Lager leeren oder verkaufen.** Danach gibt es keinen Europahandel mehr; Überlauf verdirbt, statt verkauft zu werden.
+3. **Soldaten aufstellen.** Jeder Spieler hat seinen eigenen König, der mit etwa 17 Landeinheiten (kleineres Expeditionskorps) bei seinen Kolonien landet. Je Kolonie mindestens 2 Soldaten oder einen je 3 Einwohner; ein Soldat ist ein Kolonist mit 50 Musketen, mit 50 Pferden mehr ein Dragoner. Die macht jeder selbst; Kolonien auf Automatik bauen Palisade, Fort und Artillerie und stellen nach der Erklärung Musketen und Pferde her.
+4. **Absprechen, wer wem hilft.** Gewonnen ist erst, wenn die Landeinheiten aller vier Könige in Amerika geschlagen sind. Es gibt kein Zeitlimit; ein Team aus Menschen bekommt keine Hilfe von außen.
+
 ## 4. Was im Mehrspieler anders ist
 
-- **Lagebild:** jeder sieht seine eigenen Hinweise. Gold und Armee von Nationen, die man noch nicht getroffen hat, stehen als „?“.
+- **Lagebild:** jeder sieht seine eigenen Hinweise. Gold und Armee/König von Nationen, die man noch nicht getroffen hat, stehen als „?“.
 - **Siedlungsplan und gelbe Kreise:** nur Anzeige, jeder sieht nur Plätze auf Land, das er selbst schon gesehen hat. Die gelben Kreise (erste 5 Runden) helfen beim Absprechen, wer wo siedelt.
 - **Knöpfe im Lagebild** („einrichten“, „bauen“) schicken normale Spielbefehle übers Netz; sie wirken bei allen gleich.
 - **Speichern:** Der Gastgeber speichert (Strg+S). Laden: Gastgeber lädt über LAN-Spiele → Spiel laden, Mitspieler treten bei.

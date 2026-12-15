@@ -13024,6 +13024,12 @@ void CvPlayerAI::AI_doSuppressRevolution()
 			iShipsToLaunch = (base * GC.getHandicapInfo(eHandicap).getWaves(iWaveIndex)) / 100;
 		}
 	}
+	// Casual: with few royal ships the first wave share rounded down to 0 ships (e.g. 10 % of 5), so the first
+	// landing was skipped; a wave with soldiers waiting now sends at least one loaded ship
+	if (AI_isStrategy(STRATEGY_SMALL_WAVES) && iShipsToLaunch == 0 && iSoldierCount > 0)
+	{
+		iShipsToLaunch = 1;
+	}
 	iShipsToLaunch = std::min(iShipsToLaunch, iShipCount);
 
 	int iSoldiersToLoad = 0;

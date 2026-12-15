@@ -865,6 +865,11 @@ int CyGame::getCasualBuild()
 	return CASUAL_DLL_BUILD;
 }
 
+int CyGame::getCasualSameAreaCities(int /*PlayerTypes*/ ePlayer)
+{
+	return (NULL != m_pGame ? m_pGame->getCasualSameAreaCities((PlayerTypes) ePlayer) : 0);
+}
+
 bool CyGame::isCasualLandSighted(int /*PlayerTypes*/ ePlayer)
 {
 	return (NULL != m_pGame ? m_pGame->isCasualLandSighted((PlayerTypes) ePlayer) : false);

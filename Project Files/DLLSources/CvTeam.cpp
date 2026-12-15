@@ -2999,7 +2999,9 @@ void CvTeam::doRevolution()
 	}
 
 	CvGame& kGame = GC.getGameINLINE();
-	if (!kGame.isMaxTurnsExtended())
+	// Casual: a game without turn limit (getMaxTurns() == 0) keeps having none after the
+	// declaration; before, testVictory ended the war after iRevolutionTurns with no winner.
+	if (!kGame.isMaxTurnsExtended() && kGame.getMaxTurns() > 0)
 	{
 		int iRevolutionTurns = GC.getGameSpeedInfo(kGame.getGameSpeedType()).getRevolutionTurns();
 		if (iRevolutionTurns + kGame.getElapsedGameTurns() > kGame.getMaxTurns())

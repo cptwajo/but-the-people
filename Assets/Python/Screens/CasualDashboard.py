@@ -183,12 +183,15 @@ def collectItems(iPlayer):
 					iTurns = iStored / (-iNet)
 					items.append((SEV_WARNING, sKey + "low" + str(iYield), text("TXT_KEY_CASUAL_HINT_INPUT_LOW", (szName, szYield, iTurns)), "TXT_KEY_CASUAL_HINT_INPUT_REC", iCity))
 
-			# stored weapons make the royal army grow
+			# stored weapons make the royal army grow - not with the smaller royal army (0.14): then they are the defence stock
 			if not player.isInRevolution():
+				szArmsRec = "TXT_KEY_CASUAL_HINT_ARMS_REC"
+				if reducedRef():
+					szArmsRec = "TXT_KEY_CASUAL_HINT_ARMS_REC_KEEP"
 				for (iYield, iLimit) in ((YieldTypes.YIELD_MUSKETS, 50), (YieldTypes.YIELD_HORSES, 100)):
 					iStored = city.getYieldStored(iYield)
 					if iStored >= iLimit:
-						items.append((SEV_INFO, sKey + "arms" + str(iYield), text("TXT_KEY_CASUAL_HINT_ARMS", (szName, iStored, gc.getYieldInfo(iYield).getDescription())), "TXT_KEY_CASUAL_HINT_ARMS_REC", iCity))
+						items.append((SEV_INFO, sKey + "arms" + str(iYield), text("TXT_KEY_CASUAL_HINT_ARMS", (szName, iStored, gc.getYieldInfo(iYield).getDescription())), szArmsRec, iCity))
 
 			# enemies within two plots
 			if enemyNear(city, iPlayer, 2):
@@ -267,6 +270,14 @@ def notCasualText(player):
 		return text("TXT_KEY_CASUAL_HINT_NOT_CASUAL", (kHandicap.getDescription(), kSpeed.getDescription()))
 	except:
 		return u""
+
+
+def reducedRef():
+	"""True when the game option "smaller royal expeditionary force" is on (False when unknown)."""
+	try:
+		return gc.getGame().isOption(GameOptionTypes.GAMEOPTION_REDUCED_REF)
+	except:
+		return False
 g_expertProfessions = None	# expert unit class -> professions it is expert for
 
 
@@ -902,6 +913,195 @@ def armyStrength(player):
 	return (iRoyal, iOwn)
 
 
+def playerRebelPercent(p):
+	"""Rebels of one player: his colonies' rebel percent weighted by their population (CyCity.getRebelPercent);
+	the team value when the game version cannot tell or the player has no colonist."""
+	iTeamValue = gc.getTeam(p.getTeam()).getRebelPercent()
+	iSum = 0
+	iPop = 0
+	try:
+		(city, iter) = p.firstCity(False)
+		while city:
+			if not city.isNone():
+				iSize = city.getPopulation()
+				iSum += city.getRebelPercent() * iSize
+				iPop += iSize
+			(city, iter) = p.nextCity(iter, False)
+	except:
+		return iTeamValue
+	if iPop <= 0:
+		return iTeamValue
+	return iSum / iPop
+
+
+## ---- independence: what the declaration costs, and the defence checklist (0.14) ----
+
+DASH_INDEP = 31016		# line of the independence section; data2 indexes g_indepActions
+DASH_INDEP_TOGGLE = 31017	# fold the independence section
+DASH_DECIDE_SHIP = 31018	# "select ship" of a decision line; data2 indexes g_decisions
+INDEP_DEFENCE_PCT = 30		# team rebels from which the defence checklist is shown
+INDEP_DECLARE_PCT = 40		# team rebels from which the consequences of the declaration are shown
+INDEP_MUSKETS = 50		# muskets that arm one soldier
+INDEP_HORSES = 50		# horses that make a soldier a dragoon
+INDEP_REF_LAND = 17		# land units of one king with the smaller royal army, when the game cannot tell
+INDEP_COLONY_LINES = 3		# colonies listed with a gap; the rest is one line
+INDEP_FORTS = ["BUILDING_STOCKADE", "BUILDING_FORT", "BUILDING_FORTRESS"]	# fort levels 1..3
+INDEP_ARTILLERY = ["UNITCLASS_LIGHT_ARTILLERY", "UNITCLASS_HEAVY_ARTILLERY", "UNITCLASS_MORTAR"]
+g_bIndepExpanded = True
+g_indepActions = []	# (help text, city id or -1) of the clickable lines of the last draw
+
+
+def armedInCity(city, iPlayer):
+	"""Own land units in the colony that can fight (soldiers, dragoons, artillery)."""
+	iCount = 0
+	plot = city.plot()
+	for i in range(plot.getNumUnits()):
+		unit = plot.getUnit(i)
+		if unit and not unit.isNone() and unit.getOwner() == iPlayer and unit.canAttack() and unit.getDomainType() == DomainTypes.DOMAIN_LAND:
+			iCount += 1
+	return iCount
+
+
+def fortLevel(city):
+	"""(0..3, name of the best fort building or "") of a colony."""
+	forts = INDEP_FORTS
+	iLevel = 0
+	szName = u""
+	for k in range(len(forts)):
+		iBuilding = gc.getInfoTypeForString(forts[k])
+		if iBuilding >= 0 and city.isHasBuilding(iBuilding):
+			iLevel = k + 1
+			szName = gc.getBuildingInfo(iBuilding).getDescription()
+	return (iLevel, szName)
+
+
+def teamKings(player):
+	"""Number of living players of the team that still have a king (each fights his own)."""
+	iKings = 0
+	for i in range(gc.getMAX_PLAYERS()):
+		p = gc.getPlayer(i)
+		if p.isAlive() and p.getTeam() == player.getTeam() and p.getParent() != PlayerTypes.NO_PLAYER:
+			iKings += 1
+	return max(1, iKings)
+
+
+def teamAllHuman(player):
+	"""True when the team has more than one player and all of them are human (co-op)."""
+	iHumans = 0
+	for i in range(gc.getMAX_PLAYERS()):
+		p = gc.getPlayer(i)
+		if p.isAlive() and p.getTeam() == player.getTeam():
+			if not p.isHuman():
+				return False
+			iHumans += 1
+	return iHumans > 1
+
+
+def collectIndependence(iPlayer, iWrap):
+	"""Rows of the independence section: (colour, text, "show me" mark, help, city id or -1); None when it is not shown.
+	From INDEP_DEFENCE_PCT team rebels on and during the war; the declaration lines from INDEP_DECLARE_PCT on."""
+	player = gc.getPlayer(iPlayer)
+	team = gc.getTeam(player.getTeam())
+	iTeamRebels = team.getRebelPercent()
+	bWar = player.isInRevolution()
+	if not bWar and iTeamRebels < INDEP_DEFENCE_PCT:
+		return None
+	if player.getNumCities() <= 0:
+		return None
+	rows = []
+	if not g_bIndepExpanded:
+		return rows
+	grey = u"<color=175,175,175>"
+	orange = u"<color=255,170,40>"
+	yellow = u"<color=255,220,120>"
+	white = u"<color=230,230,230>"
+	szAuto = text("TXT_KEY_CASUAL_INDEP_AUTO", (INDEP_MUSKETS,))
+
+	# what the declaration costs - before the player clicks
+	if not bWar and iTeamRebels >= INDEP_DECLARE_PCT:
+		(iRoyal, iOwn) = armyStrength(player)
+		if iRoyal <= 0:
+			iRoyal = INDEP_REF_LAND
+		szHelp = text("TXT_KEY_CASUAL_INDEP_DECLARE_HELP", ())
+		rows.append((yellow, text("TXT_KEY_CASUAL_INDEP_DECLARE_HEAD", ()), False, szHelp, -1))
+		lines = [text("TXT_KEY_CASUAL_INDEP_LOST", ()), text("TXT_KEY_CASUAL_INDEP_TRADE", ()),
+			text("TXT_KEY_CASUAL_INDEP_KING", (iRoyal,)), text("TXT_KEY_CASUAL_INDEP_KINGS", (teamKings(player),))]
+		if teamAllHuman(player):
+			lines.append(text("TXT_KEY_CASUAL_INDEP_ALONE", ()))
+		for szLine in lines:
+			bFirst = True
+			for szPart in wrapText(szLine, iWrap)[:2]:
+				szMark = u"  "
+				if bFirst:
+					szMark = u"- "
+				bFirst = False
+				rows.append((white, szMark + szPart, False, szLine + u"\n" + szHelp, -1))
+
+	# defence checklist of this player: stock, artillery, each colony's soldiers and fort
+	iMuskets = 0
+	iHorses = 0
+	iMissing = 0
+	gaps = []
+	iReady = 0
+	(city, iter) = player.firstCity(False)
+	while city:
+		if not city.isNone():
+			iMuskets += city.getYieldStored(YieldTypes.YIELD_MUSKETS)
+			iHorses += city.getYieldStored(YieldTypes.YIELD_HORSES)
+			iNeed = max(2, city.getPopulation() / 3)
+			iArmed = armedInCity(city, iPlayer)
+			(iFort, szFort) = fortLevel(city)
+			iMissing += max(0, iNeed - iArmed)
+			if iArmed < iNeed or iFort <= 0:
+				gaps.append((iNeed - iArmed, -iFort, city.getID(), city.getName(), iArmed, iNeed, szFort))
+			else:
+				iReady += 1
+		(city, iter) = player.nextCity(iter, False)
+	gaps.sort()
+	gaps.reverse()
+	iGapCity = -1
+	if len(gaps) > 0:
+		iGapCity = gaps[0][2]
+	capital = validCapital(player)
+	iCapital = -1
+	if capital is not None:
+		iCapital = capital.getID()
+	if iGapCity < 0:
+		iGapCity = iCapital
+
+	rows.append((yellow, text("TXT_KEY_CASUAL_INDEP_DEF_HEAD", ()), False, text("TXT_KEY_CASUAL_INDEP_DEF_HELP", (INDEP_MUSKETS,)) + u"\n" + szAuto, -1))
+	iMusketNeed = iMissing * INDEP_MUSKETS
+	szLine = text("TXT_KEY_CASUAL_INDEP_MUSKETS", (iMuskets, iMusketNeed, INDEP_MUSKETS))
+	if iMuskets < iMusketNeed:
+		rows.append((orange, szLine, True, szLine + u"\n" + szAuto + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()), iGapCity))
+	else:
+		rows.append((grey, szLine, False, szLine + u"\n" + szAuto, -1))
+	szLine = text("TXT_KEY_CASUAL_INDEP_HORSES", (iHorses, INDEP_HORSES))
+	if iHorses < INDEP_HORSES:
+		rows.append((orange, szLine, True, szLine + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()), iCapital))
+	else:
+		rows.append((grey, szLine, False, szLine, -1))
+	iArtillery = 0
+	for iClass in typeList(INDEP_ARTILLERY):
+		iArtillery += player.getUnitClassCount(iClass)
+	if iArtillery <= 0:
+		szLine = text("TXT_KEY_CASUAL_INDEP_ARTILLERY_NONE", ())
+		rows.append((orange, szLine, True, szLine + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()), iCapital))
+	else:
+		szLine = text("TXT_KEY_CASUAL_INDEP_ARTILLERY", (iArtillery,))
+		rows.append((grey, szLine, False, szLine, -1))
+	for (iGap, iNegFort, iCity, szName, iArmed, iNeed, szFort) in gaps[:INDEP_COLONY_LINES]:
+		if len(szFort) == 0:
+			szFort = text("TXT_KEY_CASUAL_INDEP_NO_FORT", ())
+		szLine = text("TXT_KEY_CASUAL_INDEP_COLONY", (szName, iArmed, iNeed, szFort))
+		rows.append((orange, szLine, True, szLine + u"\n" + szAuto + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()), iCity))
+	iMore = len(gaps) - INDEP_COLONY_LINES
+	if iMore > 0 or iReady > 0:
+		szLine = text("TXT_KEY_CASUAL_INDEP_REST", (max(0, iMore), iReady))
+		rows.append((grey, szLine, False, szLine, -1))
+	return rows
+
+
 def collectKpis(iActivePlayer):
 	rows = []
 	activeTeam = gc.getTeam(gc.getPlayer(iActivePlayer).getTeam())
@@ -909,17 +1109,19 @@ def collectKpis(iActivePlayer):
 		p = gc.getPlayer(i)
 		if not p.isAlive() or p.isNative() or p.getParent() == PlayerTypes.NO_PLAYER:
 			continue
-		iRebels = gc.getTeam(p.getTeam()).getRebelPercent()
+		# 0.14: the player's own rebels (the team value is the line below the table)
+		iRebels = playerRebelPercent(p)
 		iSort = 0
 		if p.isHuman():
 			iSort = 1000000
 		# gold and army of nations not met yet stay hidden (fair in multiplayer)
 		gold = p.getGold()
-		power = p.getPower()
+		(iRoyal, iOwn) = armyStrength(p)
+		army = u"%d/%d" % (iOwn, iRoyal)
 		if p.getTeam() != activeTeam.getID() and not activeTeam.isHasMet(p.getTeam()):
 			gold = u"?"
-			power = u"?"
-		rows.append((iSort + p.getTotalPopulation(), i, p.getName(), p.getNumCities(), p.getTotalPopulation(), iRebels, gold, power))
+			army = u"?"
+		rows.append((iSort + p.getTotalPopulation(), i, p.getName(), p.getNumCities(), p.getTotalPopulation(), iRebels, gold, army))
 	rows.sort()
 	rows.reverse()
 	return rows[:5]
@@ -962,6 +1164,8 @@ PLAN_NO_HUB = ["YIELD_FOOD", "YIELD_HORSES", "YIELD_LUMBER", "YIELD_STONE", "YIE
 DECIDE_MAX = 3
 DECIDE_OVERFLOW_PCT = 90
 DECIDE_CARGO_GOLD = 300		# cargo for Europe is reported from this value on
+DECIDE_SAIL_GOLD = 500		# a port with goods worth this much (after tax) asks to load and sail (0.14)
+DECIDE_SAIL_RANGE = 2		# a ship this close counts as "in the port"
 DECIDE_CARGO_SKIP = ["YIELD_FOOD", "YIELD_HORSES", "YIELD_LUMBER", "YIELD_STONE", "YIELD_TOOLS", "YIELD_MUSKETS", "YIELD_CANNONS", "YIELD_BLADES"]
 DECIDE_CHAIN_MAX = 6		# a workshop processes about this much per turn
 
@@ -973,7 +1177,7 @@ g_roleChoice = {}	# city id -> role picked with "change role" (memory only)
 g_sentTurn = {}		# city id -> turn its plan was sent; the automatic opening skips it until the network applied it
 g_plans = []		# plans of the last draw
 g_cardActions = []	# (action, city id, argument, help text) of the clickable card parts
-g_decisions = []	# (text, plot x, plot y) of the last draw
+g_decisions = []	# (text, plot x, plot y, ship id or -1) of the last draw
 g_linkCache = {}	# city id -> linked to the capital by road or coast; valid during g_linkTurn
 g_linkTurn = -1
 g_chainOut = None	# raw yield -> processed yield, built on first use
@@ -1329,6 +1533,27 @@ def planModules(player, city, capital, iConfirmed):
 	return mods
 
 
+def minForest(city, iRole, iConfirmed):
+	"""Forest fields the colony keeps, as the DLL rule (CyCity.getCasualMinForest: 5, or 9 for a forest city,
+	at most half of the land fields). The DLL counts the confirmed role; for another role shown on the card
+	its cap of half the land fields is used when the DLL value shows it. Older DLL: the plain numbers."""
+	iBase = PLAN_MIN_FOREST
+	if iRole == ROLE_FOREST:
+		iBase = PLAN_MIN_FOREST_ROLE
+	iDll = cityInt(city, "getCasualMinForest", -1)
+	if iDll < 0:
+		return iBase
+	if iRole == iConfirmed:
+		return iDll
+	iDllBase = PLAN_MIN_FOREST
+	if iConfirmed == ROLE_FOREST:
+		iDllBase = PLAN_MIN_FOREST_ROLE
+	if iDll < iDllBase:
+		# capped by half the land fields
+		return min(iBase, iDll)
+	return iBase
+
+
 def cityPlan(player, iPlayer, city, capital, iWagons, iSatellites, iShips):
 	"""Plan card data of one colony (dict)."""
 	iCity = city.getID()
@@ -1389,9 +1614,7 @@ def cityPlan(player, iPlayer, city, capital, iWagons, iSatellites, iShips):
 			missing.append(text("TXT_KEY_CASUAL_CARD_NEED_LINK", (capital.getName(),)))
 	if plan["capital"] and iShips <= 0:
 		missing.append(text("TXT_KEY_CASUAL_CARD_NEED_SHIP", ()))
-	iMinForest = PLAN_MIN_FOREST
-	if iRole == ROLE_FOREST:
-		iMinForest = PLAN_MIN_FOREST_ROLE
+	iMinForest = minForest(city, iRole, iConfirmed)
 	iForest = cityInt(city, "getCasualForestPlots", -1)
 	if iForest >= 0 and iForest < iMinForest:
 		missing.append(text("TXT_KEY_CASUAL_CARD_NEED_FOREST", (iForest, iMinForest)))
@@ -1665,6 +1888,22 @@ def findPlan(iCity):
 	return None
 
 
+def selectShip(iUnit):
+	"""Select the active player's ship and centre the map on it (no move order: Europe trips stay manual)."""
+	iPlayer = gc.getGame().getActivePlayer()
+	if iPlayer < 0 or iUnit < 0:
+		return
+	try:
+		unit = gc.getPlayer(iPlayer).getUnit(iUnit)
+		if unit is None or unit.isNone() or unit.getOwner() != iPlayer or unit.getX() < 0:
+			return
+		if hasattr(CyInterface(), "selectUnit"):
+			CyInterface().selectUnit(unit, True, False, False)
+		CyCamera().JustLookAtPlot(unit.plot())
+	except:
+		CvUtil.pyPrint("Casual decisions: selecting the ship failed")
+
+
 def lookAtCity(iCity):
 	iPlayer = gc.getGame().getActivePlayer()
 	if iPlayer < 0 or iCity < 0:
@@ -1886,29 +2125,24 @@ def decideOverflow(iPlayer, player, capital):
 	return best
 
 
-def decideCargo(iPlayer, player, capital):
-	"""Value of one shipload from the capital at today's Europe price, after tax: the best goods,
-	one cargo hold each (a hold takes up to getCargoYieldCapacity of one good), as many holds as the biggest ship has."""
-	if capital is None or player.isInRevolution():
-		return None
-	iParent = player.getParent()
-	if iParent == PlayerTypes.NO_PLAYER:
-		return None
-	europe = gc.getPlayer(iParent)
-	iHolds = 0
-	(unit, iter) = player.firstUnit()
-	while unit:
-		if not unit.isNone() and unit.getDomainType() == DomainTypes.DOMAIN_SEA and unit.cargoSpace() > iHolds:
-			iHolds = unit.cargoSpace()
-		(unit, iter) = player.nextUnit(iter)
-	if iHolds <= 0:
-		return None
+def cargoHoldSize():
 	iHoldSize = 100
 	try:
 		if gc.getGame().getCargoYieldCapacity() > 0:
 			iHoldSize = gc.getGame().getCargoYieldCapacity()
 	except:
 		pass
+	return iHoldSize
+
+
+def cargoValue(player, city, iHolds):
+	"""Gold a load of iHolds holds from this colony brings in Europe at today's price, after tax: the best goods,
+	one cargo hold each (a hold takes up to getCargoYieldCapacity of one good). 0 when the king does not trade."""
+	iParent = player.getParent()
+	if iParent == PlayerTypes.NO_PLAYER or iHolds <= 0:
+		return 0
+	europe = gc.getPlayer(iParent)
+	iHoldSize = cargoHoldSize()
 	skip = typeList(DECIDE_CARGO_SKIP)
 	loads = []
 	for iYield in range(YieldTypes.NUM_YIELD_TYPES):
@@ -1917,7 +2151,7 @@ def decideCargo(iPlayer, player, capital):
 		# boycotted goods cannot be sold in Europe
 		if not player.isYieldEuropeTradable(iYield):
 			continue
-		iStored = capital.getYieldStored(iYield)
+		iStored = city.getYieldStored(iYield)
 		# the king's buying price is what the player gets (as in the Europe screen)
 		iPrice = europe.getYieldBuyPrice(iYield)
 		while iStored > 0 and iPrice > 0:
@@ -1929,10 +2163,112 @@ def decideCargo(iPlayer, player, capital):
 	iValue = 0
 	for iLoad in loads[:iHolds]:
 		iValue += iLoad
-	iValue = iValue * (100 - player.getTaxRate()) / 100
+	return iValue * (100 - player.getTaxRate()) / 100
+
+
+def biggestHolds(player):
+	iHolds = 0
+	(unit, iter) = player.firstUnit()
+	while unit:
+		if not unit.isNone() and unit.getDomainType() == DomainTypes.DOMAIN_SEA and unit.cargoSpace() > iHolds:
+			iHolds = unit.cargoSpace()
+		(unit, iter) = player.nextUnit(iter)
+	return iHolds
+
+
+def decideCargo(iPlayer, player, capital):
+	"""Value of one shipload from the capital at today's Europe price, after tax."""
+	if capital is None or player.isInRevolution():
+		return None
+	iHolds = biggestHolds(player)
+	iValue = cargoValue(player, capital, iHolds)
 	if iValue < DECIDE_CARGO_GOLD:
 		return None
 	return (text("TXT_KEY_CASUAL_DECIDE_CARGO", (capital.getName(), iValue, iHolds)), capital.getX(), capital.getY())
+
+
+def shipIdle(unit):
+	"""True when the ship waits for orders (not automated, no mission queued)."""
+	try:
+		group = unit.getGroup()
+		if group.isNone():
+			return True
+		if group.readyToSelect(False):
+			return True
+		if hasattr(group, "isAutomated") and group.isAutomated():
+			return False
+		if hasattr(group, "getLengthMissionQueue"):
+			return group.getLengthMissionQueue() <= 0
+	except:
+		pass
+	return False
+
+
+def decideSail(iPlayer, player, capital):
+	"""Beginner who never sails (0.14): a port's storage is above PLAN_STORAGE_PCT or its goods bring
+	DECIDE_SAIL_GOLD in Europe. With an idle own ship in the port or within DECIDE_SAIL_RANGE plots: load and sail
+	(the click selects the ship; the trip itself stays manual). Else: where the nearest ship is.
+	Returns (text, x, y, ship id or -1)."""
+	if player.isInRevolution() or player.getParent() == PlayerTypes.NO_PLAYER:
+		return None
+	iMinWater = 0
+	try:
+		iMinWater = gc.getMIN_WATER_SIZE_FOR_OCEAN()
+	except:
+		pass
+	ships = []
+	iOffMap = 0
+	(unit, iter) = player.firstUnit()
+	while unit:
+		if not unit.isNone() and unit.getDomainType() == DomainTypes.DOMAIN_SEA and unit.cargoSpace() > 0:
+			if unit.getX() >= 0:
+				ships.append(unit)
+			else:
+				iOffMap += 1
+		(unit, iter) = player.nextUnit(iter)
+	if len(ships) == 0 and iOffMap == 0:
+		return None
+	iHoldsMax = biggestHolds(player)
+	best = None
+	iBest = -1
+	(city, iter) = player.firstCity(False)
+	while city:
+		if not city.isNone() and city.isCoastal(iMinWater):
+			(iTotal, iCapacity) = storageUse(city)
+			bFull = iCapacity > 0 and iTotal * 100 > iCapacity * PLAN_STORAGE_PCT
+			near = None
+			iNear = 10000
+			for ship in ships:
+				iDist = stepDistance(ship.getX(), ship.getY(), city.getX(), city.getY())
+				if iDist < iNear:
+					iNear = iDist
+					near = ship
+			iHolds = iHoldsMax
+			if near is not None and iNear <= DECIDE_SAIL_RANGE:
+				iHolds = near.cargoSpace()
+			iValue = cargoValue(player, city, iHolds)
+			if (bFull or iValue >= DECIDE_SAIL_GOLD) and iValue > iBest:
+				iBest = iValue
+				best = (city, near, iNear, iValue, iTotal, iCapacity)
+		(city, iter) = player.nextCity(iter, False)
+	if best is None:
+		return None
+	(city, near, iNear, iValue, iTotal, iCapacity) = best
+	szName = city.getName()
+	idle = None
+	for ship in ships:
+		if stepDistance(ship.getX(), ship.getY(), city.getX(), city.getY()) <= DECIDE_SAIL_RANGE and shipIdle(ship):
+			idle = ship
+			break
+	if idle is not None:
+		return (text("TXT_KEY_CASUAL_DECIDE_SAIL", (szName, iValue, iTotal, iCapacity, idle.getName())), idle.getX(), idle.getY(), idle.getID())
+	if near is not None:
+		szWhere = u"?"
+		(colony, iDist) = nearestColony(player, near.getX(), near.getY())
+		if colony is not None:
+			szWhere = colony.getName()
+		return (text("TXT_KEY_CASUAL_DECIDE_SAIL_FAR", (szName, iValue, near.getName(), iNear, szWhere)), near.getX(), near.getY(), near.getID())
+	return (text("TXT_KEY_CASUAL_DECIDE_SAIL_EUROPE", (szName, iValue)), city.getX(), city.getY(), -1)
 
 
 def decideSite(iPlayer, player, capital):
@@ -2142,16 +2478,25 @@ def collectDecisions(iPlayer):
 		return []
 	capital = validCapital(player)
 	lines = []
-	for func in (decideOverflow, decideCargo, decideSite, decideExpert, decideChain):
+	bSail = False
+	for func in (decideSail, decideOverflow, decideCargo, decideSite, decideExpert, decideChain):
 		if len(lines) >= DECIDE_MAX:
 			break
+		# the sail line already names the goods waiting for a ship
+		if bSail and func == decideCargo:
+			continue
 		try:
 			line = func(iPlayer, player, capital)
 		except:
 			line = None
 			CvUtil.pyPrint("Casual decisions: one line failed")
-		if line is not None:
-			lines.append(line)
+		if line is None:
+			continue
+		if func == decideSail:
+			bSail = True
+		else:
+			line = (line[0], line[1], line[2], -1)
+		lines.append(line)
 	return lines
 
 
@@ -2276,6 +2621,21 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 	if guide is not None:
 		g_bCheckShown = bChecklist
 
+	# independence (0.14): what the declaration costs and the defence checklist; it gets room before the plan cards
+	del g_indepActions[:]
+	indep = None
+	try:
+		indep = collectIndependence(iPlayer, max(24, (iWidth - 2 * iPad - 26) / 7))
+	except:
+		CvUtil.pyPrint("Casual independence section failed")
+		indep = None
+	iIndepLines = 0
+	if indep is not None:
+		iRoom = (iBottom - iTop - 2 * iPad) / iLine - (iTitleLines + iGuideLines + iKpiLines) - 1 - iNoteLines - 1
+		if len(indep) > iRoom:
+			indep = indep[:max(0, iRoom)]
+		iIndepLines = 1 + len(indep)
+
 	# plan cards and decisions (new DLL); a failure here must never cost the notes
 	plans = []
 	decisions = []
@@ -2292,7 +2652,7 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 	g_plans = plans
 	g_iCardShown = -1
 	del g_cardActions[:]
-	iFree = (iBottom - iTop - 2 * iPad) / iLine - (iTitleLines + iGuideLines + iKpiLines) - 1 - iNoteLines
+	iFree = (iBottom - iTop - 2 * iPad) / iLine - (iTitleLines + iGuideLines + iKpiLines + iIndepLines) - 1 - iNoteLines
 	iCityHead = 0
 	if len(plans) > 0:
 		iCityHead = 1
@@ -2322,7 +2682,7 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 			CvUtil.pyPrint("Casual plan rows failed")
 			planRows = []
 	iPlanLines = iCityHead + len(planRows) + iDecLines
-	iFixedLines = iTitleLines + iGuideLines + iKpiLines + iPlanLines
+	iFixedLines = iTitleLines + iGuideLines + iKpiLines + iIndepLines + iPlanLines
 	iMaxItems = max(1, ((iBottom - iTop - 2 * iPad) / iLine - iFixedLines - 1) / iNoteLines)
 	shown = g_items[:iMaxItems]
 	iLines = iFixedLines + max(1, iNoteLines * len(shown)) + 1	# + gap before the comparison
@@ -2388,6 +2748,29 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 				addText(screen, PREFIX + "Check" + str(i), szFont + szLine + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iTx + 8, iCy, DASH_GUIDE, i)
 				iCy += iLine
 
+	# independence: consequences of the declaration, defence checklist with "show me" per gap
+	if indep is not None:
+		player = gc.getPlayer(iPlayer)
+		szFold = u"[+] "
+		if g_bIndepExpanded:
+			szFold = u"[-] "
+		if player.isInRevolution():
+			szHead = text("TXT_KEY_CASUAL_INDEP_TITLE_WAR", ())
+		else:
+			szHead = text("TXT_KEY_CASUAL_INDEP_TITLE", (gc.getTeam(player.getTeam()).getRebelPercent(),))
+		addText(screen, PREFIX + "Indep0", szFont + u"<color=255,220,120>" + szFold + szHead + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_INDEP_TOGGLE, -1)
+		iCy += iLine
+		iIndepChars = max(24, (iRx - iTx - 26) / 7)
+		szShow = u" <color=120,230,120>[" + text("TXT_KEY_CASUAL_LAGE_SHOW", ()) + u"]</color>"
+		for r in range(len(indep)):
+			(szColor, szLine, bShow, szHelp, iCity) = indep[r]
+			g_indepActions.append((szHelp, iCity))
+			szMarkup = szColor + cut(szLine, iIndepChars) + u"</color>"
+			if bShow:
+				szMarkup = szColor + cut(szLine, iIndepChars - len(text("TXT_KEY_CASUAL_LAGE_SHOW", ())) - 3) + u"</color>" + szShow
+			addText(screen, PREFIX + "IndepL" + str(r), u"<font=2>" + szMarkup + u"</font>", CvUtil.FONT_LEFT_JUSTIFY, iTx + 8, iCy, DASH_INDEP, r)
+			iCy += iLine
+
 	# plan cards of the colonies (ENTWURF 6.1)
 	if len(plans) > 0:
 		iRunning = 0
@@ -2415,7 +2798,13 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		addText(screen, PREFIX + "Decide", szFont + u"<color=255,220,120>" + text("TXT_KEY_CASUAL_DECIDE_TITLE", ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_DECIDE, -1)
 		iCy += iLine
 		for i in range(len(decisions)):
-			addText(screen, PREFIX + "Decide" + str(i), u"<font=2><color=120,190,255>i</color> <color=230,230,230>" + cut(decisions[i][0], iDecChars - 2) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_DECIDE, i)
+			iLimit = iDecChars - 2
+			if decisions[i][3] >= 0:
+				# the ship of a "load and sail" line: the button selects it (the trip stays manual)
+				szShip = text("TXT_KEY_CASUAL_DECIDE_SHIP", ())
+				iLimit -= len(szShip) + 4
+				addText(screen, PREFIX + "DecideShip" + str(i), u"<font=2><color=120,230,120>[" + szShip + u"]</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx, iCy, DASH_DECIDE_SHIP, i)
+			addText(screen, PREFIX + "Decide" + str(i), u"<font=2><color=120,190,255>i</color> <color=230,230,230>" + cut(decisions[i][0], iLimit) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_DECIDE, i)
 			iCy += iLine
 
 	# notes, most urgent first
@@ -2453,11 +2842,12 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 	if not g_bKpiExpanded:
 		return
 	iInner = iWidth - 2 * iPad
-	columns = [iTx + iInner * 40 / 100, iTx + iInner * 50 / 100, iTx + iInner * 62 / 100, iTx + iInner * 75 / 100, iTx + iInner * 89 / 100, iRx]
-	headers = ["TXT_KEY_CASUAL_KPI_CITIES", "TXT_KEY_CASUAL_KPI_POP", "TXT_KEY_CASUAL_KPI_REBELS", "TXT_KEY_CASUAL_KPI_GOLD", "TXT_KEY_CASUAL_KPI_POWER"]
-	addText(screen, PREFIX + "KpiH", szFont + u"<color=170,170,170>" + text("TXT_KEY_CASUAL_KPI_PLAYER", ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, -1)
+	# 0.14: rebels of the player himself; last column: his armed land units / the land units of his own king
+	columns = [iTx + iInner * 36 / 100, iTx + iInner * 45 / 100, iTx + iInner * 55 / 100, iTx + iInner * 66 / 100, iTx + iInner * 79 / 100, iRx]
+	headers = ["TXT_KEY_CASUAL_KPI_CITIES", "TXT_KEY_CASUAL_KPI_POP", "TXT_KEY_CASUAL_KPI_REBELS", "TXT_KEY_CASUAL_KPI_GOLD", "TXT_KEY_CASUAL_KPI_ARMY"]
+	addText(screen, PREFIX + "KpiH", szFont + u"<color=170,170,170>" + text("TXT_KEY_CASUAL_KPI_PLAYER", ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, 1)
 	for j in range(len(headers)):
-		addText(screen, PREFIX + "KpiH" + str(j), szFont + u"<color=170,170,170>" + text(headers[j], ()) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, columns[j + 1], iCy, DASH_KPI, -1)
+		addText(screen, PREFIX + "KpiH" + str(j), szFont + u"<color=170,170,170>" + text(headers[j], ()) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, columns[j + 1], iCy, DASH_KPI, 1)
 	iCy += iLine
 	for r in range(len(kpis)):
 		row = kpis[r]
@@ -2467,28 +2857,41 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		szName = row[2]
 		if len(szName) > 14:
 			szName = szName[:13] + u"."
-		addText(screen, PREFIX + "Kpi" + str(r), szFont + szColor + szName + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, -1)
+		addText(screen, PREFIX + "Kpi" + str(r), szFont + szColor + szName + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, 1)
 		values = row[3:]
 		for j in range(len(values)):
-			addText(screen, PREFIX + "Kpi" + str(r) + "v" + str(j), szFont + szColor + unicode(values[j]) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, columns[j + 1], iCy, DASH_KPI, -1)
+			addText(screen, PREFIX + "Kpi" + str(r) + "v" + str(j), szFont + szColor + unicode(values[j]) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, columns[j + 1], iCy, DASH_KPI, 1)
 		iCy += iLine
 
 	# independence and the royal army at the very bottom
 	player = gc.getPlayer(iPlayer)
 	iRebels = gc.getTeam(player.getTeam()).getRebelPercent()
-	szIndep = text("TXT_KEY_CASUAL_DASH_INDEPENDENCE", (iRebels, player.getYieldRate(YieldTypes.YIELD_BELLS)))
+	szIndep = text("TXT_KEY_CASUAL_DASH_INDEPENDENCE_TEAM", (iRebels, player.getYieldRate(YieldTypes.YIELD_BELLS)))
 	if iRebels >= 50:
 		szIndep = "<color=120,230,120>" + szIndep + "</color>"
-	addText(screen, PREFIX + "Indep", szFont + szIndep + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, -1)
+	addText(screen, PREFIX + "Indep", szFont + szIndep + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, 1)
 	iCy += iLine
 	(iRoyal, iOwn) = armyStrength(player)
-	addText(screen, PREFIX + "Army", szFont + u"<color=200,200,200>" + text("TXT_KEY_CASUAL_DASH_ARMY", (iRoyal, iOwn)) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, -1)
+	addText(screen, PREFIX + "Army", szFont + u"<color=200,200,200>" + text("TXT_KEY_CASUAL_DASH_ARMY_KING", (iOwn, iRoyal)) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_KPI, 1)
 	iCy += iLine
 
 
 def handleClick(iData1, iData2):
 	"""Returns True when the panel must be redrawn."""
-	global g_bExpanded, g_bGuideHidden, g_bKpiExpanded, g_iBackground, g_iCheckExpanded, g_bCitiesExpanded
+	global g_bExpanded, g_bGuideHidden, g_bKpiExpanded, g_iBackground, g_iCheckExpanded, g_bCitiesExpanded, g_bIndepExpanded
+	if iData1 == DASH_INDEP_TOGGLE:
+		g_bIndepExpanded = not g_bIndepExpanded
+		return True
+	if iData1 == DASH_DECIDE_SHIP:
+		if 0 <= iData2 < len(g_decisions):
+			(szText, iPlotX, iPlotY, iShip) = g_decisions[iData2]
+			if iShip >= 0:
+				selectShip(iShip)
+		return False
+	if iData1 == DASH_INDEP:
+		if 0 <= iData2 < len(g_indepActions) and g_indepActions[iData2][1] >= 0:
+			lookAtCity(g_indepActions[iData2][1])
+		return False
 	if iData1 == DASH_CITIES_TOGGLE:
 		g_bCitiesExpanded = not g_bCitiesExpanded
 		return True
@@ -2501,7 +2904,9 @@ def handleClick(iData1, iData2):
 		return True
 	if iData1 == DASH_DECIDE:
 		if 0 <= iData2 < len(g_decisions):
-			(szText, iPlotX, iPlotY) = g_decisions[iData2]
+			(szText, iPlotX, iPlotY, iShip) = g_decisions[iData2]
+			if iShip >= 0:
+				selectShip(iShip)
 			plot = gc.getMap().plot(iPlotX, iPlotY)
 			if plot is not None and not plot.isNone():
 				CyCamera().JustLookAtPlot(plot)
@@ -2587,7 +2992,7 @@ def handleClick(iData1, iData2):
 
 
 def isDashWidget(iData1):
-	return iData1 in (DASH_TOGGLE, DASH_CLEAR, DASH_DISMISS, DASH_ITEM, DASH_KPI, DASH_GUIDE, DASH_GUIDE_HIDE, DASH_ROUTE, DASH_BUILD, DASH_BG, DASH_KPI_TOGGLE, DASH_GUIDE_SHOW, DASH_CHECK_TOGGLE, DASH_CARD, DASH_DECIDE, DASH_CITIES_TOGGLE)
+	return iData1 in (DASH_TOGGLE, DASH_CLEAR, DASH_DISMISS, DASH_ITEM, DASH_KPI, DASH_GUIDE, DASH_GUIDE_HIDE, DASH_ROUTE, DASH_BUILD, DASH_BG, DASH_KPI_TOGGLE, DASH_GUIDE_SHOW, DASH_CHECK_TOGGLE, DASH_CARD, DASH_DECIDE, DASH_CITIES_TOGGLE, DASH_INDEP, DASH_INDEP_TOGGLE, DASH_DECIDE_SHIP)
 
 
 def getHelp(iData1, iData2):
@@ -2609,12 +3014,20 @@ def getHelp(iData1, iData2):
 		return text("TXT_KEY_CASUAL_LAGE_CHECK_HELP", ())
 	if iData1 == DASH_CITIES_TOGGLE:
 		return text("TXT_KEY_CASUAL_CARD_TITLE_HELP", ())
+	if iData1 == DASH_INDEP_TOGGLE:
+		return text("TXT_KEY_CASUAL_INDEP_TITLE_HELP", ())
+	if iData1 == DASH_INDEP and 0 <= iData2 < len(g_indepActions):
+		return g_indepActions[iData2][0]
+	if iData1 == DASH_KPI and iData2 == 1:
+		return text("TXT_KEY_CASUAL_KPI_HELP", ())
 	if iData1 == DASH_CARD and 0 <= iData2 < len(g_cardActions):
 		return g_cardActions[iData2][3]
 	if iData1 == DASH_DECIDE:
 		if 0 <= iData2 < len(g_decisions):
 			return g_decisions[iData2][0] + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ())
 		return text("TXT_KEY_CASUAL_DECIDE_HELP", ())
+	if iData1 == DASH_DECIDE_SHIP and 0 <= iData2 < len(g_decisions):
+		return g_decisions[iData2][0] + u"\n" + text("TXT_KEY_CASUAL_DECIDE_SHIP_HELP", ())
 	if iData1 == DASH_GUIDE and 0 <= iData2 < len(GUIDE_STEPS):
 		szStep = GUIDE_STEPS[iData2]
 		szForeign = u""

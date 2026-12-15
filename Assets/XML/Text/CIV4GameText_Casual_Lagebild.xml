@@ -930,4 +930,244 @@
 		<Italian>The advice of this panel is made for the Casual difficulty and a Casual speed. For that balance start a new game with them; otherwise just keep it in mind.</Italian>
 		<Spanish>The advice of this panel is made for the Casual difficulty and a Casual speed. For that balance start a new game with them; otherwise just keep it in mind.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_ARMS_REC_KEEP</Tag>
+		<English>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: 50 muskets arm one soldier, 50 horses make him a dragoon.</English>
+		<French>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: 50 muskets arm one soldier, 50 horses make him a dragoon.</French>
+		<German>Mit der kleineren Königsarmee wächst sie durch gelagerte Waffen nicht. Behalte sie für den Unabhängigkeitskrieg: 50 Musketen rüsten einen Soldaten aus, 50 Pferde machen ihn zum Dragoner.</German>
+		<Italian>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: 50 muskets arm one soldier, 50 horses make him a dragoon.</Italian>
+		<Spanish>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: 50 muskets arm one soldier, 50 horses make him a dragoon.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_KPI_ARMY</Tag>
+		<English>Army/King</English>
+		<French>Army/King</French>
+		<German>Armee/König</German>
+		<Italian>Army/King</Italian>
+		<Spanish>Army/King</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_KPI_HELP</Tag>
+		<English>Reb.%%: rebels in this player's own colonies (weighted by population).[NEWLINE]Army/King: armed land units of this player / land units of his own king.[NEWLINE]Independence needs 50%% rebels for the whole team (line below the table).</English>
+		<French>Reb.%%: rebels in this player's own colonies (weighted by population).[NEWLINE]Army/King: armed land units of this player / land units of his own king.[NEWLINE]Independence needs 50%% rebels for the whole team (line below the table).</French>
+		<German>Reb.%%: Rebellen in den eigenen Kolonien dieses Spielers (nach Einwohnern gewichtet).[NEWLINE]Armee/König: bewaffnete Landeinheiten dieses Spielers / Landeinheiten seines eigenen Königs.[NEWLINE]Für die Unabhängigkeit braucht das ganze Team 50%% Rebellen (Zeile unter der Tabelle).</German>
+		<Italian>Reb.%%: rebels in this player's own colonies (weighted by population).[NEWLINE]Army/King: armed land units of this player / land units of his own king.[NEWLINE]Independence needs 50%% rebels for the whole team (line below the table).</Italian>
+		<Spanish>Reb.%%: rebels in this player's own colonies (weighted by population).[NEWLINE]Army/King: armed land units of this player / land units of his own king.[NEWLINE]Independence needs 50%% rebels for the whole team (line below the table).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DASH_INDEPENDENCE_TEAM</Tag>
+		<English>Team: rebels %d1%% (needed: 50%%), your bells %d2 per turn</English>
+		<French>Team: rebels %d1%% (needed: 50%%), your bells %d2 per turn</French>
+		<German>Team: Rebellen %d1%% (nötig: 50%%), deine Glocken %d2 pro Runde</German>
+		<Italian>Team: rebels %d1%% (needed: 50%%), your bells %d2 per turn</Italian>
+		<Spanish>Team: rebels %d1%% (needed: 50%%), your bells %d2 per turn</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DASH_ARMY_KING</Tag>
+		<English>Your armed land units: %d1 - land units of your king: %d2</English>
+		<French>Your armed land units: %d1 - land units of your king: %d2</French>
+		<German>Deine bewaffneten Landeinheiten: %d1 - Landeinheiten deines Königs: %d2</German>
+		<Italian>Your armed land units: %d1 - land units of your king: %d2</Italian>
+		<Spanish>Your armed land units: %d1 - land units of your king: %d2</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_TITLE</Tag>
+		<English>Independence: team %d1%% of 50%%</English>
+		<French>Independence: team %d1%% of 50%%</French>
+		<German>Unabhängigkeit: Team %d1%% von 50%%</German>
+		<Italian>Independence: team %d1%% of 50%%</Italian>
+		<Spanish>Independence: team %d1%% of 50%%</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_TITLE_WAR</Tag>
+		<English>War of independence: defence</English>
+		<French>War of independence: defence</French>
+		<German>Unabhängigkeitskrieg: Verteidigung</German>
+		<Italian>War of independence: defence</Italian>
+		<Spanish>War of independence: defence</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_TITLE_HELP</Tag>
+		<English>Click to fold or unfold. Shown from 30%% team rebels on and during the war: what the declaration costs and what your defence still lacks.</English>
+		<French>Click to fold or unfold. Shown from 30%% team rebels on and during the war: what the declaration costs and what your defence still lacks.</French>
+		<German>Klick klappt auf oder zu. Erscheint ab 30%% Rebellen im Team und im Krieg: was die Erklärung kostet und was deiner Verteidigung noch fehlt.</German>
+		<Italian>Click to fold or unfold. Shown from 30%% team rebels on and during the war: what the declaration costs and what your defence still lacks.</Italian>
+		<Spanish>Click to fold or unfold. Shown from 30%% team rebels on and during the war: what the declaration costs and what your defence still lacks.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_DECLARE_HEAD</Tag>
+		<English>Before you declare:</English>
+		<French>Before you declare:</French>
+		<German>Bevor ihr erklärt:</German>
+		<Italian>Before you declare:</Italian>
+		<Spanish>Before you declare:</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_DECLARE_HELP</Tag>
+		<English>The declaration is made in the Continental Congress and counts for the whole team. Bring your ships home and sell what you want to sell before.</English>
+		<French>The declaration is made in the Continental Congress and counts for the whole team. Bring your ships home and sell what you want to sell before.</French>
+		<German>Die Erklärung erfolgt im Kontinentalkongress und gilt für das ganze Team. Holt vorher eure Schiffe heim und verkauft, was ihr verkaufen wollt.</German>
+		<Italian>The declaration is made in the Continental Congress and counts for the whole team. Bring your ships home and sell what you want to sell before.</Italian>
+		<Spanish>The declaration is made in the Continental Congress and counts for the whole team. Bring your ships home and sell what you want to sell before.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_LOST</Tag>
+		<English>All in Europe/Africa or sailing there is lost: bring ships home</English>
+		<French>All in Europe/Africa or sailing there is lost: bring ships home</French>
+		<German>Alles in Europa/Afrika oder auf dem Weg dorthin geht verloren: Schiffe heimholen</German>
+		<Italian>All in Europe/Africa or sailing there is lost: bring ships home</Italian>
+		<Spanish>All in Europe/Africa or sailing there is lost: bring ships home</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_TRADE</Tag>
+		<English>Europe trade ends: a full storage then spoils instead of being sold</English>
+		<French>Europe trade ends: a full storage then spoils instead of being sold</French>
+		<German>Der Europahandel endet: Volle Lager verderben dann, statt verkauft zu werden</German>
+		<Italian>Europe trade ends: a full storage then spoils instead of being sold</Italian>
+		<Spanish>Europe trade ends: a full storage then spoils instead of being sold</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_KING</Tag>
+		<English>Your own king lands with about %d1 land units and attacks your colonies</English>
+		<French>Your own king lands with about %d1 land units and attacks your colonies</French>
+		<German>Dein eigener König landet mit etwa %d1 Landeinheiten und greift deine Kolonien an</German>
+		<Italian>Your own king lands with about %d1 land units and attacks your colonies</Italian>
+		<Spanish>Your own king lands with about %d1 land units and attacks your colonies</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_KINGS</Tag>
+		<English>All %d1 kings' land units in America must be beaten - no time limit</English>
+		<French>All %d1 kings' land units in America must be beaten - no time limit</French>
+		<German>Die Landeinheiten aller %d1 Könige in Amerika müssen besiegt werden - ohne Zeitlimit</German>
+		<Italian>All %d1 kings' land units in America must be beaten - no time limit</Italian>
+		<Spanish>All %d1 kings' land units in America must be beaten - no time limit</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_ALONE</Tag>
+		<English>A team of humans gets no foreign help</English>
+		<French>A team of humans gets no foreign help</French>
+		<German>Ein Team aus Menschen bekommt keine Hilfe von außen</German>
+		<Italian>A team of humans gets no foreign help</Italian>
+		<Spanish>A team of humans gets no foreign help</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_DEF_HEAD</Tag>
+		<English>Your defence:</English>
+		<French>Your defence:</French>
+		<German>Deine Verteidigung:</German>
+		<Italian>Your defence:</Italian>
+		<Spanish>Your defence:</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_DEF_HELP</Tag>
+		<English>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 muskets; with 50 horses more he is a dragoon. Click a line with [show me] to see the colony.</English>
+		<French>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 muskets; with 50 horses more he is a dragoon. Click a line with [show me] to see the colony.</French>
+		<German>Jede Kolonie braucht mindestens 2 Soldaten oder einen je 3 Kolonisten. Ein Soldat ist ein Kolonist mit %d1 Musketen; mit 50 Pferden mehr wird er Dragoner. Klick auf eine Zeile mit [zeig mir wo] zeigt die Kolonie.</German>
+		<Italian>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 muskets; with 50 horses more he is a dragoon. Click a line with [show me] to see the colony.</Italian>
+		<Spanish>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 muskets; with 50 horses more he is a dragoon. Click a line with [show me] to see the colony.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_AUTO</Tag>
+		<English>You make soldiers yourself (colonist + %d1 muskets) and station them in the colonies. Colonies on automatic build stockade, fort and artillery when war comes and then make muskets and horses; when a colony is attacked, one colonist can take up stored muskets.</English>
+		<French>You make soldiers yourself (colonist + %d1 muskets) and station them in the colonies. Colonies on automatic build stockade, fort and artillery when war comes and then make muskets and horses; when a colony is attacked, one colonist can take up stored muskets.</French>
+		<German>Soldaten machst du selbst (Kolonist + %d1 Musketen) und stellst sie in die Kolonien. Kolonien auf Automatik bauen Palisade, Fort und Artillerie, wenn Krieg droht, und stellen danach Musketen und Pferde her; wird eine Kolonie angegriffen, kann ein Kolonist gelagerte Musketen nehmen.</German>
+		<Italian>You make soldiers yourself (colonist + %d1 muskets) and station them in the colonies. Colonies on automatic build stockade, fort and artillery when war comes and then make muskets and horses; when a colony is attacked, one colonist can take up stored muskets.</Italian>
+		<Spanish>You make soldiers yourself (colonist + %d1 muskets) and station them in the colonies. Colonies on automatic build stockade, fort and artillery when war comes and then make muskets and horses; when a colony is attacked, one colonist can take up stored muskets.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_MUSKETS</Tag>
+		<English>Muskets: %d1 in stock, %d2 needed (%d3 per soldier)</English>
+		<French>Muskets: %d1 in stock, %d2 needed (%d3 per soldier)</French>
+		<German>Musketen: %d1 im Lager, %d2 nötig (%d3 je Soldat)</German>
+		<Italian>Muskets: %d1 in stock, %d2 needed (%d3 per soldier)</Italian>
+		<Spanish>Muskets: %d1 in stock, %d2 needed (%d3 per soldier)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_HORSES</Tag>
+		<English>Horses: %d1 in stock (%d2 per dragoon)</English>
+		<French>Horses: %d1 in stock (%d2 per dragoon)</French>
+		<German>Pferde: %d1 im Lager (%d2 je Dragoner)</German>
+		<Italian>Horses: %d1 in stock (%d2 per dragoon)</Italian>
+		<Spanish>Horses: %d1 in stock (%d2 per dragoon)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_ARTILLERY</Tag>
+		<English>Artillery: %d1</English>
+		<French>Artillery: %d1</French>
+		<German>Artillerie: %d1</German>
+		<Italian>Artillery: %d1</Italian>
+		<Spanish>Artillery: %d1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_ARTILLERY_NONE</Tag>
+		<English>Artillery: none yet - build or buy some</English>
+		<French>Artillery: none yet - build or buy some</French>
+		<German>Artillerie: noch keine - bauen oder kaufen</German>
+		<Italian>Artillery: none yet - build or buy some</Italian>
+		<Spanish>Artillery: none yet - build or buy some</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_NO_FORT</Tag>
+		<English>no stockade</English>
+		<French>no stockade</French>
+		<German>keine Palisade</German>
+		<Italian>no stockade</Italian>
+		<Spanish>no stockade</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_COLONY</Tag>
+		<English>%s1: soldiers %d2 of %d3, %s4</English>
+		<French>%s1: soldiers %d2 of %d3, %s4</French>
+		<German>%s1: Soldaten %d2 von %d3, %s4</German>
+		<Italian>%s1: soldiers %d2 of %d3, %s4</Italian>
+		<Spanish>%s1: soldiers %d2 of %d3, %s4</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_REST</Tag>
+		<English>%d1 more colonies with gaps, %d2 colonies ready</English>
+		<French>%d1 more colonies with gaps, %d2 colonies ready</French>
+		<German>%d1 weitere Kolonien mit Lücken, %d2 Kolonien bereit</German>
+		<Italian>%d1 more colonies with gaps, %d2 colonies ready</Italian>
+		<Spanish>%d1 more colonies with gaps, %d2 colonies ready</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_SAIL</Tag>
+		<English>%s1: goods worth %d2 gold wait (storage %d3/%d4). Load the %s5 there and sail to Europe.</English>
+		<French>%s1: goods worth %d2 gold wait (storage %d3/%d4). Load the %s5 there and sail to Europe.</French>
+		<German>%s1: Waren für %d2 Gold warten (Lager %d3/%d4). Die %s5 dort beladen und nach Europa segeln.</German>
+		<Italian>%s1: goods worth %d2 gold wait (storage %d3/%d4). Load the %s5 there and sail to Europe.</Italian>
+		<Spanish>%s1: goods worth %d2 gold wait (storage %d3/%d4). Load the %s5 there and sail to Europe.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_SAIL_FAR</Tag>
+		<English>%s1: goods worth %d2 gold wait. Your nearest ship, the %s3, is %d4 plots away near %s5: bring it here, load and sail to Europe.</English>
+		<French>%s1: goods worth %d2 gold wait. Your nearest ship, the %s3, is %d4 plots away near %s5: bring it here, load and sail to Europe.</French>
+		<German>%s1: Waren für %d2 Gold warten. Dein nächstes Schiff, die %s3, ist %d4 Felder entfernt bei %s5: herholen, beladen, nach Europa segeln.</German>
+		<Italian>%s1: goods worth %d2 gold wait. Your nearest ship, the %s3, is %d4 plots away near %s5: bring it here, load and sail to Europe.</Italian>
+		<Spanish>%s1: goods worth %d2 gold wait. Your nearest ship, the %s3, is %d4 plots away near %s5: bring it here, load and sail to Europe.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_SAIL_EUROPE</Tag>
+		<English>%s1: goods worth %d2 gold wait. Your ships are in Europe or under way - bring one back to load them.</English>
+		<French>%s1: goods worth %d2 gold wait. Your ships are in Europe or under way - bring one back to load them.</French>
+		<German>%s1: Waren für %d2 Gold warten. Deine Schiffe sind in Europa oder unterwegs - hol eins zurück, um sie zu laden.</German>
+		<Italian>%s1: goods worth %d2 gold wait. Your ships are in Europe or under way - bring one back to load them.</Italian>
+		<Spanish>%s1: goods worth %d2 gold wait. Your ships are in Europe or under way - bring one back to load them.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_SHIP</Tag>
+		<English>select ship</English>
+		<French>select ship</French>
+		<German>Schiff wählen</German>
+		<Italian>select ship</Italian>
+		<Spanish>select ship</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_SHIP_HELP</Tag>
+		<English>Selects the ship and centres the map on it. Load the goods in the colony screen, then sail to Europe yourself - trips to Europe are never automatic.</English>
+		<French>Selects the ship and centres the map on it. Load the goods in the colony screen, then sail to Europe yourself - trips to Europe are never automatic.</French>
+		<German>Wählt das Schiff und zeigt es auf der Karte. Waren im Stadtbildschirm laden, dann selbst nach Europa segeln - Fahrten nach Europa laufen nie automatisch.</German>
+		<Italian>Selects the ship and centres the map on it. Load the goods in the colony screen, then sail to Europe yourself - trips to Europe are never automatic.</Italian>
+		<Spanish>Selects the ship and centres the map on it. Load the goods in the colony screen, then sail to Europe yourself - trips to Europe are never automatic.</Spanish>
+	</TEXT>
 </Civ4GameText>
