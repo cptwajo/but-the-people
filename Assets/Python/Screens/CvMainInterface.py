@@ -1412,6 +1412,9 @@ class CvMainInterface:
 			# This must come before updatePlotListButtons so that the entity widget appears in front of the stats
 			self.updateInfoPaneStrings()
 			CyInterface().setDirty(InterfaceDirtyBits.InfoPane_DIRTY_BIT, False)
+		# Colonization Casual 0.18: unit moves and landings (both bits are cleared below) redraw the situation panel
+		# while the player has no colony yet - the founding step depends on where the colonist stands
+		bCasualUnitsMoved = CyInterface().isDirty(InterfaceDirtyBits.PlotListButtons_DIRTY_BIT) or CyInterface().isDirty(InterfaceDirtyBits.SelectionButtons_DIRTY_BIT)
 		if ( CyInterface().isDirty(InterfaceDirtyBits.PlotListButtons_DIRTY_BIT) ):
 			# Plot List Buttons Dirty
 			self.updatePlotListButtons()
@@ -1421,6 +1424,11 @@ class CvMainInterface:
 			self.updateSelectionButtons()
 			CyInterface().setDirty(InterfaceDirtyBits.SelectionButtons_DIRTY_BIT, False)
 		bCasualDash = CyInterface().isDirty(InterfaceDirtyBits.GameData_DIRTY_BIT) or CyInterface().isDirty(InterfaceDirtyBits.CityScreen_DIRTY_BIT) or CyInterface().isDirty(InterfaceDirtyBits.Score_DIRTY_BIT) or CyInterface().isDirty(InterfaceDirtyBits.GlobeInfo_DIRTY_BIT)
+		if bCasualUnitsMoved and not bCasualDash and CasualDashboard is not None:
+			try:
+				bCasualDash = CasualDashboard.redrawOnUnitMove()
+			except:
+				bCasualDash = False
 		if ( CyInterface().isDirty(InterfaceDirtyBits.GameData_DIRTY_BIT) ):
 			# Game Data Strings Dirty
 			self.updateGameDataStrings()

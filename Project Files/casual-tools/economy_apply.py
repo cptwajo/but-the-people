@@ -476,8 +476,11 @@ def event_params():
 # turns, which are achievements (ACHIEVE_ATLANTIC "Ein Traum von Ruhm und Glorie", ACHIEVE_LANDFALL "Eine Neue Welt").
 # Achievement popups open in single player games only (CvPlayer::gainAchievement); the oath of the first colony
 # (EVENTTRIGGER_FIRSTCOLONY) stays, it is a real choice (crosses, bells or food in the town hall).
+# 0.18: also the mood pieces "Richtfest" (ACHIEVE_FOUNDING, right before the oath) and "Religioese Rettung fuer die
+# Wilden" (ACHIEVE_FIRST_*_MISSIONARY, from turn 2 with the missionary a nation starts with) - seen as event popups
+# on turns 2-3 in a test game; achievements only record the turn and give nothing.
 FLAVOUR_TRIGGERS = ['EVENTTRIGGER_PACIFIC']
-ACHIEVES_OFF = ['ACHIEVE_ATLANTIC', 'ACHIEVE_LANDFALL']
+ACHIEVES_OFF = ['ACHIEVE_ATLANTIC', 'ACHIEVE_LANDFALL', 'ACHIEVE_FOUNDING', 'ACHIEVE_FIRST_CHRISTIAN_MISSIONARY', 'ACHIEVE_FIRST_RUSSIAN_MISSIONARY']
 
 def flavour_off():
 	rel = 'Events/CIV4EventTriggerInfos.xml'

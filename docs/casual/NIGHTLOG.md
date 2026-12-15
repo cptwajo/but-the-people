@@ -129,6 +129,7 @@ Hinweise:
 | 15:39 | Spannungs-Vorschläge nicht umgesetzt | Piraten, Europa-Kriege, Nachfrage-Ereignisse bleiben aus | widerspricht der bisherigen Linie | Sklavenhandel: Frage an den Nutzer |
 | 16:54 | Warenleiste nicht im laufenden Bildschirm neu aufbauen | nur beim Laden eines Spiels | gleichnamige Widgets lassen sich nicht sicher löschen | gestrichene Ware im Lager erscheint erst nach dem Laden |
 | 17:44 | Königsheer über REDUCED_REF_PERCENT 30 verkleinert | statt Einheitenstärken zu ändern | trifft nur neue Spiele mit der Option, kein Eingriff in Kämpfe | Landeziele der Könige und Nahrungsregel unverändert |
+| 18:08 | Hauptstadt-Vorschlag wechselt nur, wenn dort nicht mehr gegründet werden kann | statt bei 20 % besserem Platz | der Vorschlag sprang zwischen zwei Runden | CvGame.cpp |
 
 ## Verlauf
 
@@ -206,3 +207,4 @@ Hinweise:
 | 15:39 | Prüfrunden C und D | Runde C (alle Bildschirme im Code) und Runde D (Texte, halb entfernte Mechaniken) mit Opus; Funde behoben, DLL Build 1240. Kontrollstart im Spiel scheiterte am Renderer des Rechners (Invalid 3D device type), nicht an der Mod. | siehe CHANGELOG 0.15 |
 | 16:54 | Prüfrunden E und F | Runde E (Mehrspieler) ohne bestätigte OOS-Quelle; Runde F (Schlussprüfung des Diffs) ohne Absturz- oder Ladefehler. Funde behoben, Prüfsummen-Werkzeug im Mod-Ordner, Build 1260. | siehe CHANGELOG 0.16 |
 | 17:44 | Spielsitzung und Prüfrunde G | Build 1260 im Spiel geprüft (Gründung, Kolonie-Bildschirm, Import, Berater, Colopädie, Europa, Afrika; kein Python-Fehler). Sechs Funde daraus und die Funde der Runde G (spätes Spiel, Unabhängigkeit; Rechenmodell) behoben. Build 1280; lädt fehlerfrei, im Spiel noch nicht gesehen (Renderer-Fehler bei ausgeschaltetem Bildschirm). | siehe CHANGELOG 0.17 |
+| 18:08 | Zweite Spielsitzung und Prüfung von 0.17 | Build 1280 im Spiel: Gründungstext, Kolonie-Bildschirm ohne Hilfe-Fenster, Schwerpunkt-Liste, Options-Warnung bestätigt; kein Python-Fehler. Funde (grünes Feld sprang, Warte-Schritt erschien nicht, Pionier ohne Rückmeldung, abgeschnittene Hinweise, Königsheer im Krieg zu niedrig gezählt) behoben. Build 1290 lädt fehlerfrei, im Spiel noch nicht gesehen. | siehe CHANGELOG 0.18 |

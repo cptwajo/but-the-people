@@ -932,19 +932,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_OPTIONS</Tag>
-		<English>Options not as recommended: %s1</English>
-		<French>Options not as recommended: %s1</French>
-		<German>Optionen nicht wie empfohlen: %s1</German>
-		<Italian>Options not as recommended: %s1</Italian>
-		<Spanish>Options not as recommended: %s1</Spanish>
+		<English>Options to check (%d1)</English>
+		<French>Options to check (%d1)</French>
+		<German>Optionen prüfen (%d1)</German>
+		<Italian>Options to check (%d1)</Italian>
+		<Spanish>Options to check (%d1)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_OPTIONS_REC</Tag>
-		<English>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination ends it early). For that balance start a new game with them; otherwise just keep it in mind.</English>
-		<French>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination ends it early). For that balance start a new game with them; otherwise just keep it in mind.</French>
-		<German>Laut Casual-Einstellungsblatt (MEHRSPIELER.md) an: Fairer Start, Aufgedeckte Karte, Ureinwohner im Landesinneren, Kleineres Königliches Expeditionskorps, Keine Wilden Tiere an Land / im Wasser; aus: Keine Zufallsereignisse; Sieg: nur Unabhängigkeit (der Zeitsieg beendet das Spiel am Rundenlimit, Vorherrschaft beendet es vorzeitig). Für diese Balance starte ein neues Spiel damit; sonst behalte es einfach im Hinterkopf.</German>
-		<Italian>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination ends it early). For that balance start a new game with them; otherwise just keep it in mind.</Italian>
-		<Spanish>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination ends it early). For that balance start a new game with them; otherwise just keep it in mind.</Spanish>
+		<English>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination and industrialisation end it early). For that balance start a new game with them; otherwise just keep it in mind.</English>
+		<French>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination and industrialisation end it early). For that balance start a new game with them; otherwise just keep it in mind.</French>
+		<German>Laut Casual-Einstellungsblatt (MEHRSPIELER.md) an: Fairer Start, Aufgedeckte Karte, Ureinwohner im Landesinneren, Kleineres Königliches Expeditionskorps, Keine Wilden Tiere an Land / im Wasser; aus: Keine Zufallsereignisse; Sieg: nur Unabhängigkeit (der Zeitsieg beendet das Spiel am Rundenlimit, Vorherrschaft und Industrialisierung beenden es vorzeitig). Für diese Balance starte ein neues Spiel damit; sonst behalte es einfach im Hinterkopf.</German>
+		<Italian>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination and industrialisation end it early). For that balance start a new game with them; otherwise just keep it in mind.</Italian>
+		<Spanish>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination and industrialisation end it early). For that balance start a new game with them; otherwise just keep it in mind.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_NOT_CASUAL_REC</Tag>
@@ -1244,11 +1244,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_SLOW_GROWTH_REC</Tag>
-		<English>A new colonist needs 100 food on the Casual speeds; with the usual +2 surplus that is 50 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</English>
-		<French>A new colonist needs 100 food on the Casual speeds; with the usual +2 surplus that is 50 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</French>
-		<German>Ein neuer Kolonist braucht auf den Casual-Tempi 100 Nahrung; mit den üblichen +2 Überschuss sind das 50 Runden. Kolonien wachsen vor allem durch neue Leute: Einwanderer für Kreuze (Kirche, Prediger), in Europa gekaufte Kolonisten, Ureinwohner, die sich anschließen, und ausgebildete Experten. Ein Fischer oder Bauer auf einem guten Feld beschleunigt nur eine Kolonie.</German>
-		<Italian>A new colonist needs 100 food on the Casual speeds; with the usual +2 surplus that is 50 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</Italian>
-		<Spanish>A new colonist needs 100 food on the Casual speeds; with the usual +2 surplus that is 50 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</Spanish>
+		<English>A new colonist needs %d1 food in your colonies now (depends on speed and health); with the usual +2 surplus that is %d2 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</English>
+		<French>A new colonist needs %d1 food in your colonies now (depends on speed and health); with the usual +2 surplus that is %d2 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</French>
+		<German>Ein neuer Kolonist braucht in deinen Kolonien jetzt %d1 Nahrung (hängt von Tempo und Gesundheit ab); mit den üblichen +2 Überschuss sind das %d2 Runden. Kolonien wachsen vor allem durch neue Leute: Einwanderer für Kreuze (Kirche, Prediger), in Europa gekaufte Kolonisten, Ureinwohner, die sich anschließen, und ausgebildete Experten. Ein Fischer oder Bauer auf einem guten Feld beschleunigt nur eine Kolonie.</German>
+		<Italian>A new colonist needs %d1 food in your colonies now (depends on speed and health); with the usual +2 surplus that is %d2 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</Italian>
+		<Spanish>A new colonist needs %d1 food in your colonies now (depends on speed and health); with the usual +2 surplus that is %d2 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_NO_SHIP</Tag>
@@ -1262,17 +1262,17 @@
 		<Tag>TXT_KEY_CASUAL_HINT_NO_SHIP_REC</Tag>
 		<English>Without a ship there is no Europe trade and no new colonists from the docks. Ways out: a teammate gives you gold in the diplomacy screen (click your name in his player list, offer gold); a wagon train sells goods to a native village; a coastal colony with a drydock builds a caravel itself (hammers and tools). Coastal ships cannot cross the ocean.</English>
 		<French>Without a ship there is no Europe trade and no new colonists from the docks. Ways out: a teammate gives you gold in the diplomacy screen (click your name in his player list, offer gold); a wagon train sells goods to a native village; a coastal colony with a drydock builds a caravel itself (hammers and tools). Coastal ships cannot cross the ocean.</French>
-		<German>Ohne Schiff gibt es keinen Europahandel und keine neuen Kolonisten von den Docks. Auswege: Ein Mitspieler schenkt dir Gold im Diplomatie-Fenster (er klickt deinen Namen in der Spielerliste an und bietet Gold an); ein Wagenzug verkauft Waren an ein Ureinwohnerdorf; eine Küstenkolonie mit Trockendock baut selbst eine Karavelle (Hämmer und Werkzeug). Küstenschiffe kommen nicht über das offene Meer.</German>
+		<German>Ohne Schiff gibt es keinen Europahandel und keine neuen Kolonisten von den Docks. Auswege: Ein Mitspieler schenkt dir Gold im Diplomatie-Fenster (er klickt deinen Namen in der Spielerliste an und bietet Gold an); ein Wagenzug verkauft Waren an ein Ureinwohnerdorf; eine Küstenkolonie mit Trockendock baut selbst eine Karavelle (Hämmer und Eisenwaren). Küstenschiffe kommen nicht über das offene Meer.</German>
 		<Italian>Without a ship there is no Europe trade and no new colonists from the docks. Ways out: a teammate gives you gold in the diplomacy screen (click your name in his player list, offer gold); a wagon train sells goods to a native village; a coastal colony with a drydock builds a caravel itself (hammers and tools). Coastal ships cannot cross the ocean.</Italian>
 		<Spanish>Without a ship there is no Europe trade and no new colonists from the docks. Ways out: a teammate gives you gold in the diplomacy screen (click your name in his player list, offer gold); a wagon train sells goods to a native village; a coastal colony with a drydock builds a caravel itself (hammers and tools). Coastal ships cannot cross the ocean.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_ARMY</Tag>
-		<English>Armed: %d1 of %d2 (royal army: %d3 land units)</English>
-		<French>Armed: %d1 of %d2 (royal army: %d3 land units)</French>
-		<German>Bewaffnete: %d1 von %d2 (Königsheer: %d3 Landeinheiten)</German>
-		<Italian>Armed: %d1 of %d2 (royal army: %d3 land units)</Italian>
-		<Spanish>Armed: %d1 of %d2 (royal army: %d3 land units)</Spanish>
+		<English>Armed %d1/%d2 (king %d3)</English>
+		<French>Armed %d1/%d2 (king %d3)</French>
+		<German>Bewaffnete %d1/%d2 (König %d3)</German>
+		<Italian>Armed %d1/%d2 (king %d3)</Italian>
+		<Spanish>Armed %d1/%d2 (king %d3)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_ARMY_HELP</Tag>
@@ -1281,5 +1281,61 @@
 		<German>Empfohlen: Soldaten, Dragoner und Artillerie etwa 1,25 je königlicher Landeinheit, ab %d1%% Rebellen im Team eine je Einheit (jeder Punkt über 50%% gibt deinen Einheiten +1%% Stärke gegen den König). Die meisten in die Küstenkolonie, in der der König landet, mit Fort oder Festung und %d2 Artillerie; etwa ein Drittel als Dragoner, die beschädigte Angreifer schlagen. Königliche Artillerie kann die Befestigung zusammenschießen - dann fehlt den Verteidigern der Fort-Bonus.</German>
 		<Italian>Recommended: soldiers, dragoons and artillery about 1.25 per royal land unit, from %d1%% team rebels on one each (every point above 50%% gives your units +1%% strength against the king). Most of them in the coastal colony where the king lands, with fort or fortress and %d2 artillery; about a third as dragoons to strike damaged attackers. Royal artillery can bombard the fort down to nothing - then the defenders have no fort bonus.</Italian>
 		<Spanish>Recommended: soldiers, dragoons and artillery about 1.25 per royal land unit, from %d1%% team rebels on one each (every point above 50%% gives your units +1%% strength against the king). Most of them in the coastal colony where the king lands, with fort or fortress and %d2 artillery; about a third as dragoons to strike damaged attackers. Royal artillery can bombard the fort down to nothing - then the defenders have no fort bonus.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_OPTIONS_LIST</Tag>
+		<English>Not as recommended: %s1</English>
+		<French>Not as recommended: %s1</French>
+		<German>Nicht wie empfohlen: %s1</German>
+		<Italian>Not as recommended: %s1</Italian>
+		<Spanish>Not as recommended: %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_REBELS_SHORT</Tag>
+		<English>%d3 gold: statesman (rebels %d1%%/50%%)</English>
+		<French>%d3 gold: statesman (rebels %d1%%/50%%)</French>
+		<German>%d3 Gold: Staatsmann (Rebellen %d1%%/50%%)</German>
+		<Italian>%d3 gold: statesman (rebels %d1%%/50%%)</Italian>
+		<Spanish>%d3 gold: statesman (rebels %d1%%/50%%)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_BOYCOTT_SHORT</Tag>
+		<English>%d2 gold: %s1 boycotted</English>
+		<French>%d2 gold: %s1 boycotted</French>
+		<German>%d2 Gold: %s1 boykottiert</German>
+		<Italian>%d2 gold: %s1 boycotted</Italian>
+		<Spanish>%d2 gold: %s1 boycotted</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_NO_SHIP_SHORT</Tag>
+		<English>%d1/%d2 gold: no ship to Europe</English>
+		<French>%d1/%d2 gold: no ship to Europe</French>
+		<German>%d1/%d2 Gold: kein Schiff nach Europa</German>
+		<Italian>%d1/%d2 gold: no ship to Europe</Italian>
+		<Spanish>%d1/%d2 gold: no ship to Europe</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_SLOW_GROWTH_SHORT</Tag>
+		<English>%d1+ turns without growth</English>
+		<French>%d1+ turns without growth</French>
+		<German>%d1+ Runden ohne Wachstum</German>
+		<Italian>%d1+ turns without growth</Italian>
+		<Spanish>%d1+ turns without growth</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_ARMY_FULL</Tag>
+		<English>Armed: %d1 of %d2 (royal army: %d3 land units)</English>
+		<French>Armed: %d1 of %d2 (royal army: %d3 land units)</French>
+		<German>Bewaffnete: %d1 von %d2 (Königsheer: %d3 Landeinheiten)</German>
+		<Italian>Armed: %d1 of %d2 (royal army: %d3 land units)</Italian>
+		<Spanish>Armed: %d1 of %d2 (royal army: %d3 land units)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_FOUND_WRONG_DO</Tag>
+		<English>On the green square stands: %s1 - this unit cannot found a colony. Take the colonist in the profession %s2 there and press B.</English>
+		<French>On the green square stands: %s1 - this unit cannot found a colony. Take the colonist in the profession %s2 there and press B.</French>
+		<German>Auf dem grünen Feld steht: %s1 - diese Einheit kann nicht gründen. Zieh den Kolonisten mit dem Beruf %s2 dorthin und drück B.</German>
+		<Italian>On the green square stands: %s1 - this unit cannot found a colony. Take the colonist in the profession %s2 there and press B.</Italian>
+		<Spanish>On the green square stands: %s1 - this unit cannot found a colony. Take the colonist in the profession %s2 there and press B.</Spanish>
 	</TEXT>
 </Civ4GameText>

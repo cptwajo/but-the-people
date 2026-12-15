@@ -1542,7 +1542,6 @@ namespace
 	const int CASUAL_PLAN_MISSING_ROLE_PERCENT = 150;	// a role the plan still lacks counts +50 %
 	const int CASUAL_PLAN_CAPITAL_DISTANCE = 20;	// capital: value x 20 / (20 + distance to start), so it is founded early
 	const int CASUAL_PLAN_NO_SITE_RETRY_TURNS = 5;	// no capital site found: search again only after 5 turns or when the cities change
-	const int CASUAL_PLAN_SWITCH_PERCENT = 120;	// Casual: a shown capital site is replaced only by one worth >= 20 % more
 	const int CASUAL_PLAN_MAX_CLAIMED = 3;		// Casual: at most 3 sites of a player are taboo for the players after him
 	// Casual: map script with one land stripe per colonial player (Entwurf 5.5, docs/casual/KARTE-FAIRE-STREIFEN.md)
 	const wchar_t* CASUAL_STRIPE_MAP_SCRIPT = L"Casual_Faire_Streifen";
@@ -2188,23 +2187,35 @@ namespace
 				s_abCasualStripeIgnore[ePlayer] = true;
 				iPlot = casualPickCapital(ePlayer, pCenter, aiClaimed, kInfo, iValue, iRelax);
 			}
-			// Casual: a capital site once shown stays while it is valid, unless the new best one is clearly
-			// better: it has sea food where the shown one has none, or is worth >= 20 % more
+			// Casual: rule of the shown capital site (green square) until the first colony stands: once shown it
+			// stays as long as a colony can still be founded there - land, revealed, not a city, CvPlayer::canFound
+			// (terrain, foreign colonial land, city range), no colony within the plan spacing and not claimed by a
+			// player earlier in the list. Casual 0.18: a better rated site found later (more land revealed, sea food
+			// seen, a forest cleared, a unit on the plot) no longer replaces it - the old 20 % switch moved the
+			// square while the player's colonist was walking there. Display only, nothing here writes game state.
 			const int iShown = s_aiCasualShownCapital[ePlayer];
 			if (iShown != -1 && iShown != iPlot)
 			{
+				const CvPlot* pShown = GC.getMap().plotByIndexINLINE(iShown);
 				CasualEconomy::SiteInfo kShownInfo;
 				int iShownValue = 0;
 				int iShownRelax = 0;
-				if (casualRateCapital(ePlayer, pCenter, aiClaimed, GC.getMap().plotByIndexINLINE(iShown), kShownInfo, iShownValue, iShownRelax))
+				bool bKeep = false;
+				if (pShown != NULL && !pShown->isWater() && !pShown->isCity() && pShown->isRevealed(kPlayer.getTeam(), false)
+					&& kPlayer.canFound(pShown->coord()) && !casualNearAny(pShown, aiClaimed, CASUAL_PLAN_MIN_SPACING)
+					&& !casualColonyNear(pShown, CASUAL_PLAN_MIN_SPACING - 1))
 				{
-					const bool bSwitch = (iPlot != -1) && (iRelax < iShownRelax
-						|| (iRelax == iShownRelax && iValue * 100 >= iShownValue * CASUAL_PLAN_SWITCH_PERCENT));
-					if (!bSwitch)
+					bKeep = casualRateCapital(ePlayer, pCenter, aiClaimed, pShown, kShownInfo, iShownValue, iShownRelax);
+					if (!bKeep)
 					{
-						iPlot = iShown;
-						kInfo = kShownInfo;
+						// Casual: still foundable but no longer rated as a port (e.g. its forest was cleared): keep it, rated plainly
+						bKeep = CasualEconomy::evaluateSite(pShown, ePlayer, CasualEconomy::targetPop(true), CasualEconomy::SITE_RELAX_SEA_FOOD, kShownInfo);
 					}
+				}
+				if (bKeep)
+				{
+					iPlot = iShown;
+					kInfo = kShownInfo;
 				}
 			}
 			if (iPlot == -1)

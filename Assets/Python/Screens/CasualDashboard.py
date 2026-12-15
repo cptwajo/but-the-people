@@ -65,7 +65,10 @@ DASH_BOTTOM_PCT = 55
 # 0.16: while the player has fewer than 2 colonies or fewer than GUIDE_BEGINNER_TICKS ticks, the panel may reach
 # DASH_BOTTOM_PCT_START and the checklist never folds by itself (plan cards, decisions and notes give way instead)
 # 0.17: 60 instead of 70 - at 70 the plot help over a planned site (it grows upward from about 68 %) covered the panel
-DASH_BOTTOM_PCT_START = 60
+# 0.18: 52 - at 2560x1440 the first turns still ended at 845 px (59 %: 4 step lines, 2 "Warum" lines, 12 checklist
+# lines, 2 notes) and the plot help with the plan tooltip reached into it. When the room is short the "Warum" lines
+# go first (the step's tooltip keeps them), then the ticked checklist entries; the checklist itself stays open
+DASH_BOTTOM_PCT_START = 52
 GUIDE_BEGINNER_TICKS = 6
 GUIDE_WAREHOUSES = ["BUILDING_WAREHOUSE", "BUILDING_WAREHOUSE_EXPANSION", "BUILDING_WAREHOUSE_EXPANSION_2", "BUILDING_CUSTOM_HOUSE", "BUILDING_CUSTOM_OFFICE"]
 GUIDE_FOOD_EXPERTS = ["UNITCLASS_FARMER", "UNITCLASS_FISHERMAN"]
@@ -75,10 +78,19 @@ g_bCheckShown = True	# the checklist was drawn open last time (it also folds whe
 g_szGuideNext = None	# step shown as "next step" by the last draw
 g_guideMemory = {}	# (player, start plot, civilization) -> {"turn", "done": step -> 1, "base": unit class -> count at the start or None}
 g_guideText = {}	# (step, "" / "_DO" / "_WHY") -> text key that replaces the usual one in this draw
+g_guideArgs = {}	# 0.18: (step, part) -> arguments of that text key
 
 
 def text(szKey, args=()):
 	return localText.getText(szKey, args)
+
+
+def noteParts(szLine, rec):
+	"""(full line, recommendation) of a note. rec is a text key, or (0.18) a pair (full sentence, recommendation text)
+	for notes whose panel line is a short form with the number first."""
+	if type(rec) == type(()):
+		return rec
+	return (szLine, text(rec, ()))
 
 
 def collectItems(iPlayer):
@@ -94,9 +106,11 @@ def collectItems(iPlayer):
 		szNotCasual = notCasualText(player)
 		if len(szNotCasual) > 0:
 			items.append((SEV_INFO, "notcasual", szNotCasual, "TXT_KEY_CASUAL_HINT_NOT_CASUAL_REC", -1))
-		szOptions = notCasualOptionsText()
-		if len(szOptions) > 0:
-			items.append((SEV_INFO, "notcasualopt", szOptions, "TXT_KEY_CASUAL_HINT_OPTIONS_REC", -1))
+		options = notCasualOptions()
+		if len(options) > 0:
+			# 0.18: "Optionen prüfen (n)" - the names were cut after a few letters; the list is in the tooltip
+			szList = text("TXT_KEY_CASUAL_HINT_OPTIONS_LIST", (u", ".join(options),))
+			items.append((SEV_INFO, "notcasualopt", text("TXT_KEY_CASUAL_HINT_OPTIONS", (len(options),)), (szList, text("TXT_KEY_CASUAL_HINT_OPTIONS_REC", ())), -1))
 
 	iDocks = waitingOnDocks(player)
 	if iDocks > 0:
@@ -328,11 +342,13 @@ def collectLateHints(player, team, items):
 				szUnit = gc.getUnitInfo(iUnit).getDescription()
 				if player.canTradeWithEurope():
 					iPrice = player.getEuropeUnitBuyPrice(iUnit)
+		szShort = text("TXT_KEY_CASUAL_HINT_REBELS_NOPRICE", (iRebels,))
+		szLine = szShort
 		if iPrice > 0:
+			# 0.18: the price first, the compact panel cuts the line after about 23 letters
+			szShort = text("TXT_KEY_CASUAL_HINT_REBELS_SHORT", (iRebels, szUnit, iPrice))
 			szLine = text("TXT_KEY_CASUAL_HINT_REBELS", (iRebels, szUnit, iPrice))
-		else:
-			szLine = text("TXT_KEY_CASUAL_HINT_REBELS_NOPRICE", (iRebels,))
-		items.append((SEV_INFO, "rebels", szLine, "TXT_KEY_CASUAL_HINT_REBELS_REC", -1))
+		items.append((SEV_INFO, "rebels", szShort, (szLine, text("TXT_KEY_CASUAL_HINT_REBELS_REC", ())), -1))
 
 	# boycotted goods: the Lagebild leaves them out of every Europe value, so say it once per good
 	if player.canTradeWithEurope():
@@ -344,22 +360,28 @@ def collectLateHints(player, team, items):
 				continue
 			iLift = ADVICE_BOYCOTT_FACTOR * iStorage * player.getYieldSellPrice(iYield)
 			iLift += iLift * player.getTaxRate() / 100
-			items.append((SEV_INFO, "boycott" + str(iYield), text("TXT_KEY_CASUAL_HINT_BOYCOTT", (gc.getYieldInfo(iYield).getDescription(), iLift)), "TXT_KEY_CASUAL_HINT_BOYCOTT_REC", -1))
+			args = (gc.getYieldInfo(iYield).getDescription(), iLift)
+			items.append((SEV_INFO, "boycott" + str(iYield), text("TXT_KEY_CASUAL_HINT_BOYCOTT_SHORT", args), (text("TXT_KEY_CASUAL_HINT_BOYCOTT", args), text("TXT_KEY_CASUAL_HINT_BOYCOTT_REC", ())), -1))
 
-	# growth: the food box is a flat 100 on the casual speeds, so +2 food is one colonist in 50 turns
+	# growth: the food box depends on the speed (iGrowthPercent: 100 food on Casual and Casual S, 150 on Casual L)
+	# and on health and happiness (CvCity::growthThreshold); the recommendation names the smallest box of the colonies
 	if gc.getGame().getElapsedGameTurns() >= ADVICE_GROWTH_TURN:
 		iSoonest = -1
+		iBox = -1
 		(city, iter) = player.firstCity(False)
 		while city:
 			if not city.isNone():
+				if iBox < 0 or city.growthThreshold() < iBox:
+					iBox = city.growthThreshold()
 				iDiff = city.foodDifference()
 				if iDiff > 0:
 					iTurns = max(0, city.growthThreshold() - city.getFood()) / iDiff + 1
 					if iSoonest < 0 or iTurns < iSoonest:
 						iSoonest = iTurns
 			(city, iter) = player.nextCity(iter, False)
-		if iSoonest < 0 or iSoonest > ADVICE_GROWTH_TURNS:
-			items.append((SEV_INFO, "slowgrowth", text("TXT_KEY_CASUAL_HINT_SLOW_GROWTH", (ADVICE_GROWTH_TURNS,)), "TXT_KEY_CASUAL_HINT_SLOW_GROWTH_REC", -1))
+		if (iSoonest < 0 or iSoonest > ADVICE_GROWTH_TURNS) and iBox > 0:
+			szRec = text("TXT_KEY_CASUAL_HINT_SLOW_GROWTH_REC", (iBox, (iBox + 1) / 2))
+			items.append((SEV_INFO, "slowgrowth", text("TXT_KEY_CASUAL_HINT_SLOW_GROWTH_SHORT", (ADVICE_GROWTH_TURNS,)), (text("TXT_KEY_CASUAL_HINT_SLOW_GROWTH", (ADVICE_GROWTH_TURNS,)), szRec), -1))
 
 	# no ship that can sail to Europe and not enough gold for the cheapest one
 	if player.canTradeWithEurope() and not hasOceanShip(player):
@@ -372,7 +394,8 @@ def collectLateHints(player, team, items):
 			if iPrice > 0 and (iCheapest < 0 or iPrice < iCheapest):
 				iCheapest = iPrice
 		if iCheapest > 0 and player.getGold() < iCheapest:
-			items.append((SEV_WARNING, "noship", text("TXT_KEY_CASUAL_HINT_NO_SHIP", (player.getGold(), iCheapest)), "TXT_KEY_CASUAL_HINT_NO_SHIP_REC", -1))
+			args = (player.getGold(), iCheapest)
+			items.append((SEV_WARNING, "noship", text("TXT_KEY_CASUAL_HINT_NO_SHIP_SHORT", args), (text("TXT_KEY_CASUAL_HINT_NO_SHIP", args), text("TXT_KEY_CASUAL_HINT_NO_SHIP_REC", ())), -1))
 
 
 def hasOceanShip(player):
@@ -394,11 +417,12 @@ def hasOceanShip(player):
 
 # 0.17: victory conditions of the casual setup sheet: the time victory ends the game at the turn limit,
 # domination ends it early; only independence is wanted
-CASUAL_VICTORIES = [("VICTORY_TIME", False), ("VICTORY_DOMINATION", False), ("VICTORY_REVOLUTION", True)]
+# 0.18: industrialisation too (selectable in the setup screen); VICTORY_SCORE is permanent and needs a target score
+CASUAL_VICTORIES = [("VICTORY_TIME", False), ("VICTORY_DOMINATION", False), ("VICTORY_PRODUCTION", False), ("VICTORY_REVOLUTION", True)]
 
 
-def notCasualOptionsText():
-	"""The note when a game option differs from the casual setup sheet (read only); "" otherwise or when unknown."""
+def notCasualOptions():
+	"""Names of the game options and victories that differ from the casual setup sheet (read only); [] when unknown."""
 	names = []
 	try:
 		game = gc.getGame()
@@ -415,10 +439,8 @@ def notCasualOptionsText():
 			if bool(game.isVictoryValid(iVictory)) != bWanted:
 				names.append(gc.getVictoryInfo(iVictory).getDescription())
 	except:
-		return u""
-	if len(names) == 0:
-		return u""
-	return text("TXT_KEY_CASUAL_HINT_OPTIONS", (u", ".join(names),))
+		return []
+	return names
 
 
 def reducedRef():
@@ -666,6 +688,7 @@ def guideState(iPlayer):
 	eTeam = player.getTeam()
 	mem = guideMemory(iPlayer)
 	g_guideText.clear()
+	g_guideArgs.clear()
 	done = {}
 	for szStep in GUIDE_STEPS:
 		done[szStep] = False
@@ -800,8 +823,14 @@ def guideState(iPlayer):
 		g_guideText[("FOUND", "_WHY")] = "TXT_KEY_CASUAL_LAGE_FOUND_SAIL_WHY"
 	# 0.17: landing from the ship uses up all moves (CvPlot::movementCost) and founding needs moves left
 	# (CvSelectionGroup::continueMission), so a colonist who just landed on the green square founds next turn
-	elif not done["FOUND"] and player.getNumCities() <= 0 and settlerWaitsOnSite(iPlayer):
-		g_guideText[("FOUND", "_DO")] = "TXT_KEY_CASUAL_LAGE_FOUND_WAIT_DO"
+	# 0.18: a unit that cannot found (pioneer, scout, soldier) on the green square: name it and the right one
+	elif not done["FOUND"] and player.getNumCities() <= 0:
+		state = siteUnitState(iPlayer)
+		if state is not None and state[0] == "WAIT":
+			g_guideText[("FOUND", "_DO")] = "TXT_KEY_CASUAL_LAGE_FOUND_WAIT_DO"
+		elif state is not None and state[0] == "WRONG":
+			g_guideText[("FOUND", "_DO")] = "TXT_KEY_CASUAL_LAGE_FOUND_WRONG_DO"
+			g_guideArgs[("FOUND", "_DO")] = (state[1], founderProfessionName())
 	return done
 
 
@@ -872,6 +901,13 @@ def guideKey(szStep, szPart):
 	if g_guideText.has_key((szStep, szPart)):
 		return g_guideText[(szStep, szPart)]
 	return "TXT_KEY_CASUAL_LAGE_" + szStep + szPart
+
+
+def guideString(szStep, szPart):
+	"""Text of a step part, with the arguments guideState() set for it (0.18)."""
+	if g_guideArgs.has_key((szStep, szPart)):
+		return text(guideKey(szStep, szPart), g_guideArgs[(szStep, szPart)])
+	return text(guideKey(szStep, szPart), ())
 
 
 def collectGuide(iPlayer):
@@ -945,21 +981,50 @@ def findMapUnit(player, szKind):
 	return None
 
 
-def settlerWaitsOnSite(iPlayer):
-	"""True when an own colonist that could found stands on the green square but has no moves left this turn."""
+def founderProfessionName():
+	"""Name of the profession that founds colonies (Siedlungsgründer), u"" when unknown."""
+	for iProfession in range(gc.getNumProfessionInfos()):
+		info = gc.getProfessionInfo(iProfession)
+		if info.canFound():
+			return info.getDescription()
+	return u""
+
+
+def siteUnitState(iPlayer):
+	"""Own land units on the green square (0.18): ("WAIT", u"") a colonist that could found has no moves left this
+	turn; ("WRONG", name) only units that cannot found stand there (pioneer, scout, soldier - B does nothing);
+	None otherwise (also when a founder with moves left stands there: the usual "press B" fits)."""
 	plot = casualSitePlot(iPlayer, True)
 	if plot is None or plot.isNone():
-		return False
+		return None
+	szWrong = u""
 	try:
 		for i in range(plot.getNumUnits()):
 			unit = plot.getUnit(i)
-			if unit is None or unit.isNone() or unit.getOwner() != iPlayer or unit.isCargo():
+			if unit is None or unit.isNone() or unit.getOwner() != iPlayer or unit.isCargo() or unit.getDomainType() != DomainTypes.DOMAIN_LAND:
 				continue
-			if unit.canFound(plot, False) and not unit.canMove():
-				return True
+			if unit.canFound(plot, False):
+				if unit.canMove():
+					return None
+				return ("WAIT", u"")
+			if len(szWrong) == 0:
+				szWrong = unit.getName()
+				if unit.getProfession() >= 0:
+					szWrong = gc.getProfessionInfo(unit.getProfession()).getDescription()
 	except:
+		return None
+	if len(szWrong) > 0:
+		return ("WRONG", szWrong)
+	return None
+
+
+def redrawOnUnitMove():
+	"""True while the active player has no colony: the founding step depends on where his units stand, so the
+	panel is redrawn after unit moves too (CvMainInterface; display only)."""
+	iPlayer = gc.getGame().getActivePlayer()
+	if iPlayer < 0:
 		return False
-	return False
+	return gc.getPlayer(iPlayer).getNumCities() <= 0
 
 
 def teachVillagePlot(player):
@@ -1076,6 +1141,12 @@ def armyStrength(player):
 			if not unit.isNone() and unit.canAttack() and unit.getDomainType() == DomainTypes.DOMAIN_LAND:
 				iRoyal += 1
 			(unit, iter) = parent.nextUnit(iter)
+		# 0.18: at the declaration the king's land army is created in Europe (CvTeam initEuropeUnit) and is not in
+		# the unit list until a ship loads it; canAttack() leaves out the general (only defensive) as above
+		for i in range(parent.getNumEuropeUnits()):
+			unit = parent.getEuropeUnit(i)
+			if unit and not unit.isNone() and unit.canAttack() and unit.getDomainType() == DomainTypes.DOMAIN_LAND:
+				iRoyal += 1
 	iOwn = 0
 	(unit, iter) = player.firstUnit()
 	while unit:
@@ -1209,7 +1280,8 @@ def teamAllHuman(player):
 
 
 def collectIndependence(iPlayer, iWrap):
-	"""Rows of the independence section: (colour, text, "show me" mark, help, city id or -1); None when it is not shown.
+	"""Rows of the independence section: (colour, text, "show me" mark, help, city id or -1[, "declare" / "colony"]);
+	None when it is not shown.
 	From INDEP_DEFENCE_PCT team rebels on and during the war; the declaration lines from INDEP_DECLARE_PCT on."""
 	player = gc.getPlayer(iPlayer)
 	team = gc.getTeam(player.getTeam())
@@ -1235,7 +1307,7 @@ def collectIndependence(iPlayer, iWrap):
 		if iRoyal <= 0:
 			iRoyal = INDEP_REF_LAND
 		szHelp = text("TXT_KEY_CASUAL_INDEP_DECLARE_HELP", ())
-		rows.append((yellow, text("TXT_KEY_CASUAL_INDEP_DECLARE_HEAD", ()), False, szHelp, -1))
+		rows.append((yellow, text("TXT_KEY_CASUAL_INDEP_DECLARE_HEAD", ()), False, szHelp, -1, "declare"))
 		lines = [text("TXT_KEY_CASUAL_INDEP_LOST", ()), text("TXT_KEY_CASUAL_INDEP_TRADE", ()),
 			text("TXT_KEY_CASUAL_INDEP_KING", (iRoyal,)), text("TXT_KEY_CASUAL_INDEP_KINGS", (teamKings(player),))]
 		if teamAllHuman(player):
@@ -1288,7 +1360,7 @@ def collectIndependence(iPlayer, iWrap):
 		iRoyalNow = INDEP_REF_LAND
 	iArmyWanted = armyWanted(iRoyalNow, iTeamRebels)
 	szLine = text("TXT_KEY_CASUAL_INDEP_ARMY", (iOwnNow, iArmyWanted, iRoyalNow))
-	szArmyHelp = szLine + u"\n" + text("TXT_KEY_CASUAL_INDEP_ARMY_HELP", (INDEP_ARMY_REBELS_HIGH, INDEP_ARTILLERY_WANTED))
+	szArmyHelp = text("TXT_KEY_CASUAL_INDEP_ARMY_FULL", (iOwnNow, iArmyWanted, iRoyalNow)) + u"\n" + text("TXT_KEY_CASUAL_INDEP_ARMY_HELP", (INDEP_ARMY_REBELS_HIGH, INDEP_ARTILLERY_WANTED))
 	if iOwnNow < iArmyWanted:
 		rows.append((orange, szLine, True, szArmyHelp + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()), iGapCity))
 	else:
@@ -1320,7 +1392,7 @@ def collectIndependence(iPlayer, iWrap):
 		if len(szFort) == 0:
 			szFort = text("TXT_KEY_CASUAL_INDEP_NO_FORT", ())
 		szLine = text("TXT_KEY_CASUAL_INDEP_COLONY", (szName, iArmed, iNeed, szFort))
-		rows.append((orange, szLine, True, szLine + u"\n" + szAuto + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()), iCity))
+		rows.append((orange, szLine, True, szLine + u"\n" + szAuto + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()), iCity, "colony"))
 	iMore = len(gaps) - INDEP_COLONY_LINES
 	if iMore > 0 or iReady > 0:
 		szLine = text("TXT_KEY_CASUAL_INDEP_REST", (max(0, iMore), iReady))
@@ -2838,8 +2910,8 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		g_szGuideNext = GUIDE_STEPS[iNext]
 		iWrapBig = max(20, (iWidth - 2 * iPad - 18) / 8)
 		iWrapSmall = max(24, (iWidth - 2 * iPad - 18) / 7)
-		doLines = wrapText(text(guideKey(g_szGuideNext, "_DO"), ()), iWrapBig)
-		whyLines = wrapText(text("TXT_KEY_CASUAL_LAGE_WHY", (text(guideKey(g_szGuideNext, "_WHY"), ()),)), iWrapSmall)
+		doLines = wrapText(guideString(g_szGuideNext, "_DO"), iWrapBig)
+		whyLines = wrapText(text("TXT_KEY_CASUAL_LAGE_WHY", (guideString(g_szGuideNext, "_WHY"),)), iWrapSmall)
 		bChecklist = isChecklistExpanded()
 		if bBeginner and g_iCheckExpanded < 0:
 			bChecklist = True
@@ -2863,6 +2935,16 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		if (iBottom - iTop - 2 * iPad) / iLine < iTitleLines + iGuideLines + iKpiLines + 1 + iNoteLines:
 			bChecklist = False
 			iGuideLines -= len(GUIDE_STEPS)
+	# 0.18: beginner with the open checklist and too little room: drop the "Warum" lines, then the ticked entries
+	bHideDone = False
+	if guide is not None and bBeginner:
+		iGuideRoom = (iBottom - iTop - 2 * iPad) / iLine - (iTitleLines + iKpiLines + 1 + iNoteLines)
+		if iGuideLines > iGuideRoom and len(whyLines) > 0:
+			iGuideLines -= len(whyLines)
+			whyLines = []
+		if bChecklist and iGuideLines > iGuideRoom:
+			bHideDone = True
+			iGuideLines -= len(GUIDE_STEPS) - guide.count(False)
 	if guide is not None:
 		g_bCheckShown = bChecklist
 
@@ -2877,8 +2959,25 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 	iIndepLines = 0
 	if indep is not None:
 		iRoom = (iBottom - iTop - 2 * iPad) / iLine - (iTitleLines + iGuideLines + iKpiLines) - 1 - iNoteLines - 1
-		if len(indep) > iRoom:
-			indep = indep[:max(0, iRoom)]
+		# 0.18: too little room - drop the least important rows first so the colony lines stay: the grey ones
+		# (nothing to do: the rest line, stock or artillery already enough), the lines of the declaration and
+		# its heading, then the last other row; colony lines only when nothing else is left
+		while len(indep) > max(0, iRoom):
+			iDrop = -1
+			for r in range(len(indep)):
+				if indep[r][0] == u"<color=175,175,175>":
+					iDrop = r
+			if iDrop < 0:
+				for r in range(len(indep)):
+					if indep[r][0] == u"<color=230,230,230>" or indep[r][5:] == ("declare",):
+						iDrop = r
+			if iDrop < 0:
+				for r in range(len(indep)):
+					if indep[r][5:] != ("colony",):
+						iDrop = r
+			if iDrop < 0:
+				iDrop = len(indep) - 1
+			del indep[iDrop]
 		iIndepLines = 1 + len(indep)
 
 	# plan cards and decisions (new DLL); a failure here must never cost the notes
@@ -2981,7 +3080,9 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		iCy += iLine
 		if bChecklist:
 			for i in range(len(GUIDE_STEPS)):
-				szLabel = text(guideKey(GUIDE_STEPS[i], ""), ())
+				if bHideDone and guide[i]:
+					continue
+				szLabel = guideString(GUIDE_STEPS[i], "")
 				if len(szLabel) > iWrapBig + 3:
 					szLabel = szLabel[:max(8, iWrapBig + 1)] + u".."
 				if guide[i]:
@@ -3008,7 +3109,7 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		iIndepChars = max(24, (iRx - iTx - 26) / 7)
 		szShow = u" <color=120,230,120>[" + text("TXT_KEY_CASUAL_LAGE_SHOW", ()) + u"]</color>"
 		for r in range(len(indep)):
-			(szColor, szLine, bShow, szHelp, iCity) = indep[r]
+			(szColor, szLine, bShow, szHelp, iCity) = indep[r][:5]
 			g_indepActions.append((szHelp, iCity))
 			szMarkup = szColor + cut(szLine, iIndepChars) + u"</color>"
 			if bShow:
@@ -3074,7 +3175,7 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		iCy += iLine
 		if not bCompact:
 			# recommendation right below, so nobody has to hover
-			addText(screen, PREFIX + "Rec" + str(i), u"<font=2><color=175,175,175>" + text(szRec, ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx + 18, iCy, DASH_ITEM, i)
+			addText(screen, PREFIX + "Rec" + str(i), u"<font=2><color=175,175,175>" + noteParts(szText, szRec)[1] + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx + 18, iCy, DASH_ITEM, i)
 			iCy += iLine
 
 	# comparison of the colonial powers and independence, folded by default (little use in the first 50 turns)
@@ -3279,10 +3380,11 @@ def getHelp(iData1, iData2):
 		iPlayer = gc.getGame().getActivePlayer()
 		if iPlayer >= 0:
 			szForeign = guideSiteForeignText(iPlayer, szStep)
-		return u"<color=255,220,120>" + text(guideKey(szStep, ""), ()) + u"</color>\n" + text(guideKey(szStep, "_DO"), ()) + szForeign + u"\n" + text("TXT_KEY_CASUAL_LAGE_WHY", (text(guideKey(szStep, "_WHY"), ()),)) + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ())
+		return u"<color=255,220,120>" + guideString(szStep, "") + u"</color>\n" + guideString(szStep, "_DO") + szForeign + u"\n" + text("TXT_KEY_CASUAL_LAGE_WHY", (guideString(szStep, "_WHY"),)) + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ())
 	if iData1 == DASH_ITEM and 0 <= iData2 < len(g_items):
 		item = g_items[iData2]
-		szHelp = SEV_COLOR[item[0]] + text(SEV_KEY[item[0]], ()) + "</color>: " + item[2] + "\n" + text(item[3], ())
+		(szFull, szRec) = noteParts(item[2], item[3])
+		szHelp = SEV_COLOR[item[0]] + text(SEV_KEY[item[0]], ()) + "</color>: " + szFull + "\n" + szRec
 		if item[4] >= 0:
 			szHelp += "\n" + text("TXT_KEY_CASUAL_HINT_CLICK", ())
 		return szHelp
