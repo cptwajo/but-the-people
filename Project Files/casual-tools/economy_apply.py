@@ -89,6 +89,24 @@ def national_experts():
 	save(rel, s)
 	log.append('national experts replaced by the general ones: %d' % n)
 
+# start ships of colonial nations of a removed class (Dutch fluyt, Portuguese carrack; start without "Fair Start") become the standard caravel
+def start_ships():
+	rel = 'Civilizations/CIV4CivilizationInfos.xml'
+	s = load(rel)
+	n = [0]
+	def fn(b, t):
+		if '<eCivCategory>CIV_CATEGORY_COLONIAL</eCivCategory>' not in b:
+			return b	# the kings keep their warships
+		def rep(m):
+			if m.group(2) in REMOVED_SHIPS:
+				n[0] += 1
+				return m.group(1) + 'UNITCLASS_CARAVEL' + m.group(3)
+			return m.group(0)
+		return re.sub(r'(<FreeUnitClass>\s*<UnitClassType>)UNITCLASS_(\w+)(</UnitClassType>)', rep, b)
+	s, c = map_entries(s, 'CivilizationInfo', fn)
+	save(rel, s)
+	log.append('start ships of removed classes replaced by the caravel: %d' % n[0])
+
 def gifts():
 	n = 0
 	for rel, tags in (('GameInfo/CIV4FatherInfos.xml', ('UnitClass',)), ('Events/CIV4EventInfos.xml', ('UnitClass',))):
@@ -413,6 +431,23 @@ def events():
 			live.update(re.findall(r'<Event>(\w+)</Event>', b))
 	return sorted(e for e in bad if e not in live)
 
+# events that stay but would give a removed good: the amount (generic parameter of the Python callback) becomes 0
+EVENT_PARAMS = {
+	('EVENT_SECONDCOLONY_1', 1): 0,	# applySecondCity1: sailcloth (tools and horses stay)
+}
+
+def event_params():
+	rel = 'Events/CIV4EventInfos.xml'
+	s = load(rel)
+	def fn(b, t):
+		for (ev, i), v in EVENT_PARAMS.items():
+			if ev == t:
+				b = re.sub(r'(<iGenericParameter%d>)-?\d+(</iGenericParameter%d>)' % (i, i), r'\g<1>%d\g<2>' % v, b, count=1)
+		return b
+	s, n = map_entries(s, 'EventInfo', fn)
+	save(rel, s)
+	log.append('event parameters set (no removed goods): %d' % n)
+
 def disabled_list(dead_events):
 	units = re.findall(r'<Type>(UNIT_\w+)</Type>\s*<Class>UNITCLASS_(\w+)</Class>', load('Units/CIV4UnitInfos.xml'))
 	dead_units = [t for t, c in units if c in REMOVED or c in REMOVED_EXPERTS or c in REMOVED_SHIPS]
@@ -559,8 +594,10 @@ units()
 civeffect()
 natives()
 national_experts()
+start_ships()
 gifts()
 disabled_list(events())
+event_params()
 slim()
 names()
 for l in log:

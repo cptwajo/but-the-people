@@ -201,6 +201,7 @@ public:
 	int /*YieldTypes*/ getCasualSiteMainYield(int /*PlayerTypes*/ ePlayer, int iIndex);
 	int getCasualSiteValue(int /*PlayerTypes*/ ePlayer, int iIndex);
 	int getCasualYieldValue(int /*YieldTypes*/ eYield);
+	int getCasualBuild(); // Casual: CASUAL_DLL_BUILD of the running DLL
 
 protected:
 	const CvGame* const m_pGame;

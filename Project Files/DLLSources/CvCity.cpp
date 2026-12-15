@@ -14373,6 +14373,34 @@ void CvCity::writeDesyncLog(FILE *f) const
 			fprintf(f, "\t\t\t%S: %d\n", GC.getYieldInfo(eYield).getDescription(), iNum);
 		}
 	}
+
+	// Casual: city automation state for OOS diagnosis (log only, changes nothing)
+	fprintf(f, "\t\tProduction automated: %d\n", isProductionAutomated() ? 1 : 0);
+	fprintf(f, "\t\tOrder queue length: %d\n", getOrderQueueLength());
+	fprintf(f, "\t\tEmphasize:");
+	for (int iEmphasize = 0; iEmphasize < GC.getNumEmphasizeInfos(); ++iEmphasize)
+	{
+		if (AI_isEmphasize((EmphasizeTypes)iEmphasize))
+		{
+			fprintf(f, " %s", GC.getEmphasizeInfo((EmphasizeTypes)iEmphasize).getType());
+		}
+	}
+	fprintf(f, "\n");
+	fprintf(f, "\t\tTrade settings (import, export, maintain level, import limit, imports maintain, auto import stopped):\n");
+	for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
+	{
+		const bool bImport = isImport(eYield);
+		const bool bExport = isExport(eYield);
+		const int iMaintain = getMaintainLevel(eYield);
+		const int iImportLimit = getImportsLimit(eYield);
+		const bool bImportsMaintain = getImportsMaintain(eYield);
+		const bool bAutoImportStopped = isAutoImportStopped(eYield);
+		if (bImport || bExport || iMaintain != 0 || iImportLimit != 0 || bImportsMaintain || bAutoImportStopped)
+		{
+			fprintf(f, "\t\t\t%s: %d %d %d %d %d %d\n", GC.getYieldInfo(eYield).getType(), bImport ? 1 : 0, bExport ? 1 : 0,
+				iMaintain, iImportLimit, bImportsMaintain ? 1 : 0, bAutoImportStopped ? 1 : 0);
+		}
+	}
 }
 
 // WTP, ray, Center Plot specific Backgrounds - Start

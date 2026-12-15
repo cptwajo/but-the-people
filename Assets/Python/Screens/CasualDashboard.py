@@ -63,6 +63,8 @@ GUIDE_FOOD_EXPERTS = ["UNITCLASS_FARMER", "UNITCLASS_FISHERMAN"]
 GUIDE_WAGONS = ["UNITCLASS_OXCART", "UNITCLASS_WAGON_TRAIN", "UNITCLASS_TREK"]
 g_iCheckExpanded = -1	# -1: unfolded during the first GUIDE_TURNS turns, then folded; 0/1: the player's choice
 g_szGuideNext = None	# step shown as "next step" by the last draw
+g_guideMemory = {}	# (player, start plot, civilization) -> {"turn", "done": step -> 1, "base": unit class -> count at the start or None}
+g_guideText = {}	# (step, "" / "_DO" / "_WHY") -> text key that replaces the usual one in this draw
 
 
 def text(szKey, args=()):
@@ -414,10 +416,65 @@ def professionMakes(iProfession, iYield):
 	return False
 
 
+def guideMemory(iPlayer):
+	"""Memory of the guide for one player (this computer only): ticks once reached stay, and the unit counts
+	at the start of the game. Loading an earlier save (the turn goes back) or another game starts it anew;
+	the ticks are then read from the game state once."""
+	player = gc.getPlayer(iPlayer)
+	iX = -1
+	iY = -1
+	try:
+		plot = player.getStartingPlot()
+		if plot is not None and not plot.isNone():
+			iX = plot.getX()
+			iY = plot.getY()
+	except:
+		pass
+	key = (iPlayer, iX, iY, player.getCivilizationType())
+	iTurn = gc.getGame().getGameTurn()
+	if g_guideMemory.has_key(key):
+		mem = g_guideMemory[key]
+		if iTurn >= mem["turn"]:
+			mem["turn"] = iTurn
+			return mem
+	mem = {"turn": iTurn, "done": {}, "base": None}
+	# counts at the very start: an expert the nation starts with is neither "bought" nor "trained"
+	if gc.getGame().getElapsedGameTurns() <= 1:
+		base = {}
+		for iClass in range(gc.getNumUnitClassInfos()):
+			base[iClass] = player.getUnitClassCount(iClass)
+		mem["base"] = base
+	g_guideMemory[key] = mem
+	return mem
+
+
+def startCount(mem, iClass):
+	if mem["base"] is None or not mem["base"].has_key(iClass):
+		return 0
+	return mem["base"][iClass]
+
+
+def scoutWaiting(player):
+	"""True when a scout waits off the map: on the Europe docks, on a ship in Europe or on the way."""
+	for i in range(player.getNumEuropeUnits()):
+		unit = player.getEuropeUnit(i)
+		if unit and not unit.isNone() and unit.getProfession() >= 0 and gc.getProfessionInfo(unit.getProfession()).isScout():
+			return True
+	(unit, iter) = player.firstUnit()
+	while unit:
+		if not unit.isNone() and unit.getX() < 0 and unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getProfession() >= 0:
+			if gc.getProfessionInfo(unit.getProfession()).isScout():
+				return True
+		(unit, iter) = player.nextUnit(iter)
+	return False
+
+
 def guideState(iPlayer):
-	"""Dict step -> done, read from the game state on every draw (nothing is stored in the save)."""
+	"""Dict step -> done. Read from the game state; a tick once reached stays for the session (guideMemory)."""
 	player = gc.getPlayer(iPlayer)
 	eTeam = player.getTeam()
+	mem = guideMemory(iPlayer)
+	g_guideText.clear()
 	done = {}
 	for szStep in GUIDE_STEPS:
 		done[szStep] = False
@@ -477,9 +534,9 @@ def guideState(iPlayer):
 				if iClass >= 0:
 					teachClasses[iClass] = 1
 			(village, iter) = native.nextCity(iter, False)
-	# trained: the player owns an expert a visited village teaches, or a colonist is learning in a village right now
+	# trained: the player has more experts a visited village teaches than at the start, or a colonist is learning in a village right now
 	for iClass in teachClasses.keys():
-		if player.getUnitClassCount(iClass) > 0:
+		if player.getUnitClassCount(iClass) > startCount(mem, iClass):
 			done["TRAIN"] = True
 	(unit, iter) = player.firstUnit()
 	while unit and not done["TRAIN"]:
@@ -489,7 +546,7 @@ def guideState(iPlayer):
 				done["TRAIN"] = True
 		(unit, iter) = player.nextUnit(iter)
 
-	# Europe: anything sold there; a food expert bought (or trained)
+	# Europe: anything sold there; a food expert bought (or trained) - one the nation started with reads "already there"
 	try:
 		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
 			if gc.getYieldInfo(iYield).isCargo() and player.getYieldSoldTotal(TradeLocationTypes.TRADE_LOCATION_EUROPE, iYield) > 0:
@@ -497,25 +554,52 @@ def guideState(iPlayer):
 				break
 	except:
 		pass
+	bStartFood = False
 	for iClass in typeList(GUIDE_FOOD_EXPERTS):
-		if player.getUnitClassCount(iClass) > 0:
+		if player.getUnitClassCount(iClass) > startCount(mem, iClass):
 			done["BUY"] = True
+		if startCount(mem, iClass) > 0:
+			bStartFood = True
+	if not done["BUY"] and bStartFood:
+		done["BUY"] = True
+		g_guideText[("BUY", "")] = "TXT_KEY_CASUAL_LAGE_BUY_HAVE"
 	for iClass in typeList(GUIDE_WAGONS):
 		if player.getUnitClassCount(iClass) > 0:
 			done["WAGON"] = True
 
-	# capital runs itself: a confirmed role (new DLL) or the automatic build list
+	# capital runs itself: a confirmed role; a game version without roles counts the automatic build list
 	capital = validCapital(player)
 	if capital is not None:
-		if capital.isProductionAutomated():
-			done["CONFIRM"] = True
-		elif hasattr(capital, "getCasualRole"):
+		if hasattr(capital, "getCasualRole"):
 			try:
 				if capital.getCasualRole() >= 0:
 					done["CONFIRM"] = True
 			except:
 				pass
+		elif capital.isProductionAutomated():
+			done["CONFIRM"] = True
+
+	# ticks once reached stay (a colonist moved to the carpenter must not untick "food and lumber")
+	for szStep in GUIDE_STEPS:
+		if done[szStep]:
+			mem["done"][szStep] = 1
+		elif mem["done"].has_key(szStep):
+			done[szStep] = True
+
+	# scout: with Fair Start he may still wait in Europe - then the step is to fetch him
+	if not done["SCOUT"] and findMapUnit(player, "SCOUT") is None:
+		if scoutWaiting(player):
+			g_guideText[("SCOUT", "_DO")] = "TXT_KEY_CASUAL_LAGE_SCOUT_FETCH_DO"
+		else:
+			g_guideText[("SCOUT", "_DO")] = "TXT_KEY_CASUAL_LAGE_SCOUT_NONE_DO"
 	return done
+
+
+def guideKey(szStep, szPart):
+	"""Text key of a step: the checklist line (""), the next step ("_DO") or the reason ("_WHY")."""
+	if g_guideText.has_key((szStep, szPart)):
+		return g_guideText[(szStep, szPart)]
+	return "TXT_KEY_CASUAL_LAGE_" + szStep + szPart
 
 
 def collectGuide(iPlayer):
@@ -620,6 +704,9 @@ def guideTarget(iPlayer, szStep):
 			unit = findMapUnit(player, "SETTLER")
 	elif szStep == "SCOUT":
 		unit = findMapUnit(player, "SCOUT")
+		if unit is None:
+			# the scout waits in Europe: the ship fetches him
+			unit = findMapUnit(player, "SHIP")
 	elif szStep == "TRAIN":
 		plot = teachVillagePlot(player)
 		if plot is None:
@@ -809,6 +896,42 @@ def yieldUsed(city, iYield):
 		return city.getRawYieldConsumed(iYield)
 	except:
 		return 0
+
+
+def storageUse(city):
+	"""(goods stored, storage capacity). BTP storage is shared by all goods: goods spoil once the total is above it
+	(CvCity::doYields). The total counts the goods that take room (cargo, not ignored for storage)."""
+	iCapacity = city.getMaxYieldCapacity()
+	iTotal = -1
+	if hasattr(city, "getTotalYieldStored"):
+		try:
+			iTotal = city.getTotalYieldStored()
+		except:
+			iTotal = -1
+	if iTotal < 0:
+		iTotal = 0
+		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+			info = gc.getYieldInfo(iYield)
+			if info.isCargo() and not info.isIgnoredForStorageCapacity():
+				iTotal += city.getYieldStored(iYield)
+	return (iTotal, iCapacity)
+
+
+def automateName():
+	"""Name of the unit button for full transport automation, as the game shows it."""
+	return text("TXT_KEY_ACTION_AUTOMATE_TRANSPORT_FULL", ())
+
+
+def buildingTools(player, iBuilding, iTools):
+	"""Tools a building costs this player (game speed and traits included where the game version tells)."""
+	if hasattr(player, "getBuildingYieldProductionNeeded"):
+		try:
+			iNeed = player.getBuildingYieldProductionNeeded(iBuilding, iTools)
+			if iNeed >= 0:
+				return iNeed
+		except:
+			pass
+	return max(0, gc.getBuildingInfo(iBuilding).getYieldCost(iTools))
 
 
 def roleEmphasizeIds():
@@ -1114,6 +1237,7 @@ def cityPlan(player, iPlayer, city, capital, iWagons, iSatellites, iShips):
 	plan["next"] = []
 	plan["triggers"] = []
 	plan["running"] = False
+	plan["tools"] = None
 	if not plan["ok"]:
 		return plan
 
@@ -1163,28 +1287,42 @@ def cityPlan(player, iPlayer, city, capital, iWagons, iSatellites, iShips):
 
 	# next buildings of the role (the list belongs to the game's role, not to a role picked here)
 	iNewBuilding = -1
+	iTools = int(YieldTypes.YIELD_TOOLS)
+	iToolsNeed = 0
 	if iRole == iDllRole:
 		for iBuilding in roleBuildings(player, city):
 			if city.isHasBuilding(iBuilding):
 				continue
 			if len(plan["next"]) < 3:
 				plan["next"].append(gc.getBuildingInfo(iBuilding).getDescription())
+				if iTools >= 0:
+					iToolsNeed += buildingTools(player, iBuilding, iTools)
 			if iNewBuilding < 0 and city.getProductionBuilding() != iBuilding and city.canConstruct(iBuilding, False, False, False):
 				iNewBuilding = iBuilding
+	# tools for those buildings: what this colony has, and the capital that buys them in Europe
+	if iToolsNeed > 0:
+		iCapitalTools = -1
+		szCapital = u""
+		if capital is not None and not plan["capital"]:
+			iCapitalTools = capital.getYieldStored(iTools)
+			szCapital = capital.getName()
+		plan["tools"] = (iToolsNeed, city.getYieldStored(iTools), iCapitalTools, szCapital)
 
 	# reasons for a new proposal (only for a confirmed plan)
 	if iConfirmed >= 0:
 		triggers = plan["triggers"]
 		if iNewBuilding >= 0 and not city.isProductionAutomated():
 			triggers.append(text("TXT_KEY_CASUAL_CARD_T_BUILD", (gc.getBuildingInfo(iNewBuilding).getDescription(),)))
-		iCapacity = city.getMaxYieldCapacity()
-		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
-			info = gc.getYieldInfo(iYield)
-			if not info.isCargo() or info.isIgnoredForStorageCapacity():
-				continue
-			if iCapacity > 0 and city.getYieldStored(iYield) * 100 > iCapacity * PLAN_STORAGE_PCT:
-				triggers.append(text("TXT_KEY_CASUAL_CARD_T_STORAGE", (info.getDescription(),)))
-				break
+		# the storage is shared by all goods: the total counts
+		(iTotal, iCapacity) = storageUse(city)
+		if iCapacity > 0 and iTotal * 100 > iCapacity * PLAN_STORAGE_PCT:
+			triggers.append(text("TXT_KEY_CASUAL_CARD_T_STORAGE", (iTotal, iCapacity)))
+		# a good that came up after confirming (cigars once the workshop runs): pick it up too
+		if iRole == iConfirmed and plan["modules"][MOD_EXPORT] and not plan["capital"] and capital is not None:
+			newGoods = newExports(player, city, capital, plan)
+			if len(newGoods) > 0:
+				szGoods = u", ".join([gc.getYieldInfo(iYield).getDescription() for iYield in newGoods[:3]])
+				triggers.append(text("TXT_KEY_CASUAL_CARD_T_PICKUP", (szGoods,)))
 		if city.foodDifference() < 0:
 			triggers.append(text("TXT_KEY_CASUAL_CARD_T_FOOD", ()))
 		if enemyNear(city, iPlayer, 2):
@@ -1338,6 +1476,27 @@ def tradeTasks(player, city, capital, plan, sent):
 	return tasks
 
 
+def newExports(player, city, capital, plan):
+	"""Goods 'pick up surplus' would start to move now but does not yet (export here or import in the capital missing).
+	Only these count: keep levels move with the colony's own use and would ask for a new proposal all the time."""
+	goods = []
+	try:
+		tasks = tradeTasks(player, city, capital, plan, {})
+	except:
+		return goods
+	iCity = city.getID()
+	iCapital = capital.getID()
+	for (iTarget, eTask, iData1, iData2, bOption, bAlt, bShift, bCtrl) in tasks:
+		bNew = False
+		if iTarget == iCity and eTask == TaskTypes.TASK_YIELD_EXPORT and iData2 == 1:
+			bNew = True
+		elif iTarget == iCapital and eTask == TaskTypes.TASK_YIELD_IMPORT and iData2 == 1:
+			bNew = True
+		if bNew and iData1 not in goods:
+			goods.append(iData1)
+	return goods
+
+
 def confirmPlan(plan, sent):
 	"""Send the plan of one colony as synced city tasks; True when it was sent."""
 	if not plan["ok"] or plan["role"] < 0 or plan["role"] >= NUM_ROLES:
@@ -1480,7 +1639,7 @@ def cityRows(plans, iOpen, iTx, iRx):
 				if mods[iMod]:
 					szBox = u"<color=120,230,120>[x]</color> "
 				szLabel = cut(text(MODULE_KEYS[iMod], ()), iHalfChars)
-				iA = cardAction("module", iCity, iMod, text(MODULE_KEYS[iMod] + "_HELP", ()))
+				iA = cardAction("module", iCity, iMod, text(MODULE_KEYS[iMod] + "_HELP", (automateName(),)))
 				row.append((iIx + iCol * (iInner - 18) / 2, CvUtil.FONT_LEFT_JUSTIFY, u"<font=3>" + szBox + szLabel + u"</font>", DASH_CARD, iA))
 			rows.append(row)
 		# missing prerequisites with the way to get them
@@ -1491,6 +1650,28 @@ def cityRows(plans, iOpen, iTx, iRx):
 		if len(plan["next"]) > 0:
 			szLine = text("TXT_KEY_CASUAL_CARD_NEXT", (u", ".join(plan["next"]),))
 			iA = cardAction("look", iCity, 0, szLine + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()))
+			rows.append([(iIx, CvUtil.FONT_LEFT_JUSTIFY, u"<font=2><color=175,175,175>" + cut(szLine, iSmallChars - 2) + u"</color></font>", DASH_CARD, iA)])
+		if plan["tools"] is not None:
+			(iNeed, iHere, iCapitalTools, szCapital) = plan["tools"]
+			if iCapitalTools >= 0:
+				szLine = text("TXT_KEY_CASUAL_CARD_TOOLS_SAT", (iNeed, iHere, szCapital, iCapitalTools))
+				iHave = iHere + iCapitalTools
+			else:
+				szLine = text("TXT_KEY_CASUAL_CARD_TOOLS", (iNeed, iHere))
+				iHave = iHere
+			szColor = u"<color=175,175,175>"
+			szHelp = szLine
+			if iHave < iNeed:
+				# short: the advice first, so it stays visible when the line is cut
+				szHelp = text("TXT_KEY_CASUAL_CARD_TOOLS_BUY", (iNeed, iHave)) + u"\n" + szLine
+				szLine = text("TXT_KEY_CASUAL_CARD_TOOLS_BUY", (iNeed, iHave))
+				szColor = u"<color=255,170,40>"
+			iA = cardAction("look", iCity, 0, szHelp + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()))
+			rows.append([(iIx, CvUtil.FONT_LEFT_JUSTIFY, u"<font=2>" + szColor + cut(szLine, iSmallChars - 2) + u"</color></font>", DASH_CARD, iA)])
+		# goods move on wagons and ships with full transport automation; name the button as the game does
+		if plan["capital"] or mods[MOD_EXPORT] or mods[MOD_SUPPLY]:
+			szLine = text("TXT_KEY_CASUAL_CARD_TRANSPORT", (automateName(),))
+			iA = cardAction("look", iCity, 0, szLine)
 			rows.append([(iIx, CvUtil.FONT_LEFT_JUSTIFY, u"<font=2><color=175,175,175>" + cut(szLine, iSmallChars - 2) + u"</color></font>", DASH_CARD, iA)])
 		if plan["confirmed"] >= 0 and len(plan["triggers"]) > 0:
 			szLine = text("TXT_KEY_CASUAL_CARD_WHY_NEW", (u", ".join(plan["triggers"]),))
@@ -1570,40 +1751,77 @@ def casualYieldValue(iYield):
 
 
 def decideOverflow(iPlayer, player, capital):
+	"""The colony whose shared storage is fullest (from 90 percent on), with the good that fills it most."""
 	best = None
 	iBest = DECIDE_OVERFLOW_PCT * 100
 	(city, iter) = player.firstCity(False)
 	while city:
 		if not city.isNone():
-			iCapacity = city.getMaxYieldCapacity()
-			for iYield in range(YieldTypes.NUM_YIELD_TYPES):
-				info = gc.getYieldInfo(iYield)
-				if iCapacity <= 0 or not info.isCargo() or info.isIgnoredForStorageCapacity():
-					continue
-				iStored = city.getYieldStored(iYield)
-				iShare = iStored * 10000 / iCapacity
-				if iShare >= iBest:
-					iBest = iShare + 1
-					best = (text("TXT_KEY_CASUAL_DECIDE_OVERFLOW", (city.getName(), info.getDescription(), iStored, iCapacity)), city.getX(), city.getY())
+			(iTotal, iCapacity) = storageUse(city)
+			if iCapacity > 0 and iTotal * 10000 / iCapacity >= iBest:
+				iMost = -1
+				iMostStored = 0
+				for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+					info = gc.getYieldInfo(iYield)
+					if not info.isCargo() or info.isIgnoredForStorageCapacity():
+						continue
+					if city.getYieldStored(iYield) > iMostStored:
+						iMostStored = city.getYieldStored(iYield)
+						iMost = iYield
+				if iMost >= 0:
+					iBest = iTotal * 10000 / iCapacity + 1
+					best = (text("TXT_KEY_CASUAL_DECIDE_OVERFLOW", (city.getName(), gc.getYieldInfo(iMost).getDescription(), iTotal, iCapacity)), city.getX(), city.getY())
 		(city, iter) = player.nextCity(iter, False)
 	return best
 
 
 def decideCargo(iPlayer, player, capital):
-	if capital is None:
+	"""Value of one shipload from the capital at today's Europe price, after tax: the best goods,
+	one cargo hold each (a hold takes up to getCargoYieldCapacity of one good), as many holds as the biggest ship has."""
+	if capital is None or player.isInRevolution():
 		return None
+	iParent = player.getParent()
+	if iParent == PlayerTypes.NO_PLAYER:
+		return None
+	europe = gc.getPlayer(iParent)
+	iHolds = 0
+	(unit, iter) = player.firstUnit()
+	while unit:
+		if not unit.isNone() and unit.getDomainType() == DomainTypes.DOMAIN_SEA and unit.cargoSpace() > iHolds:
+			iHolds = unit.cargoSpace()
+		(unit, iter) = player.nextUnit(iter)
+	if iHolds <= 0:
+		return None
+	iHoldSize = 100
+	try:
+		if gc.getGame().getCargoYieldCapacity() > 0:
+			iHoldSize = gc.getGame().getCargoYieldCapacity()
+	except:
+		pass
 	skip = typeList(DECIDE_CARGO_SKIP)
-	iValue = 0
+	loads = []
 	for iYield in range(YieldTypes.NUM_YIELD_TYPES):
 		if iYield in skip or not gc.getYieldInfo(iYield).isCargo():
 			continue
+		# boycotted goods cannot be sold in Europe
+		if not player.isYieldEuropeTradable(iYield):
+			continue
 		iStored = capital.getYieldStored(iYield)
-		if iStored > 0:
-			iValue += iStored * casualYieldValue(iYield)
-	iValue = iValue / 100
+		# the king's buying price is what the player gets (as in the Europe screen)
+		iPrice = europe.getYieldBuyPrice(iYield)
+		while iStored > 0 and iPrice > 0:
+			iAmount = min(iStored, iHoldSize)
+			loads.append(iAmount * iPrice)
+			iStored -= iAmount
+	loads.sort()
+	loads.reverse()
+	iValue = 0
+	for iLoad in loads[:iHolds]:
+		iValue += iLoad
+	iValue = iValue * (100 - player.getTaxRate()) / 100
 	if iValue < DECIDE_CARGO_GOLD:
 		return None
-	return (text("TXT_KEY_CASUAL_DECIDE_CARGO", (capital.getName(), iValue)), capital.getX(), capital.getY())
+	return (text("TXT_KEY_CASUAL_DECIDE_CARGO", (capital.getName(), iValue, iHolds)), capital.getX(), capital.getY())
 
 
 def decideSite(iPlayer, player, capital):
@@ -1734,6 +1952,27 @@ def collectDecisions(iPlayer):
 	return lines
 
 
+def buildText():
+	"""'Build <n>' of the DLL (CyGame.getCasualBuild), 'Build ?' for a DLL without it."""
+	szBuild = u"?"
+	game = gc.getGame()
+	if hasattr(game, "getCasualBuild"):
+		try:
+			szBuild = unicode(game.getCasualBuild())
+		except:
+			szBuild = u"?"
+	return text("TXT_KEY_CASUAL_DASH_BUILD_NO", (szBuild,))
+
+
+def buildFitsTitle(iTx, iRx, iWidth):
+	"""Rough check (font 3 about 8, font 2 about 7 pixels a letter) that the build fits between title and buttons."""
+	iEnd = iTx + len(text("TXT_KEY_CASUAL_DASH_TITLE", ())) * 8 + 8 + len(buildText()) * 7
+	iLimit = iRx - 34 - len(text("TXT_KEY_CASUAL_DASH_BG", ())) * 7
+	if len(g_items) > 0:
+		iLimit = min(iLimit, iRx - 34 - iWidth * 28 / 100 - len(text("TXT_KEY_CASUAL_DASH_CLEAR", ())) * 7)
+	return iEnd + 6 <= iLimit
+
+
 def clear(screen):
 	global g_widgets
 	for szName in g_widgets:
@@ -1805,11 +2044,10 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		# exactly one next step: the first open item of the checklist
 		iNext = guide.index(False)
 		g_szGuideNext = GUIDE_STEPS[iNext]
-		szStepKey = "TXT_KEY_CASUAL_LAGE_" + g_szGuideNext
 		iWrapBig = max(20, (iWidth - 2 * iPad - 18) / 8)
 		iWrapSmall = max(24, (iWidth - 2 * iPad - 18) / 7)
-		doLines = wrapText(text(szStepKey + "_DO", ()), iWrapBig)
-		whyLines = wrapText(text("TXT_KEY_CASUAL_LAGE_WHY", (text(szStepKey + "_WHY", ()),)), iWrapSmall)
+		doLines = wrapText(text(guideKey(g_szGuideNext, "_DO"), ()), iWrapBig)
+		whyLines = wrapText(text("TXT_KEY_CASUAL_LAGE_WHY", (text(guideKey(g_szGuideNext, "_WHY"), ()),)), iWrapSmall)
 		bChecklist = isChecklistExpanded()
 		iGuideLines = 1 + len(doLines) + len(whyLines) + 1	# header, step, why, checklist header
 		if bChecklist:
@@ -1822,6 +2060,10 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		iNoteLines = 1	# recommendation only in the tooltip
 	iTx = iX + iPad
 	iRx = iX + iWidth - iPad
+	bBuildInTitle = buildFitsTitle(iTx, iRx, iWidth)
+	iTitleLines = 1
+	if not bBuildInTitle:
+		iTitleLines = 2
 
 	# plan cards and decisions (new DLL); a failure here must never cost the notes
 	plans = []
@@ -1839,7 +2081,7 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 	g_plans = plans
 	g_iCardShown = -1
 	del g_cardActions[:]
-	iFree = (iBottom - iTop - 2 * iPad) / iLine - (1 + iGuideLines + iKpiLines) - 1 - iNoteLines
+	iFree = (iBottom - iTop - 2 * iPad) / iLine - (iTitleLines + iGuideLines + iKpiLines) - 1 - iNoteLines
 	iCityHead = 0
 	if len(plans) > 0:
 		iCityHead = 1
@@ -1869,7 +2111,7 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 			CvUtil.pyPrint("Casual plan rows failed")
 			planRows = []
 	iPlanLines = iCityHead + len(planRows) + iDecLines
-	iFixedLines = 1 + iGuideLines + iKpiLines + iPlanLines
+	iFixedLines = iTitleLines + iGuideLines + iKpiLines + iPlanLines
 	iMaxItems = max(1, ((iBottom - iTop - 2 * iPad) / iLine - iFixedLines - 1) / iNoteLines)
 	shown = g_items[:iMaxItems]
 	iLines = iFixedLines + max(1, iNoteLines * len(shown)) + 1	# + gap before the comparison
@@ -1882,13 +2124,21 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 	iRx = iX + iWidth - iPad
 	iCy = iY + iPad
 
-	# title row: fold, background, clear
-	addText(screen, PREFIX + "Toggle", szFont + u"<color=255,220,120>" + text("TXT_KEY_CASUAL_DASH_TITLE", ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_TOGGLE, -1)
+	# title row: fold, background, clear; the DLL build right after the title (all players should see the same number)
+	szTitle = text("TXT_KEY_CASUAL_DASH_TITLE", ())
+	addText(screen, PREFIX + "Toggle", szFont + u"<color=255,220,120>" + szTitle + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_TOGGLE, -1)
 	addText(screen, PREFIX + "Fold", szFont + u"<color=255,220,120>[-]</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx, iCy, DASH_TOGGLE, -1)
 	addText(screen, PREFIX + "Bg", u"<font=2><color=200,200,200>" + text("TXT_KEY_CASUAL_DASH_BG", ()) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx - 34, iCy + 2, DASH_BG, -1)
 	if len(g_items) > 0:
 		addText(screen, PREFIX + "Clear", u"<font=2><color=200,200,200>" + text("TXT_KEY_CASUAL_DASH_CLEAR", ()) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx - 34 - iWidth * 28 / 100, iCy + 2, DASH_CLEAR, -1)
+	szBuild = buildText()
+	if bBuildInTitle:
+		addText(screen, PREFIX + "Build", u"<font=2><color=170,170,170>" + szBuild + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx + len(szTitle) * 8 + 8, iCy + 2, DASH_TOGGLE, -1)
 	iCy += iLine
+	if not bBuildInTitle:
+		# no room next to the title: a short line of its own
+		addText(screen, PREFIX + "Build", u"<font=2><color=170,170,170>" + szBuild + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_TOGGLE, -1)
+		iCy += iLine
 
 	# guided start: the one next step, then the checklist of the first turns
 	if guide is not None:
@@ -1915,7 +2165,7 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		iCy += iLine
 		if bChecklist:
 			for i in range(len(GUIDE_STEPS)):
-				szLabel = text("TXT_KEY_CASUAL_LAGE_" + GUIDE_STEPS[i], ())
+				szLabel = text(guideKey(GUIDE_STEPS[i], ""), ())
 				if len(szLabel) > iWrapBig + 3:
 					szLabel = szLabel[:max(8, iWrapBig + 1)] + u".."
 				if guide[i]:
@@ -2155,8 +2405,8 @@ def getHelp(iData1, iData2):
 			return g_decisions[iData2][0] + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ())
 		return text("TXT_KEY_CASUAL_DECIDE_HELP", ())
 	if iData1 == DASH_GUIDE and 0 <= iData2 < len(GUIDE_STEPS):
-		szKey = "TXT_KEY_CASUAL_LAGE_" + GUIDE_STEPS[iData2]
-		return u"<color=255,220,120>" + text(szKey, ()) + u"</color>\n" + text(szKey + "_DO", ()) + u"\n" + text("TXT_KEY_CASUAL_LAGE_WHY", (text(szKey + "_WHY", ()),)) + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ())
+		szStep = GUIDE_STEPS[iData2]
+		return u"<color=255,220,120>" + text(guideKey(szStep, ""), ()) + u"</color>\n" + text(guideKey(szStep, "_DO"), ()) + u"\n" + text("TXT_KEY_CASUAL_LAGE_WHY", (text(guideKey(szStep, "_WHY"), ()),)) + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ())
 	if iData1 == DASH_ITEM and 0 <= iData2 < len(g_items):
 		item = g_items[iData2]
 		szHelp = SEV_COLOR[item[0]] + text(SEV_KEY[item[0]], ()) + "</color>: " + item[2] + "\n" + text(item[3], ())

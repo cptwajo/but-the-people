@@ -12,6 +12,8 @@ Colonization prüft im Mehrspieler die Spieldateien. Schon kleine Unterschiede (
 4. Einmal `setup.bat` im Mod-Ordner ausführen, falls das Spiel beim Start fehlende DLLs meldet.
 5. Spiel starten, Mod **But the People** laden.
 
+**Gleiche DLL-Version prüfen:** Das Lagebild zeigt oben die Nummer der DLL, z. B. „Build 1200“. Sie muss auf allen vier Rechnern gleich sein. Seit Build 1200 steckt die Nummer in der Prüfsumme, die das Spiel jede Runde vergleicht: Läuft ein Rechner mit einer anderen DLL, meldet das Spiel schon in der ersten Runde „Out of Sync“ statt erst Stunden später.
+
 Feste Versionen bleiben erhalten. Daneben gibt es den Snapshot `casual-snapshot`: Er wird bei jedem Push auf `casual` neu gebaut und ersetzt den alten. Er ist nur zum Ausprobieren gedacht, für Partien die feste Version nehmen.
 
 **Für den Entwickler-Rechner (Git-Ordner):** Der selbst gebaute Stand ist nicht byte-gleich mit dem Paket (eigene DLL, Zeilenenden). Deshalb vor der Partie tauschen: Spiel beenden, `Project Files\casual-tools\Casual-Tausch.bat` doppelklicken.
@@ -36,6 +38,21 @@ Bei Problemen: Windows-Firewall für `Colonization.exe` erlauben (privates Netz)
 - Empfohlen: Spielgeschwindigkeit **Casual M** (oder S für einen Abend), Option **Reduzierte Königsarmee**. Siehe `TESTPARTIE.md`.
 - Für faire Bedingungen: Karte **Casual_Faire_Streifen**; zu viert mit 4 Stämmen Größe **Klein** und 8 Plätze offen, mit 8 Stämmen Größe **Groß** und 12 Plätze offen; Streifengröße **Groß** (siehe `KARTE-FAIRE-STREIFEN.md`).
 - Gleichzeitige Züge sind Standard. Wer fertig ist, beendet die Runde; die Runde endet, wenn alle fertig sind.
+- Für Koop: alle vier Menschen in **dasselbe Team** stellen (Spalte „Team“ im Einrichtungsbildschirm), siehe nächster Abschnitt.
+- Der Zeitsieg ist standardmäßig aus. Dann gibt es kein Rundenlimit: Die Partie läuft auch nach der letzten geplanten Runde der Spielgeschwindigkeit weiter, bis jemand die Unabhängigkeit gewinnt.
+
+## Koop: alle vier in ein Team
+
+Was „ein Team“ im Spiel bedeutet (so steht es im Code der DLL):
+
+- **Rebellenanteil gemeinsam:** Der Anteil wird über alle Kolonien des Teams zusammen gerechnet (`CvTeam::getRebelPercent`). Die Unabhängigkeit ist möglich, sobald das ganze Team 50 % erreicht, nicht jeder einzeln.
+- **Eine Erklärung für alle:** Erklärt ein Spieler die Unabhängigkeit, erklären die Könige aller vier Spieler dem Team den Krieg, und alle Königsarmeen setzen über (`CvTeam::doRevolution`). Niemand kann zurückbleiben.
+- **Gemeinsamer Sieg:** Der Unabhängigkeitssieg zählt für das Team. Er tritt ein, wenn alle Könige des Teams geschlagen sind (`CvTeam::checkIndependence`, `CvPlayer::checkIndependence`); dann haben alle vier gewonnen.
+- Dazu teilen Teammitglieder Sicht und Diplomatie: Krieg und Frieden gelten für das ganze Team.
+
+**Getrennte Teams** (jeder in seinem eigenen Team): Jeder sammelt seinen eigenen Rebellenanteil und erklärt allein die Unabhängigkeit. Wer als Erster seinen König besiegt, gewinnt die Partie; damit ist das Spiel für alle zu Ende, die anderen haben verloren.
+
+**Empfehlung für Koop: alle vier in ein Team.**
 
 ## 4. Was im Mehrspieler anders ist
 
@@ -46,7 +63,8 @@ Bei Problemen: Windows-Firewall für `Colonization.exe` erlauben (privates Netz)
 
 ## 5. Wenn etwas schiefgeht
 
-- **„Out of Sync“ (OOS, rote Meldung „läuft nicht mehr synchron“):** Der Gastgeber speichert sofort, dann laden **alle** den Stand neu (nicht nur der betroffene Spieler; ein einzelner Neubeitritt kann den Fehler wiederholen). Für die Fehlersuche vorher bei **allen** in `CivilizationIV.ini` (Ordner `Dokumente\My Games\Civilization IV Colonization\`) `LoggingEnabled = 1`, `SynchLog = 1` und `RandLog = 1` setzen. Nach einer Meldung: Esc → „Generate OOS debug log“, dann von jedem Rechner den Ordner `Logs` und die Dateien „Desync log for player …“ schicken.
+- **„Out of Sync“ (OOS, rote Meldung „läuft nicht mehr synchron“):** Der Gastgeber speichert sofort, dann laden **alle** den Stand neu (nicht nur der betroffene Spieler; ein einzelner Neubeitritt kann den Fehler wiederholen). Für die Fehlersuche vorher bei **allen** in `CivilizationIV.ini` (Ordner `Dokumente\My Games\Civilization IV Colonization\`) `LoggingEnabled = 1`, `SynchLog = 1` und `RandLog = 1` setzen. Nach einer Meldung: Esc → „Generate OOS debug log“, dann von jedem Rechner den Ordner `Logs` und die Datei „Desync log for player N.txt“ schicken. Diese Datei liegt **im Mod-Ordner** (`…\Mods\ButThePeople\`), nicht im Log-Ordner. Sie enthält je Kolonie auch Rollen (Schwerpunkte), Import/Export, Lagerhaltung, Importgrenze, Zubringer-Einstellungen, automatische Produktion und die Länge der Bauliste.
+- **OOS gleich in der ersten Runde:** Meist läuft ein Rechner mit einer anderen DLL. „Build …“ oben im Lagebild auf allen vier Rechnern vergleichen.
 - **Beitritt geht nicht / andere Version:** Snapshot-Nummer vergleichen, beide Ordner neu entpacken.
 - **Python-Fehler:** `PythonErr.log` im selben Log-Ordner.
 

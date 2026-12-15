@@ -35,11 +35,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_FOODWOOD_DO</Tag>
-		<English>Double-click your colony. Drag one colonist onto a field with food and one onto a forest field (lumber).</English>
-		<French>Double-click your colony. Drag one colonist onto a field with food and one onto a forest field (lumber).</French>
-		<German>Doppelklick auf deine Kolonie. Zieh einen Kolonisten auf ein Feld mit Nahrung und einen auf ein Waldfeld (Holz).</German>
-		<Italian>Double-click your colony. Drag one colonist onto a field with food and one onto a forest field (lumber).</Italian>
-		<Spanish>Double-click your colony. Drag one colonist onto a field with food and one onto a forest field (lumber).</Spanish>
+		<English>Double-click your colony. Put one colonist on a field with food and one on a forest field (lumber). Only one colonist in the colony? Walk your soldier (or another unit) into the colony and click 'Join settlement' - then he works there too.</English>
+		<French>Double-click your colony. Put one colonist on a field with food and one on a forest field (lumber). Only one colonist in the colony? Walk your soldier (or another unit) into the colony and click 'Join settlement' - then he works there too.</French>
+		<German>Doppelklick auf deine Kolonie. Setz einen Kolonisten auf ein Feld mit Nahrung und einen auf ein Waldfeld (Holz). Nur ein Kolonist in der Kolonie? Lauf mit deinem Soldaten (oder einer anderen Einheit) in die Kolonie und klick „Anschluss an Siedlung“ - dann arbeitet er dort mit.</German>
+		<Italian>Double-click your colony. Put one colonist on a field with food and one on a forest field (lumber). Only one colonist in the colony? Walk your soldier (or another unit) into the colony and click 'Join settlement' - then he works there too.</Italian>
+		<Spanish>Double-click your colony. Put one colonist on a field with food and one on a forest field (lumber). Only one colonist in the colony? Walk your soldier (or another unit) into the colony and click 'Join settlement' - then he works there too.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_FOODWOOD_WHY</Tag>
@@ -83,11 +83,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_SCOUT_DO</Tag>
-		<English>Click your scout (the rider), right-click a native village and choose 'Speak with chief'.</English>
-		<French>Click your scout (the rider), right-click a native village and choose 'Speak with chief'.</French>
-		<German>Klick deinen Späher (den Reiter) an, mach einen Rechtsklick auf ein Dorf der Ureinwohner und wähle „Mit dem Häuptling sprechen“.</German>
-		<Italian>Click your scout (the rider), right-click a native village and choose 'Speak with chief'.</Italian>
-		<Spanish>Click your scout (the rider), right-click a native village and choose 'Speak with chief'.</Spanish>
+		<English>Click 'show me': it picks your scout (the unit called Scout - not the soldier, who rides a horse too). Then right-click a native village and choose 'Speak with chief'.</English>
+		<French>Click 'show me': it picks your scout (the unit called Scout - not the soldier, who rides a horse too). Then right-click a native village and choose 'Speak with chief'.</French>
+		<German>Klick „zeig mir wo“: Das wählt deinen Späher aus (die Einheit namens Späher - nicht den Soldaten, der auch reitet). Dann Rechtsklick auf ein Dorf der Ureinwohner und „Mit dem Häuptling sprechen“ wählen.</German>
+		<Italian>Click 'show me': it picks your scout (the unit called Scout - not the soldier, who rides a horse too). Then right-click a native village and choose 'Speak with chief'.</Italian>
+		<Spanish>Click 'show me': it picks your scout (the unit called Scout - not the soldier, who rides a horse too). Then right-click a native village and choose 'Speak with chief'.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_SCOUT_WHY</Tag>
@@ -251,11 +251,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_CONFIRM_DO</Tag>
-		<English>Double-click your capital and switch on the automatic build list (button next to the build list). Or click 'Confirm plan' at the city here in the overview, if shown.</English>
-		<French>Double-click your capital and switch on the automatic build list (button next to the build list). Or click 'Confirm plan' at the city here in the overview, if shown.</French>
-		<German>Doppelklick auf die Hauptstadt und die automatische Bauliste einschalten (Knopf neben der Bauliste). Oder hier im Lagebild bei der Stadt „Plan bestätigen“ klicken, falls angezeigt.</German>
-		<Italian>Double-click your capital and switch on the automatic build list (button next to the build list). Or click 'Confirm plan' at the city here in the overview, if shown.</Italian>
-		<Spanish>Double-click your capital and switch on the automatic build list (button next to the build list). Or click 'Confirm plan' at the city here in the overview, if shown.</Spanish>
+		<English>Below under 'Colony plans', open the card of your capital and click 'Confirm plan'.</English>
+		<French>Below under 'Colony plans', open the card of your capital and click 'Confirm plan'.</French>
+		<German>Unten bei „Stadtpläne“ die Karte deiner Hauptstadt aufklappen und „Plan bestätigen“ klicken.</German>
+		<Italian>Below under 'Colony plans', open the card of your capital and click 'Confirm plan'.</Italian>
+		<Spanish>Below under 'Colony plans', open the card of your capital and click 'Confirm plan'.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_CONFIRM_WHY</Tag>
@@ -323,11 +323,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_CHECK_HELP</Tag>
-		<English>Open or close the checklist for the first 20 turns. The ticks come from the game by themselves. Point at a line to see why it matters.</English>
-		<French>Open or close the checklist for the first 20 turns. The ticks come from the game by themselves. Point at a line to see why it matters.</French>
-		<German>Checkliste für die ersten 20 Züge auf- oder zuklappen. Die Haken setzt das Spiel von selbst. Zeig mit der Maus auf eine Zeile, dann steht dort, warum.</German>
-		<Italian>Open or close the checklist for the first 20 turns. The ticks come from the game by themselves. Point at a line to see why it matters.</Italian>
-		<Spanish>Open or close the checklist for the first 20 turns. The ticks come from the game by themselves. Point at a line to see why it matters.</Spanish>
+		<English>Open or close the checklist for the first 20 turns. The ticks come from the game by themselves and stay once reached. Point at a line to see why it matters.</English>
+		<French>Open or close the checklist for the first 20 turns. The ticks come from the game by themselves and stay once reached. Point at a line to see why it matters.</French>
+		<German>Checkliste für die ersten 20 Züge auf- oder zuklappen. Die Haken setzt das Spiel von selbst, und ein erreichter Haken bleibt. Zeig mit der Maus auf eine Zeile, dann steht dort, warum.</German>
+		<Italian>Open or close the checklist for the first 20 turns. The ticks come from the game by themselves and stay once reached. Point at a line to see why it matters.</Italian>
+		<Spanish>Open or close the checklist for the first 20 turns. The ticks come from the game by themselves and stay once reached. Point at a line to see why it matters.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_WHY</Tag>
@@ -508,19 +508,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_MOD_EXPORT_HELP</Tag>
-		<English>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships on full automation then carry them. Unticked, the exports the plan set here are removed; your own settings stay. Click to switch on or off; it counts once you click 'Confirm plan'.</English>
-		<French>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships on full automation then carry them. Unticked, the exports the plan set here are removed; your own settings stay. Click to switch on or off; it counts once you click 'Confirm plan'.</French>
-		<German>Überschuss abholen: Waren über dem Eigenbedarf + 50 werden zur Ausfuhr markiert, die Hauptstadt führt sie ein. Wagen und Schiffe mit Vollautomatik fahren sie dann. Ohne Haken fallen die Ausfuhren weg, die der Plan hier gesetzt hat; deine eigenen bleiben. Klick schaltet ein oder aus; es gilt, sobald du 'Plan bestätigen' klickst.</German>
-		<Italian>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships on full automation then carry them. Unticked, the exports the plan set here are removed; your own settings stay. Click to switch on or off; it counts once you click 'Confirm plan'.</Italian>
-		<Spanish>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships on full automation then carry them. Unticked, the exports the plan set here are removed; your own settings stay. Click to switch on or off; it counts once you click 'Confirm plan'.</Spanish>
+		<English>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships with the button '%s1' (Alt+Shift+C) then carry them. Unticked, the exports the plan set here are removed; your own settings stay. Click to switch on or off; it counts once you click 'Confirm plan'.</English>
+		<French>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships with the button '%s1' (Alt+Shift+C) then carry them. Unticked, the exports the plan set here are removed; your own settings stay. Click to switch on or off; it counts once you click 'Confirm plan'.</French>
+		<German>Überschuss abholen: Waren über dem Eigenbedarf + 50 werden zur Ausfuhr markiert, die Hauptstadt führt sie ein. Wagen und Schiffe mit dem Knopf „%s1“ (Alt+Shift+C) fahren sie dann. Ohne Haken fallen die Ausfuhren weg, die der Plan hier gesetzt hat; deine eigenen bleiben. Klick schaltet ein oder aus; es gilt, sobald du 'Plan bestätigen' klickst.</German>
+		<Italian>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships with the button '%s1' (Alt+Shift+C) then carry them. Unticked, the exports the plan set here are removed; your own settings stay. Click to switch on or off; it counts once you click 'Confirm plan'.</Italian>
+		<Spanish>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships with the button '%s1' (Alt+Shift+C) then carry them. Unticked, the exports the plan set here are removed; your own settings stay. Click to switch on or off; it counts once you click 'Confirm plan'.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_MOD_SUPPLY_HELP</Tag>
-		<English>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list. Wagons come when the stock falls below 50 and fill it up to 100; from 66 on it counts as full. Unticked, the imports of these goods are removed; imports of other goods stay. Click to switch on or off; it counts once you click 'Confirm plan'.</English>
-		<French>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list. Wagons come when the stock falls below 50 and fill it up to 100; from 66 on it counts as full. Unticked, the imports of these goods are removed; imports of other goods stay. Click to switch on or off; it counts once you click 'Confirm plan'.</French>
-		<German>Nachschub: Die Stadt führt ein, was ihre Werkstätten verbrauchen (zum Beispiel Erz für die Schmiede), und Werkzeug für ihre Bauliste. Wagen kommen, wenn der Vorrat unter 50 fällt, und füllen bis 100 auf; ab 66 gilt er als voll. Ohne Haken fällt die Einfuhr dieser Waren weg; Einfuhren anderer Waren bleiben. Klick schaltet ein oder aus; es gilt, sobald du 'Plan bestätigen' klickst.</German>
-		<Italian>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list. Wagons come when the stock falls below 50 and fill it up to 100; from 66 on it counts as full. Unticked, the imports of these goods are removed; imports of other goods stay. Click to switch on or off; it counts once you click 'Confirm plan'.</Italian>
-		<Spanish>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list. Wagons come when the stock falls below 50 and fill it up to 100; from 66 on it counts as full. Unticked, the imports of these goods are removed; imports of other goods stay. Click to switch on or off; it counts once you click 'Confirm plan'.</Spanish>
+		<English>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list. Wagons with the button '%s1' come when the stock falls below 50 and fill it up to 100; from 66 on it counts as full. Unticked, the imports of these goods are removed; imports of other goods stay. Click to switch on or off; it counts once you click 'Confirm plan'.</English>
+		<French>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list. Wagons with the button '%s1' come when the stock falls below 50 and fill it up to 100; from 66 on it counts as full. Unticked, the imports of these goods are removed; imports of other goods stay. Click to switch on or off; it counts once you click 'Confirm plan'.</French>
+		<German>Nachschub: Die Stadt führt ein, was ihre Werkstätten verbrauchen (zum Beispiel Erz für die Schmiede), und Werkzeug für ihre Bauliste. Wagen mit dem Knopf „%s1“ kommen, wenn der Vorrat unter 50 fällt, und füllen bis 100 auf; ab 66 gilt er als voll. Ohne Haken fällt die Einfuhr dieser Waren weg; Einfuhren anderer Waren bleiben. Klick schaltet ein oder aus; es gilt, sobald du 'Plan bestätigen' klickst.</German>
+		<Italian>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list. Wagons with the button '%s1' come when the stock falls below 50 and fill it up to 100; from 66 on it counts as full. Unticked, the imports of these goods are removed; imports of other goods stay. Click to switch on or off; it counts once you click 'Confirm plan'.</Italian>
+		<Spanish>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list. Wagons with the button '%s1' come when the stock falls below 50 and fill it up to 100; from 66 on it counts as full. Unticked, the imports of these goods are removed; imports of other goods stay. Click to switch on or off; it counts once you click 'Confirm plan'.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_MISSING</Tag>
@@ -604,11 +604,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_T_STORAGE</Tag>
-		<English>%s1 storage over 80 percent</English>
-		<French>%s1 storage over 80 percent</French>
-		<German>Lager %s1 über 80 Prozent</German>
-		<Italian>%s1 storage over 80 percent</Italian>
-		<Spanish>%s1 storage over 80 percent</Spanish>
+		<English>storage %d1 of %d2 (over 80 percent)</English>
+		<French>storage %d1 of %d2 (over 80 percent)</French>
+		<German>Lager %d1 von %d2 (über 80 Prozent)</German>
+		<Italian>storage %d1 of %d2 (over 80 percent)</Italian>
+		<Spanish>storage %d1 of %d2 (over 80 percent)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_T_FOOD</Tag>
@@ -748,18 +748,90 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DECIDE_OVERFLOW</Tag>
-		<English>%s1: %s2 storage is almost full (%d3 of %d4) - ship it out or sell it, or it is lost.</English>
-		<French>%s1: %s2 storage is almost full (%d3 of %d4) - ship it out or sell it, or it is lost.</French>
-		<German>%s1: Lager %s2 fast voll (%d3 von %d4) - abtransportieren oder verkaufen, sonst geht es verloren.</German>
-		<Italian>%s1: %s2 storage is almost full (%d3 of %d4) - ship it out or sell it, or it is lost.</Italian>
-		<Spanish>%s1: %s2 storage is almost full (%d3 of %d4) - ship it out or sell it, or it is lost.</Spanish>
+		<English>%s1: storage almost full (%d3 of %d4, most of it %s2) - ship goods out or sell them, or they spoil.</English>
+		<French>%s1: storage almost full (%d3 of %d4, most of it %s2) - ship goods out or sell them, or they spoil.</French>
+		<German>%s1: Lager fast voll (%d3 von %d4, am meisten %s2) - Waren abtransportieren oder verkaufen, sonst verderben sie.</German>
+		<Italian>%s1: storage almost full (%d3 of %d4, most of it %s2) - ship goods out or sell them, or they spoil.</Italian>
+		<Spanish>%s1: storage almost full (%d3 of %d4, most of it %s2) - ship goods out or sell them, or they spoil.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DECIDE_CARGO</Tag>
-		<English>%s1: cargo for Europe is ready (worth about %d2 gold) - send a ship.</English>
-		<French>%s1: cargo for Europe is ready (worth about %d2 gold) - send a ship.</French>
-		<German>%s1: Ladung für Europa bereit (Wert etwa %d2 Gold) - ein Schiff hinschicken.</German>
-		<Italian>%s1: cargo for Europe is ready (worth about %d2 gold) - send a ship.</Italian>
-		<Spanish>%s1: cargo for Europe is ready (worth about %d2 gold) - send a ship.</Spanish>
+		<English>%s1: cargo for Europe is ready - about %d2 gold per shipload (%d3 holds, after tax). Send a ship.</English>
+		<French>%s1: cargo for Europe is ready - about %d2 gold per shipload (%d3 holds, after tax). Send a ship.</French>
+		<German>%s1: Ladung für Europa bereit - etwa %d2 Gold je Schiffsladung (%d3 Laderäume, nach Steuer). Ein Schiff hinschicken.</German>
+		<Italian>%s1: cargo for Europe is ready - about %d2 gold per shipload (%d3 holds, after tax). Send a ship.</Italian>
+		<Spanish>%s1: cargo for Europe is ready - about %d2 gold per shipload (%d3 holds, after tax). Send a ship.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_SCOUT_FETCH_DO</Tag>
+		<English>Your scout is still waiting in Europe (your pioneer too, if you have one). Click 'show me' to pick your ship, sail it out onto the open sea and choose 'Sail to Europe'. In the Europe screen (F2) put both on the ship and sail back - or send them with the emigrant ship there.</English>
+		<French>Your scout is still waiting in Europe (your pioneer too, if you have one). Click 'show me' to pick your ship, sail it out onto the open sea and choose 'Sail to Europe'. In the Europe screen (F2) put both on the ship and sail back - or send them with the emigrant ship there.</French>
+		<German>Dein Späher wartet noch in Europa (dein Pionier auch, falls du einen hast). Klick „zeig mir wo“, das wählt dein Schiff; segle aufs offene Meer und wähle „Nach Europa segeln“. Im Europa-Bildschirm (F2) beide aufs Schiff setzen und zurücksegeln - oder sie dort mit dem Auswandererschiff schicken.</German>
+		<Italian>Your scout is still waiting in Europe (your pioneer too, if you have one). Click 'show me' to pick your ship, sail it out onto the open sea and choose 'Sail to Europe'. In the Europe screen (F2) put both on the ship and sail back - or send them with the emigrant ship there.</Italian>
+		<Spanish>Your scout is still waiting in Europe (your pioneer too, if you have one). Click 'show me' to pick your ship, sail it out onto the open sea and choose 'Sail to Europe'. In the Europe screen (F2) put both on the ship and sail back - or send them with the emigrant ship there.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_SCOUT_NONE_DO</Tag>
+		<English>You have no scout yet. Buy one in the Europe screen (F2) and bring him over with your ship, or give a colonist horses in the colony screen to make him a scout.</English>
+		<French>You have no scout yet. Buy one in the Europe screen (F2) and bring him over with your ship, or give a colonist horses in the colony screen to make him a scout.</French>
+		<German>Du hast noch keinen Späher. Kauf einen im Europa-Bildschirm (F2) und bring ihn mit dem Schiff herüber, oder gib einem Kolonisten im Kolonie-Bildschirm Pferde, dann wird er Späher.</German>
+		<Italian>You have no scout yet. Buy one in the Europe screen (F2) and bring him over with your ship, or give a colonist horses in the colony screen to make him a scout.</Italian>
+		<Spanish>You have no scout yet. Buy one in the Europe screen (F2) and bring him over with your ship, or give a colonist horses in the colony screen to make him a scout.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_BUY_HAVE</Tag>
+		<English>Food expert: already there from the start</English>
+		<French>Food expert: already there from the start</French>
+		<German>Nahrungs-Experte: schon vom Start da</German>
+		<Italian>Food expert: already there from the start</Italian>
+		<Spanish>Food expert: already there from the start</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_T_PICKUP</Tag>
+		<English>new goods to pick up: %s1</English>
+		<French>new goods to pick up: %s1</French>
+		<German>neue Waren zum Abholen: %s1</German>
+		<Italian>new goods to pick up: %s1</Italian>
+		<Spanish>new goods to pick up: %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_TOOLS</Tag>
+		<English>Tools: the next buildings need about %d1, this colony has %d2.</English>
+		<French>Tools: the next buildings need about %d1, this colony has %d2.</French>
+		<German>Werkzeug: Die nächsten Bauten brauchen etwa %d1, die Stadt hat %d2.</German>
+		<Italian>Tools: the next buildings need about %d1, this colony has %d2.</Italian>
+		<Spanish>Tools: the next buildings need about %d1, this colony has %d2.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_TOOLS_SAT</Tag>
+		<English>Tools: the next buildings need about %d1, this colony has %d2, %s3 has %d4.</English>
+		<French>Tools: the next buildings need about %d1, this colony has %d2, %s3 has %d4.</French>
+		<German>Werkzeug: Die nächsten Bauten brauchen etwa %d1, die Stadt hat %d2, %s3 hat %d4.</German>
+		<Italian>Tools: the next buildings need about %d1, this colony has %d2, %s3 has %d4.</Italian>
+		<Spanish>Tools: the next buildings need about %d1, this colony has %d2, %s3 has %d4.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_TOOLS_BUY</Tag>
+		<English>Buy tools in Europe (F2): the next buildings need about %d1, you have %d2.</English>
+		<French>Buy tools in Europe (F2): the next buildings need about %d1, you have %d2.</French>
+		<German>Werkzeug in Europa kaufen (F2): Die nächsten Bauten brauchen etwa %d1, du hast %d2.</German>
+		<Italian>Buy tools in Europe (F2): the next buildings need about %d1, you have %d2.</Italian>
+		<Spanish>Buy tools in Europe (F2): the next buildings need about %d1, you have %d2.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_TRANSPORT</Tag>
+		<English>Transport: wagons and ships with the button '%s1' (Alt+Shift+C) carry the goods. Fully automated ships never sail to Europe: for a trip to Europe take one ship off automation, or use two ships.</English>
+		<French>Transport: wagons and ships with the button '%s1' (Alt+Shift+C) carry the goods. Fully automated ships never sail to Europe: for a trip to Europe take one ship off automation, or use two ships.</French>
+		<German>Transport: Wagen und Schiffe mit dem Knopf „%s1“ (Alt+Shift+C) fahren die Waren. Voll automatisierte Schiffe fahren nie nach Europa: Für eine Europafahrt ein Schiff aus der Automatik nehmen oder zwei Schiffe nutzen.</German>
+		<Italian>Transport: wagons and ships with the button '%s1' (Alt+Shift+C) carry the goods. Fully automated ships never sail to Europe: for a trip to Europe take one ship off automation, or use two ships.</Italian>
+		<Spanish>Transport: wagons and ships with the button '%s1' (Alt+Shift+C) carry the goods. Fully automated ships never sail to Europe: for a trip to Europe take one ship off automation, or use two ships.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DASH_BUILD_NO</Tag>
+		<English>Build %s1</English>
+		<French>Build %s1</French>
+		<German>Build %s1</German>
+		<Italian>Build %s1</Italian>
+		<Spanish>Build %s1</Spanish>
 	</TEXT>
 </Civ4GameText>

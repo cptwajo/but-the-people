@@ -42,11 +42,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_FAIR_START_HELP</Tag>
-		<English>Every colonial nation starts with the same ship (Caravela Redonda: 3 cargo, 5 moves), two colonists and its own special unit. Nation traits stay. Without this option each nation uses its original starting units.</English>
-		<French>Every colonial nation starts with the same ship (Caravela Redonda: 3 cargo, 5 moves), two colonists and its own special unit. Nation traits stay. Without this option each nation uses its original starting units.</French>
-		<German>Jede Kolonialnation startet mit demselben Schiff (Caravela Redonda: 3 Laderaum, 5 Züge), zwei Kolonisten und ihrer eigenen Spezialeinheit. Die Nationseigenschaften bleiben. Ohne diese Option gilt die ursprüngliche Startausstattung jeder Nation.</German>
-		<Italian>Every colonial nation starts with the same ship (Caravela Redonda: 3 cargo, 5 moves), two colonists and its own special unit. Nation traits stay. Without this option each nation uses its original starting units.</Italian>
-		<Spanish>Every colonial nation starts with the same ship (Caravela Redonda: 3 cargo, 5 moves), two colonists and its own special unit. Nation traits stay. Without this option each nation uses its original starting units.</Spanish>
+		<English>Every colonial nation starts with the same ship (Caravela Redonda: 3 cargo, 5 moves), two colonists and its own special unit; the special unit also comes equipped as a settler. Nation traits stay. Without this option each nation uses its original starting units.</English>
+		<French>Every colonial nation starts with the same ship (Caravela Redonda: 3 cargo, 5 moves), two colonists and its own special unit; the special unit also comes equipped as a settler. Nation traits stay. Without this option each nation uses its original starting units.</French>
+		<German>Jede Kolonialnation startet mit demselben Schiff (Caravela Redonda: 3 Laderaum, 5 Züge), zwei Kolonisten und ihrer eigenen Spezialeinheit; auch die Spezialeinheit kommt als ausgerüsteter Siedlungsgründer. Die Nationseigenschaften bleiben. Ohne diese Option gilt die ursprüngliche Startausstattung jeder Nation.</German>
+		<Italian>Every colonial nation starts with the same ship (Caravela Redonda: 3 cargo, 5 moves), two colonists and its own special unit; the special unit also comes equipped as a settler. Nation traits stay. Without this option each nation uses its original starting units.</Italian>
+		<Spanish>Every colonial nation starts with the same ship (Caravela Redonda: 3 cargo, 5 moves), two colonists and its own special unit; the special unit also comes equipped as a settler. Nation traits stay. Without this option each nation uses its original starting units.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_ADVANCED_START</Tag>

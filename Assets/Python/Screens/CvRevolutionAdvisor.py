@@ -137,13 +137,13 @@ class CvRevolutionAdvisor:
 
 		## R&R, Robert Surcouf,  Revolution Advisor Screen, Cannons, Start
 		#CityCount, iHorses, iMuskets = 0, 0, 0
-		CityCount, iHorses, iMuskets, iCannons, iBlackpowder = 0, 0, 0, 0, 0
+		CityCount, iHorses, iMuskets, iCannons = 0, 0, 0, 0
 		(city, iter) = self.player.firstCity(True)
 		while(city):
 			iHorses += city.getYieldStored(YieldTypes.YIELD_HORSES)
 			iMuskets += city.getYieldStored(YieldTypes.YIELD_MUSKETS)
 			iCannons += city.getYieldStored(YieldTypes.YIELD_CANNONS) ## R&R, Robert Surcouf
-			iBlackpowder += city.getYieldStored(YieldTypes.YIELD_BLACK_POWDER)
+			# Casual: black powder is a removed good, no count (its label also overwrote the cannon count)
 			(city, iter) = self.player.nextCity(iter, True)
 
 		screen.addDDSGFC( "HorseIcon", gc.getYieldInfo(YieldTypes.YIELD_HORSES).getIcon(), (self.XResolution * 40 / 100) - self.ICON_BUTTON_SIZE / 2, (self.YResolution * 5 / 12), self.ICON_BUTTON_SIZE, self.ICON_BUTTON_SIZE, WidgetTypes.WIDGET_GENERAL, -1, -1)
@@ -161,10 +161,7 @@ class CvRevolutionAdvisor:
 		CannonText = localText.changeTextColor(CannonText, ColorTypes.COLOR_FONT_GOLD)
 		screen.setLabel( "Cannon Count", "Background", u"<font=4>" + CannonText + "</font>", CvUtil.FONT_CENTER_JUSTIFY, (self.XResolution * 40 / 100), (self.YResolution * 7 / 12) + self.ICON_BUTTON_SIZE, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
 
-		screen.addDDSGFC( "BlackPowderIcon", gc.getYieldInfo(YieldTypes.YIELD_BLACK_POWDER).getIcon(), (self.XResolution * 40 / 100) - self.ICON_BUTTON_SIZE / 2, (self.YResolution * 8 / 12), self.ICON_BUTTON_SIZE, self.ICON_BUTTON_SIZE, WidgetTypes.WIDGET_GENERAL, -1, -1)
-		BlackPowderText = str(iBlackpowder)
-		BlackPowderText = localText.changeTextColor(BlackPowderText, ColorTypes.COLOR_FONT_GOLD)
-		screen.setLabel( "Cannon Count", "Background", u"<font=4>" + BlackPowderText + "</font>", CvUtil.FONT_CENTER_JUSTIFY, (self.XResolution * 40 / 100), (self.YResolution * 8 / 12) + self.ICON_BUTTON_SIZE, 0, FontTypes.TITLE_FONT, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		# Casual: no black powder icon and count (removed good)
 
 		## R&R, Robert Surcouf,  Revolution Advisor Screen, Cannons, End
 

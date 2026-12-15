@@ -116,7 +116,7 @@ namespace
 		{
 			return;
 		}
-		s_bValuesInit = true;
+		// Casual: the flag is set at the end, after the table is filled (see initTables)
 		for (int i = 0; i < NUM_YIELD_TYPES; ++i)
 		{
 			s_aeProcessed[i] = NO_YIELD;
@@ -170,6 +170,7 @@ namespace
 			}
 		}
 		s_aiYieldValue[YIELD_FOOD] = (iCount > 0) ? iSum / iCount / FOOD_DIVISOR : 100;
+		s_bValuesInit = true; // Casual: only now the table is complete
 	}
 
 	// ---------------------------------------------------------------------------------
@@ -220,8 +221,9 @@ namespace
 		{
 			return;
 		}
-		s_bCombinationsInit = true;
+		// Casual: the flag is set at the end, after the table is filled (see initTables)
 		casualInitValues();
+		s_aCombinations.clear();
 		for (int iProf = 0; iProf < GC.getNumProfessionInfos(); ++iProf)
 		{
 			const CvProfessionInfo& kProf = GC.getProfessionInfo((ProfessionTypes)iProf);
@@ -260,6 +262,7 @@ namespace
 				s_aCombinations.push_back(kComb);
 			}
 		}
+		s_bCombinationsInit = true; // Casual: only now the table is complete
 	}
 
 	bool casualInputCovered(const std::vector<YieldTypes>& aeSources, const bool* abYields)
@@ -565,6 +568,48 @@ namespace
 		}
 	}
 
+	// Casual: a list entry is dropped if every citizen profession of its building needs a removed good
+	// (price 0) and the building has no other use (storage, domestic market, water)
+	bool casualIsUselessBuilding(BuildingClassTypes eClass)
+	{
+		const int iBuilding = GC.getBuildingClassInfo(eClass).getDefaultBuildingIndex();
+		if (iBuilding < 0 || iBuilding >= GC.getNumBuildingInfos())
+		{
+			return false;
+		}
+		const CvBuildingInfo& kBuilding = GC.getBuildingInfo((BuildingTypes)iBuilding);
+		const int iSpecial = kBuilding.getSpecialBuildingType();
+		if (iSpecial == NO_SPECIALBUILDING || kBuilding.getYieldStorage() > 0 || kBuilding.getDomesticMarketModifier() != 0 || kBuilding.isWater())
+		{
+			return false;
+		}
+		casualInitValues();
+		int iProfessions = 0;
+		for (int iProf = 0; iProf < GC.getNumProfessionInfos(); ++iProf)
+		{
+			const CvProfessionInfo& kProf = GC.getProfessionInfo((ProfessionTypes)iProf);
+			if (!kProf.isCitizen() || kProf.isWorkPlot() || kProf.getSpecialBuilding() != iSpecial)
+			{
+				continue;
+			}
+			++iProfessions;
+			bool bRemovedInput = false;
+			for (int i = 0; i < kProf.getNumYieldsConsumed(); ++i)
+			{
+				const int iInput = kProf.getYieldsConsumed(i);
+				if (iInput > NO_YIELD && iInput < NUM_YIELD_TYPES && iInput != YIELD_FOOD && GC.getYieldInfo((YieldTypes)iInput).isCargo() && s_aiYieldValue[iInput] <= 0)
+				{
+					bRemovedInput = true;
+				}
+			}
+			if (!bRemovedInput)
+			{
+				return false;
+			}
+		}
+		return iProfessions > 0;
+	}
+
 	void casualBuildingList(CasualRoleTypes eRole, YieldTypes eMainYield, std::vector<BuildingClassTypes>& aeList)
 	{
 		aeList.clear();
@@ -610,8 +655,9 @@ namespace
 			aszNames[iNum++] = "BUILDINGCLASS_BLACKSMITH_HOUSE";
 			aszNames[iNum++] = "BUILDINGCLASS_WAREHOUSE";
 			aszNames[iNum++] = "BUILDINGCLASS_FURNITURE_MAKERS_HOUSE";
-			aszNames[iNum++] = "BUILDINGCLASS_ARMORY";
 			aszNames[iNum++] = "BUILDINGCLASS_WHEELWRIGHTS_WORKSHOP";
+			// Casual: the armory is in Entwurf 5.4, but its gunsmith eats the tools the build list needs: last
+			aszNames[iNum++] = "BUILDINGCLASS_ARMORY";
 			break;
 		case CASUAL_ROLE_PLANTATION:
 			aszNames[iNum++] = "BUILDINGCLASS_CARPENTER_SHOP";
@@ -645,7 +691,7 @@ namespace
 		for (int i = 0; i < iNum; ++i)
 		{
 			const BuildingClassTypes eClass = (BuildingClassTypes)GC.getInfoTypeForString(aszNames[i], true);
-			if (eClass != NO_BUILDINGCLASS && std::find(aeList.begin(), aeList.end(), eClass) == aeList.end())
+			if (eClass != NO_BUILDINGCLASS && std::find(aeList.begin(), aeList.end(), eClass) == aeList.end() && !casualIsUselessBuilding(eClass))
 			{
 				aeList.push_back(eClass);
 			}
@@ -663,6 +709,41 @@ namespace CasualEconomy
 		}
 		casualInitValues();
 		return s_aiYieldValue[eYield];
+	}
+
+	int marketValue(YieldTypes eYield)
+	{
+		if (eYield < 0 || eYield >= NUM_YIELD_TYPES)
+		{
+			return 0;
+		}
+		return casualMidPrice(eYield);
+	}
+
+	void initTables()
+	{
+		// Casual: fill every lazily filled static table eagerly on the main thread (game init/load),
+		// so that later readers never see a half-filled table. Each flag is set only after its table.
+		casualInitValues();
+		casualInitCombinations();
+		roleEmphasize(CASUAL_ROLE_PORT);
+		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
+		{
+			const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
+			if (kPlayer.getCivilizationType() == NO_CIVILIZATION)
+			{
+				continue;
+			}
+			for (int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)
+			{
+				if (s_aiYieldValue[iYield] <= 0 || !GC.getYieldInfo((YieldTypes)iYield).isCargo())
+				{
+					continue;
+				}
+				casualExpert((PlayerTypes)iPlayer, (YieldTypes)iYield, false);
+				casualExpert((PlayerTypes)iPlayer, (YieldTypes)iYield, true);
+			}
+		}
 	}
 
 	YieldTypes processedYield(YieldTypes eYield)
@@ -1110,7 +1191,6 @@ namespace CasualEconomy
 		static EmphasizeTypes aeEmphasize[NUM_CASUAL_ROLES];
 		if (!bInit)
 		{
-			bInit = true;
 			static const char* aszTypes[NUM_CASUAL_ROLES] = { "EMPHASIZE_CASUAL_ROLE_PORT", "EMPHASIZE_CASUAL_ROLE_FOREST", "EMPHASIZE_CASUAL_ROLE_PLANTATION", "EMPHASIZE_CASUAL_ROLE_MINING" };
 			for (int i = 0; i < NUM_CASUAL_ROLES; ++i)
 			{
@@ -1120,6 +1200,7 @@ namespace CasualEconomy
 					aeEmphasize[i] = NO_EMPHASIZE;
 				}
 			}
+			bInit = true; // Casual: set only after the table is filled (see initTables)
 		}
 		if (eRole <= NO_CASUAL_ROLE || eRole >= NUM_CASUAL_ROLES)
 		{

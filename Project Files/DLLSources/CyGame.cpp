@@ -15,6 +15,7 @@
 #include "CyPlot.h"
 #include "DesyncMonitor.h"
 #include "CasualEconomy.h"
+#include "CasualVersion.h" // Casual: CASUAL_DLL_BUILD
 
 CvGame* CyGame::pointer(AssertCallerData data)
 {
@@ -856,4 +857,10 @@ int CyGame::getCasualSiteValue(int /*PlayerTypes*/ ePlayer, int iIndex)
 int CyGame::getCasualYieldValue(int /*YieldTypes*/ eYield)
 {
 	return CasualEconomy::yieldValue((YieldTypes) eYield);
+}
+
+// Casual: build number of the running DLL (CasualVersion.h); display only
+int CyGame::getCasualBuild()
+{
+	return CASUAL_DLL_BUILD;
 }

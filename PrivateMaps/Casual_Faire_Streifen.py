@@ -58,6 +58,10 @@ RING_TERRAIN = ["TERRAIN_PLAINS_FERTILE", "TERRAIN_PLAINS_FERTILE", "TERRAIN_GRA
 POOR_TERRAIN = ["TERRAIN_MARSH", "TERRAIN_WETLAND", "TERRAIN_ROCK_STEPPES", "TERRAIN_SHRUBLAND"]
 SEA_FOOD = ["BONUS_FISH", "BONUS_CRAB", "BONUS_SHRIMP"]	# in this order of preference
 LAND_FOOD = ["BONUS_WHEAT", "BONUS_CORN", "BONUS_POTATO", "BONUS_BEANS"]	# no cattle: it gives no food since 0.10
+# Casual: forest plots (lumber 3 or more) within radius 2 of every prepared site, the hill included
+SITE_MIN_FOREST = 5
+LUMBER_FEATURES = ["FEATURE_FOREST", "FEATURE_FOREST_EVERGREEN", "FEATURE_DENSE_FOREST", "FEATURE_JUNGLE",
+	"FEATURE_TROPICAL_GROVES", "FEATURE_FOREST_TUNDRA", "FEATURE_ANCIENT_FOREST"]
 
 # geometry and template, filled in by setup()
 G = {}
@@ -460,7 +464,8 @@ def copyImprovement(pSrc, pDst):
 
 def tidySites():
 	"""each prepared site: the flat neighbours stay clear farmland, the hill next to it carries
-	the forest (wood first, ore later), the city plot itself is clear"""
+	the forest (wood first, ore later), the city plot itself is clear; at least SITE_MIN_FOREST
+	forest plots within radius 2"""
 	mmap = gc.getMap()
 	eForest = featureType("FEATURE_FOREST")
 	for (sx, sy) in G["sites"]:
@@ -474,6 +479,30 @@ def tidySites():
 					pPlot.setFeatureType(eForest, 0)
 			else:
 				pPlot.setFeatureType(FeatureTypes.NO_FEATURE, 0)
+		# Casual: at least SITE_MIN_FOREST forest plots within radius 2. Only the outer ring gets new forest
+		# (the flat neighbours stay farmland), never on a plot with a bonus, westmost plots first.
+		# No randomness, and only band 0 is changed here: copyRiversAndFeatures gives every band the same.
+		aLumber = [featureType(szType) for szType in LUMBER_FEATURES]
+		iForest = 0
+		aCandidates = []
+		for (x, y) in ringPlots(sx, sy, 2):
+			pPlot = mmap.plot(x, y)
+			if pPlot.isWater():
+				continue
+			if pPlot.getFeatureType() in aLumber and pPlot.getFeatureType() >= 0:
+				iForest += 1
+			elif max(abs(x - sx), abs(y - sy)) == 2 and pPlot.getBonusType() == BonusTypes.NO_BONUS and not pPlot.isPeak():
+				aCandidates.append((x, abs(y - sy), y))
+		aCandidates.sort()
+		for (x, dy, y) in aCandidates:
+			if iForest >= SITE_MIN_FOREST or eForest < 0:
+				break
+			pPlot = mmap.plot(x, y)
+			if pPlot.canHaveFeature(eForest):
+				pPlot.setFeatureType(eForest, 0)
+				iForest += 1
+		if iForest < SITE_MIN_FOREST:
+			print "Casual fair strips: site (%d, %d) has only %d forest plots" % (sx, sy, iForest)
 
 def setEurope():
 	mmap = gc.getMap()

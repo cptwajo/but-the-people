@@ -27,7 +27,7 @@ Im Spiel steht eine Kurzfassung in der Zivilopädie unter **Konzepte → Casual:
 - **Spielgeschwindigkeit Casual S / M / L:** etwa 110 / 160 / 240 Runden (ungefähr 2–3, 3–4 und 4–6 Stunden zu viert). Bau, Ausbildung und Gründerväter sind entsprechend schneller. Kein hartes Zeitlimit.
 - **Schwierigkeit „Casual (am leichtesten)“:** rund 2000 Gold zu Beginn, dazu ein erfahrener Späher und ein erfahrener Pionier, die am Kai in Europa warten.
 - **Reduzierte Königsarmee** ist voreingestellt und halbiert auch die Startarmee des Königs.
-- **Fairer Start (Option):** jede Kolonialnation startet mit Schiff, Dragoner, Siedlungsgründer und einer Spezialeinheit ihrer Nation.
+- **Fairer Start (Option):** jede Kolonialnation startet mit Schiff, Dragoner, Siedlungsgründer und einer Spezialeinheit ihrer Nation; die Spezialeinheit kommt ebenfalls als ausgerüsteter Siedlungsgründer (Spanien: Missionar statt berittenem Konquistador, der keinen Beruf annehmen kann).
 - **Getrennte Märkte:** Was ein Spieler verkauft, drückt nur die Preise seines eigenen Königs.
 - **Kolonialexperten in Europa käuflich** (Tabak-, Baumwoll-, Zuckerpflanzer usw.), **Lernen durch Arbeit** schneller.
 - **Auswandererschiff:** Knopf im Europa-Bildschirm; alle Wartenden am Kai fahren gegen eine Gebühr (Casual 100 Gold je Person, 2 Runden) zur Hauptkolonie, ohne eigenes Schiff.
@@ -40,7 +40,7 @@ Im Spiel steht eine Kurzfassung in der Zivilopädie unter **Konzepte → Casual:
 ### Hilfen auf der Karte
 
 - **Siedlungsplan (neu in 0.11):** grünes Feld = vorgeschlagene Hauptstadt (Hafenstadt mit Fisch und Nahrung), graue Kreise = zwei Nebenkolonien, die sie ergänzen (Waldstadt, Pflanzerstadt oder Jäger- und Bergstadt). Bewertet wird jedes Feld des Gebiets nach Gewinn: Ertrag mit Experte und Modernisierung mal Wert der Ware samt Verarbeitung (Tabak zählt als Zigarren). Der Tooltip nennt Rolle, Hauptware mit Kette, erwarteten Gewinn je Runde und die Waldfelder.
-- **Gute Gründungsplätze (gelbe Kreise):** In den ersten 5 Runden alle guten Plätze auf dem bisher gesehenen Land, unabhängig von der Entfernung. Gedacht zum fairen Aufteilen im Mehrspieler. Kein Vorschlag auf ungesundem Gelände (Sumpf).
+- **Gute Gründungsplätze (gelbe Kreise):** In den ersten 5 Runden alle guten Plätze auf dem bisher gesehenen Land, unabhängig von der Entfernung; auf der Karte „Faire Streifen“ nur im eigenen Streifen. Gedacht zum fairen Aufteilen im Mehrspieler. Kein Vorschlag auf ungesundem Gelände (Sumpf).
 - Alles nur Anzeige; ausblenden unter **Optionen → Spiel → Keine Einheitenempfehlungen**.
 
 ### Lagebild (Feld links oben)

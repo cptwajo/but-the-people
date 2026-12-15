@@ -46,5 +46,6 @@ void CyGamePythonInterface3(python::class_<CyGame>& x)
 		.def("getCasualSiteMainYield", &CyGame::getCasualSiteMainYield, "int /*YieldTypes*/ (int /*PlayerTypes*/ ePlayer, int iIndex)")
 		.def("getCasualSiteValue", &CyGame::getCasualSiteValue, "int (int /*PlayerTypes*/ ePlayer, int iIndex) - expected gold per turn at target size")
 		.def("getCasualYieldValue", &CyGame::getCasualYieldValue, "int (int /*YieldTypes*/ eYield) - gold per unit x100")
+		.def("getCasualBuild", &CyGame::getCasualBuild, "int () - Casual: DLL build number (CASUAL_DLL_BUILD)")
 		;
 }

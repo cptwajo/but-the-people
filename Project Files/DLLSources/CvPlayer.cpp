@@ -391,9 +391,14 @@ void CvPlayer::initFreeUnits()
 					continue;
 				}
 				const UnitTypes eSpecialUnit = kCivilizationInfo.getCivilizationUnits(eSpecialClass);
-				if (eSpecialUnit != NO_UNIT && GC.getUnitInfo(eSpecialUnit).getDomainType() == DOMAIN_LAND)
+				// Casual: the special unit always arrives as a second settler with free equipment, like the first one
+				// (BTP gave England, France, Netherlands, Denmark and Sweden a settler, Spain, Portugal and Russia not).
+				// Units without professions (mounted conquistador) or that may not found are skipped for the next one.
+				if (eSpecialUnit != NO_UNIT && GC.getUnitInfo(eSpecialUnit).getDomainType() == DOMAIN_LAND
+					&& GC.getUnitInfo(eSpecialUnit).getDefaultProfession() != NO_PROFESSION
+					&& !GC.getUnitInfo(eSpecialUnit).getProfessionsNotAllowed(PROFESSION_SETTLER))
 				{
-					aFreeUnits.push_back(std::make_pair((int)eSpecialClass, kCivilizationInfo.getCivilizationFreeUnitsProfession(iI)));
+					aFreeUnits.push_back(std::make_pair((int)eSpecialClass, (int)PROFESSION_SETTLER));
 					break;
 				}
 			}
@@ -22141,6 +22146,12 @@ void CvPlayer::checkForEuropeanWars()
 		return;
 	}
 
+	// Casual: chance 0 switches the event off (a roll of 0 would still pass the test below)
+	if (GC.getBASE_CHANCE_EUROPE_WARS() <= 0)
+	{
+		return;
+	}
+
 	int randomEuropeWarValue = GC.getGameINLINE().getSorenRandNum(1000, "European War");
 	int warChance = GC.getBASE_CHANCE_EUROPE_WARS();
 
@@ -22175,6 +22186,11 @@ void CvPlayer::checkForEuropeanWars()
 
 	// if potentialEnemy fulfills one of theses conditions do nothing
 	if(getTeam() == potentialEnemy.getTeam() || potentialEnemy.isNative() || potentialEnemy.isEurope() || potentialEnemy.getID() == getID() || potentialEnemy.isInRevolution() || !canContact((PlayerTypes) randomEnemyID) || potentialEnemy.getNumCities() < 1 || potentialEnemy.getParent() == getParent())
+	{
+		return;
+	}
+	// Casual: never against a human player (co-op: the target would be a fellow player)
+	if (potentialEnemy.isHuman())
 	{
 		return;
 	}
@@ -22684,6 +22700,12 @@ void CvPlayer::checkForPirates()
 	if(m_iTimerPirates > 0)
 	{
 		m_iTimerPirates = (m_iTimerPirates - 1);
+		return;
+	}
+
+	// Casual: chance 0 switches the event off (a roll of 0 would still pass the test below)
+	if (GC.getBASE_CHANCE_PIRATES() <= 0)
+	{
 		return;
 	}
 
@@ -24431,6 +24453,12 @@ void CvPlayer::checkForChurchWar()
 		return;
 	}
 
+
+	// Casual: chance 0 switches the event off (a roll of 0 would still pass the test below)
+	if (GC.getBASE_CHANCE_CHURCH_WAR() <= 0)
+	{
+		return;
+	}
 
 	// check randoms
 	int randomValue = GC.getGameINLINE().getSorenRandNum(1000, "Church WAR");

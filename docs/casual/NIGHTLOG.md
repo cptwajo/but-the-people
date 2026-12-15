@@ -122,6 +122,8 @@ Hinweise:
 | 10:16 | Silber | zählt mit Rohpreis | roh mehr wert als Silberwaren laut Preistabelle | Agent/Claude |
 | 10:40 | Build-Prüfung | gc.getInfoTypeForString mit festem Text ist im Build verboten; YieldTypes.YIELD_TOOLS benutzt | python_enum_check.pl bricht sonst den Bau ab | Claude |
 | 11:26 | Kombinationsbonus | 25 % | Entwurf 5.2 lässt die Zahl offen; maßvoll gewählt | Agent/Claude |
+| 11:54 | Piraten | aus | feindliche Fregatte ohne Dialog passt nicht zu Koop-Casual | Claude, wajo kann widersprechen |
+| 11:54 | Fairer Start | jede Nation zweiter Gründer | gleich und großzügig statt wegnehmen | Claude, wajo kann widersprechen |
 
 ## Verlauf
 
@@ -192,3 +194,4 @@ Hinweise:
 | 10:40 | 0.12 gebaut (Aufgaben 4–8 aus UMSETZUNG-1.0.md) | Drei Opus-Agenten parallel, dazu unabhängige Prüfung von 0.11 (kein Sync-/Absturzfund, drei Kleinigkeiten). DLL-Bau samt Python-Prüfung fehlerfrei. Abweichungen: Nahrungsüberschuss +2 nicht umgesetzt (nur ≥ 0); Transportregeln nur bei Vollautomatik; Ein-/Ausfuhr kennt keine Einfuhrschwelle 50, gesetzt wird der Sollbestand 90. Nichts im Spiel getestet. | siehe CHANGELOG 0.12 |
 | 10:51 | Prüfung 0.12 | Unabhängiger Agent: kein Sync-, Absturz- oder Hängerfund; KI, Ureinwohner, König unverändert. Drei Logikfunde behoben, DLL neu gebaut. | CvCityAI.cpp, CasualDashboard.py |
 | 11:26 | Fehlende Entwurfspunkte eingebaut | Vier Opus-Agenten: Nahrung +2, Kombinationswaren, Streifen-Regel, Transport auf Handrouten, Plan-Karten-Lücken. DLL-Bau fehlerfrei. Nichts im Spiel getestet. | siehe CHANGELOG 0.12 |
+| 11:54 | Partie im Code durchgegangen (4 Spieler, 4 Stämme) | Vier Opus-Agenten: Runden 1–20, Runden 20–100, Ureinwohner/König/Spielende, Mehrspieler-Zug. Kein Sync-/Absturzfund; rund 30 Logik- und Bedienfunde, von drei Agenten behoben. DLL gebaut, Prüfskripte fehlerfrei, 81 Testkarten fehlerfrei. Nichts im Spiel getestet. | siehe CHANGELOG 0.12 |

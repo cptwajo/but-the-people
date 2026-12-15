@@ -43,8 +43,14 @@ namespace
 	const int CASUAL_FULL_STORAGE_VALUE_PERCENT = 50;	// ... counts half
 	const int CASUAL_EXPERT_PERCENT = 150;			// an expert in his own profession: fixed surcharge of 50 %
 	const int CASUAL_INPUT_COVERED_PERCENT = 90;	// 90 % rule: an input covered to 90 % counts as fully covered
-	const int CASUAL_BASIC_NEED_BONUS = 10000;		// first carpenter / first statesman (about 1.5 times a good plot worker)
 	const int CASUAL_STATESMAN_MIN_POP = 6;
+	const int CASUAL_LUMBER_MIN_STOCK = 30;			// Casual: below this stock and without lumber production a lumberjack is placed (rule 5)
+	const int CASUAL_WAGON_MIN_POP = 3;				// Casual: no wagon from cities below size 3
+	const int CASUAL_TOOLS_RESERVE = 20;			// Casual: tools kept for the next pioneer/settler ...
+	const int CASUAL_TOOLS_RESERVE_MAX_POP = 4;		// ... in cities below size 4 ...
+	const int CASUAL_TOOLS_RESERVE_MAX_CITIES = 3;	// ... while the player has fewer than 3 cities
+	const int CASUAL_PREREQ_DEPTH = 3;				// Casual: build list resolves missing prerequisites this deep
+	const int CASUAL_FOREST_MIN_POP = 3;			// Casual: minimum forest / reforestation only from size 3
 	const int CASUAL_GENERAL_BUILDINGS_MIN_POP = 8;	// medical office, tavern, well from size 8
 	const int CASUAL_FOOD_SURPLUS_TARGET = 2;		// Casual: food surplus aimed for below the target size (rule 1)
 
@@ -116,6 +122,9 @@ CvCityAI::CvCityAI()
 {
 	m_bForceEmphasizeCulture = false;
 	m_bCasualCitizenRules = false;
+	m_bCasualKeepTools = false;
+	m_pCasualReforestPlot = NULL;
+	m_iCasualReforestState = -1;
 	AI_reset();
 }
 
@@ -159,9 +168,14 @@ void CvCityAI::AI_reset()
 
 	m_iWorkforceHack = 0;
 	m_bCasualCitizenRules = false;
+	m_bCasualKeepTools = false;
+	m_pCasualReforestPlot = NULL;
+	m_iCasualReforestState = -1;
 	for (int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)
 	{
 		m_abCasualRoleYield[iYield] = false;
+		m_aiCasualOutputValue[iYield] = -1;
+		m_aiCasualInputValue[iYield] = -1;
 	}
 }
 
@@ -409,9 +423,11 @@ void CvCityAI::AI_assignWorkingPlots()
 		}
 	}
 
-	// Casual: food follow-up (Entwurf 6.2 rule 1), then the rules end with this assignment
+	// Casual: basic needs (Entwurf 6.2 rule 5) as a separate step after the assignment, independent of the
+	// value scale; then the food follow-up (rule 1, food first); then the rules end with this assignment
 	if (m_bCasualCitizenRules)
 	{
+		AI_casualBasicNeedsFollowUp();
 		AI_casualFoodFollowUp();
 	}
 	m_bCasualCitizenRules = bCasualOldRules;
@@ -2394,6 +2410,10 @@ void CvCityAI::AI_updateBestBuild()
 	m_em_iBestBuildValue.setAll(m_em_iBestBuildValue.getDefault());
 	m_em_eBestBuild     .setAll(m_em_eBestBuild     .getDefault());
 
+	// Casual: the reforestation target is computed once per pass (not saved, same on all machines)
+	m_pCasualReforestPlot = NULL;
+	m_iCasualReforestState = 0;
+
 	FOREACH(CityPlot)
 	{
 		if (eLoopCityPlot != CITY_HOME_PLOT)
@@ -2424,6 +2444,10 @@ void CvCityAI::AI_updateBestBuild()
 			}
 		}
 	}
+	// Casual: end of the pass, other callers compute the target directly
+	m_pCasualReforestPlot = NULL;
+	m_iCasualReforestState = -1;
+
 	// release unused memory
 	m_em_iBestBuildValue.hasContent();
 	m_em_eBestBuild.hasContent();
@@ -4012,6 +4036,10 @@ int CvCityAI::AI_citizenProfessionValue(
 	if (!kProfInfo.isCitizen())
 		return 0;
 
+	// Casual: human role cities keep the tools their build queue / role list still needs (no gunsmith on them)
+	if (m_bCasualCitizenRules && m_bCasualKeepTools && casualProfessionConsumes(kProfInfo, YIELD_TOOLS))
+		return 0;
+
 	// 3) gather consumed yields
 	YieldTypes inYields[MAX_INPUT_YIELDS];
 	int numIn = 0;
@@ -4102,8 +4130,9 @@ int CvCityAI::AI_citizenProfessionValue(
 		int iInputValue = 0;
 		if (numIn == 0)
 		{
+			// Casual: human role cities value goods in one unit (gold x100, CasualEconomy), hammers like tools
 			iOutputValue = 100
-				* AI_estimateYieldValue(eY, pv.iYieldOutput);
+				* (m_bCasualCitizenRules ? AI_casualYieldValue(eY, pv.iYieldOutput, false) : AI_estimateYieldValue(eY, pv.iYieldOutput));
 		}
 		else
 		{
@@ -4119,14 +4148,15 @@ int CvCityAI::AI_citizenProfessionValue(
 			}
 			int useInput = branchless::min(realInput, pv.iYieldInput);
 			iOutputValue = 100
-				* AI_estimateYieldValue(eY, 1)
+				* (m_bCasualCitizenRules ? AI_casualYieldValue(eY, 1, false) : AI_estimateYieldValue(eY, 1))
 				* pv.iYieldOutput
 				* useInput
 				/ branchless::max(1, pv.iYieldInput);
 			// subtract total value of all inputs (assuming single‐type or sum of inYields)
 			int inValue = 0;
+			// Casual: in human role cities an input costs what it would sell for raw (own market price)
 			for (int k = 0; k < numIn; ++k)
-				inValue += AI_estimateYieldValue(inYields[k], useInput);
+				inValue += m_bCasualCitizenRules ? AI_casualYieldValue(inYields[k], useInput, true) : AI_estimateYieldValue(inYields[k], useInput);
 			iInputValue = 100 * inValue;
 		}
 
@@ -4154,11 +4184,7 @@ int CvCityAI::AI_citizenProfessionValue(
 	for (int j = 0; j < yieldsOut.count && j < MAX_OUTPUT_YIELDS; ++j)
 		combined += vals[j].iNetValue;
 
-	// Casual: rule 5, basic supply (first carpenter, first statesman)
-	if (m_bCasualCitizenRules)
-	{
-		combined += AI_casualBasicNeedBonus(eProfession, kUnit, pDisplaceUnit);
-	}
+	// Casual: rule 5 (basic supply) is no longer a bonus here but AI_casualBasicNeedsFollowUp after the assignment
 
 	return branchless::max(0, combined);
 }
@@ -5626,12 +5652,16 @@ void CvCityAI::AI_bestPlotBuild(const CvPlot* pPlot, int* piBestValue, BuildType
 
 	// Casual: minimum forest and reforestation for human owners (Entwurf 6.5 points 1-3)
 	const bool bCasualHuman = isHuman();
+	// Casual: the forest minimum and reforestation apply only from size 3 (tiny cities need roads and farms first)
+	const bool bCasualForestRules = bCasualHuman && getPopulation() >= CASUAL_FOREST_MIN_POP;
+	// Casual: food first (Entwurf 5.7): with negative food a farm may take a forest and nothing is reforested
+	const bool bCasualFoodNeeded = bCasualForestRules && foodDifference() < 0;
 	bool bCasualForestPlot = false;
 	bool bCasualClearAllowed = false;
 	bool bCasualSpecialPlot = false;
 	bool bCasualBelowMinForest = false;
 	int iCasualReforestTarget = -1; // -1 not yet computed, 0 no, 1 yes
-	if (bCasualHuman)
+	if (bCasualForestRules)
 	{
 		const int iForest = CasualEconomy::countForestPlots(plot(), getOwnerINLINE()) - AI_casualPendingForestClears(pPlot);
 		const int iMinForest = CasualEconomy::minForestPlots(CasualEconomy::getCityRole(this));
@@ -5774,13 +5804,15 @@ void CvCityAI::AI_bestPlotBuild(const CvPlot* pPlot, int* piBestValue, BuildType
 				}
 			}
 
-			// Casual: minimum forest and reforestation for human owners (Entwurf 6.5 points 1-3)
-			if (bCasualHuman)
+			// Casual: minimum forest and reforestation for human owners (Entwurf 6.5 points 1-3), from size 3
+			if (bCasualForestRules)
 			{
 				if (bCasualForestPlot && bRemoveFeature)
 				{
-					// at or below the minimum (or no worthwhile gain): no build that removes the forest
-					if (!bCasualClearAllowed)
+					// at or below the minimum (or no worthwhile gain): no build that removes the forest,
+					// except a farm while the food is negative (food first)
+					const bool bCasualFoodFarm = bCasualFoodNeeded && aiFinalYields[YIELD_FOOD] > aiCurrentYields[YIELD_FOOD];
+					if (!bCasualClearAllowed && !bCasualFoodFarm)
 					{
 						continue;
 					}
@@ -5791,8 +5823,14 @@ void CvCityAI::AI_bestPlotBuild(const CvPlot* pPlot, int* piBestValue, BuildType
 				}
 				if (casualIsForestBuild(kBuild))
 				{
-					// reforestation only below the minimum, on the plot with the smallest profit
-					if (!bCasualBelowMinForest)
+					// reforestation only below the minimum, on the plot with the smallest profit; never while the
+					// food is negative (farms first) or while the road to the capital is still missing (road first)
+					if (!bCasualBelowMinForest || bCasualFoodNeeded)
+					{
+						continue;
+					}
+					const CvCity* pCasualRouteCity = AI_getRouteToCity();
+					if (pCasualRouteCity != NULL && pCasualRouteCity == kOwner.getPrimaryCity())
 					{
 						continue;
 					}
@@ -6858,8 +6896,38 @@ void CvCityAI::AI_casualUpdateCitizenRules()
 		}
 	}
 
+	// Casual: values in one unit (gold x100) for every good, filled here under jobMutex (rules 2-5).
+	// Produced goods: value incl. processing; consumed goods: own market price, so that a processor with
+	// covered input earns output - raw price > 0. Hammers count like tools (one hammer saves about one tool
+	// of building cost). Other non-cargo yields keep the old estimate (-1).
+	for (int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)
+	{
+		const YieldTypes eYield = (YieldTypes)iYield;
+		m_aiCasualOutputValue[iYield] = -1;
+		m_aiCasualInputValue[iYield] = -1;
+		if (eYield == YIELD_HAMMERS)
+		{
+			m_aiCasualOutputValue[iYield] = CasualEconomy::yieldValue(YIELD_TOOLS);
+		}
+		else if (GC.getYieldInfo(eYield).isCargo())
+		{
+			m_aiCasualOutputValue[iYield] = CasualEconomy::yieldValue(eYield);
+			m_aiCasualInputValue[iYield] = CasualEconomy::marketValue(eYield);
+		}
+	}
+
+	// Casual: keep the tools while the build queue or a buildable building of the role list needs them
 	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(getCivilizationType());
 	const int iNumBuildings = CasualEconomy::roleBuildingCount(eRole, eMainYield);
+	int iToolsNeeded = 0;
+	if (isProduction())
+	{
+		const int iProductionTools = getProductionNeeded(YIELD_TOOLS); // MAX_INT if nothing is produced
+		if (iProductionTools > 0 && iProductionTools < MAX_INT)
+		{
+			iToolsNeeded = iProductionTools;
+		}
+	}
 	for (int i = 0; i < iNumBuildings; ++i)
 	{
 		const BuildingClassTypes eClass = CasualEconomy::roleBuilding(eRole, eMainYield, i);
@@ -6871,6 +6939,10 @@ void CvCityAI::AI_casualUpdateCitizenRules()
 		if (eBuilding == NO_BUILDING)
 		{
 			continue;
+		}
+		if (!isHasConceptualBuilding(eBuilding) && canConstruct(eBuilding))
+		{
+			iToolsNeeded = std::max(iToolsNeeded, getYieldProductionNeeded(eBuilding, YIELD_TOOLS));
 		}
 		const int iSpecial = GC.getBuildingInfo(eBuilding).getSpecialBuildingType();
 		if (iSpecial == NO_SPECIALBUILDING)
@@ -6895,6 +6967,8 @@ void CvCityAI::AI_casualUpdateCitizenRules()
 		}
 	}
 
+	m_bCasualKeepTools = (iToolsNeeded > 0 && getYieldStored(YIELD_TOOLS) <= iToolsNeeded);
+
 	m_bCasualCitizenRules = true;
 }
 
@@ -6911,11 +6985,22 @@ int CvCityAI::AI_casualCitizenValue(ProfessionTypes eProfession, const CvUnit& k
 		{
 			iValue = iValue * CASUAL_ROLE_YIELD_PERCENT / 100;
 		}
+		// Casual: food beyond the aimed surplus (+2 below the target size, else 0; rule 1) counts half, so that
+		// processors with covered input are not pushed out by farmers once the city is fed
+		if (eYield == YIELD_FOOD)
+		{
+			const int iTargetFood = (getPopulation() < CasualEconomy::targetPop(isCapital())) ? CASUAL_FOOD_SURPLUS_TARGET : 0;
+			if (foodDifference() >= iTargetFood)
+			{
+				iValue = iValue * CASUAL_FULL_STORAGE_VALUE_PERCENT / 100;
+			}
+		}
 		// food is always covered fully (Entwurf 5.7)
 		if (eYield != YIELD_FOOD && GC.getYieldInfo(eYield).isCargo())
 		{
+			// Casual: the capacity is shared by all goods; the loss is computed on the total (CvCity::doYields)
 			const int iCapacity = getMaxYieldCapacity();
-			if (iCapacity > 0 && getYieldStored(eYield) * 100 > iCapacity * CASUAL_FULL_STORAGE_PERCENT)
+			if (iCapacity > 0 && !GC.getYieldInfo(eYield).isIgnoredForStorageCapacity() && getTotalYieldStored() * 100 > iCapacity * CASUAL_FULL_STORAGE_PERCENT)
 			{
 				iValue = iValue * CASUAL_FULL_STORAGE_VALUE_PERCENT / 100;
 			}
@@ -7016,7 +7101,7 @@ int CvCityAI::AI_casualBasicNeedBonus(ProfessionTypes eProfession, const CvUnit&
 			}
 		}
 	}
-	return CASUAL_BASIC_NEED_BONUS;
+	return 1; // Casual: only used as "this is the only carpenter / statesman" (rule 5 is AI_casualBasicNeedsFollowUp)
 }
 
 // Casual: rule 1, food follow-up. While the food is negative, the citizen with the lowest value
@@ -7190,18 +7275,74 @@ bool CvCityAI::AI_casualIsFoodSurplusProtected(const CvUnit& kUnit) const
 	return bCarpenter;
 }
 
+// Casual: tools for a build are ready if they are stored or marked for import (90 % rule if the city makes
+// tools itself). Small young colonies keep a reserve for the next pioneer/settler unless tools are imported.
 bool CvCityAI::AI_casualToolsReady(int iToolsNeeded) const
 {
-	if (iToolsNeeded <= 0 || isImport(YIELD_TOOLS) || getYieldStored(YIELD_TOOLS) >= iToolsNeeded)
+	if (iToolsNeeded <= 0 || isImport(YIELD_TOOLS))
 	{
 		return true;
 	}
+	const int iStored = getYieldStored(YIELD_TOOLS);
+	int iReserve = 0;
+	if (getPopulation() < CASUAL_TOOLS_RESERVE_MAX_POP && GET_PLAYER(getOwnerINLINE()).getNumCities() < CASUAL_TOOLS_RESERVE_MAX_CITIES)
+	{
+		iReserve = CASUAL_TOOLS_RESERVE;
+	}
+	if (iStored - iToolsNeeded >= iReserve)
+	{
+		return true;
+	}
+	if (iReserve > 0)
+	{
+		return false;
+	}
 	// 90 % rule (Entwurf 5.7): the rest must be able to arrive, i.e. the city makes tools itself
-	return getYieldStored(YIELD_TOOLS) * 100 >= iToolsNeeded * 90 && getRawYieldProduced(YIELD_TOOLS) > 0;
+	return iStored * 100 >= iToolsNeeded * 90 && getRawYieldProduced(YIELD_TOOLS) > 0;
 }
 
-// Casual: build list of a human city with a confirmed role (Entwurf 6.3). Buildings only, plus a wagon
-// if the player has less than 1 wagon per 2 cities with a role. Returns false if nothing fits.
+// Casual: the building to start for eBuilding: itself if it can be built, otherwise a missing building of its
+// BuildingClassNeededs (recursively, at most CASUAL_PREREQ_DEPTH steps). Buildings locked by a CivEffect
+// (e.g. the GREAT_* buildings for Europeans) are never chosen. NO_BUILDING if nothing fits. Read-only.
+BuildingTypes CvCityAI::AI_casualResolveBuilding(BuildingTypes eBuilding, int iDepth) const
+{
+	if (eBuilding == NO_BUILDING || iDepth > CASUAL_PREREQ_DEPTH || isHasConceptualBuilding(eBuilding))
+	{
+		return NO_BUILDING;
+	}
+	const CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
+	if (!kPlayer.CivEffect().canUseBuilding(eBuilding))
+	{
+		return NO_BUILDING;
+	}
+	if (canConstruct(eBuilding))
+	{
+		return eBuilding;
+	}
+	const CvBuildingInfo& kBuilding = GC.getBuildingInfo(eBuilding);
+	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(getCivilizationType());
+	for (int iClass = 0; iClass < GC.getNumBuildingClassInfos(); ++iClass)
+	{
+		if (!kBuilding.isBuildingClassNeededInCity((BuildingClassTypes)iClass))
+		{
+			continue;
+		}
+		const BuildingTypes eNeeded = kCiv.getCivilizationBuildings((BuildingClassTypes)iClass);
+		if (eNeeded == NO_BUILDING || isHasConceptualBuilding(eNeeded))
+		{
+			continue;
+		}
+		const BuildingTypes eResult = AI_casualResolveBuilding(eNeeded, iDepth + 1);
+		if (eResult != NO_BUILDING)
+		{
+			return eResult;
+		}
+	}
+	return NO_BUILDING;
+}
+
+// Casual: build list of a human city with a confirmed role (Entwurf 6.3). Buildings only, plus a land
+// transport if the player has less than 1 per 2 cities with a role. Returns false if nothing fits.
 bool CvCityAI::AI_casualChooseProduction()
 {
 	const CasualRoleTypes eRole = CasualEconomy::getCityRole(this);
@@ -7212,26 +7353,54 @@ bool CvCityAI::AI_casualChooseProduction()
 	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
 	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(getCivilizationType());
 
-	// wagon: transport is a precondition of the role plan (Entwurf 6.1, 6.4)
-	const int iWagonClass = GC.getInfoTypeForString("UNITCLASS_WAGON_TRAIN", true);
-	if (iWagonClass >= 0 && iWagonClass < GC.getNumUnitClassInfos())
+	// transport is a precondition of the role plan (Entwurf 6.1, 6.4); never forced in a city below size 3
+	if (getPopulation() >= CASUAL_WAGON_MIN_POP)
 	{
-		const UnitClassTypes eWagonClass = (UnitClassTypes)iWagonClass;
-		const UnitTypes eWagon = kCiv.getCivilizationUnits(eWagonClass);
-		if (eWagon != NO_UNIT)
+		int iRoleCities = 0;
+		int iLoop;
+		for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
 		{
-			int iRoleCities = 0;
-			int iLoop;
-			for (CvCity* pLoopCity = kPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iLoop))
+			if (CasualEconomy::getCityRole(pLoopCity) != NO_CASUAL_ROLE)
 			{
-				if (CasualEconomy::getCityRole(pLoopCity) != NO_CASUAL_ROLE)
-				{
-					++iRoleCities;
-				}
+				++iRoleCities;
 			}
-			if (kPlayer.getUnitClassCountPlusMaking(eWagonClass) < iRoleCities / 2 && canTrain(eWagon) && AI_casualToolsReady(getYieldProductionNeeded(eWagon, YIELD_TOOLS)))
+		}
+		// Casual: every land transport counts (oxcart, wagon train, trek, ...), owned or in production
+		int iTransports = 0;
+		for (int iClass = 0; iClass < GC.getNumUnitClassInfos(); ++iClass)
+		{
+			const UnitTypes eUnit = kCiv.getCivilizationUnits((UnitClassTypes)iClass);
+			if (eUnit != NO_UNIT && GC.getUnitInfo(eUnit).getDefaultUnitAIType() == UNITAI_WAGON && GC.getUnitInfo(eUnit).getDomainType() == DOMAIN_LAND)
 			{
-				return AI_chooseUnit(eWagon, UNITAI_WAGON);
+				iTransports += kPlayer.getUnitClassCountPlusMaking((UnitClassTypes)iClass);
+			}
+		}
+		if (iTransports < iRoleCities / 2)
+		{
+			const char* aszTransports[2] = { "UNITCLASS_WAGON_TRAIN", "UNITCLASS_OXCART" };
+			for (int i = 0; i < 2; ++i)
+			{
+				const int iClass = GC.getInfoTypeForString(aszTransports[i], true);
+				if (iClass < 0 || iClass >= GC.getNumUnitClassInfos())
+				{
+					continue;
+				}
+				const UnitTypes eTransport = kCiv.getCivilizationUnits((UnitClassTypes)iClass);
+				if (eTransport == NO_UNIT || !canTrain(eTransport))
+				{
+					continue;
+				}
+				const int iTools = getYieldProductionNeeded(eTransport, YIELD_TOOLS);
+				if (!AI_casualToolsReady(iTools))
+				{
+					continue;
+				}
+				// Casual: hammers done but the tools never came - like buildings, go on with the next item
+				if (getUnitProduction(eTransport) >= getYieldProductionNeeded(eTransport, YIELD_HAMMERS) && getYieldStored(YIELD_TOOLS) < iTools)
+				{
+					continue;
+				}
+				return AI_chooseUnit(eTransport, UNITAI_WAGON);
 			}
 		}
 	}
@@ -7263,11 +7432,12 @@ bool CvCityAI::AI_casualChooseProduction()
 		}
 	}
 
-	// the first building that can be built and whose tools are 90 % in stock or marked for import
+	// the first entry that can be built - or whose missing prerequisite can be built (Casual: no longer
+	// order-fragile, e.g. lumber mill -> town hall, city hall -> lumber mill) - and whose tools are ready
 	for (uint i = 0; i < aeClasses.size(); ++i)
 	{
-		const BuildingTypes eBuilding = kCiv.getCivilizationBuildings(aeClasses[i]);
-		if (eBuilding == NO_BUILDING || !canConstruct(eBuilding))
+		const BuildingTypes eBuilding = AI_casualResolveBuilding(kCiv.getCivilizationBuildings(aeClasses[i]), 0);
+		if (eBuilding == NO_BUILDING)
 		{
 			continue;
 		}
@@ -7289,7 +7459,27 @@ bool CvCityAI::AI_casualChooseProduction()
 }
 
 // Casual: reforestation target = the plot of this city with the smallest profit (Entwurf 6.5 point 3).
+// Inside an AI_updateBestBuild pass the target is computed once (it does not change during the pass).
 bool CvCityAI::AI_casualReforestTarget(const CvPlot* pPlot) const
+{
+	const CvPlot* pTarget = NULL;
+	if (m_iCasualReforestState >= 0)
+	{
+		if (m_iCasualReforestState == 0)
+		{
+			m_pCasualReforestPlot = AI_casualFindReforestTarget();
+			m_iCasualReforestState = 1;
+		}
+		pTarget = m_pCasualReforestPlot;
+	}
+	else
+	{
+		pTarget = AI_casualFindReforestTarget();
+	}
+	return pTarget != NULL && pTarget == pPlot;
+}
+
+const CvPlot* CvCityAI::AI_casualFindReforestTarget() const
 {
 	const PlayerTypes eOwner = getOwnerINLINE();
 	CvPlayerAI& kOwner = GET_PLAYER(eOwner);
@@ -7330,7 +7520,275 @@ bool CvCityAI::AI_casualReforestTarget(const CvPlot* pPlot) const
 			pBestPlot = pLoopPlot;
 		}
 	}
-	return pBestPlot != NULL && pBestPlot == pPlot;
+	return pBestPlot;
+}
+
+// Casual: value of iAmount units of eYield for the citizen rules (gold x100). Produced goods use the value
+// incl. processing, consumed goods their own market price; yields without a table value (bells, crosses ...)
+// keep the old estimate. Only reads members filled under jobMutex: safe in the parallel job search.
+int CvCityAI::AI_casualYieldValue(YieldTypes eYield, int iAmount, bool bInput) const
+{
+	if (eYield <= NO_YIELD || eYield >= NUM_YIELD_TYPES)
+	{
+		return 0;
+	}
+	const int iUnitValue = bInput ? m_aiCasualInputValue[eYield] : m_aiCasualOutputValue[eYield];
+	if (iUnitValue < 0)
+	{
+		return AI_estimateYieldValue(eYield, iAmount);
+	}
+	return iAmount * iUnitValue;
+}
+
+// Casual: first citizen building profession of this civilization that makes eYield (carpenter, statesman).
+ProfessionTypes CvCityAI::AI_casualIndoorProfession(YieldTypes eYield) const
+{
+	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(getCivilizationType());
+	for (int iProf = 0; iProf < GC.getNumProfessionInfos(); ++iProf)
+	{
+		const ProfessionTypes eProfession = (ProfessionTypes)iProf;
+		const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+		if (kProfession.isCitizen() && !kProfession.isWorkPlot() && kCiv.isValidProfession(eProfession) && casualProfessionProduces(kProfession, eYield))
+		{
+			return eProfession;
+		}
+	}
+	return NO_PROFESSION;
+}
+
+// Casual: rule 5 - which basic job is missing: a carpenter while something is built and the lumber supply
+// (stock + production) covers one more carpenter to 90 %, at least one; one statesman from size 6.
+ProfessionTypes CvCityAI::AI_casualNextBasicNeed() const
+{
+	if (isProduction())
+	{
+		const ProfessionTypes eCarpenter = AI_casualIndoorProfession(YIELD_HAMMERS);
+		if (eCarpenter != NO_PROFESSION)
+		{
+			int iCarpenters = 0;
+			int iDemand = 0;
+			for (uint iUnit = 0; iUnit < m_aPopulationUnits.size(); ++iUnit)
+			{
+				const CvUnit* pLoopUnit = m_aPopulationUnits[iUnit];
+				if (pLoopUnit != NULL && pLoopUnit->getProfession() != NO_PROFESSION)
+				{
+					const CvProfessionInfo& kLoopProfession = GC.getProfessionInfo(pLoopUnit->getProfession());
+					if (!kLoopProfession.isWorkPlot() && casualProfessionProduces(kLoopProfession, YIELD_HAMMERS))
+					{
+						++iCarpenters;
+						iDemand += getProfessionInput(pLoopUnit->getProfession(), pLoopUnit);
+					}
+				}
+			}
+			const int iSupply = getYieldStored(YIELD_LUMBER) + getRawYieldProduced(YIELD_LUMBER);
+			if (iCarpenters == 0)
+			{
+				if (iSupply > 0)
+				{
+					return eCarpenter;
+				}
+			}
+			else if ((iDemand + iDemand / iCarpenters) * CASUAL_INPUT_COVERED_PERCENT <= iSupply * 100)
+			{
+				return eCarpenter;
+			}
+		}
+	}
+	if (getPopulation() >= CASUAL_STATESMAN_MIN_POP)
+	{
+		const ProfessionTypes eStatesman = AI_casualIndoorProfession(YIELD_BELLS);
+		if (eStatesman != NO_PROFESSION)
+		{
+			for (uint iUnit = 0; iUnit < m_aPopulationUnits.size(); ++iUnit)
+			{
+				const CvUnit* pLoopUnit = m_aPopulationUnits[iUnit];
+				if (pLoopUnit != NULL && pLoopUnit->getProfession() != NO_PROFESSION)
+				{
+					const CvProfessionInfo& kLoopProfession = GC.getProfessionInfo(pLoopUnit->getProfession());
+					if (!kLoopProfession.isWorkPlot() && casualProfessionProduces(kLoopProfession, YIELD_BELLS))
+					{
+						return NO_PROFESSION;
+					}
+				}
+			}
+			return eStatesman;
+		}
+	}
+	return NO_PROFESSION;
+}
+
+// Casual: the citizen that takes a basic job: an expert of the job first, otherwise the one with the lowest
+// value. Never a locked citizen, a carpenter/statesman, a lumber producer while something is built, nor a
+// food producer whose move would make the food negative. Ties: lower position. Read-only, no randomness.
+CvUnit* CvCityAI::AI_casualPickCitizen(ProfessionTypes eProfession) const
+{
+	const CvProfessionInfo& kTarget = GC.getProfessionInfo(eProfession);
+	const int iExpertClass = kTarget.LbD_getExpert();
+	const int iFoodDifference = foodDifference();
+	CvUnit* pBestUnit = NULL;
+	bool bBestExpert = false;
+	int iBestValue = MAX_INT;
+	for (uint iUnit = 0; iUnit < m_aPopulationUnits.size(); ++iUnit)
+	{
+		CvUnit* pLoopUnit = m_aPopulationUnits[iUnit];
+		if (pLoopUnit == NULL || pLoopUnit->isColonistLocked() || pLoopUnit->getProfession() == NO_PROFESSION || pLoopUnit->getProfession() == eProfession)
+		{
+			continue;
+		}
+		const CvProfessionInfo& kProfession = GC.getProfessionInfo(pLoopUnit->getProfession());
+		if (!kProfession.isWorkPlot() && (casualProfessionProduces(kProfession, YIELD_HAMMERS) || casualProfessionProduces(kProfession, YIELD_BELLS)))
+		{
+			continue;
+		}
+		if (isProduction() && casualProfessionProduces(kProfession, YIELD_LUMBER))
+		{
+			continue;
+		}
+		const CvPlot* pWorkedPlot = getPlotWorkedByUnit(pLoopUnit);
+		if (pWorkedPlot != NULL && casualProfessionProduces(kProfession, YIELD_FOOD) && iFoodDifference - pWorkedPlot->getYield(YIELD_FOOD) < 0)
+		{
+			continue;
+		}
+		if (!canHaveCitizenProfession(*pLoopUnit, eProfession, kTarget.isWorkPlot()))
+		{
+			continue;
+		}
+		const bool bExpert = (iExpertClass >= 0 && iExpertClass == (int)pLoopUnit->getUnitClassType());
+		const int iValue = AI_citizenProfessionValue(pLoopUnit->getProfession(), *pLoopUnit, pWorkedPlot, NULL);
+		if (pBestUnit == NULL || (bExpert && !bBestExpert) || (bExpert == bBestExpert && iValue < iBestValue))
+		{
+			pBestUnit = pLoopUnit;
+			bBestExpert = bExpert;
+			iBestValue = iValue;
+		}
+	}
+	return pBestUnit;
+}
+
+// Casual: move one citizen to a job (same lock discipline as the food follow-up). Restores on failure.
+bool CvCityAI::AI_casualMoveCitizen(CvUnit* pUnit, ProfessionTypes eProfession, CityPlotTypes ePlot)
+{
+	if (pUnit == NULL || eProfession == NO_PROFESSION)
+	{
+		return false;
+	}
+	tbb::mutex::scoped_lock lock(jobMutex);
+	const ProfessionTypes eOldProfession = pUnit->getProfession();
+	CvPlot* pOldPlot = getPlotWorkedByUnit(pUnit);
+	if (pOldPlot != NULL)
+	{
+		clearUnitWorkingPlot(pOldPlot);
+	}
+	pUnit->setProfession(NO_PROFESSION);
+	if (pUnit->setProfession(eProfession))
+	{
+		if (ePlot != NO_CITY_PLOT)
+		{
+			setUnitWorkingPlot(ePlot, pUnit->getID());
+		}
+		return true;
+	}
+	// could not move: restore
+	pUnit->setProfession(eOldProfession);
+	if (pOldPlot != NULL)
+	{
+		setUnitWorkingPlot(pOldPlot, pUnit->getID());
+	}
+	return false;
+}
+
+// Casual: rule 5 needs lumber: without lumber production and with a small stock one citizen goes to the best
+// free lumber plot, so that the carpenter has something to work with.
+bool CvCityAI::AI_casualAddLumberjack()
+{
+	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(getCivilizationType());
+	for (int iProf = 0; iProf < GC.getNumProfessionInfos(); ++iProf)
+	{
+		const ProfessionTypes eProfession = (ProfessionTypes)iProf;
+		const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+		if (!kProfession.isCitizen() || !kProfession.isWorkPlot() || !kCiv.isValidProfession(eProfession) || !casualProfessionProduces(kProfession, YIELD_LUMBER))
+		{
+			continue;
+		}
+		CvUnit* pUnit = AI_casualPickCitizen(eProfession);
+		if (pUnit == NULL)
+		{
+			continue;
+		}
+		int iBestLumber = 0;
+		CityPlotTypes eBestPlot = NO_CITY_PLOT;
+		FOREACH(CityPlot)
+		{
+			if (eLoopCityPlot == CITY_HOME_PLOT)
+			{
+				continue;
+			}
+			const CvPlot* pLoopPlot = getCityIndexPlot(eLoopCityPlot);
+			if (pLoopPlot == NULL || pLoopPlot->isBeingWorked() || !canWork(pLoopPlot))
+			{
+				continue;
+			}
+			const ProfessionYieldList kYields = pLoopPlot->calculatePotentialProfessionYieldAmount(eProfession, pUnit, false);
+			for (int j = 0; j < kYields.count; ++j)
+			{
+				if (kYields.yields[j].eYield == YIELD_LUMBER && kYields.yields[j].iAmount > iBestLumber)
+				{
+					iBestLumber = kYields.yields[j].iAmount;
+					eBestPlot = eLoopCityPlot;
+				}
+			}
+		}
+		if (eBestPlot != NO_CITY_PLOT)
+		{
+			return AI_casualMoveCitizen(pUnit, eProfession, eBestPlot);
+		}
+	}
+	return false;
+}
+
+// Casual: rule 5 as a separate step after the assignment (independent of the value scale): as many carpenters
+// as the lumber supply carries (at least one, with a lumberjack if there is no lumber), one statesman from
+// size 6. Bounded (one move per citizen and round), no randomness, locked citizens are never touched.
+void CvCityAI::AI_casualBasicNeedsFollowUp()
+{
+	if (isProduction() && getRawYieldProduced(YIELD_LUMBER) <= 0 && getYieldStored(YIELD_LUMBER) < CASUAL_LUMBER_MIN_STOCK
+		&& AI_casualIndoorProfession(YIELD_HAMMERS) != NO_PROFESSION)
+	{
+		AI_casualAddLumberjack();
+	}
+	const int iMaxRounds = getPopulation();
+	for (int iRound = 0; iRound < iMaxRounds; ++iRound)
+	{
+		const ProfessionTypes eNeed = AI_casualNextBasicNeed();
+		if (eNeed == NO_PROFESSION)
+		{
+			return;
+		}
+		CvUnit* pUnit = AI_casualPickCitizen(eNeed);
+		if (pUnit == NULL || !AI_casualMoveCitizen(pUnit, eNeed, NO_CITY_PLOT))
+		{
+			// the building is full or nobody can move: try the statesman alone, then stop
+			if (casualProfessionProduces(GC.getProfessionInfo(eNeed), YIELD_HAMMERS) && getPopulation() >= CASUAL_STATESMAN_MIN_POP)
+			{
+				const ProfessionTypes eStatesman = AI_casualIndoorProfession(YIELD_BELLS);
+				bool bHasStatesman = false;
+				for (uint iUnit = 0; iUnit < m_aPopulationUnits.size(); ++iUnit)
+				{
+					const CvUnit* pLoopUnit = m_aPopulationUnits[iUnit];
+					if (pLoopUnit != NULL && pLoopUnit->getProfession() != NO_PROFESSION && !GC.getProfessionInfo(pLoopUnit->getProfession()).isWorkPlot()
+						&& casualProfessionProduces(GC.getProfessionInfo(pLoopUnit->getProfession()), YIELD_BELLS))
+					{
+						bHasStatesman = true;
+					}
+				}
+				if (eStatesman != NO_PROFESSION && !bHasStatesman)
+				{
+					AI_casualMoveCitizen(AI_casualPickCitizen(eStatesman), eStatesman, NO_CITY_PLOT);
+				}
+			}
+			return;
+		}
+	}
 }
 
 // Casual: forest plots of this city on which a unit is already removing the forest.

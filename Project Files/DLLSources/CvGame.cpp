@@ -24,6 +24,7 @@
 #include "CyPlot.h"
 #include "CvGameTextMgr.h"
 #include "CasualEconomy.h"
+#include "CasualVersion.h" // Casual: DLL build number for the sync checksum
 #include "DesyncMonitor.h"
 
 // interface uses
@@ -91,6 +92,9 @@ void CvGame::init(HandicapTypes eHandicap)
 	//--------------------------------
 	// Init non-saved data
 	m_iLastNetworkOOSTurn = -1;
+
+	// Casual: build the economy lookup tables (XML infos are loaded at this point)
+	CasualEconomy::initTables();
 
 	//--------------------------------
 	// Init other game data
@@ -1544,6 +1548,7 @@ namespace
 	const int CASUAL_OVERVIEW_TURNS = 5;
 	int s_iCasualPlanTurn = -1;
 	int s_iCasualPlanKey = -1;
+	int s_iCasualPlanActive = -1;	// Casual: active player of the last plan (hot seat switches it)
 	// "no capital site" of the last search per player (plan key and turn), so the wide search does not run every turn
 	int s_aiCasualNoSiteKey[MAX_PLAYERS];
 	int s_aiCasualNoSiteTurn[MAX_PLAYERS];
@@ -1556,6 +1561,7 @@ namespace
 	{
 		s_iCasualPlanTurn = -1;
 		s_iCasualPlanKey = -1;
+		s_iCasualPlanActive = -1;
 		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
 		{
 			s_aCasualSites[iPlayer].clear();
@@ -1816,6 +1822,8 @@ namespace
 			}
 		}
 		const int iMaxSites = std::min(40, std::max(12, 6 * iColonial));
+		// Casual: only the active player's circles are drawn; NO_PLAYER (no local player) keeps all
+		const PlayerTypes eActive = GC.getGameINLINE().getActivePlayer();
 
 		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
 		{
@@ -1826,12 +1834,21 @@ namespace
 			{
 				continue;
 			}
+			if (eActive != NO_PLAYER && ePlayer != eActive)
+			{
+				continue;
+			}
 			const TeamTypes eTeam = kPlayer.getTeam();
 			std::vector<CasualRatedPlot> aRated;
 			for (int iI = 0; iI < GC.getMap().numPlotsINLINE(); ++iI)
 			{
 				const CvPlot* pLoopPlot = GC.getMap().plotByIndexINLINE(iI);
 				if (!pLoopPlot->isRevealed(eTeam, false) || !casualCandidate(pLoopPlot, ePlayer))
+				{
+					continue;
+				}
+				// Casual: stripe map - only sites in the player's own stripe, like the settlement plan
+				if (!casualInOwnStripe(pLoopPlot, ePlayer))
 				{
 					continue;
 				}
@@ -2172,12 +2189,16 @@ namespace
 	{
 		const int iTurn = GC.getGameINLINE().getGameTurn();
 		const int iKey = casualPlanKey();
-		if (iTurn == s_iCasualPlanTurn && iKey == s_iCasualPlanKey)
+		// Casual: only the active player's plan is shown (map, tooltip, Lagebild); players after him
+		// in the list cannot change his claims, so they are skipped. NO_PLAYER: plan for everybody.
+		const PlayerTypes eActive = GC.getGameINLINE().getActivePlayer();
+		if (iTurn == s_iCasualPlanTurn && iKey == s_iCasualPlanKey && (int)eActive == s_iCasualPlanActive)
 		{
 			return;
 		}
 		s_iCasualPlanTurn = iTurn;
 		s_iCasualPlanKey = iKey;
+		s_iCasualPlanActive = (int)eActive;
 
 		casualInitStripes();
 
@@ -2186,7 +2207,14 @@ namespace
 		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
 		{
 			s_aCasualSites[iPlayer].clear();
+		}
+		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
+		{
 			const PlayerTypes ePlayer = (PlayerTypes)iPlayer;
+			if (eActive != NO_PLAYER && iPlayer > (int)eActive)
+			{
+				break;
+			}
 			const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 			// the plan is only shown to humans; computer players found their own cities
 			if (!kPlayer.isAlive() || !kPlayer.isHuman() || kPlayer.isNative() || kPlayer.getParent() == NO_PLAYER)
@@ -7675,8 +7703,14 @@ int CvGame::calculateSyncChecksum(CvString* pLogString) const
 		}
 	}
 
+	// Casual: mix in the DLL build number, added last so no later multiplication can cancel a
+	// difference. Same DLL on every machine -> same constant -> no effect; a different build shows
+	// "Out of Sync" on the first turn instead of hours later.
+	iValue += CASUAL_DLL_BUILD;
+
 	if (pLogString != NULL)
 	{
+		*pLogString += CvString::format("Casual DLL build = %d\n", CASUAL_DLL_BUILD);
 		// doesn't look right that iValue should change if logging is enabled - Nightinggale
 		/*
 		iValue += getMapRand().getSeed();
@@ -7944,6 +7978,9 @@ void CvGame::read(FDataStreamBase* pStream)
 	CvSavegameReader reader(readerbase);
 
 	read(reader);
+
+	// Casual: build the economy lookup tables after loading a save (XML infos are loaded)
+	CasualEconomy::initTables();
 }
 
 void CvGame::write(FDataStreamBase* pStream)

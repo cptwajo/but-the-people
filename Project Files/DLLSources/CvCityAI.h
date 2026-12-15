@@ -233,6 +233,14 @@ protected:
 	// Only valid while AI_assignWorkingPlots runs, never saved.
 	bool m_bCasualCitizenRules;
 	bool m_abCasualRoleYield[NUM_YIELD_TYPES];
+	// Casual: per-unit values (gold x100) for the citizen rules, filled under jobMutex before the
+	// parallel job search, so that the worker threads never touch the CasualEconomy tables. Never saved.
+	int m_aiCasualOutputValue[NUM_YIELD_TYPES];	// produced goods: value incl. processing (CasualEconomy::yieldValue)
+	int m_aiCasualInputValue[NUM_YIELD_TYPES];	// consumed goods: own market price (CasualEconomy::marketValue)
+	bool m_bCasualKeepTools;					// the build queue / role list still needs the stored tools
+	// Casual: reforestation target, computed once per AI_updateBestBuild pass. Never saved.
+	mutable const CvPlot* m_pCasualReforestPlot;
+	mutable int m_iCasualReforestState;			// -1 outside a pass, 0 not yet computed, 1 computed
 
 	IDInfo m_routeToCity;
 
@@ -324,7 +332,16 @@ protected:
 	bool AI_casualChooseProduction();
 	bool AI_casualToolsReady(int iToolsNeeded) const;
 	bool AI_casualReforestTarget(const CvPlot* pPlot) const;
+	const CvPlot* AI_casualFindReforestTarget() const;
 	int AI_casualPendingForestClears(const CvPlot* pExcludePlot) const;
+	int AI_casualYieldValue(YieldTypes eYield, int iAmount, bool bInput) const;
+	void AI_casualBasicNeedsFollowUp();
+	ProfessionTypes AI_casualNextBasicNeed() const;
+	ProfessionTypes AI_casualIndoorProfession(YieldTypes eYield) const;	// Casual: first citizen building profession making eYield
+	CvUnit* AI_casualPickCitizen(ProfessionTypes eProfession) const;
+	bool AI_casualMoveCitizen(CvUnit* pUnit, ProfessionTypes eProfession, CityPlotTypes ePlot);
+	bool AI_casualAddLumberjack();
+	BuildingTypes AI_casualResolveBuilding(BuildingTypes eBuilding, int iDepth) const;
 
 	// added so under cheat mode we can call protected functions for testing
 	friend class CvGameTextMgr;

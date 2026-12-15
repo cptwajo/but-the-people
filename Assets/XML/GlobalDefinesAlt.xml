@@ -367,7 +367,7 @@
 	</Define>
 	<Define>
 		<DefineName>BASE_CHANCE_EUROPE_WARS</DefineName>
-		<iDefineIntVal>50</iDefineIntVal>
+		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>POS_TAX_EUROPE_WARS</DefineName>
@@ -943,7 +943,7 @@
 	</Define>
 	<Define>
 		<DefineName>BASE_CHANCE_PIRATES</DefineName>
-		<iDefineIntVal>20</iDefineIntVal>
+		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>PRICE_PIRATES</DefineName>
@@ -1059,7 +1059,7 @@
 	</Define>
 	<Define>
 		<DefineName>BASE_CHANCE_CHURCH_WAR</DefineName>
-		<iDefineIntVal>50</iDefineIntVal>
+		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>TIMER_CHURCH_WAR</DefineName>

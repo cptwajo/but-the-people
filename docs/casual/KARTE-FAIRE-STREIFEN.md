@@ -10,6 +10,7 @@ Ein Kartenskript für faire Partien unter Freunden. Jede Partie ist neu gewürfe
   - flaches, fruchtbares Land (Grasland oder fruchtbare Ebene) direkt am Meer,
   - drei Meeresfelder davor (Hafen, Fisch),
   - daneben 2 fruchtbare Ebenen und 2 Grasland ohne Wald, dazu einen bewaldeten Hügel (erst Holz, später Erz),
+  - mindestens 5 Waldfelder im Umkreis von 2 Feldern (der Hügel zählt mit; fehlender Wald kommt auf den äußeren Ring, nie auf ein Feld mit Ressource), in jedem Streifen gleich,
   - eine Nahrungsressource im Wasser und eine an Land (wo das Gelände es erlaubt),
   - keinen Sumpf und keine Berge in der Nähe.
 - **Nord-Süd verbunden:** Die Karte hat oben und unten keinen Rand. Jede Nation hat zwei Nachbarn, niemand sitzt in einer Ecke.

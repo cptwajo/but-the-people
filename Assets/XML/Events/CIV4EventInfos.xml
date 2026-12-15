@@ -2828,7 +2828,7 @@
 			<PythonHelp>getHelpSecondCity1</PythonHelp>
 			<Button>,Art/Interface/Buttons/Beyond_the_Sword_Atlas.dds,8,5</Button>
 			<iAIValue>800</iAIValue>
-			<iGenericParameter1>20</iGenericParameter1>
+			<iGenericParameter1>0</iGenericParameter1>
 			<iGenericParameter2>20</iGenericParameter2>
 			<iGenericParameter3>20</iGenericParameter3>
 			<iGenericParameter4>0</iGenericParameter4>

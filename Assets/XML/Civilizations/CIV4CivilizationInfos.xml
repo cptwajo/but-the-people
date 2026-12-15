@@ -421,7 +421,7 @@
 			</Traits>
 			<FreeUnitClasses>
 				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_FLUYT</UnitClassType>
+					<UnitClassType>UNITCLASS_CARAVEL</UnitClassType>
 					<FreeUnitProfession>NONE</FreeUnitProfession>
 				</FreeUnitClass>
 				<FreeUnitClass>
@@ -536,7 +536,7 @@
 			</Traits>
 			<FreeUnitClasses>
 				<FreeUnitClass>
-					<UnitClassType>UNITCLASS_CARRACK</UnitClassType>
+					<UnitClassType>UNITCLASS_CARAVEL</UnitClassType>
 					<FreeUnitProfession>NONE</FreeUnitProfession>
 				</FreeUnitClass>
 				<FreeUnitClass>

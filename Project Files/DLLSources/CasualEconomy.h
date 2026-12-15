@@ -37,6 +37,8 @@ namespace CasualEconomy
 	// Casual: helpers for the settlement plan and its display (not part of the shared interface above)
 	int targetPop(bool bCapital);                             // 16 for the capital, 10 otherwise
 	YieldTypes processedYield(YieldTypes eYield);             // next step of the processing chain used for the value, NO_YIELD if none
+	int marketValue(YieldTypes eYield);                       // Casual: gold per unit x100, own mid price without processing (0 = removed good)
+	void initTables();                                        // Casual: fills all static tables eagerly; call from game init/load (main thread)
 
 	enum SiteFlags
 	{
