@@ -267,3 +267,12 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Spielgeschwindigkeiten | names_apply.py, WAS-IST-NEU.md, MEHRSPIELER.md, TESTPARTIE.md | verschiedene Angaben | S 110 Runden (ein Abend), M 160 (langer Abend), L 240 (zwei Abende), kein Rundenlimit |
 | Lagebild: kurze Zeilen | CasualDashboard.py, names_apply.py | Hinweise und Entscheidungen bis über 100 Zeichen, abgeschnitten | eine Zeile bis etwa 34 Zeichen, ganzer Satz im Tooltip; Experte aus Afrika mit Afrika-Preis |
 | Dokumente | SCHNELLSTART.md (neu), INSTALLATION.md, TASTENKUERZEL.md, NAMEN.md | - | Schnellstart-Seite; LAN-Abend ohne Radmin; Einheiten-Befehle; Schiffsboni und Plurale |
+
+### Version 0.16
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Mehrspieler: Fenster Import/Export und Zollhaus | CvDLLButtonPopup.cpp | beim OK wurde neu entschieden, welche Waren-Zeilen es gibt (u. a. nach Lagerbestand); änderte sich der Bestand bei offenem Fenster, gingen Änderungen verloren oder es wurden falsche Werte geschickt | beim OK zählen genau die Zeilen, die das Fenster wirklich hatte |
+| Automatik: Artillerie nach der Befestigung | CvCityAI.cpp | gezählt nur auf dem Koloniefeld: jede ausgerückte Artillerie ließ die Kolonie eine neue bauen, ohne Ende | höchstens eine je Rollen-Kolonie: eigene Artillerie im Landgebiet plus in Bau gegen die Rollen-Kolonien dort |
+| Prüfsumme der Installation | Casual-Pruefsumme.bat, Casual-Pruefsumme.ps1 (neu), MEHRSPIELER.md | - | 8 Zeichen über DLL, XML, Python, PrivateMaps (Zeilenenden egal); Checkliste für den Gastgeber, Desync-Logs vergleichen |
+| DLL-Build | CasualVersion.h | 1240 | 1250 |

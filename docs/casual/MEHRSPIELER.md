@@ -23,6 +23,26 @@ Feste Versionen bleiben erhalten. Daneben gibt es den Snapshot `casual-snapshot`
 - Eine bestimmte Version: `Casual-Tausch.bat -Version 0.8.1`. Nur anzeigen: `Casual-Tausch.bat -Mode Status`.
 - Klappt das Umbenennen nicht, hat ein Programm eine Datei aus dem Ordner offen (Editor, Explorer, Konsole, Claude). Schließen und neu starten.
 
+## Vor dem Spiel: Prüfsumme vergleichen
+
+Jeder doppelklickt `Casual-Pruefsumme.bat` im Mod-Ordner (`Mods\ButThePeople\`). Das Fenster zeigt groß „Prüfsumme dieser Installation: XXXXXXXX – muss bei allen vier Rechnern gleich sein“. Die acht Zeichen müssen bei allen vier gleich sein, sonst die Version neu entpacken (Abschnitt 1).
+
+- In die Summe gehen `Assets\CvGameCoreDLL.dll`, `Assets\XML`, `Assets\Python` (ohne `*.pyc`) und `PrivateMaps`. Zeilenenden zählen nicht: Git legt Textdateien je nach Rechner mit CRLF oder LF ab, darum rechnet das Skript bei `*.xml`, `*.py`, `*.txt`, `*.ini` (und `*.bat`, `*.ColonizationWBSave`) mit LF.
+- Das Skript liest nur, es ändert nichts und geht nicht ins Netz. Gibt es `Project Files`, zeigt es zusätzlich die DLL-Build-Nummer aus `CasualVersion.h`.
+
+### Checkliste für den Gastgeber
+
+1. Alle vier: Prüfsumme vergleichen (siehe oben).
+2. Bei allen Logging in `CivilizationIV.ini` an: `LoggingEnabled = 1`, `SynchLog = 1`, `RandLog = 1`.
+3. Einstellungsblatt (Abschnitt 3) Zeile für Zeile durchgehen; Platz 9 geschlossen, Simultanrunden ankreuzen.
+4. Alle vier Menschen in Team 1; die Schwierigkeit Casual stellt jeder selbst ein.
+5. Erste Runde beenden: Kommt kein OOS, sind die DLLs gleich.
+6. Alle 10 Runden speichern, Name mit Rundennummer (z. B. `Koop-R040`).
+7. Bei OOS: sofort speichern, Esc → „Generate OOS debug log“, dann von allen die Desync-Logs und den Ordner `Logs` einsammeln.
+8. Danach laden alle neu, nie nur einer.
+9. Fällt jemand raus, übernimmt die KI: nach der Rückkehr Bauliste und Rollen im Lagebild prüfen.
+10. Vor der Unabhängigkeit: Schiffe heimholen, Musketen und Soldaten in die Kolonien.
+
 ## 2. Verbindung
 
 Das Mehrspieler-Menü von Colonization hat nur **LAN-Spiele**, **Internet-Spiele**, **Heißer Stuhl** und **Per E-Mail spielen** (im Spiel nachgesehen). Eine „Direkte IP-Verbindung“ wie in Civ IV gibt es **nicht**; eine IP oder Webadresse lässt sich nirgends eingeben, eine Portfreigabe allein reicht also nicht.
@@ -100,6 +120,7 @@ Das Lagebild zeigt ab 30 % Rebellen im Team den Abschnitt „Unabhängigkeit“ 
 ## 5. Wenn etwas schiefgeht
 
 - **„Out of Sync“ (OOS, rote Meldung „läuft nicht mehr synchron“):** Der Gastgeber speichert sofort, dann laden **alle** den Stand neu (nicht nur der betroffene Spieler; ein einzelner Neubeitritt kann den Fehler wiederholen). Für die Fehlersuche vorher bei **allen** in `CivilizationIV.ini` (Ordner `Dokumente\My Games\Civilization IV Colonization\`) `LoggingEnabled = 1`, `SynchLog = 1` und `RandLog = 1` setzen. Nach einer Meldung: Esc → „Generate OOS debug log“, dann von jedem Rechner den Ordner `Logs` und die Datei „Desync log for player N.txt“ schicken. Diese Datei liegt **im Mod-Ordner** (`…\Mods\ButThePeople\`), nicht im Log-Ordner. Sie enthält je Kolonie auch Rollen (Schwerpunkte), Import/Export, Lagerhaltung, Importgrenze, Zubringer-Einstellungen, automatische Produktion und die Länge der Bauliste.
+- **Desync-Logs auswerten:** Die vier Dateien „Desync log for player N.txt“ nebeneinanderlegen und vergleichen (z. B. mit einem Diff-Programm). Die erste Zeile, die sich unterscheidet, nennt das Objekt (Kolonie, Einheit, Spieler), bei dem die Rechner auseinanderlaufen; diese Zeile mit dem Spielstand zur Fehlersuche weitergeben.
 - **OOS gleich in der ersten Runde:** Meist läuft ein Rechner mit einer anderen DLL. „Build …“ oben im Lagebild auf allen vier Rechnern vergleichen.
 - **Beitritt geht nicht / andere Version:** Snapshot-Nummer vergleichen, beide Ordner neu entpacken.
 - **Python-Fehler:** `PythonErr.log` im selben Log-Ordner.

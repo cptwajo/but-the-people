@@ -7433,23 +7433,50 @@ bool CvCityAI::AI_casualChooseProduction()
 				}
 			}
 		}
-		// Casual: after the fortification step one artillery per city, if the armory allows it (canTrain)
-		// and the city makes hammers; tools rule as for the buildings
+		// Casual: after the fortification step one artillery per role city, if the armory allows it (canTrain)
+		// and the city makes hammers; tools rule as for the buildings.
+		// Casual: counted per land area, not on the city plot: the owner's artillery on this area plus the
+		// artillery queued in its cities of this area, against its role cities of this area. An artillery that
+		// marches out of the city therefore does not trigger another one (the threat stays after the declaration).
 		if (bThreat && getRawYieldProduced(YIELD_HAMMERS) > 0)
 		{
 			const int aiArtilleryClass[2] = { GC.getInfoTypeForString("UNITCLASS_LIGHT_ARTILLERY", true), GC.getInfoTypeForString("UNITCLASS_HEAVY_ARTILLERY", true) };
+			const CvArea* pArtilleryArea = area();
 			int iArtillery = 0;
-			CLLNode<IDInfo>* pUnitNode = plot()->headUnitNode();
-			while (pUnitNode != NULL)
+			int iArtilleryRoleCities = 0;
+			int iArtilleryLoop;
+			for (CvUnit* pLoopUnit = kPlayer.firstUnit(&iArtilleryLoop); pLoopUnit != NULL; pLoopUnit = kPlayer.nextUnit(&iArtilleryLoop))
 			{
-				const CvUnit* pLoopUnit = plot()->getUnitNodeLoop(pUnitNode);
-				if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getOwnerINLINE()
+				if (pLoopUnit->plot() != NULL && pLoopUnit->area() == pArtilleryArea
 					&& ((int)pLoopUnit->getUnitClassType() == aiArtilleryClass[0] || (int)pLoopUnit->getUnitClassType() == aiArtilleryClass[1]))
 				{
 					++iArtillery;
 				}
 			}
-			for (int i = 0; i < 2 && iArtillery == 0; ++i)
+			for (CvCity* pLoopCity = kPlayer.firstCity(&iArtilleryLoop); pLoopCity != NULL; pLoopCity = kPlayer.nextCity(&iArtilleryLoop))
+			{
+				if (pLoopCity->area() != pArtilleryArea)
+				{
+					continue;
+				}
+				if (CasualEconomy::getCityRole(pLoopCity) != NO_CASUAL_ROLE)
+				{
+					++iArtilleryRoleCities;
+				}
+				for (int i = 0; i < 2; ++i)
+				{
+					if (aiArtilleryClass[i] < 0 || aiArtilleryClass[i] >= GC.getNumUnitClassInfos())
+					{
+						continue;
+					}
+					const UnitTypes eQueued = kCiv.getCivilizationUnits((UnitClassTypes)aiArtilleryClass[i]);
+					if (eQueued != NO_UNIT && pLoopCity->getFirstUnitOrder(eQueued) >= 0)
+					{
+						++iArtillery;
+					}
+				}
+			}
+			for (int i = 0; i < 2 && iArtillery < iArtilleryRoleCities; ++i)
 			{
 				if (aiArtilleryClass[i] < 0 || aiArtilleryClass[i] >= GC.getNumUnitClassInfos())
 				{

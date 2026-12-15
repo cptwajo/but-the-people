@@ -31,8 +31,10 @@
 
 // Colonization Casual: should a city yield popup show a row for eYield?
 // Hides goods the owner can never use (CivEffect lock) unless the colony still stores
-// some or a setting for it is active. Build and read-back of a popup must call this with
-// the same arguments, otherwise unchecked (missing) rows would be read back as "off".
+// some or a setting for it is active. Only used when building a popup.
+// Casual: the read-back (OnOkClicked) must NOT call this again: stock and settings can change
+// while the popup is open. It skips exactly the rows without widgets instead, see
+// casualPopupHasYieldRow below.
 static bool casualShowYieldInCityPopup(CvCity* pCity, YieldTypes eYield)
 {
 	if (GET_PLAYER(pCity->getOwnerINLINE()).CivEffect().canUseYield(eYield))
@@ -52,6 +54,14 @@ static bool casualShowYieldInCityPopup(CvCity* pCity, YieldTypes eYield)
 		return true;
 	}
 	return false;
+}
+
+// Casual: true if the popup really contained the checkbox group and spin box with this id.
+// PopupReturn::getCheckboxBitfield / getSpinnerWidgetValue return -1 for an id the popup did not
+// have; a real bitfield is >= 0 and the spin boxes of these popups have minimum 0.
+static bool casualPopupHasYieldRow(const PopupReturn* pPopupReturn, int iId)
+{
+	return pPopupReturn->getCheckboxBitfield(iId) >= 0 && pPopupReturn->getSpinnerWidgetValue(iId) >= 0;
 }
 
 // static class to allow launch and clicked code for a popup to be put together
@@ -1199,14 +1209,10 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 						// transport feeder - start - Nightinggale
 						// R&R mod, vetiarvind, max yield import limit - start
 
-						// if yield is to be skipped, skip it before looking up data for performance reasons
-						if (info.getOption1()) //if we are in "condensed" mode, only consider produced and traded yields
-						{
-							if(!isYieldSupportedInExportPanelForCity(pCity, eYield))
-								continue;
-						}
-						// Colonization Casual: same filter as in launchYieldImportExportPopup
-						if (!casualShowYieldInCityPopup(pCity, eYield))
+						// Casual: skip exactly the rows the popup did not show. Re-evaluating the launch
+						// filters here (condensed mode, casualShowYieldInCityPopup) could give a different
+						// answer than at launch, because stock and settings change while the popup is open.
+						if (!casualPopupHasYieldRow(pPopupReturn, eYield) || !casualPopupHasYieldRow(pPopupReturn, eExportYield))
 							continue;
 
 						// load yield data and store in human readable variable names
@@ -1331,8 +1337,8 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 					if (GC.getYieldInfo((YieldTypes)iYield).isCargo() && !GC.getYieldInfo((YieldTypes)iYield).isIgnoredForStorageCapacity())
 					// if (GC.getYieldInfo((YieldTypes) iYield).isCargo() && (eYield != YIELD_FOOD) && (eYield != YIELD_LUMBER) && (eYield != YIELD_STONE))
 					{
-						// Colonization Casual: same filter as in launchCustomHousePopup
-						if (!casualShowYieldInCityPopup(pCity, eYield))
+						// Casual: skip exactly the rows the popup did not show (see casualPopupHasYieldRow)
+						if (!casualPopupHasYieldRow(pPopupReturn, iYield))
 							continue;
 						bool bNeverSell = (pPopupReturn->getCheckboxBitfield(iYield) & 0x01);
 						int iLevel = pPopupReturn->getSpinnerWidgetValue(iYield);
