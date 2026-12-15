@@ -119,6 +119,7 @@ Hinweise:
 | 08:05 | Truppentransporter | Conestoga-Wagen statt Planwagen | Planwagen ist schon der Name des Wagenzugs | Claude |
 | 08:27 | Sperre der Ausbaustufen | DEFAULT_EUROPEAN statt DEFAULT_ALL | Ureinwohner nutzen die Klassen GREAT_BASTION und CUSTOM_OFFICE für Dorfwall und Chickee | Claude |
 | 09:00 | Marinehafen | bleibt gesperrt | Werft baut alle Schiffe, 20 Liegeplätze reichen für Casual | Claude |
+| 10:16 | Silber | zählt mit Rohpreis | roh mehr wert als Silberwaren laut Preistabelle | Agent/Claude |
 
 ## Verlauf
 
@@ -185,3 +186,4 @@ Hinweise:
 | 08:05 | 0.10 fertig gebaut | Pionier-Aufträge ohne Nutzen gesperrt, Befehlsleiste auf ein Gehe zu gekürzt, 25 Namen korrigiert, NAMEN.md und KOMPLEXITAET.md geschrieben. economy_check 0 offene Fälle, xmlcheck 0 Fehler. | CivEffects, InterfaceModeInfos, Text/*, PLAN-1.0.md |
 | 08:27 | Weniger Tiefe (KOMPLEXITAET.md 1-5) | wajo hat alle fünf Vorschläge freigegeben. Stadtwerte ab Größe 8, 12 Ausbaustufen und 4 Landtransporte für Europäer gesperrt, Flucht/Aufstand aus (DLL-Schutz für Chance 0), Nachfrage-Ereignisse aus. Arzt, Krankenhaus, Taverne, Gerichte geprüft: nur Hämmer und Werkzeug, Berufe ohne Warenbedarf. DLL neu gebaut, weil die Defines in der DLL fest einkompiliert werden. | GlobalDefinesAlt, CivEffects, CvCity.cpp, FatherInfos, EventInfos, BuildingInfos |
 | 09:00 | Treck zurück | wajo wünscht einen Wagen mit 4 Plätzen; Treck (4 Plätze, braucht Sägewerk) wieder erlaubt. | CivEffects, FatherInfos, economy_apply.py |
+| 10:16 | 0.11 gebaut (Aufgaben 1–3 aus UMSETZUNG-1.0.md) | Drei Opus-Agenten parallel. DLL gebaut. Prüfskripte fehlerfrei, Python nur per Durchsicht auf 2.4 geprüft. Nicht umgesetzt: Aufschlag für Kombinationswaren, eigene Streifen-Regel. Nichts im Spiel getestet. | siehe CHANGELOG 0.11 |

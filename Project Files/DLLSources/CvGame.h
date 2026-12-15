@@ -57,7 +57,16 @@ public:
 
 	DllExport void updateColoredPlots();
 	// Colonization Casual: settlement plan (display only, not saved)
-	int getCasualSiteRole(PlayerTypes ePlayer, const CvPlot* pPlot) const;
+	enum { CASUAL_GOOD_SITE = -2 };	// getCasualSiteIndex: plot is a site of the early overview
+	int getCasualSiteIndex(PlayerTypes ePlayer, const CvPlot* pPlot) const;	// index in the plan, CASUAL_GOOD_SITE or -1
+	int getCasualSiteCount(PlayerTypes ePlayer) const;
+	CvPlot* getCasualSitePlot(PlayerTypes ePlayer, int iIndex) const;
+	int getCasualSiteRole(PlayerTypes ePlayer, int iIndex) const;		// CasualRoleTypes
+	int getCasualSiteMainYield(PlayerTypes ePlayer, int iIndex) const;	// YieldTypes
+	int getCasualSiteValue(PlayerTypes ePlayer, int iIndex) const;		// expected gold per turn at target size
+	bool isCasualSiteCapital(PlayerTypes ePlayer, int iIndex) const;
+	int getCasualSiteForest(PlayerTypes ePlayer, int iIndex) const;
+	int getCasualSiteTargetPop(PlayerTypes ePlayer, int iIndex) const;
 	int getCasualSiteYields(const CvPlot* pPlot, PlayerTypes ePlayer, YieldTypes eYield) const;
 
 	void updateCitySight(bool bIncrement);

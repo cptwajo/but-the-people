@@ -10,6 +10,7 @@
 #include "CvDLLPythonIFaceBase.h"
 #include "CvGlobals.h"
 #include "DesyncMonitor.h"
+#include "CasualEconomy.h"
 
 CvCity* CyCity::pointer(AssertCallerData data)
 {
@@ -1655,4 +1656,69 @@ int /*TerrainTypes*/ CyCity::getCenterPlotTerrainType() const
 	return m_pCity ? m_pCity->getCenterPlotTerrainType() : -1;
 }
 // WTP, ray, Center Plot specific Backgrounds - END
+
+// Casual: roles (profit model)
+int /*CasualRoleTypes*/ CyCity::getCasualRole() const
+{
+	return m_pCity ? (int)CasualEconomy::getCityRole(m_pCity) : (int)NO_CASUAL_ROLE;
+}
+
+int /*CasualRoleTypes*/ CyCity::getCasualSuggestedRole() const
+{
+	return m_pCity ? (int)CasualEconomy::suggestRole(m_pCity, NULL) : (int)NO_CASUAL_ROLE;
+}
+
+int /*YieldTypes*/ CyCity::getCasualMainYield() const
+{
+	if (m_pCity == NULL)
+	{
+		return NO_YIELD;
+	}
+	YieldTypes eMain = NO_YIELD;
+	CasualEconomy::suggestRole(m_pCity, &eMain);
+	return eMain;
+}
+
+int CyCity::getCasualForestPlots() const
+{
+	return m_pCity ? CasualEconomy::countForestPlots(m_pCity->plot(), m_pCity->getOwnerINLINE()) : 0;
+}
+
+int CyCity::getCasualMinForest() const
+{
+	return CasualEconomy::minForestPlots(m_pCity ? CasualEconomy::getCityRole(m_pCity) : NO_CASUAL_ROLE);
+}
+
+// buildings of the confirmed role, or of the suggested one while none is confirmed
+int CyCity::getCasualRoleBuildingCount() const
+{
+	if (m_pCity == NULL)
+	{
+		return 0;
+	}
+	YieldTypes eMain = NO_YIELD;
+	CasualRoleTypes eRole = CasualEconomy::suggestRole(m_pCity, &eMain);
+	const CasualRoleTypes eConfirmed = CasualEconomy::getCityRole(m_pCity);
+	if (eConfirmed != NO_CASUAL_ROLE)
+	{
+		eRole = eConfirmed;
+	}
+	return CasualEconomy::roleBuildingCount(eRole, eMain);
+}
+
+int /*BuildingClassTypes*/ CyCity::getCasualRoleBuilding(int iIndex) const
+{
+	if (m_pCity == NULL)
+	{
+		return NO_BUILDINGCLASS;
+	}
+	YieldTypes eMain = NO_YIELD;
+	CasualRoleTypes eRole = CasualEconomy::suggestRole(m_pCity, &eMain);
+	const CasualRoleTypes eConfirmed = CasualEconomy::getCityRole(m_pCity);
+	if (eConfirmed != NO_CASUAL_ROLE)
+	{
+		eRole = eConfirmed;
+	}
+	return CasualEconomy::roleBuilding(eRole, eMain, iIndex);
+}
 

@@ -3951,15 +3951,15 @@ void CvCity::setProductionAutomated(bool bNewValue, bool bClear)
 	{
 		m_bProductionAutomated = bNewValue;
 
+		// Casual: clear the queue on every computer, not only on the one that shows the city (was out of sync in MP)
+		if (bNewValue && bClear)
+		{
+			clearOrderQueue();
+		}
+
 		if ((getOwnerINLINE() == GC.getGameINLINE().getActivePlayer()) && isCitySelected())
 		{
 			gDLL->getInterfaceIFace()->setDirty(SelectionButtons_DIRTY_BIT, true);
-
-			// if automated and not network game and all 3 modifiers down, clear the queue and choose again
-			if (bNewValue && bClear)
-			{
-				clearOrderQueue();
-			}
 		}
 
 		if (!isProduction())

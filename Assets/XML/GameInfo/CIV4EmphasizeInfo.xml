@@ -1241,5 +1241,34 @@
 			<bAvoidGrowth>1</bAvoidGrowth>
 			<YieldModifiers/>
 		</EmphasizeInfo>
+		<!-- Casual: city role (set by the situation report, hidden in the city screen, no yield effect) -->
+		<EmphasizeInfo>
+			<Type>EMPHASIZE_CASUAL_ROLE_PORT</Type>
+			<Description>TXT_KEY_CASUAL_ROLE_PORT</Description>
+			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
+			<bAvoidGrowth>0</bAvoidGrowth>
+			<YieldModifiers/>
+		</EmphasizeInfo>
+		<EmphasizeInfo>
+			<Type>EMPHASIZE_CASUAL_ROLE_FOREST</Type>
+			<Description>TXT_KEY_CASUAL_ROLE_FOREST</Description>
+			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
+			<bAvoidGrowth>0</bAvoidGrowth>
+			<YieldModifiers/>
+		</EmphasizeInfo>
+		<EmphasizeInfo>
+			<Type>EMPHASIZE_CASUAL_ROLE_PLANTATION</Type>
+			<Description>TXT_KEY_CASUAL_ROLE_PLANTATION</Description>
+			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
+			<bAvoidGrowth>0</bAvoidGrowth>
+			<YieldModifiers/>
+		</EmphasizeInfo>
+		<EmphasizeInfo>
+			<Type>EMPHASIZE_CASUAL_ROLE_MINING</Type>
+			<Description>TXT_KEY_CASUAL_ROLE_MINING</Description>
+			<Button>Art/Interface/Buttons/Governor/Food.dds</Button>
+			<bAvoidGrowth>0</bAvoidGrowth>
+			<YieldModifiers/>
+		</EmphasizeInfo>
 	</EmphasizeInfos>
 </Civ4EmphasizeInfo>

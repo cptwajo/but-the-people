@@ -2,9 +2,11 @@
 #include "CyGame.h"
 #include "CvRandom.h"
 #include "CyCity.h"
+#include "CyPlot.h"
 #include "CyReplayInfo.h"
 
 #include <boost/python/class.hpp>
+#include <boost/python/manage_new_object.hpp>
 
 //
 // published python interface for CyGame
@@ -36,5 +38,12 @@ void CyGamePythonInterface3(python::class_<CyGame>& x)
 		.def("hasChurchPlayer", &CyGame::hasChurchPlayer, "bool ()") // R&R, ray, the Church - START
 		.def("setChurchPlayer", &CyGame::setChurchPlayer, "void (int /*PlayerTypes*/ eNewValue)") // R&R, ray, the Church - START
 		.def("isChurchPlayer", &CyGame::isChurchPlayer, "bool (int /*PlayerTypes*/ ePlayer)") // R&R, ray, the Church - START
+		// Casual: settlement plan (display only)
+		.def("getCasualSiteCount", &CyGame::getCasualSiteCount, "int (int /*PlayerTypes*/ ePlayer)")
+		.def("getCasualSitePlot", &CyGame::getCasualSitePlot, python::return_value_policy<python::manage_new_object>(), "CyPlot* (int /*PlayerTypes*/ ePlayer, int iIndex)")
+		.def("getCasualSiteRole", &CyGame::getCasualSiteRole, "int /*CasualRoleTypes*/ (int /*PlayerTypes*/ ePlayer, int iIndex)")
+		.def("getCasualSiteMainYield", &CyGame::getCasualSiteMainYield, "int /*YieldTypes*/ (int /*PlayerTypes*/ ePlayer, int iIndex)")
+		.def("getCasualSiteValue", &CyGame::getCasualSiteValue, "int (int /*PlayerTypes*/ ePlayer, int iIndex) - expected gold per turn at target size")
+		.def("getCasualYieldValue", &CyGame::getCasualYieldValue, "int (int /*YieldTypes*/ eYield) - gold per unit x100")
 		;
 }

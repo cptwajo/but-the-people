@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- Colonization Casual: settlement plan (profit model) -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_PLAN_CAPITAL</Tag>
+		<English>Settlement plan: capital - %s1</English>
+		<French>Settlement plan: capital - %s1</French>
+		<German>Siedlungsplan: Hauptstadt - %s1</German>
+		<Italian>Settlement plan: capital - %s1</Italian>
+		<Spanish>Settlement plan: capital - %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_PLAN_SITE</Tag>
+		<English>Settlement plan: %s1</English>
+		<French>Settlement plan: %s1</French>
+		<German>Siedlungsplan: %s1</German>
+		<Italian>Settlement plan: %s1</Italian>
+		<Spanish>Settlement plan: %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_PLAN_ROLE_PORT</Tag>
+		<English>Port City</English>
+		<French>Port City</French>
+		<German>Hafenstadt</German>
+		<Italian>Port City</Italian>
+		<Spanish>Port City</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_PLAN_ROLE_FOREST</Tag>
+		<English>Forest City</English>
+		<French>Forest City</French>
+		<German>Waldstadt</German>
+		<Italian>Forest City</Italian>
+		<Spanish>Forest City</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_PLAN_ROLE_PLANTATION</Tag>
+		<English>Plantation City</English>
+		<French>Plantation City</French>
+		<German>Pflanzerstadt</German>
+		<Italian>Plantation City</Italian>
+		<Spanish>Plantation City</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_PLAN_ROLE_MINING</Tag>
+		<English>Hunting and Mining City</English>
+		<French>Hunting and Mining City</French>
+		<German>Jäger- und Bergstadt</German>
+		<Italian>Hunting and Mining City</Italian>
+		<Spanish>Hunting and Mining City</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_PLAN_ROLE_NONE</Tag>
+		<English>colony</English>
+		<French>colony</French>
+		<German>Nebenkolonie</German>
+		<Italian>colony</Italian>
+		<Spanish>colony</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_PLAN_ROLE_PORT_HELP</Tag>
+		<English>Coast with fish and food: can grow very large, ships your goods to Europe and processes what the other colonies send.</English>
+		<French>Coast with fish and food: can grow very large, ships your goods to Europe and processes what the other colonies send.</French>
+		<German>Küste mit Fisch und Nahrung: kann sehr groß werden, verschifft eure Waren nach Europa und verarbeitet, was die anderen Kolonien liefern.</German>
+		<Italian>Coast with fish and food: can grow very large, ships your goods to Europe and processes what the other colonies send.</Italian>
+		<Spanish>Coast with fish and food: can grow very large, ships your goods to Europe and processes what the other colonies send.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_PLAN_ROLE_FOREST_HELP</Tag>
+		<English>Much forest: lumber for hammers and furniture, often ore for tools. Keep the forest standing.</English>
+		<French>Much forest: lumber for hammers and furniture, often ore for tools. Keep the forest standing.</French>
+		<German>Viel Wald: Holz für Hämmer und Möbel, oft Erz für Werkzeug. Den Wald stehen lassen.</German>
+		<Italian>Much forest: lumber for hammers and furniture, often ore for tools. Keep the forest standing.</Italian>
+		<Spanish>Much forest: lumber for hammers and furniture, often ore for tools. Keep the forest standing.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_PLAN_ROLE_PLANTATION_HELP</Tag>
+		<English>Tobacco, sugar or cotton: plant it and process it in the colony.</English>
+		<French>Tobacco, sugar or cotton: plant it and process it in the colony.</French>
+		<German>Tabak, Zucker oder Baumwolle: anbauen und in der Kolonie weiterverarbeiten.</German>
+		<Italian>Tobacco, sugar or cotton: plant it and process it in the colony.</Italian>
+		<Spanish>Tobacco, sugar or cotton: plant it and process it in the colony.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_PLAN_ROLE_MINING_HELP</Tag>
+		<English>Furs, silver or much ore: hunters and miners, processed into coats, silverware or tools.</English>
+		<French>Furs, silver or much ore: hunters and miners, processed into coats, silverware or tools.</French>
+		<German>Felle, Silber oder viel Erz: Jäger und Bergleute, verarbeitet zu Mänteln, Silberwaren oder Werkzeug.</German>
+		<Italian>Furs, silver or much ore: hunters and miners, processed into coats, silverware or tools.</Italian>
+		<Spanish>Furs, silver or much ore: hunters and miners, processed into coats, silverware or tools.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_PLAN_MAIN_GOOD</Tag>
+		<English>Main good: %s1</English>
+		<French>Main good: %s1</French>
+		<German>Hauptware: %s1</German>
+		<Italian>Main good: %s1</Italian>
+		<Spanish>Main good: %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_PLAN_PROFIT</Tag>
+		<English>Expected profit at size %d1 (experts, processed): about %d2 gold per turn</English>
+		<French>Expected profit at size %d1 (experts, processed): about %d2 gold per turn</French>
+		<German>Erwarteter Gewinn bei Größe %d1 (Experten, verarbeitet): etwa %d2 Gold je Runde</German>
+		<Italian>Expected profit at size %d1 (experts, processed): about %d2 gold per turn</Italian>
+		<Spanish>Expected profit at size %d1 (experts, processed): about %d2 gold per turn</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_PLAN_FOREST</Tag>
+		<English>Forest plots: %d1 (keep at least %d2)</English>
+		<French>Forest plots: %d1 (keep at least %d2)</French>
+		<German>Waldfelder: %d1 (mindestens %d2 behalten)</German>
+		<Italian>Forest plots: %d1 (keep at least %d2)</Italian>
+		<Spanish>Forest plots: %d1 (keep at least %d2)</Spanish>
+	</TEXT>
+</Civ4GameText>

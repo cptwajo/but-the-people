@@ -21,6 +21,8 @@ DASH_ROUTE = 31007
 DASH_BUILD = 31008
 DASH_BG = 31009
 DASH_KPI_TOGGLE = 31010
+DASH_GUIDE_SHOW = 31011		# "show me" of the next step
+DASH_CHECK_TOGGLE = 31012	# fold the checklist of the first turns
 
 ROUTE_SKIP_YIELDS = (YieldTypes.YIELD_FOOD, YieldTypes.YIELD_HORSES, YieldTypes.YIELD_LUMBER, YieldTypes.YIELD_STONE)
 ROUTE_KEEP = 20		# maintain level the supplier keeps when it had none, so its own workshops keep running
@@ -52,8 +54,15 @@ g_bGuideHidden = False
 g_routes = {}		# note key -> (supplying city id, capital id, [yields]) for the "set up" button
 g_builds = {}		# note key -> (city id, building) for the "build" button
 
-# guided start, in order; guideDone() checks each one against the game state
-GUIDE_STEPS = ["FOUND", "DOCKS", "NATIVES", "GROW", "SECOND", "THIRD", "FATHER"]
+# guided start (checklist of the first turns), in order; guideState() reads each tick from the game state.
+# Texts: TXT_KEY_CASUAL_LAGE_<step> (checklist line), _DO (next step, says where to click), _WHY (one sentence)
+GUIDE_STEPS = ["FOUND", "FOODWOOD", "CARPENTER", "SCOUT", "TRAIN", "SELL", "BUY", "SECOND", "PIONEER", "WAREHOUSE", "CONFIRM", "WAGON"]
+GUIDE_TURNS = 20	# the checklist starts unfolded during these turns
+GUIDE_WAREHOUSES = ["BUILDING_WAREHOUSE", "BUILDING_WAREHOUSE_EXPANSION", "BUILDING_WAREHOUSE_EXPANSION_2", "BUILDING_CUSTOM_HOUSE", "BUILDING_CUSTOM_OFFICE"]
+GUIDE_FOOD_EXPERTS = ["UNITCLASS_FARMER", "UNITCLASS_FISHERMAN"]
+GUIDE_WAGONS = ["UNITCLASS_OXCART", "UNITCLASS_WAGON_TRAIN", "UNITCLASS_TREK"]
+g_iCheckExpanded = -1	# -1: unfolded during the first GUIDE_TURNS turns, then folded; 0/1: the player's choice
+g_szGuideNext = None	# step shown as "next step" by the last draw
 
 
 def text(szKey, args=()):
@@ -385,44 +394,287 @@ def suggestBuilding(city):
 	return iBest
 
 
-def guideDone(player, szStep):
-	if szStep == "FOUND":
-		return player.getNumCities() >= 1
-	if szStep == "DOCKS":
-		return waitingOnDocks(player) == 0
-	if szStep == "NATIVES":
-		team = gc.getTeam(player.getTeam())
-		for i in range(gc.getMAX_PLAYERS()):
-			other = gc.getPlayer(i)
-			if other.isAlive() and other.isNative() and team.isHasMet(other.getTeam()):
-				return True
+def typeList(names):
+	"""Info indices of the given type strings; types missing in the XML are left out."""
+	result = []
+	for szType in names:
+		iType = gc.getInfoTypeForString(szType)
+		if iType >= 0:
+			result.append(iType)
+	return result
+
+
+def professionMakes(iProfession, iYield):
+	if iProfession < 0:
 		return False
-	if szStep == "GROW":
-		iPop = 0
-		(city, iter) = player.firstCity(False)
-		while city:
-			if not city.isNone():
-				iPop += city.getPopulation()
-			(city, iter) = player.nextCity(iter, False)
-		return iPop >= 4
-	if szStep == "SECOND":
-		return player.getNumCities() >= 2
-	if szStep == "THIRD":
-		return player.getNumCities() >= 3
-	if szStep == "FATHER":
-		return player.getFatherScore() > 0
-	return True
+	info = gc.getProfessionInfo(iProfession)
+	for j in range(info.getNumYieldsProduced()):
+		if info.getYieldsProduced(j) == iYield:
+			return True
+	return False
+
+
+def guideState(iPlayer):
+	"""Dict step -> done, read from the game state on every draw (nothing is stored in the save)."""
+	player = gc.getPlayer(iPlayer)
+	eTeam = player.getTeam()
+	done = {}
+	for szStep in GUIDE_STEPS:
+		done[szStep] = False
+
+	iCities = player.getNumCities()
+	done["FOUND"] = iCities >= 1
+	done["SECOND"] = iCities >= 2
+
+	# colonies: workers, buildings, roads and improved fields
+	warehouses = typeList(GUIDE_WAREHOUSES)
+	bRoad = False
+	bImproved = False
+	(city, iter) = player.firstCity(False)
+	while city:
+		if not city.isNone():
+			bLumber = False
+			for i in range(city.getPopulation()):
+				unit = city.getPopulationUnitByIndex(i)
+				if not unit or unit.isNone():
+					continue
+				iProfession = unit.getProfession()
+				if professionMakes(iProfession, YieldTypes.YIELD_LUMBER):
+					bLumber = True
+				if professionMakes(iProfession, YieldTypes.YIELD_HAMMERS):
+					done["CARPENTER"] = True
+			# lumber is cut and the colony does not starve
+			if bLumber and city.foodDifference() >= 0:
+				done["FOODWOOD"] = True
+			for iBuilding in warehouses:
+				if city.isHasBuilding(iBuilding):
+					done["WAREHOUSE"] = True
+			for iDX in range(-2, 3):
+				for iDY in range(-2, 3):
+					if iDX == 0 and iDY == 0:
+						continue
+					plot = plotXY(city.getX(), city.getY(), iDX, iDY)
+					if not plot or plot.isNone() or plot.getOwner() != iPlayer:
+						continue
+					if plot.getRouteType() >= 0:
+						bRoad = True
+					if plot.getImprovementType() >= 0:
+						bImproved = True
+		(city, iter) = player.nextCity(iter, False)
+	done["PIONEER"] = bRoad and bImproved
+
+	# natives: a village visited by the scout; the professions visited villages teach
+	teachClasses = {}
+	for iNative in range(gc.getMAX_PLAYERS()):
+		native = gc.getPlayer(iNative)
+		if not native.isAlive() or not native.isNative():
+			continue
+		(village, iter) = native.firstCity(False)
+		while village:
+			if not village.isNone() and village.isScoutVisited(eTeam):
+				done["SCOUT"] = True
+				iClass = village.getTeachUnitClass()
+				if iClass >= 0:
+					teachClasses[iClass] = 1
+			(village, iter) = native.nextCity(iter, False)
+	# trained: the player owns an expert a visited village teaches, or a colonist is learning in a village right now
+	for iClass in teachClasses.keys():
+		if player.getUnitClassCount(iClass) > 0:
+			done["TRAIN"] = True
+	(unit, iter) = player.firstUnit()
+	while unit and not done["TRAIN"]:
+		if not unit.isNone() and unit.getX() >= 0 and unit.getDomainType() == DomainTypes.DOMAIN_LAND:
+			plot = unit.plot()
+			if plot.isCity() and plot.getOwner() >= 0 and gc.getPlayer(plot.getOwner()).isNative():
+				done["TRAIN"] = True
+		(unit, iter) = player.nextUnit(iter)
+
+	# Europe: anything sold there; a food expert bought (or trained)
+	try:
+		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+			if gc.getYieldInfo(iYield).isCargo() and player.getYieldSoldTotal(TradeLocationTypes.TRADE_LOCATION_EUROPE, iYield) > 0:
+				done["SELL"] = True
+				break
+	except:
+		pass
+	for iClass in typeList(GUIDE_FOOD_EXPERTS):
+		if player.getUnitClassCount(iClass) > 0:
+			done["BUY"] = True
+	for iClass in typeList(GUIDE_WAGONS):
+		if player.getUnitClassCount(iClass) > 0:
+			done["WAGON"] = True
+
+	# capital runs itself: a confirmed role (new DLL) or the automatic build list
+	capital = validCapital(player)
+	if capital is not None:
+		if capital.isProductionAutomated():
+			done["CONFIRM"] = True
+		elif hasattr(capital, "getCasualRole"):
+			try:
+				if capital.getCasualRole() >= 0:
+					done["CONFIRM"] = True
+			except:
+				pass
+	return done
 
 
 def collectGuide(iPlayer):
-	"""Open steps of the guided start, in order; None when it is finished or hidden."""
+	"""Ticks of the checklist in GUIDE_STEPS order; None when everything is done or the guide is switched off."""
 	if g_bGuideHidden:
 		return None
-	player = gc.getPlayer(iPlayer)
-	openSteps = [szStep for szStep in GUIDE_STEPS if not guideDone(player, szStep)]
-	if len(openSteps) == 0:
+	try:
+		state = guideState(iPlayer)
+	except:
+		# never let the guide break the whole panel
+		CvUtil.pyPrint("Casual guide failed")
 		return None
-	return openSteps
+	ticks = [state[szStep] for szStep in GUIDE_STEPS]
+	if False not in ticks:
+		return None
+	return ticks
+
+
+def validCapital(player):
+	capital = player.getCapitalCity()
+	if capital is None or capital.isNone():
+		return None
+	return capital
+
+
+def casualSitePlot(iPlayer, bCapitalSite):
+	"""Free square of the settlement plan: the capital site (green) or another one (grey). Needs the 0.11 DLL; else None."""
+	game = gc.getGame()
+	if not hasattr(game, "getCasualSiteCount") or not hasattr(game, "getCasualSitePlot"):
+		return None
+	bRole = hasattr(game, "getCasualSiteRole")
+	fallback = None
+	try:
+		for i in range(game.getCasualSiteCount(iPlayer)):
+			plot = game.getCasualSitePlot(iPlayer, i)
+			if plot is None or plot.isNone() or plot.isCity():
+				continue
+			iRole = -1
+			if bRole:
+				iRole = game.getCasualSiteRole(iPlayer, i)
+			# role 0 is the port city, the plan's capital
+			if bCapitalSite == (iRole == 0):
+				return plot
+			if fallback is None:
+				fallback = plot
+	except:
+		return None
+	return fallback
+
+
+def findMapUnit(player, szKind):
+	"""First unit on the map (not in Europe, not working in a colony) of the given kind."""
+	(unit, iter) = player.firstUnit()
+	while unit:
+		if not unit.isNone() and unit.getX() >= 0:
+			if szKind == "SHIP":
+				if unit.getDomainType() == DomainTypes.DOMAIN_SEA and unit.cargoSpace() > 0:
+					return unit
+			elif unit.getDomainType() == DomainTypes.DOMAIN_LAND and unit.getProfession() >= 0:
+				info = gc.getProfessionInfo(unit.getProfession())
+				if szKind == "SCOUT" and info.isScout():
+					return unit
+				if szKind == "PIONEER" and info.getWorkRate() > 0:
+					return unit
+				if szKind == "SETTLER" and info.canFound():
+					return unit
+		(unit, iter) = player.nextUnit(iter)
+	return None
+
+
+def teachVillagePlot(player):
+	"""Plot of the visited, teaching native village nearest to a colony (or any such village)."""
+	eTeam = player.getTeam()
+	best = None
+	iBest = 100000
+	for iNative in range(gc.getMAX_PLAYERS()):
+		native = gc.getPlayer(iNative)
+		if not native.isAlive() or not native.isNative():
+			continue
+		(village, iter) = native.firstCity(False)
+		while village:
+			if not village.isNone() and village.isScoutVisited(eTeam) and village.getTeachUnitClass() >= 0:
+				(colony, iDist) = nearestColony(player, village.getX(), village.getY())
+				if iDist < iBest:
+					iBest = iDist
+					best = village.plot()
+			(village, iter) = native.nextCity(iter, False)
+	return best
+
+
+def guideTarget(iPlayer, szStep):
+	"""(plot, unit or None) that "show me" centres on for a step."""
+	player = gc.getPlayer(iPlayer)
+	unit = None
+	plot = None
+	if szStep == "FOUND" or szStep == "SECOND":
+		plot = casualSitePlot(iPlayer, szStep == "FOUND")
+		if plot is None:
+			unit = findMapUnit(player, "SETTLER")
+	elif szStep == "SCOUT":
+		unit = findMapUnit(player, "SCOUT")
+	elif szStep == "TRAIN":
+		plot = teachVillagePlot(player)
+		if plot is None:
+			unit = findMapUnit(player, "SETTLER")
+	elif szStep == "SELL" or szStep == "BUY":
+		unit = findMapUnit(player, "SHIP")
+	elif szStep == "PIONEER":
+		unit = findMapUnit(player, "PIONEER")
+	if unit is not None:
+		plot = unit.plot()
+	if plot is None or plot.isNone():
+		capital = validCapital(player)
+		if capital is not None:
+			plot = capital.plot()
+		else:
+			plot = player.getStartingPlot()
+	if plot is None or plot.isNone():
+		return (None, None)
+	return (plot, unit)
+
+
+def showGuideTarget(szStep):
+	iPlayer = gc.getGame().getActivePlayer()
+	if szStep not in GUIDE_STEPS or iPlayer < 0:
+		return
+	(plot, unit) = guideTarget(iPlayer, szStep)
+	if unit is not None:
+		# select the unit too, so the next right-click moves it (only if the game offers it)
+		try:
+			if hasattr(CyInterface(), "selectUnit"):
+				CyInterface().selectUnit(unit, True, False, False)
+		except:
+			pass
+	if plot is not None:
+		CyCamera().JustLookAtPlot(plot)
+
+
+def isChecklistExpanded():
+	if g_iCheckExpanded < 0:
+		return gc.getGame().getElapsedGameTurns() <= GUIDE_TURNS
+	return g_iCheckExpanded == 1
+
+
+def wrapText(szText, iMax):
+	"""Split a plain text into lines of at most iMax characters (at spaces)."""
+	lines = []
+	szLine = u""
+	for szWord in szText.split(u" "):
+		if len(szLine) == 0:
+			szLine = szWord
+		elif len(szLine) + 1 + len(szWord) <= iMax:
+			szLine = szLine + u" " + szWord
+		else:
+			lines.append(szLine)
+			szLine = szWord
+	if len(szLine) > 0 or len(lines) == 0:
+		lines.append(szLine)
+	return lines
 
 
 def armyStrength(player):
@@ -486,7 +738,7 @@ def addText(screen, szName, szText, iJustify, iX, iY, iData1, iData2):
 
 def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 	"""Redraw the panel. iTop/iBottom: free vertical band on the left map edge (event panels use the right edge)."""
-	global g_items, g_counts
+	global g_items, g_counts, g_szGuideNext
 	clear(screen)
 	iPlayer = gc.getGame().getActivePlayer()
 	if not bVisible or iPlayer < 0 or gc.getPlayer(iPlayer).getParent() == PlayerTypes.NO_PLAYER:
@@ -538,8 +790,20 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 	if g_bKpiExpanded:
 		kpis = collectKpis(iPlayer)
 	iGuideLines = 0
+	g_szGuideNext = None
 	if guide is not None:
-		iGuideLines = 3 + min(1, len(guide) - 1)	# header, next step, hint, following step
+		# exactly one next step: the first open item of the checklist
+		iNext = guide.index(False)
+		g_szGuideNext = GUIDE_STEPS[iNext]
+		szStepKey = "TXT_KEY_CASUAL_LAGE_" + g_szGuideNext
+		iWrapBig = max(20, (iWidth - 2 * iPad - 18) / 8)
+		iWrapSmall = max(24, (iWidth - 2 * iPad - 18) / 7)
+		doLines = wrapText(text(szStepKey + "_DO", ()), iWrapBig)
+		whyLines = wrapText(text("TXT_KEY_CASUAL_LAGE_WHY", (text(szStepKey + "_WHY", ()),)), iWrapSmall)
+		bChecklist = isChecklistExpanded()
+		iGuideLines = 1 + len(doLines) + len(whyLines) + 1	# header, step, why, checklist header
+		if bChecklist:
+			iGuideLines += len(GUIDE_STEPS)
 	iKpiLines = 1	# section header
 	if g_bKpiExpanded:
 		iKpiLines += 1 + len(kpis) + 2	# column header, rows, independence, army
@@ -567,19 +831,42 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		addText(screen, PREFIX + "Clear", u"<font=2><color=200,200,200>" + text("TXT_KEY_CASUAL_DASH_CLEAR", ()) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx - 34 - iWidth * 28 / 100, iCy + 2, DASH_CLEAR, -1)
 	iCy += iLine
 
-	# guided start
+	# guided start: the one next step, then the checklist of the first turns
 	if guide is not None:
-		iDone = len(GUIDE_STEPS) - len(guide)
-		addText(screen, PREFIX + "Guide", szFont + u"<color=255,220,120>" + text("TXT_KEY_CASUAL_GUIDE_TITLE", (iDone, len(GUIDE_STEPS))) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_GUIDE, -1)
+		iNext = guide.index(False)
+		addText(screen, PREFIX + "Guide", szFont + u"<color=255,220,120>" + text("TXT_KEY_CASUAL_LAGE_NEXT", ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_GUIDE, iNext)
 		addText(screen, PREFIX + "GuideX", szFont + u"<color=200,200,200>x</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx, iCy, DASH_GUIDE_HIDE, -1)
+		addText(screen, PREFIX + "GuideShow", szFont + u"<color=120,230,120>" + text("TXT_KEY_CASUAL_LAGE_SHOW", ()) + "</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx - 24, iCy, DASH_GUIDE_SHOW, -1)
 		iCy += iLine
-		addText(screen, PREFIX + "Guide0", szFont + u"<color=120,230,120>></color> " + text("TXT_KEY_CASUAL_GUIDE_" + guide[0], ()) + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_GUIDE, -1)
-		iCy += iLine
-		addText(screen, PREFIX + "Guide0R", u"<font=2><color=175,175,175>" + text("TXT_KEY_CASUAL_GUIDE_" + guide[0] + "_REC", ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx + 18, iCy, DASH_GUIDE, -1)
-		iCy += iLine
-		if len(guide) > 1:
-			addText(screen, PREFIX + "Guide1", szFont + u"<color=150,150,150>" + text("TXT_KEY_CASUAL_GUIDE_NEXT", ()) + " " + text("TXT_KEY_CASUAL_GUIDE_" + guide[1], ()) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_GUIDE, -1)
+		for i in range(len(doLines)):
+			szMark = u"  "
+			if i == 0:
+				szMark = u"<color=120,230,120>></color> "
+			addText(screen, PREFIX + "GuideDo" + str(i), szFont + szMark + doLines[i] + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_GUIDE, iNext)
 			iCy += iLine
+		for i in range(len(whyLines)):
+			addText(screen, PREFIX + "GuideWhy" + str(i), u"<font=2><color=175,175,175>" + whyLines[i] + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx + 18, iCy, DASH_GUIDE, iNext)
+			iCy += iLine
+		# checklist, ticks read from the game state
+		iDone = len(GUIDE_STEPS) - guide.count(False)
+		szFold = u"[+] "
+		if bChecklist:
+			szFold = u"[-] "
+		addText(screen, PREFIX + "Check", szFont + u"<color=255,220,120>" + szFold + text("TXT_KEY_CASUAL_GUIDE_TITLE", (iDone, len(GUIDE_STEPS))) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_CHECK_TOGGLE, -1)
+		iCy += iLine
+		if bChecklist:
+			for i in range(len(GUIDE_STEPS)):
+				szLabel = text("TXT_KEY_CASUAL_LAGE_" + GUIDE_STEPS[i], ())
+				if len(szLabel) > iWrapBig + 3:
+					szLabel = szLabel[:max(8, iWrapBig + 1)] + u".."
+				if guide[i]:
+					szLine = u"<color=120,230,120>[x]</color> <color=150,150,150>" + szLabel + "</color>"
+				elif i == iNext:
+					szLine = u"<color=200,200,200>[  ]</color> <color=255,255,255>" + szLabel + "</color>"
+				else:
+					szLine = u"<color=200,200,200>[  ]</color> <color=210,210,210>" + szLabel + "</color>"
+				addText(screen, PREFIX + "Check" + str(i), szFont + szLine + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iTx + 8, iCy, DASH_GUIDE, i)
+				iCy += iLine
 
 	# notes, most urgent first
 	if len(shown) == 0:
@@ -651,7 +938,26 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 
 def handleClick(iData1, iData2):
 	"""Returns True when the panel must be redrawn."""
-	global g_bExpanded, g_bGuideHidden, g_bKpiExpanded, g_iBackground
+	global g_bExpanded, g_bGuideHidden, g_bKpiExpanded, g_iBackground, g_iCheckExpanded
+	if iData1 == DASH_GUIDE_SHOW:
+		if g_szGuideNext is not None:
+			try:
+				showGuideTarget(g_szGuideNext)
+			except:
+				CvUtil.pyPrint("Casual guide: show failed")
+		return False
+	if iData1 == DASH_GUIDE and 0 <= iData2 < len(GUIDE_STEPS):
+		try:
+			showGuideTarget(GUIDE_STEPS[iData2])
+		except:
+			CvUtil.pyPrint("Casual guide: show failed")
+		return False
+	if iData1 == DASH_CHECK_TOGGLE:
+		if isChecklistExpanded():
+			g_iCheckExpanded = 0
+		else:
+			g_iCheckExpanded = 1
+		return True
 	if iData1 == DASH_BG:
 		g_iBackground = (g_iBackground + 1) % len(BACKGROUNDS)
 		return True
@@ -703,7 +1009,7 @@ def handleClick(iData1, iData2):
 
 
 def isDashWidget(iData1):
-	return iData1 in (DASH_TOGGLE, DASH_CLEAR, DASH_DISMISS, DASH_ITEM, DASH_KPI, DASH_GUIDE, DASH_GUIDE_HIDE, DASH_ROUTE, DASH_BUILD, DASH_BG, DASH_KPI_TOGGLE)
+	return iData1 in (DASH_TOGGLE, DASH_CLEAR, DASH_DISMISS, DASH_ITEM, DASH_KPI, DASH_GUIDE, DASH_GUIDE_HIDE, DASH_ROUTE, DASH_BUILD, DASH_BG, DASH_KPI_TOGGLE, DASH_GUIDE_SHOW, DASH_CHECK_TOGGLE)
 
 
 def getHelp(iData1, iData2):
@@ -717,6 +1023,15 @@ def getHelp(iData1, iData2):
 		return text("TXT_KEY_CASUAL_KPI_TOGGLE_HELP", ())
 	if iData1 == DASH_DISMISS:
 		return text("TXT_KEY_CASUAL_DASH_DISMISS_HELP", ())
+	if iData1 == DASH_GUIDE_SHOW:
+		return text("TXT_KEY_CASUAL_LAGE_SHOW_HELP", ())
+	if iData1 == DASH_GUIDE_HIDE:
+		return text("TXT_KEY_CASUAL_LAGE_HIDE_HELP", ())
+	if iData1 == DASH_CHECK_TOGGLE:
+		return text("TXT_KEY_CASUAL_LAGE_CHECK_HELP", ())
+	if iData1 == DASH_GUIDE and 0 <= iData2 < len(GUIDE_STEPS):
+		szKey = "TXT_KEY_CASUAL_LAGE_" + GUIDE_STEPS[iData2]
+		return u"<color=255,220,120>" + text(szKey, ()) + u"</color>\n" + text(szKey + "_DO", ()) + u"\n" + text("TXT_KEY_CASUAL_LAGE_WHY", (text(szKey + "_WHY", ()),)) + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ())
 	if iData1 == DASH_ITEM and 0 <= iData2 < len(g_items):
 		item = g_items[iData2]
 		szHelp = SEV_COLOR[item[0]] + text(SEV_KEY[item[0]], ()) + "</color>: " + item[2] + "\n" + text(item[3], ())

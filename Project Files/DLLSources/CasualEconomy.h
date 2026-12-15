@@ -1,0 +1,65 @@
+#pragma once
+
+#ifndef CASUAL_ECONOMY_H
+#define CASUAL_ECONOMY_H
+
+// Casual: profit model ("Gewinnmodell", docs/casual/ENTWURF-1.0.md section 5).
+// Pure calculations: every function only reads game state, never changes it and uses no randomness.
+// All values are gold x100 unless stated otherwise.
+
+class CvPlot;
+class CvCity;
+
+enum CasualRoleTypes
+{
+	NO_CASUAL_ROLE = -1,
+	CASUAL_ROLE_PORT,
+	CASUAL_ROLE_FOREST,
+	CASUAL_ROLE_PLANTATION,
+	CASUAL_ROLE_MINING,
+	NUM_CASUAL_ROLES
+};
+
+namespace CasualEconomy
+{
+	int yieldValue(YieldTypes eYield);                       // gold per unit x100, fixed table, incl. processing (Entwurf 5.2)
+	int plotValue(const CvPlot* pPlot, PlayerTypes ePlayer, YieldTypes* peBestYield, bool bKeepFeature); // best yield with expert + best allowed improvement, x100
+	bool isForestPlot(const CvPlot* pPlot);                   // nature lumber >= 3 with feature
+	int countForestPlots(const CvPlot* pCenter, PlayerTypes ePlayer);
+	int minForestPlots(CasualRoleTypes eRole);                // 9 for FOREST, else 5
+	int siteValue(const CvPlot* pCenter, PlayerTypes ePlayer, int iTargetPop, CasualRoleTypes* peRole, YieldTypes* peMainYield); // Entwurf 5.3/5.4; 0 = not a site
+	CasualRoleTypes suggestRole(const CvCity* pCity, YieldTypes* peMainYield);
+	CasualRoleTypes getCityRole(const CvCity* pCity);         // from the four emphasize flags, lowest index wins
+	EmphasizeTypes roleEmphasize(CasualRoleTypes eRole);      // looked up by type string, cached
+	int roleBuildingCount(CasualRoleTypes eRole, YieldTypes eMainYield);
+	BuildingClassTypes roleBuilding(CasualRoleTypes eRole, YieldTypes eMainYield, int iIndex); // Entwurf 5.4, by type string
+
+	// Casual: helpers for the settlement plan and its display (not part of the shared interface above)
+	int targetPop(bool bCapital);                             // 16 for the capital, 10 otherwise
+	YieldTypes processedYield(YieldTypes eYield);             // next step of the processing chain used for the value, NO_YIELD if none
+
+	enum SiteFlags
+	{
+		SITE_CHECK_CONDITIONS = 1,	// canFound, no bonus under the city, at least one forest plot
+		SITE_REQUIRE_PORT = 2,		// coast with ocean access and sea food
+		SITE_RELAX_SEA_FOOD = 4,	// with SITE_REQUIRE_PORT: coast is enough
+	};
+
+	struct SiteInfo
+	{
+		int iValue;			// sum of the plot values of the occupation (x100), incl. growth value of food
+		int iProfit;		// goods only (x100), what the site earns per turn at target size
+		int iForestPlots;	// forest plots that stay
+		int iPopulation;	// citizens the food supports, at most the target size
+		CasualRoleTypes eRole;
+		YieldTypes eMainYield;
+		int aiYieldValue[NUM_YIELD_TYPES];
+	};
+	bool evaluateSite(const CvPlot* pCenter, PlayerTypes ePlayer, int iTargetPop, int iFlags, SiteInfo& kInfo);
+
+	// plot value cache for one display computation (settlement plan); game logic never turns it on
+	void beginPlotCache(PlayerTypes ePlayer);
+	void endPlotCache();
+}
+
+#endif

@@ -31,6 +31,7 @@
 #include "CyArgsList.h"
 #include "CvDLLPythonIFaceBase.h"
 #include "DesyncMonitor.h"
+#include "CasualEconomy.h"
 
 int shortenID(int iId)
 {
@@ -3230,17 +3231,58 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 	// Colonization Casual: settlement plan explanation
 	{
 		const PlayerTypes eActive = GC.getGameINLINE().getActivePlayer();
-		const int iRole = (eActive != NO_PLAYER && !GET_PLAYER(eActive).isOption(PLAYEROPTION_NO_UNIT_RECOMMENDATIONS)) ? GC.getGameINLINE().getCasualSiteRole(eActive, pPlot) : -1;
-		if (iRole >= 0)
+		const int iSite = (eActive != NO_PLAYER && !GET_PLAYER(eActive).isOption(PLAYEROPTION_NO_UNIT_RECOMMENDATIONS)) ? GC.getGameINLINE().getCasualSiteIndex(eActive, pPlot) : -1;
+		if (iSite >= 0)
 		{
-			static const char* aszTitle[] = { "TXT_KEY_CASUAL_SITE_CAPITAL", "TXT_KEY_CASUAL_SITE_WORKSHOP", "TXT_KEY_CASUAL_SITE_SUPPLY", "TXT_KEY_CASUAL_SITE_SUPPORT", "TXT_KEY_CASUAL_SITE_GOOD" };
-			static const char* aszHelp[] = { "TXT_KEY_CASUAL_SITE_CAPITAL_HELP", "TXT_KEY_CASUAL_SITE_WORKSHOP_HELP", "TXT_KEY_CASUAL_SITE_SUPPLY_HELP", "TXT_KEY_CASUAL_SITE_SUPPORT_HELP", "TXT_KEY_CASUAL_SITE_GOOD_HELP" };
+			// planned site: role, main good with its chain, expected profit, forest plots
+			const CvGame& kGame = GC.getGameINLINE();
+			const int iRole = kGame.getCasualSiteRole(eActive, iSite);
+			static const char* aszRole[NUM_CASUAL_ROLES] = { "TXT_KEY_CASUAL_PLAN_ROLE_PORT", "TXT_KEY_CASUAL_PLAN_ROLE_FOREST", "TXT_KEY_CASUAL_PLAN_ROLE_PLANTATION", "TXT_KEY_CASUAL_PLAN_ROLE_MINING" };
+			static const char* aszRoleHelp[NUM_CASUAL_ROLES] = { "TXT_KEY_CASUAL_PLAN_ROLE_PORT_HELP", "TXT_KEY_CASUAL_PLAN_ROLE_FOREST_HELP", "TXT_KEY_CASUAL_PLAN_ROLE_PLANTATION_HELP", "TXT_KEY_CASUAL_PLAN_ROLE_MINING_HELP" };
+			const bool bRole = (iRole >= 0 && iRole < NUM_CASUAL_ROLES);
+			const CvWString szRole = gDLL->getText(bRole ? aszRole[iRole] : "TXT_KEY_CASUAL_PLAN_ROLE_NONE");
+
 			szString.append(NEWLINE);
 			szString.append(CvWString::format(SETCOLR, TEXT_COLOR("COLOR_HIGHLIGHT_TEXT")));
-			szString.append(gDLL->getText(aszTitle[iRole]));
+			szString.append(gDLL->getText(kGame.isCasualSiteCapital(eActive, iSite) ? "TXT_KEY_CASUAL_PLAN_CAPITAL" : "TXT_KEY_CASUAL_PLAN_SITE", szRole.GetCString()));
+			szString.append(CvWString::format(ENDCOLR));
+			if (bRole)
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText(aszRoleHelp[iRole]));
+			}
+
+			const YieldTypes eMain = (YieldTypes)kGame.getCasualSiteMainYield(eActive, iSite);
+			if (eMain > NO_YIELD && eMain < NUM_YIELD_TYPES)
+			{
+				// chain, e.g. "Tobacco -> Cigars"
+				CvWString szChain = GC.getYieldInfo(eMain).getDescription();
+				YieldTypes eStep = CasualEconomy::processedYield(eMain);
+				for (int iStep = 0; iStep < 3 && eStep > NO_YIELD && eStep < NUM_YIELD_TYPES; ++iStep)
+				{
+					szChain += L" -> ";
+					szChain += GC.getYieldInfo(eStep).getDescription();
+					eStep = CasualEconomy::processedYield(eStep);
+				}
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_CASUAL_PLAN_MAIN_GOOD", szChain.GetCString()));
+			}
+			szString.append(NEWLINE);
+			szString.append(gDLL->getText("TXT_KEY_CASUAL_PLAN_PROFIT", kGame.getCasualSiteTargetPop(eActive, iSite), kGame.getCasualSiteValue(eActive, iSite)));
+			szString.append(NEWLINE);
+			szString.append(gDLL->getText("TXT_KEY_CASUAL_PLAN_FOREST", kGame.getCasualSiteForest(eActive, iSite), CasualEconomy::minForestPlots((CasualRoleTypes)iRole)));
+			szString.append(NEWLINE);
+			szString.append(gDLL->getText(pPlot->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()) ? "TXT_KEY_CASUAL_SITE_COASTAL" : "TXT_KEY_CASUAL_SITE_INLAND"));
+		}
+		else if (iSite == CvGame::CASUAL_GOOD_SITE)
+		{
+			// early overview of good sites
+			szString.append(NEWLINE);
+			szString.append(CvWString::format(SETCOLR, TEXT_COLOR("COLOR_HIGHLIGHT_TEXT")));
+			szString.append(gDLL->getText("TXT_KEY_CASUAL_SITE_GOOD"));
 			szString.append(CvWString::format(ENDCOLR));
 			szString.append(NEWLINE);
-			szString.append(gDLL->getText(aszHelp[iRole]));
+			szString.append(gDLL->getText("TXT_KEY_CASUAL_SITE_GOOD_HELP"));
 
 			// the three strongest yields around the site
 			int aiBest[3] = { -1, -1, -1 };

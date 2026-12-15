@@ -14,6 +14,7 @@
 #include "CvReplayInfo.h"
 #include "CyPlot.h"
 #include "DesyncMonitor.h"
+#include "CasualEconomy.h"
 
 CvGame* CyGame::pointer(AssertCallerData data)
 {
@@ -819,3 +820,35 @@ bool CyGame::isChurchPlayer(int /*PlayerTypes*/ ePlayer)
 	return (NULL != m_pGame ? m_pGame->isChurchPlayer((PlayerTypes) ePlayer) : false);
 }
 // R&R, ray, the Church - END
+
+// Casual: settlement plan (display only)
+int CyGame::getCasualSiteCount(int /*PlayerTypes*/ ePlayer)
+{
+	return (NULL != m_pGame ? m_pGame->getCasualSiteCount((PlayerTypes) ePlayer) : 0);
+}
+
+CyPlot* CyGame::getCasualSitePlot(int /*PlayerTypes*/ ePlayer, int iIndex)
+{
+	CvPlot* pPlot = (NULL != m_pGame ? m_pGame->getCasualSitePlot((PlayerTypes) ePlayer, iIndex) : NULL);
+	return (pPlot != NULL) ? new CyPlot(pPlot) : NULL;
+}
+
+int CyGame::getCasualSiteRole(int /*PlayerTypes*/ ePlayer, int iIndex)
+{
+	return (NULL != m_pGame ? m_pGame->getCasualSiteRole((PlayerTypes) ePlayer, iIndex) : -1);
+}
+
+int CyGame::getCasualSiteMainYield(int /*PlayerTypes*/ ePlayer, int iIndex)
+{
+	return (NULL != m_pGame ? m_pGame->getCasualSiteMainYield((PlayerTypes) ePlayer, iIndex) : -1);
+}
+
+int CyGame::getCasualSiteValue(int /*PlayerTypes*/ ePlayer, int iIndex)
+{
+	return (NULL != m_pGame ? m_pGame->getCasualSiteValue((PlayerTypes) ePlayer, iIndex) : 0);
+}
+
+int CyGame::getCasualYieldValue(int /*YieldTypes*/ eYield)
+{
+	return CasualEconomy::yieldValue((YieldTypes) eYield);
+}

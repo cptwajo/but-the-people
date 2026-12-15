@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- Casual 1.0: situation panel (Lagebild) - next step and checklist of the first turns -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_FOUND</Tag>
+		<English>Found your capital on the green square</English>
+		<French>Found your capital on the green square</French>
+		<German>Hauptstadt auf dem grünen Feld gründen</German>
+		<Italian>Found your capital on the green square</Italian>
+		<Spanish>Found your capital on the green square</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_FOUND_DO</Tag>
+		<English>Click your colonist, right-click the green square to walk there, then press B (found colony).</English>
+		<French>Click your colonist, right-click the green square to walk there, then press B (found colony).</French>
+		<German>Klick deinen Kolonisten an, mach einen Rechtsklick auf das grüne Feld, damit er hingeht, dann drück B (Kolonie gründen).</German>
+		<Italian>Click your colonist, right-click the green square to walk there, then press B (found colony).</Italian>
+		<Spanish>Click your colonist, right-click the green square to walk there, then press B (found colony).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_FOUND_WHY</Tag>
+		<English>The green square is the best spot on the coast: good land and a short way to Europe.</English>
+		<French>The green square is the best spot on the coast: good land and a short way to Europe.</French>
+		<German>Das grüne Feld ist der beste Platz an der Küste: gutes Land und ein kurzer Weg nach Europa.</German>
+		<Italian>The green square is the best spot on the coast: good land and a short way to Europe.</Italian>
+		<Spanish>The green square is the best spot on the coast: good land and a short way to Europe.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_FOODWOOD</Tag>
+		<English>Colonists on food and lumber</English>
+		<French>Colonists on food and lumber</French>
+		<German>Bürger auf Nahrung und Holz</German>
+		<Italian>Colonists on food and lumber</Italian>
+		<Spanish>Colonists on food and lumber</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_FOODWOOD_DO</Tag>
+		<English>Double-click your colony. Drag one colonist onto a field with food and one onto a forest field (lumber).</English>
+		<French>Double-click your colony. Drag one colonist onto a field with food and one onto a forest field (lumber).</French>
+		<German>Doppelklick auf deine Kolonie. Zieh einen Kolonisten auf ein Feld mit Nahrung und einen auf ein Waldfeld (Holz).</German>
+		<Italian>Double-click your colony. Drag one colonist onto a field with food and one onto a forest field (lumber).</Italian>
+		<Spanish>Double-click your colony. Drag one colonist onto a field with food and one onto a forest field (lumber).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_FOODWOOD_WHY</Tag>
+		<English>Food makes the colony grow. Lumber is what you build with.</English>
+		<French>Food makes the colony grow. Lumber is what you build with.</French>
+		<German>Nahrung lässt die Kolonie wachsen. Holz ist dein Baumaterial.</German>
+		<Italian>Food makes the colony grow. Lumber is what you build with.</Italian>
+		<Spanish>Food makes the colony grow. Lumber is what you build with.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_CARPENTER</Tag>
+		<English>Carpenter in the Carpenter's Shop</English>
+		<French>Carpenter in the Carpenter's Shop</French>
+		<German>Zimmermann in die Zimmerei</German>
+		<Italian>Carpenter in the Carpenter's Shop</Italian>
+		<Spanish>Carpenter in the Carpenter's Shop</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_CARPENTER_DO</Tag>
+		<English>Double-click your colony and drag a colonist onto the building Carpenter's Shop.</English>
+		<French>Double-click your colony and drag a colonist onto the building Carpenter's Shop.</French>
+		<German>Doppelklick auf deine Kolonie und einen Kolonisten auf das Gebäude Zimmerei ziehen.</German>
+		<Italian>Double-click your colony and drag a colonist onto the building Carpenter's Shop.</Italian>
+		<Spanish>Double-click your colony and drag a colonist onto the building Carpenter's Shop.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_CARPENTER_WHY</Tag>
+		<English>The carpenter turns lumber into hammers. With hammers you build everything else.</English>
+		<French>The carpenter turns lumber into hammers. With hammers you build everything else.</French>
+		<German>Der Zimmermann macht aus Holz Hämmer. Mit Hämmern baust du alles andere.</German>
+		<Italian>The carpenter turns lumber into hammers. With hammers you build everything else.</Italian>
+		<Spanish>The carpenter turns lumber into hammers. With hammers you build everything else.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_SCOUT</Tag>
+		<English>Send the scout to native villages</English>
+		<French>Send the scout to native villages</French>
+		<German>Späher zu den Dörfern schicken</German>
+		<Italian>Send the scout to native villages</Italian>
+		<Spanish>Send the scout to native villages</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_SCOUT_DO</Tag>
+		<English>Click your scout (the rider), right-click a native village and choose 'Speak with chief'.</English>
+		<French>Click your scout (the rider), right-click a native village and choose 'Speak with chief'.</French>
+		<German>Klick deinen Späher (den Reiter) an, mach einen Rechtsklick auf ein Dorf der Ureinwohner und wähle „Mit dem Häuptling sprechen“.</German>
+		<Italian>Click your scout (the rider), right-click a native village and choose 'Speak with chief'.</Italian>
+		<Spanish>Click your scout (the rider), right-click a native village and choose 'Speak with chief'.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_SCOUT_WHY</Tag>
+		<English>Chiefs give gold and maps. Only a visited village will teach your colonists.</English>
+		<French>Chiefs give gold and maps. Only a visited village will teach your colonists.</French>
+		<German>Häuptlinge schenken Gold und Karten. Nur ein besuchtes Dorf bildet deine Kolonisten aus.</German>
+		<Italian>Chiefs give gold and maps. Only a visited village will teach your colonists.</Italian>
+		<Spanish>Chiefs give gold and maps. Only a visited village will teach your colonists.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_TRAIN</Tag>
+		<English>Let a village train a colonist</English>
+		<French>Let a village train a colonist</French>
+		<German>Kolonisten im Dorf ausbilden lassen</German>
+		<Italian>Let a village train a colonist</Italian>
+		<Spanish>Let a village train a colonist</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_TRAIN_DO</Tag>
+		<English>Walk a free colonist into a visited village and choose 'Learn skill'. After a few turns he is an expert.</English>
+		<French>Walk a free colonist into a visited village and choose 'Learn skill'. After a few turns he is an expert.</French>
+		<German>Schick einen freien Kolonisten in ein besuchtes Dorf und wähle „Fähigkeit lernen“. Nach ein paar Zügen ist er ein Experte.</German>
+		<Italian>Walk a free colonist into a visited village and choose 'Learn skill'. After a few turns he is an expert.</Italian>
+		<Spanish>Walk a free colonist into a visited village and choose 'Learn skill'. After a few turns he is an expert.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_TRAIN_WHY</Tag>
+		<English>Experts make clearly more than colonists, and the natives teach for free.</English>
+		<French>Experts make clearly more than colonists, and the natives teach for free.</French>
+		<German>Experten erzeugen deutlich mehr als Kolonisten, und die Ureinwohner bilden kostenlos aus.</German>
+		<Italian>Experts make clearly more than colonists, and the natives teach for free.</Italian>
+		<Spanish>Experts make clearly more than colonists, and the natives teach for free.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_SELL</Tag>
+		<English>Sell your first cargo in Europe</English>
+		<French>Sell your first cargo in Europe</French>
+		<German>Erste Ladung in Europa verkaufen</German>
+		<Italian>Sell your first cargo in Europe</Italian>
+		<Spanish>Sell your first cargo in Europe</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_SELL_DO</Tag>
+		<English>Put your ship in the colony and drag goods onto it in the colony screen. Sail to Europe, then drag the goods onto the market in the Europe screen (F2).</English>
+		<French>Put your ship in the colony and drag goods onto it in the colony screen. Sail to Europe, then drag the goods onto the market in the Europe screen (F2).</French>
+		<German>Stell dein Schiff in die Kolonie und zieh im Kolonie-Bildschirm Waren darauf. Segle nach Europa und zieh die Waren im Europa-Bildschirm (F2) auf den Markt.</German>
+		<Italian>Put your ship in the colony and drag goods onto it in the colony screen. Sail to Europe, then drag the goods onto the market in the Europe screen (F2).</Italian>
+		<Spanish>Put your ship in the colony and drag goods onto it in the colony screen. Sail to Europe, then drag the goods onto the market in the Europe screen (F2).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_SELL_WHY</Tag>
+		<English>With the gold you buy experts, tools and ships.</English>
+		<French>With the gold you buy experts, tools and ships.</French>
+		<German>Mit dem Gold kaufst du Experten, Werkzeug und Schiffe.</German>
+		<Italian>With the gold you buy experts, tools and ships.</Italian>
+		<Spanish>With the gold you buy experts, tools and ships.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_BUY</Tag>
+		<English>Buy a fisherman or farmer (Europe)</English>
+		<French>Buy a fisherman or farmer (Europe)</French>
+		<German>Fischer oder Bauer kaufen (Europa)</German>
+		<Italian>Buy a fisherman or farmer (Europe)</Italian>
+		<Spanish>Buy a fisherman or farmer (Europe)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_BUY_DO</Tag>
+		<English>Open the Europe screen (F2), buy an Expert Fisherman or Expert Farmer and put him on your ship.</English>
+		<French>Open the Europe screen (F2), buy an Expert Fisherman or Expert Farmer and put him on your ship.</French>
+		<German>Öffne den Europa-Bildschirm (F2), kauf einen Erfahrenen Fischer oder Erfahrenen Bauern und setz ihn auf dein Schiff.</German>
+		<Italian>Open the Europe screen (F2), buy an Expert Fisherman or Expert Farmer and put him on your ship.</Italian>
+		<Spanish>Open the Europe screen (F2), buy an Expert Fisherman or Expert Farmer and put him on your ship.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_BUY_WHY</Tag>
+		<English>A food expert feeds several colonists, so your colony grows faster.</English>
+		<French>A food expert feeds several colonists, so your colony grows faster.</French>
+		<German>Ein Nahrungs-Experte ernährt mehrere Kolonisten, so wächst deine Kolonie schneller.</German>
+		<Italian>A food expert feeds several colonists, so your colony grows faster.</Italian>
+		<Spanish>A food expert feeds several colonists, so your colony grows faster.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_SECOND</Tag>
+		<English>Second colony on a grey square</English>
+		<French>Second colony on a grey square</French>
+		<German>Zweite Kolonie auf einem grauen Feld</German>
+		<Italian>Second colony on a grey square</Italian>
+		<Spanish>Second colony on a grey square</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_SECOND_DO</Tag>
+		<English>Click a free colonist, right-click a grey square of the settlement plan, then press B there.</English>
+		<French>Click a free colonist, right-click a grey square of the settlement plan, then press B there.</French>
+		<German>Klick einen freien Kolonisten an, mach einen Rechtsklick auf ein graues Feld des Siedlungsplans und drück dort B.</German>
+		<Italian>Click a free colonist, right-click a grey square of the settlement plan, then press B there.</Italian>
+		<Spanish>Click a free colonist, right-click a grey square of the settlement plan, then press B there.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_SECOND_WHY</Tag>
+		<English>The grey squares are chosen to help your capital: wood, ore or crops to sell.</English>
+		<French>The grey squares are chosen to help your capital: wood, ore or crops to sell.</French>
+		<German>Die grauen Plätze ergänzen deine Hauptstadt: Holz, Erz oder Pflanzen zum Verkaufen.</German>
+		<Italian>The grey squares are chosen to help your capital: wood, ore or crops to sell.</Italian>
+		<Spanish>The grey squares are chosen to help your capital: wood, ore or crops to sell.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_PIONEER</Tag>
+		<English>Pioneer: road and first special field</English>
+		<French>Pioneer: road and first special field</French>
+		<German>Pionier: Straße und erstes Sonderfeld</German>
+		<Italian>Pioneer: road and first special field</Italian>
+		<Spanish>Pioneer: road and first special field</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_PIONEER_DO</Tag>
+		<English>Click your pioneer (colonist with tools). Use the buttons at the bottom: a road next to the colony, then a farm, plantation or mine - best on a field with a resource symbol.</English>
+		<French>Click your pioneer (colonist with tools). Use the buttons at the bottom: a road next to the colony, then a farm, plantation or mine - best on a field with a resource symbol.</French>
+		<German>Klick deinen Pionier an (Kolonist mit Werkzeug). Nutze die Knöpfe unten: eine Straße neben der Kolonie, dann Farm, Plantage oder Mine - am besten auf einem Feld mit Rohstoff-Symbol.</German>
+		<Italian>Click your pioneer (colonist with tools). Use the buttons at the bottom: a road next to the colony, then a farm, plantation or mine - best on a field with a resource symbol.</Italian>
+		<Spanish>Click your pioneer (colonist with tools). Use the buttons at the bottom: a road next to the colony, then a farm, plantation or mine - best on a field with a resource symbol.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_PIONEER_WHY</Tag>
+		<English>Roads make wagons faster. An improved field yields more every turn.</English>
+		<French>Roads make wagons faster. An improved field yields more every turn.</French>
+		<German>Straßen machen Wagen schneller. Ein verbessertes Feld bringt jede Runde mehr.</German>
+		<Italian>Roads make wagons faster. An improved field yields more every turn.</Italian>
+		<Spanish>Roads make wagons faster. An improved field yields more every turn.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_WAREHOUSE</Tag>
+		<English>Build a Storage House</English>
+		<French>Build a Storage House</French>
+		<German>Lagerhaus bauen</German>
+		<Italian>Build a Storage House</Italian>
+		<Spanish>Build a Storage House</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_WAREHOUSE_DO</Tag>
+		<English>Double-click your colony and pick Storage House in the build list.</English>
+		<French>Double-click your colony and pick Storage House in the build list.</French>
+		<German>Doppelklick auf deine Kolonie und in der Bauliste Lagerhaus wählen.</German>
+		<Italian>Double-click your colony and pick Storage House in the build list.</Italian>
+		<Spanish>Double-click your colony and pick Storage House in the build list.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_WAREHOUSE_WHY</Tag>
+		<English>Goods above the storage limit are lost. The Storage House holds more.</English>
+		<French>Goods above the storage limit are lost. The Storage House holds more.</French>
+		<German>Waren über der Lagergrenze gehen verloren. Das Lagerhaus fasst mehr.</German>
+		<Italian>Goods above the storage limit are lost. The Storage House holds more.</Italian>
+		<Spanish>Goods above the storage limit are lost. The Storage House holds more.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_CONFIRM</Tag>
+		<English>Confirm the capital's plan</English>
+		<French>Confirm the capital's plan</French>
+		<German>Plan der Hauptstadt bestätigen</German>
+		<Italian>Confirm the capital's plan</Italian>
+		<Spanish>Confirm the capital's plan</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_CONFIRM_DO</Tag>
+		<English>Double-click your capital and switch on the automatic build list (button next to the build list). Or click 'Confirm plan' at the city here in the overview, if shown.</English>
+		<French>Double-click your capital and switch on the automatic build list (button next to the build list). Or click 'Confirm plan' at the city here in the overview, if shown.</French>
+		<German>Doppelklick auf die Hauptstadt und die automatische Bauliste einschalten (Knopf neben der Bauliste). Oder hier im Lagebild bei der Stadt „Plan bestätigen“ klicken, falls angezeigt.</German>
+		<Italian>Double-click your capital and switch on the automatic build list (button next to the build list). Or click 'Confirm plan' at the city here in the overview, if shown.</Italian>
+		<Spanish>Double-click your capital and switch on the automatic build list (button next to the build list). Or click 'Confirm plan' at the city here in the overview, if shown.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_CONFIRM_WHY</Tag>
+		<English>Then the game does the small work and you make the big decisions.</English>
+		<French>Then the game does the small work and you make the big decisions.</French>
+		<German>Dann erledigt das Spiel die Kleinarbeit, und du triffst die großen Entscheidungen.</German>
+		<Italian>Then the game does the small work and you make the big decisions.</Italian>
+		<Spanish>Then the game does the small work and you make the big decisions.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_WAGON</Tag>
+		<English>Build a wagon</English>
+		<French>Build a wagon</French>
+		<German>Wagen bauen</German>
+		<Italian>Build a wagon</Italian>
+		<Spanish>Build a wagon</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_WAGON_DO</Tag>
+		<English>Double-click a colony and pick Oxcart or Wagon Train in the build list.</English>
+		<French>Double-click a colony and pick Oxcart or Wagon Train in the build list.</French>
+		<German>Doppelklick auf eine Kolonie und in der Bauliste Ochsenkarren oder Planwagen wählen.</German>
+		<Italian>Double-click a colony and pick Oxcart or Wagon Train in the build list.</Italian>
+		<Spanish>Double-click a colony and pick Oxcart or Wagon Train in the build list.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_WAGON_WHY</Tag>
+		<English>A wagon brings goods from your other colonies to the port, where the ship picks them up.</English>
+		<French>A wagon brings goods from your other colonies to the port, where the ship picks them up.</French>
+		<German>Der Wagen bringt Waren aus den anderen Kolonien zum Hafen, wo das Schiff sie abholt.</German>
+		<Italian>A wagon brings goods from your other colonies to the port, where the ship picks them up.</Italian>
+		<Spanish>A wagon brings goods from your other colonies to the port, where the ship picks them up.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_NEXT</Tag>
+		<English>Next step</English>
+		<French>Next step</French>
+		<German>Nächster Schritt</German>
+		<Italian>Next step</Italian>
+		<Spanish>Next step</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_SHOW</Tag>
+		<English>show me</English>
+		<French>show me</French>
+		<German>zeig mir wo</German>
+		<Italian>show me</Italian>
+		<Spanish>show me</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_SHOW_HELP</Tag>
+		<English>Moves the map to the place where this step happens.</English>
+		<French>Moves the map to the place where this step happens.</French>
+		<German>Zeigt auf der Karte, wo dieser Schritt passiert.</German>
+		<Italian>Moves the map to the place where this step happens.</Italian>
+		<Spanish>Moves the map to the place where this step happens.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_HIDE_HELP</Tag>
+		<English>Switch off the guide (next step and checklist). Only on this computer, until you restart the game.</English>
+		<French>Switch off the guide (next step and checklist). Only on this computer, until you restart the game.</French>
+		<German>Anleitung ausschalten (nächster Schritt und Checkliste). Nur auf diesem Rechner, bis zum Neustart des Spiels.</German>
+		<Italian>Switch off the guide (next step and checklist). Only on this computer, until you restart the game.</Italian>
+		<Spanish>Switch off the guide (next step and checklist). Only on this computer, until you restart the game.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_CHECK_HELP</Tag>
+		<English>Open or close the checklist for the first 20 turns. The ticks come from the game by themselves. Point at a line to see why it matters.</English>
+		<French>Open or close the checklist for the first 20 turns. The ticks come from the game by themselves. Point at a line to see why it matters.</French>
+		<German>Checkliste für die ersten 20 Züge auf- oder zuklappen. Die Haken setzt das Spiel von selbst. Zeig mit der Maus auf eine Zeile, dann steht dort, warum.</German>
+		<Italian>Open or close the checklist for the first 20 turns. The ticks come from the game by themselves. Point at a line to see why it matters.</Italian>
+		<Spanish>Open or close the checklist for the first 20 turns. The ticks come from the game by themselves. Point at a line to see why it matters.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_WHY</Tag>
+		<English>Why: %s1</English>
+		<French>Why: %s1</French>
+		<German>Warum: %s1</German>
+		<Italian>Why: %s1</Italian>
+		<Spanish>Why: %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_CLICK</Tag>
+		<English>Click: show on the map.</English>
+		<French>Click: show on the map.</French>
+		<German>Klick: auf der Karte zeigen.</German>
+		<Italian>Click: show on the map.</Italian>
+		<Spanish>Click: show on the map.</Spanish>
+	</TEXT>
+</Civ4GameText>

@@ -381,6 +381,15 @@ public:
 	int /*TerrainTypes*/ getCenterPlotTerrainType() const;
 	// WTP, ray, Center Plot specific Backgrounds - END
 
+	// Casual: roles (profit model)
+	int /*CasualRoleTypes*/ getCasualRole() const;
+	int /*CasualRoleTypes*/ getCasualSuggestedRole() const;
+	int /*YieldTypes*/ getCasualMainYield() const;
+	int getCasualForestPlots() const;
+	int getCasualMinForest() const;
+	int getCasualRoleBuildingCount() const;
+	int /*BuildingClassTypes*/ getCasualRoleBuilding(int iIndex) const;
+
 private:
 	const CvCity* const m_pCity;
 };

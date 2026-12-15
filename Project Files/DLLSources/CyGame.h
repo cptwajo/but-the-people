@@ -193,6 +193,14 @@ public:
 	bool isChurchPlayer(int /*PlayerTypes*/ ePlayer);
 	// R&R, ray, the Church - END
 
+	// Casual: settlement plan (display only)
+	int getCasualSiteCount(int /*PlayerTypes*/ ePlayer);
+	CyPlot* getCasualSitePlot(int /*PlayerTypes*/ ePlayer, int iIndex);
+	int /*CasualRoleTypes*/ getCasualSiteRole(int /*PlayerTypes*/ ePlayer, int iIndex);
+	int /*YieldTypes*/ getCasualSiteMainYield(int /*PlayerTypes*/ ePlayer, int iIndex);
+	int getCasualSiteValue(int /*PlayerTypes*/ ePlayer, int iIndex);
+	int getCasualYieldValue(int /*YieldTypes*/ eYield);
+
 protected:
 	const CvGame* const m_pGame;
 };

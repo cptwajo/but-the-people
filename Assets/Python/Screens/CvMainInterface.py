@@ -520,6 +520,9 @@ class CvMainInterface:
 				break
 
 	# EMPHASIZE YIELDS
+		# Casual: only yields with an emphasize that changes them get a row. This hides the emphasizes of removed goods
+		# (economy_apply.py empties their YieldModifiers) and the four EMPHASIZE_CASUAL_ROLE_* (no yield effect).
+		# Keep it that way: the entries themselves must stay in the XML for old savegames.
 		global EMPHASIZEYIELDS
 		EMPHASIZEYIELDS = []
 		for iYield in range(YieldTypes.NUM_YIELD_TYPES):

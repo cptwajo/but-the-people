@@ -1,0 +1,964 @@
+// Casual: profit model ("Gewinnmodell"), see docs/casual/ENTWURF-1.0.md section 5.
+// Pure calculations: only reads game state, never writes it, no randomness.
+
+#include "CvGameCoreDLL.h"
+#include "CasualEconomy.h"
+
+namespace
+{
+	// Casual: value table (Entwurf 5.2) - tune after the first test evening
+	const int CHAIN_PERCENT = 70;				// raw good with processing = value of the processed good x 70 %
+	const int FOOD_BEST_RAW_COUNT = 3;			// food = average of the three best raw goods ...
+	const int FOOD_DIVISOR = 2;					// ... divided by 2 (2 food carry one citizen)
+	const int LUMBER_TOOLS_DIVISOR = 2;			// lumber (hammers chain) = tools value / 2
+	const int EXPERT_FALLBACK_BONUS = 3;		// only used if no expert unit can be found for a yield
+
+	// Casual: site rules (Entwurf 5.3-5.5, 6.5)
+	const int CITY_RADIUS = 2;					// 5x5 work area
+	const int FOREST_MIN_LUMBER = 3;			// forest plot: nature lumber >= 3 with feature
+	const int MIN_FOREST_DEFAULT = 5;			// 90 % rule: 5 instead of 6
+	const int MIN_FOREST_FOREST_CITY = 9;		// 90 % rule: 9 instead of 10
+	const int CLEAR_GAIN_PERCENT = 150;			// a forest plot is cleared only if the value rises by half
+	const int TARGET_POP_CAPITAL = 16;
+	const int TARGET_POP_OTHER = 10;
+	const int PORT_MIN_SEA_FOOD_PLOTS = 2;		// capital: at least 2 sea food plots ...
+	const int PORT_SEA_FOOD_MIN = 2;			// ... with nature food >= 2 (fish, reef, ...)
+	const int ROLE_BUILDINGS_MAX = 16;
+
+	// ---------------------------------------------------------------------------------
+	// value table
+
+	bool s_bValuesInit = false;
+	int s_aiYieldValue[NUM_YIELD_TYPES];
+	YieldTypes s_aeProcessed[NUM_YIELD_TYPES];
+
+	int casualMidPrice(YieldTypes eYield)
+	{
+		const CvYieldInfo& kYield = GC.getYieldInfo(eYield);
+		if (!kYield.isCargo())
+		{
+			return 0;
+		}
+		const CvYieldInfo::YieldPriceTable kPrice = kYield.price(TRADE_LOCATION_EUROPE);
+		const int iLow = kPrice.buyLowInit;
+		const int iHigh = kPrice.buyHighInit;
+		if (iLow <= 0 && iHigh <= 0)
+		{
+			// removed goods have price 0
+			return 0;
+		}
+		return (iLow + iHigh) * 100 / 2;
+	}
+
+	// processing chains of Entwurf 5.2; combination goods are left out
+	int casualChainTargets(YieldTypes eYield, YieldTypes* aeTargets)
+	{
+		switch (eYield)
+		{
+		case YIELD_TOBACCO: aeTargets[0] = YIELD_CIGARS; return 1;
+		case YIELD_SUGAR: aeTargets[0] = YIELD_RUM; return 1;
+		case YIELD_COTTON: aeTargets[0] = YIELD_CLOTH; return 1;
+		case YIELD_CLOTH: aeTargets[0] = YIELD_FESTIVE_CLOTHES; return 1;
+		case YIELD_FUR: aeTargets[0] = YIELD_COATS; return 1;
+		case YIELD_ORE: aeTargets[0] = YIELD_TOOLS; return 1;
+		case YIELD_TOOLS: aeTargets[0] = YIELD_MUSKETS; aeTargets[1] = YIELD_CANNONS; return 2;
+		case YIELD_GOLD: aeTargets[0] = YIELD_LUXURY_GOODS; return 1;
+		default: return 0;
+		}
+	}
+
+	int casualChainValue(YieldTypes eYield, int iDepth)
+	{
+		const int iOwn = casualMidPrice(eYield);
+		if (iOwn <= 0 || iDepth > 4)
+		{
+			return iOwn;
+		}
+		// the raw good is worth at least its own price (e.g. silver sells better raw than as silverware)
+		int iBestTarget = 0;
+		YieldTypes aeTargets[2];
+		const int iNum = casualChainTargets(eYield, aeTargets);
+		for (int i = 0; i < iNum; ++i)
+		{
+			const int iTarget = casualChainValue(aeTargets[i], iDepth + 1) * CHAIN_PERCENT / 100;
+			if (iTarget > iBestTarget)
+			{
+				iBestTarget = iTarget;
+				s_aeProcessed[eYield] = aeTargets[i];
+			}
+		}
+		return std::max(iOwn, iBestTarget);
+	}
+
+	// yields a citizen can produce on a land plot (raw goods)
+	bool casualIsRawYield(YieldTypes eYield)
+	{
+		for (int iProf = 0; iProf < GC.getNumProfessionInfos(); ++iProf)
+		{
+			const CvProfessionInfo& kProf = GC.getProfessionInfo((ProfessionTypes)iProf);
+			if (kProf.isWorkPlot() && !kProf.isWater() && kProf.getNumYieldsProduced() > 0 && kProf.getYieldsProduced(0) == eYield)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	void casualInitValues()
+	{
+		if (s_bValuesInit)
+		{
+			return;
+		}
+		s_bValuesInit = true;
+		for (int i = 0; i < NUM_YIELD_TYPES; ++i)
+		{
+			s_aeProcessed[i] = NO_YIELD;
+			s_aiYieldValue[i] = 0;
+		}
+		for (int i = 0; i < NUM_YIELD_TYPES; ++i)
+		{
+			const YieldTypes eYield = (YieldTypes)i;
+			if (eYield == YIELD_FOOD || eYield == YIELD_LUMBER)
+			{
+				continue;
+			}
+			s_aiYieldValue[i] = casualChainValue(eYield, 0);
+		}
+		// lumber: hammers chain, fixed value = tools value / 2
+		if (casualMidPrice(YIELD_LUMBER) > 0)
+		{
+			s_aiYieldValue[YIELD_LUMBER] = s_aiYieldValue[YIELD_TOOLS] / LUMBER_TOOLS_DIVISOR;
+			s_aeProcessed[YIELD_LUMBER] = YIELD_HAMMERS;
+		}
+		// food: growth value = average of the best raw goods / 2
+		int aiBest[FOOD_BEST_RAW_COUNT];
+		for (int i = 0; i < FOOD_BEST_RAW_COUNT; ++i)
+		{
+			aiBest[i] = 0;
+		}
+		for (int i = 0; i < NUM_YIELD_TYPES; ++i)
+		{
+			const YieldTypes eYield = (YieldTypes)i;
+			if (eYield == YIELD_FOOD || s_aiYieldValue[i] <= 0 || !casualIsRawYield(eYield))
+			{
+				continue;
+			}
+			int iValue = s_aiYieldValue[i];
+			for (int iSlot = 0; iSlot < FOOD_BEST_RAW_COUNT; ++iSlot)
+			{
+				if (iValue > aiBest[iSlot])
+				{
+					std::swap(iValue, aiBest[iSlot]);
+				}
+			}
+		}
+		int iSum = 0;
+		int iCount = 0;
+		for (int i = 0; i < FOOD_BEST_RAW_COUNT; ++i)
+		{
+			if (aiBest[i] > 0)
+			{
+				iSum += aiBest[i];
+				++iCount;
+			}
+		}
+		s_aiYieldValue[YIELD_FOOD] = (iCount > 0) ? iSum / iCount / FOOD_DIVISOR : 100;
+	}
+
+	// ---------------------------------------------------------------------------------
+	// experts
+
+	struct CasualExpert
+	{
+		bool bProfession;	// a citizen can produce the yield on such a plot
+		UnitTypes eUnit;	// NO_UNIT: expert unknown, use EXPERT_FALLBACK_BONUS
+	};
+	std::map<int, CasualExpert> s_mapExperts;
+
+	CasualExpert casualExpert(PlayerTypes ePlayer, YieldTypes eYield, bool bWater)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+		const int iKey = ((int)kPlayer.getCivilizationType() * NUM_YIELD_TYPES + (int)eYield) * 2 + (bWater ? 1 : 0);
+		std::map<int, CasualExpert>::const_iterator it = s_mapExperts.find(iKey);
+		if (it != s_mapExperts.end())
+		{
+			return it->second;
+		}
+		CasualExpert kExpert;
+		kExpert.bProfession = false;
+		kExpert.eUnit = NO_UNIT;
+		int iBestChange = 0;
+		for (int iProf = 0; iProf < GC.getNumProfessionInfos(); ++iProf)
+		{
+			const CvProfessionInfo& kProf = GC.getProfessionInfo((ProfessionTypes)iProf);
+			if (!kProf.isWorkPlot() || kProf.isWater() != bWater || kProf.getNumYieldsProduced() <= 0 || kProf.getYieldsProduced(0) != eYield)
+			{
+				continue;
+			}
+			kExpert.bProfession = true;
+			const int iClass = kProf.LbD_getExpert();
+			if (iClass < 0 || iClass >= GC.getNumUnitClassInfos())
+			{
+				continue;
+			}
+			const UnitTypes eUnit = kPlayer.getUnitType((UnitClassTypes)iClass);
+			if (eUnit == NO_UNIT)
+			{
+				continue;
+			}
+			// only a real expert: the unit must raise this yield
+			const int iChange = GC.getUnitInfo(eUnit).getYieldChange(eYield);
+			if (iChange > iBestChange)
+			{
+				iBestChange = iChange;
+				kExpert.eUnit = eUnit;
+			}
+		}
+		s_mapExperts[iKey] = kExpert;
+		return kExpert;
+	}
+
+	// ---------------------------------------------------------------------------------
+	// plot values
+
+	struct CasualPlotEval
+	{
+		int iValue;			// best value x100
+		YieldTypes eYield;	// yield of the best value
+		int iFood;			// best food amount (with expert and improvement)
+	};
+
+	struct CasualOption
+	{
+		ImprovementTypes eImprovement;
+		bool bIgnoreFeature;
+	};
+
+	void casualEvaluatePlot(const CvPlot* pPlot, PlayerTypes ePlayer, bool bKeepFeature, CasualPlotEval& kEval)
+	{
+		kEval.iValue = 0;
+		kEval.eYield = NO_YIELD;
+		kEval.iFood = 0;
+		if (pPlot == NULL || ePlayer == NO_PLAYER || pPlot->isImpassable() || pPlot->getTerrainType() == NO_TERRAIN)
+		{
+			return;
+		}
+		casualInitValues();
+		const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+		const TeamTypes eTeam = kPlayer.getTeam();
+		const FeatureTypes eFeature = pPlot->getFeatureType();
+		const bool bWater = pPlot->isWater();
+
+		std::vector<CasualOption> aOptions;
+		CasualOption kNone = { NO_IMPROVEMENT, false };
+		aOptions.push_back(kNone);
+		bool bCanClear = false;
+		if (!pPlot->isCity())
+		{
+			for (int iBuild = 0; iBuild < GC.getNumBuildInfos(); ++iBuild)
+			{
+				const BuildTypes eBuild = (BuildTypes)iBuild;
+				if (!kPlayer.CivEffect().canUseBuild(eBuild))
+				{
+					continue;
+				}
+				const CvBuildInfo& kBuild = GC.getBuildInfo(eBuild);
+				const bool bRemoves = (eFeature != NO_FEATURE) && kBuild.isFeatureRemove(eFeature);
+				const ImprovementTypes eImprovement = (ImprovementTypes)kBuild.getImprovement();
+				if (eImprovement == NO_IMPROVEMENT)
+				{
+					if (bRemoves)
+					{
+						bCanClear = true;
+					}
+					continue;
+				}
+				if (bRemoves && bKeepFeature)
+				{
+					continue;
+				}
+				bool bKnown = false;
+				for (uint i = 0; i < aOptions.size(); ++i)
+				{
+					if (aOptions[i].eImprovement == eImprovement && aOptions[i].bIgnoreFeature == bRemoves)
+					{
+						bKnown = true;
+						break;
+					}
+				}
+				if (bKnown || !pPlot->canHaveImprovement(eImprovement, eTeam, true, bRemoves))
+				{
+					continue;
+				}
+				CasualOption kOption = { eImprovement, bRemoves };
+				aOptions.push_back(kOption);
+			}
+		}
+		if (bCanClear && !bKeepFeature)
+		{
+			CasualOption kClear = { NO_IMPROVEMENT, true };
+			aOptions.push_back(kClear);
+		}
+
+		for (int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)
+		{
+			const YieldTypes eYield = (YieldTypes)iYield;
+			// non-cargo yields (hammers, bells ...) and removed goods never count
+			if (s_aiYieldValue[iYield] <= 0 || !GC.getYieldInfo(eYield).isCargo())
+			{
+				continue;
+			}
+			const CasualExpert kExpert = casualExpert(ePlayer, eYield, bWater);
+			if (!kExpert.bProfession)
+			{
+				continue;
+			}
+			int iBest = 0;
+			for (uint i = 0; i < aOptions.size(); ++i)
+			{
+				int iAmount = pPlot->calculatePotentialYield(eYield, ePlayer, aOptions[i].eImprovement, aOptions[i].bIgnoreFeature, NO_ROUTE, kExpert.eUnit, false);
+				if (kExpert.eUnit == NO_UNIT && iAmount > 0)
+				{
+					iAmount += EXPERT_FALLBACK_BONUS;
+				}
+				iBest = std::max(iBest, iAmount);
+			}
+			if (eYield == YIELD_FOOD)
+			{
+				kEval.iFood = iBest;
+			}
+			const int iValue = iBest * s_aiYieldValue[iYield];
+			if (iValue > kEval.iValue)
+			{
+				kEval.iValue = iValue;
+				kEval.eYield = eYield;
+			}
+		}
+	}
+
+	// cache for one display computation
+	bool s_bCacheOn = false;
+	PlayerTypes s_eCachePlayer = NO_PLAYER;
+	std::vector<CasualPlotEval> s_aCache[2];
+	std::vector<bool> s_abCached[2];
+
+	const CasualPlotEval& casualPlotEval(const CvPlot* pPlot, PlayerTypes ePlayer, bool bKeepFeature, CasualPlotEval& kTemp)
+	{
+		if (s_bCacheOn && ePlayer == s_eCachePlayer && pPlot != NULL)
+		{
+			const int iIndex = GC.getMap().plotNumINLINE(pPlot->getX_INLINE(), pPlot->getY_INLINE());
+			const int iSet = bKeepFeature ? 1 : 0;
+			if (iIndex >= 0 && iIndex < (int)s_aCache[iSet].size())
+			{
+				if (!s_abCached[iSet][iIndex])
+				{
+					casualEvaluatePlot(pPlot, ePlayer, bKeepFeature, s_aCache[iSet][iIndex]);
+					s_abCached[iSet][iIndex] = true;
+				}
+				return s_aCache[iSet][iIndex];
+			}
+		}
+		casualEvaluatePlot(pPlot, ePlayer, bKeepFeature, kTemp);
+		return kTemp;
+	}
+
+	// ---------------------------------------------------------------------------------
+	// sites
+
+	bool casualIsPortSite(const CvPlot* pCenter, int iMinSeaFoodPlots)
+	{
+		if (!pCenter->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+		{
+			return false;
+		}
+		int iSeaFood = 0;
+		for (int iDX = -CITY_RADIUS; iDX <= CITY_RADIUS; ++iDX)
+		{
+			for (int iDY = -CITY_RADIUS; iDY <= CITY_RADIUS; ++iDY)
+			{
+				const CvPlot* pLoopPlot = plotXY(pCenter->getX_INLINE(), pCenter->getY_INLINE(), iDX, iDY);
+				if (pLoopPlot != NULL && pLoopPlot->isWater() && pLoopPlot->calculateNatureYield(YIELD_FOOD, NO_TEAM, false) >= PORT_SEA_FOOD_MIN)
+				{
+					++iSeaFood;
+				}
+			}
+		}
+		return iSeaFood >= iMinSeaFoodPlots;
+	}
+
+	struct CasualSitePlot
+	{
+		int iIndex;
+		CasualPlotEval kKeep;
+		CasualPlotEval kClear;
+		bool bForest;
+		bool bClear;
+		bool bUsed;
+		const CasualPlotEval& eval() const { return (bForest && !bClear) ? kKeep : kClear; }
+	};
+
+	struct CasualClearCandidate
+	{
+		int iGain;
+		int iPos;
+		bool operator<(const CasualClearCandidate& kOther) const
+		{
+			return iGain != kOther.iGain ? iGain > kOther.iGain : iPos < kOther.iPos;
+		}
+	};
+
+	bool casualIsOtherOwner(const CvPlot* pPlot, PlayerTypes ePlayer)
+	{
+		const PlayerTypes eOwner = pPlot->getOwnerINLINE();
+		return eOwner != NO_PLAYER && eOwner != ePlayer && !GET_PLAYER(eOwner).isNative();
+	}
+
+	// the city plot itself: food plus the best other yield, no citizen needed
+	void casualCenterYield(const CvPlot* pCenter, PlayerTypes ePlayer, int& iFood, YieldTypes& eOther, int& iOtherAmount)
+	{
+		iFood = 0;
+		eOther = NO_YIELD;
+		iOtherAmount = 0;
+		int iBestValue = 0;
+		const bool bCity = pCenter->isCity();
+		for (int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)
+		{
+			const YieldTypes eYield = (YieldTypes)iYield;
+			const CvYieldInfo& kYield = GC.getYieldInfo(eYield);
+			if (!kYield.isCargo() || s_aiYieldValue[iYield] <= 0)
+			{
+				continue;
+			}
+			int iAmount;
+			if (bCity)
+			{
+				iAmount = pCenter->calculatePotentialYield(eYield, ePlayer, pCenter->getImprovementType(), false, pCenter->getRouteType(), NO_UNIT, false);
+			}
+			else
+			{
+				iAmount = pCenter->calculateNatureYield(eYield, GET_PLAYER(ePlayer).getTeam(), false);
+				if (iAmount > 0)
+				{
+					iAmount += kYield.getCityChange();
+				}
+				iAmount = std::max(iAmount, kYield.getMinCity());
+			}
+			if (eYield == YIELD_FOOD)
+			{
+				iFood = std::max(0, iAmount);
+			}
+			else if (iAmount * s_aiYieldValue[iYield] > iBestValue)
+			{
+				iBestValue = iAmount * s_aiYieldValue[iYield];
+				eOther = eYield;
+				iOtherAmount = iAmount;
+			}
+		}
+	}
+
+	void casualBuildingList(CasualRoleTypes eRole, YieldTypes eMainYield, std::vector<BuildingClassTypes>& aeList)
+	{
+		aeList.clear();
+		const char* aszNames[ROLE_BUILDINGS_MAX];
+		int iNum = 0;
+
+		// processor chain of the main good: house, shop, factory
+		const char* aszProcessor[3] = { NULL, NULL, NULL };
+		switch (eMainYield)
+		{
+		case YIELD_TOBACCO: aszProcessor[0] = "BUILDINGCLASS_TOBACCONIST_HOUSE"; aszProcessor[1] = "BUILDINGCLASS_TOBACCONIST_SHOP"; aszProcessor[2] = "BUILDINGCLASS_CIGAR_FACTORY"; break;
+		case YIELD_SUGAR: aszProcessor[0] = "BUILDINGCLASS_DISTILLERS_HOUSE"; aszProcessor[1] = "BUILDINGCLASS_DISTILLERY"; aszProcessor[2] = "BUILDINGCLASS_RUM_FACTORY"; break;
+		case YIELD_COTTON: aszProcessor[0] = "BUILDINGCLASS_WEAVERS_HOUSE"; aszProcessor[1] = "BUILDINGCLASS_WEAVERS_SHOP"; aszProcessor[2] = "BUILDINGCLASS_TEXTILE_MILL"; break;
+		case YIELD_FUR: aszProcessor[0] = "BUILDINGCLASS_FUR_TRADERS_HOUSE"; aszProcessor[1] = "BUILDINGCLASS_FUR_TRADING_POST"; aszProcessor[2] = "BUILDINGCLASS_FUR_FACTORY"; break;
+		case YIELD_ORE: aszProcessor[0] = "BUILDINGCLASS_BLACKSMITH_HOUSE"; aszProcessor[1] = "BUILDINGCLASS_BLACKSMITH_SHOP"; aszProcessor[2] = "BUILDINGCLASS_IRONWORKS"; break;
+		case YIELD_GOLD: aszProcessor[0] = "BUILDINGCLASS_SPICE_TRADERS_HOUSE"; aszProcessor[1] = "BUILDINGCLASS_SPICE_TRADERS_POST"; aszProcessor[2] = "BUILDINGCLASS_SPICE_TRADERS_HALL"; break;
+		case YIELD_LUMBER: aszProcessor[0] = "BUILDINGCLASS_FURNITURE_MAKERS_HOUSE"; aszProcessor[1] = "BUILDINGCLASS_FURNITURY"; aszProcessor[2] = "BUILDINGCLASS_FURNITURE_FACTORY"; break;
+		default: break;
+		}
+
+		switch (eRole)
+		{
+		case CASUAL_ROLE_PORT:
+			aszNames[iNum++] = "BUILDINGCLASS_CARPENTER_SHOP";
+			aszNames[iNum++] = "BUILDINGCLASS_LANDING_STAGE";
+			aszNames[iNum++] = "BUILDINGCLASS_WAREHOUSE";
+			aszNames[iNum++] = "BUILDINGCLASS_DOCK";
+			aszNames[iNum++] = "BUILDINGCLASS_TOWNHALL";
+			aszNames[iNum++] = "BUILDINGCLASS_CITYHALL";
+			aszNames[iNum++] = "BUILDINGCLASS_SCHOOLHOUSE";
+			aszNames[iNum++] = "BUILDINGCLASS_CHURCH";
+			aszNames[iNum++] = "BUILDINGCLASS_DRYDOCK";
+			if (aszProcessor[0] != NULL)
+			{
+				aszNames[iNum++] = aszProcessor[0];
+				aszNames[iNum++] = aszProcessor[1];
+			}
+			aszNames[iNum++] = "BUILDINGCLASS_PRINTING_PRESS";
+			break;
+		case CASUAL_ROLE_FOREST:
+			aszNames[iNum++] = "BUILDINGCLASS_CARPENTER_SHOP";
+			aszNames[iNum++] = "BUILDINGCLASS_LUMBER_MILL";
+			aszNames[iNum++] = "BUILDINGCLASS_BLACKSMITH_HOUSE";
+			aszNames[iNum++] = "BUILDINGCLASS_WAREHOUSE";
+			aszNames[iNum++] = "BUILDINGCLASS_FURNITURE_MAKERS_HOUSE";
+			aszNames[iNum++] = "BUILDINGCLASS_ARMORY";
+			aszNames[iNum++] = "BUILDINGCLASS_WHEELWRIGHTS_WORKSHOP";
+			break;
+		case CASUAL_ROLE_PLANTATION:
+			aszNames[iNum++] = "BUILDINGCLASS_CARPENTER_SHOP";
+			aszNames[iNum++] = "BUILDINGCLASS_WAREHOUSE";
+			if (aszProcessor[0] != NULL)
+			{
+				aszNames[iNum++] = aszProcessor[0];
+				aszNames[iNum++] = aszProcessor[1];
+				aszNames[iNum++] = aszProcessor[2];
+			}
+			aszNames[iNum++] = "BUILDINGCLASS_MARKET";
+			break;
+		case CASUAL_ROLE_MINING:
+			aszNames[iNum++] = "BUILDINGCLASS_CARPENTER_SHOP";
+			aszNames[iNum++] = "BUILDINGCLASS_WAREHOUSE";
+			if (eMainYield == YIELD_GOLD)
+			{
+				// silverware needs tools
+				aszNames[iNum++] = "BUILDINGCLASS_BLACKSMITH_HOUSE";
+			}
+			if (aszProcessor[0] != NULL)
+			{
+				aszNames[iNum++] = aszProcessor[0];
+				aszNames[iNum++] = aszProcessor[1];
+			}
+			break;
+		default:
+			break;
+		}
+
+		for (int i = 0; i < iNum; ++i)
+		{
+			const BuildingClassTypes eClass = (BuildingClassTypes)GC.getInfoTypeForString(aszNames[i], true);
+			if (eClass != NO_BUILDINGCLASS && std::find(aeList.begin(), aeList.end(), eClass) == aeList.end())
+			{
+				aeList.push_back(eClass);
+			}
+		}
+	}
+}
+
+namespace CasualEconomy
+{
+	int yieldValue(YieldTypes eYield)
+	{
+		if (eYield < 0 || eYield >= NUM_YIELD_TYPES)
+		{
+			return 0;
+		}
+		casualInitValues();
+		return s_aiYieldValue[eYield];
+	}
+
+	YieldTypes processedYield(YieldTypes eYield)
+	{
+		if (eYield < 0 || eYield >= NUM_YIELD_TYPES)
+		{
+			return NO_YIELD;
+		}
+		casualInitValues();
+		return s_aeProcessed[eYield];
+	}
+
+	int targetPop(bool bCapital)
+	{
+		return bCapital ? TARGET_POP_CAPITAL : TARGET_POP_OTHER;
+	}
+
+	int plotValue(const CvPlot* pPlot, PlayerTypes ePlayer, YieldTypes* peBestYield, bool bKeepFeature)
+	{
+		CasualPlotEval kEval;
+		casualEvaluatePlot(pPlot, ePlayer, bKeepFeature, kEval);
+		if (peBestYield != NULL)
+		{
+			*peBestYield = kEval.eYield;
+		}
+		return kEval.iValue;
+	}
+
+	bool isForestPlot(const CvPlot* pPlot)
+	{
+		if (pPlot == NULL || pPlot->isWater() || pPlot->getFeatureType() == NO_FEATURE)
+		{
+			return false;
+		}
+		return pPlot->calculateNatureYield(YIELD_LUMBER, NO_TEAM, false) >= FOREST_MIN_LUMBER;
+	}
+
+	int countForestPlots(const CvPlot* pCenter, PlayerTypes ePlayer)
+	{
+		if (pCenter == NULL)
+		{
+			return 0;
+		}
+		int iCount = 0;
+		for (int iDX = -CITY_RADIUS; iDX <= CITY_RADIUS; ++iDX)
+		{
+			for (int iDY = -CITY_RADIUS; iDY <= CITY_RADIUS; ++iDY)
+			{
+				if (iDX == 0 && iDY == 0)
+				{
+					continue;
+				}
+				const CvPlot* pLoopPlot = plotXY(pCenter->getX_INLINE(), pCenter->getY_INLINE(), iDX, iDY);
+				if (pLoopPlot == NULL || (ePlayer != NO_PLAYER && casualIsOtherOwner(pLoopPlot, ePlayer)))
+				{
+					continue;
+				}
+				if (isForestPlot(pLoopPlot))
+				{
+					++iCount;
+				}
+			}
+		}
+		return iCount;
+	}
+
+	int minForestPlots(CasualRoleTypes eRole)
+	{
+		return (eRole == CASUAL_ROLE_FOREST) ? MIN_FOREST_FOREST_CITY : MIN_FOREST_DEFAULT;
+	}
+
+	bool evaluateSite(const CvPlot* pCenter, PlayerTypes ePlayer, int iTargetPop, int iFlags, SiteInfo& kInfo)
+	{
+		kInfo.iValue = 0;
+		kInfo.iProfit = 0;
+		kInfo.iForestPlots = 0;
+		kInfo.iPopulation = 0;
+		kInfo.eRole = NO_CASUAL_ROLE;
+		kInfo.eMainYield = NO_YIELD;
+		for (int i = 0; i < NUM_YIELD_TYPES; ++i)
+		{
+			kInfo.aiYieldValue[i] = 0;
+		}
+		if (pCenter == NULL || ePlayer <= NO_PLAYER || ePlayer >= MAX_PLAYERS || pCenter->isWater())
+		{
+			return false;
+		}
+		casualInitValues();
+		const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+		const bool bCheck = (iFlags & SITE_CHECK_CONDITIONS) != 0;
+
+		if (bCheck)
+		{
+			if (pCenter->getBonusType() != NO_BONUS || pCenter->isCity() || !kPlayer.canFound(pCenter->coord()))
+			{
+				return false;
+			}
+		}
+		if ((iFlags & SITE_REQUIRE_PORT) != 0)
+		{
+			if (!casualIsPortSite(pCenter, (iFlags & SITE_RELAX_SEA_FOOD) != 0 ? 0 : PORT_MIN_SEA_FOOD_PLOTS))
+			{
+				return false;
+			}
+		}
+
+		// plots of the work area
+		const CvCity* pOwnCity = pCenter->getPlotCity();
+		std::vector<CasualSitePlot> aPlots;
+		aPlots.reserve(24);
+		int iForest = 0;
+		for (int iDX = -CITY_RADIUS; iDX <= CITY_RADIUS; ++iDX)
+		{
+			for (int iDY = -CITY_RADIUS; iDY <= CITY_RADIUS; ++iDY)
+			{
+				if (iDX == 0 && iDY == 0)
+				{
+					continue;
+				}
+				const CvPlot* pLoopPlot = plotXY(pCenter->getX_INLINE(), pCenter->getY_INLINE(), iDX, iDY);
+				if (pLoopPlot == NULL || pLoopPlot->isCity() || casualIsOtherOwner(pLoopPlot, ePlayer))
+				{
+					continue;
+				}
+				// plots of another colony are taken
+				const CvCity* pWorking = pLoopPlot->getWorkingCity();
+				if (pWorking != NULL && pWorking != pOwnCity)
+				{
+					continue;
+				}
+				CasualSitePlot kPlot;
+				kPlot.iIndex = GC.getMap().plotNumINLINE(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+				CasualPlotEval kTemp;
+				kPlot.kKeep = casualPlotEval(pLoopPlot, ePlayer, true, kTemp);
+				kPlot.kClear = casualPlotEval(pLoopPlot, ePlayer, false, kTemp);
+				kPlot.bForest = isForestPlot(pLoopPlot);
+				kPlot.bClear = false;
+				kPlot.bUsed = false;
+				if (kPlot.bForest)
+				{
+					++iForest;
+				}
+				aPlots.push_back(kPlot);
+			}
+		}
+		if (bCheck && iForest < 1)
+		{
+			return false;
+		}
+
+		// minimum forest: clear only where the value rises by half, and only above the minimum
+		const int iMinForest = (iForest >= MIN_FOREST_FOREST_CITY) ? MIN_FOREST_FOREST_CITY : MIN_FOREST_DEFAULT;
+		std::vector<CasualClearCandidate> aClear;
+		for (uint i = 0; i < aPlots.size(); ++i)
+		{
+			const CasualSitePlot& kPlot = aPlots[i];
+			if (kPlot.bForest && kPlot.kClear.iValue > kPlot.kKeep.iValue && kPlot.kClear.iValue * 100 >= kPlot.kKeep.iValue * CLEAR_GAIN_PERCENT)
+			{
+				CasualClearCandidate kCand = { kPlot.kClear.iValue - kPlot.kKeep.iValue, (int)i };
+				aClear.push_back(kCand);
+			}
+		}
+		std::sort(aClear.begin(), aClear.end());
+		int iForestLeft = iForest;
+		for (uint i = 0; i < aClear.size() && iForestLeft > iMinForest; ++i)
+		{
+			aPlots[aClear[i].iPos].bClear = true;
+			--iForestLeft;
+		}
+		kInfo.iForestPlots = iForestLeft;
+
+		// city plot
+		int iFood;
+		YieldTypes eCenterYield;
+		int iCenterAmount;
+		casualCenterYield(pCenter, ePlayer, iFood, eCenterYield, iCenterAmount);
+		kInfo.aiYieldValue[YIELD_FOOD] += iFood * s_aiYieldValue[YIELD_FOOD];
+		if (eCenterYield != NO_YIELD)
+		{
+			kInfo.aiYieldValue[eCenterYield] += iCenterAmount * s_aiYieldValue[eCenterYield];
+		}
+
+		// occupation: best plots first, as long as the food lasts (2 per citizen), up to the target size
+		const int iConsumption = GLOBAL_DEFINE_FOOD_CONSUMPTION_PER_POPULATION;
+		int iSurplus = iFood;
+		int iPop = 0;
+		while (iPop < iTargetPop)
+		{
+			int iBest = -1;
+			for (uint i = 0; i < aPlots.size(); ++i)
+			{
+				if (!aPlots[i].bUsed && aPlots[i].eval().iValue > 0 && (iBest == -1 || aPlots[i].eval().iValue > aPlots[iBest].eval().iValue))
+				{
+					iBest = (int)i;
+				}
+			}
+			if (iBest == -1)
+			{
+				break;
+			}
+			const CasualPlotEval& kBest = aPlots[iBest].eval();
+			const int iOwnFood = (kBest.eYield == YIELD_FOOD) ? kBest.iFood : 0;
+			if (iSurplus + iOwnFood - iConsumption >= 0)
+			{
+				aPlots[iBest].bUsed = true;
+				iSurplus += iOwnFood - iConsumption;
+				kInfo.aiYieldValue[kBest.eYield] += kBest.iValue;
+				++iPop;
+				continue;
+			}
+			// not enough food: the next citizen works the best food plot
+			int iFoodPlot = -1;
+			for (uint i = 0; i < aPlots.size(); ++i)
+			{
+				if (!aPlots[i].bUsed && aPlots[i].eval().iFood > 0 && (iFoodPlot == -1 || aPlots[i].eval().iFood > aPlots[iFoodPlot].eval().iFood))
+				{
+					iFoodPlot = (int)i;
+				}
+			}
+			if (iFoodPlot == -1 || iSurplus + aPlots[iFoodPlot].eval().iFood - iConsumption < 0)
+			{
+				break;
+			}
+			aPlots[iFoodPlot].bUsed = true;
+			iSurplus += aPlots[iFoodPlot].eval().iFood - iConsumption;
+			kInfo.aiYieldValue[YIELD_FOOD] += aPlots[iFoodPlot].eval().iFood * s_aiYieldValue[YIELD_FOOD];
+			++iPop;
+		}
+		kInfo.iPopulation = iPop;
+
+		int iBestMain = 0;
+		for (int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)
+		{
+			kInfo.iValue += kInfo.aiYieldValue[iYield];
+			if (iYield != YIELD_FOOD)
+			{
+				kInfo.iProfit += kInfo.aiYieldValue[iYield];
+				if (kInfo.aiYieldValue[iYield] > iBestMain)
+				{
+					iBestMain = kInfo.aiYieldValue[iYield];
+					kInfo.eMainYield = (YieldTypes)iYield;
+				}
+			}
+		}
+		if (kInfo.eMainYield == NO_YIELD)
+		{
+			kInfo.eMainYield = YIELD_FOOD;
+		}
+
+		// role (Entwurf 5.4): the good with the largest share of the profit
+		const YieldTypes eMain = kInfo.eMainYield;
+		if (iTargetPop >= TARGET_POP_CAPITAL && casualIsPortSite(pCenter, (iFlags & SITE_RELAX_SEA_FOOD) != 0 ? 0 : PORT_MIN_SEA_FOOD_PLOTS))
+		{
+			kInfo.eRole = CASUAL_ROLE_PORT;
+		}
+		else if (eMain == YIELD_TOBACCO || eMain == YIELD_SUGAR || eMain == YIELD_COTTON)
+		{
+			kInfo.eRole = CASUAL_ROLE_PLANTATION;
+		}
+		else if (eMain == YIELD_GOLD)
+		{
+			kInfo.eRole = CASUAL_ROLE_MINING;
+		}
+		else if (eMain == YIELD_LUMBER || (kInfo.iForestPlots >= MIN_FOREST_FOREST_CITY && eMain != YIELD_FUR))
+		{
+			kInfo.eRole = CASUAL_ROLE_FOREST;
+		}
+		else if (eMain == YIELD_FUR || eMain == YIELD_ORE)
+		{
+			kInfo.eRole = CASUAL_ROLE_MINING;
+		}
+		else if (pCenter->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+		{
+			kInfo.eRole = CASUAL_ROLE_PORT;
+		}
+
+		return kInfo.iValue > 0;
+	}
+
+	int siteValue(const CvPlot* pCenter, PlayerTypes ePlayer, int iTargetPop, CasualRoleTypes* peRole, YieldTypes* peMainYield)
+	{
+		SiteInfo kInfo;
+		int iFlags = SITE_CHECK_CONDITIONS;
+		if (iTargetPop >= TARGET_POP_CAPITAL)
+		{
+			iFlags |= SITE_REQUIRE_PORT;
+		}
+		const bool bSite = evaluateSite(pCenter, ePlayer, iTargetPop, iFlags, kInfo);
+		if (peRole != NULL)
+		{
+			*peRole = bSite ? kInfo.eRole : NO_CASUAL_ROLE;
+		}
+		if (peMainYield != NULL)
+		{
+			*peMainYield = bSite ? kInfo.eMainYield : NO_YIELD;
+		}
+		return bSite ? kInfo.iValue : 0;
+	}
+
+	CasualRoleTypes suggestRole(const CvCity* pCity, YieldTypes* peMainYield)
+	{
+		if (peMainYield != NULL)
+		{
+			*peMainYield = NO_YIELD;
+		}
+		if (pCity == NULL)
+		{
+			return NO_CASUAL_ROLE;
+		}
+		const PlayerTypes eOwner = pCity->getOwnerINLINE();
+		const bool bCapital = (GET_PLAYER(eOwner).getPrimaryCity() == pCity);
+		SiteInfo kInfo;
+		evaluateSite(pCity->plot(), eOwner, targetPop(bCapital), 0, kInfo);
+		CasualRoleTypes eRole = kInfo.eRole;
+		if (bCapital && pCity->plot()->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+		{
+			eRole = CASUAL_ROLE_PORT;
+		}
+		if (peMainYield != NULL)
+		{
+			*peMainYield = kInfo.eMainYield;
+		}
+		return eRole;
+	}
+
+	EmphasizeTypes roleEmphasize(CasualRoleTypes eRole)
+	{
+		static bool bInit = false;
+		static EmphasizeTypes aeEmphasize[NUM_CASUAL_ROLES];
+		if (!bInit)
+		{
+			bInit = true;
+			static const char* aszTypes[NUM_CASUAL_ROLES] = { "EMPHASIZE_CASUAL_ROLE_PORT", "EMPHASIZE_CASUAL_ROLE_FOREST", "EMPHASIZE_CASUAL_ROLE_PLANTATION", "EMPHASIZE_CASUAL_ROLE_MINING" };
+			for (int i = 0; i < NUM_CASUAL_ROLES; ++i)
+			{
+				aeEmphasize[i] = (EmphasizeTypes)GC.getInfoTypeForString(aszTypes[i], true);
+				if (aeEmphasize[i] < 0 || aeEmphasize[i] >= GC.getNumEmphasizeInfos())
+				{
+					aeEmphasize[i] = NO_EMPHASIZE;
+				}
+			}
+		}
+		if (eRole <= NO_CASUAL_ROLE || eRole >= NUM_CASUAL_ROLES)
+		{
+			return NO_EMPHASIZE;
+		}
+		return aeEmphasize[eRole];
+	}
+
+	CasualRoleTypes getCityRole(const CvCity* pCity)
+	{
+		if (pCity == NULL)
+		{
+			return NO_CASUAL_ROLE;
+		}
+		for (int i = 0; i < NUM_CASUAL_ROLES; ++i)
+		{
+			const EmphasizeTypes eEmphasize = roleEmphasize((CasualRoleTypes)i);
+			if (eEmphasize != NO_EMPHASIZE && pCity->AI_isEmphasize(eEmphasize))
+			{
+				return (CasualRoleTypes)i;
+			}
+		}
+		return NO_CASUAL_ROLE;
+	}
+
+	int roleBuildingCount(CasualRoleTypes eRole, YieldTypes eMainYield)
+	{
+		std::vector<BuildingClassTypes> aeList;
+		casualBuildingList(eRole, eMainYield, aeList);
+		return (int)aeList.size();
+	}
+
+	BuildingClassTypes roleBuilding(CasualRoleTypes eRole, YieldTypes eMainYield, int iIndex)
+	{
+		std::vector<BuildingClassTypes> aeList;
+		casualBuildingList(eRole, eMainYield, aeList);
+		if (iIndex < 0 || iIndex >= (int)aeList.size())
+		{
+			return NO_BUILDINGCLASS;
+		}
+		return aeList[iIndex];
+	}
+
+	void beginPlotCache(PlayerTypes ePlayer)
+	{
+		s_bCacheOn = true;
+		s_eCachePlayer = ePlayer;
+		const int iNumPlots = GC.getMap().numPlotsINLINE();
+		for (int iSet = 0; iSet < 2; ++iSet)
+		{
+			s_aCache[iSet].resize(iNumPlots);
+			s_abCached[iSet].assign(iNumPlots, false);
+		}
+	}
+
+	void endPlotCache()
+	{
+		s_bCacheOn = false;
+		s_eCachePlayer = NO_PLAYER;
+		for (int iSet = 0; iSet < 2; ++iSet)
+		{
+			s_aCache[iSet].clear();
+			s_abCached[iSet].clear();
+		}
+	}
+}

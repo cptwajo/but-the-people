@@ -137,3 +137,15 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Assets/XML/Buildings/CIV4BuildingInfos.xml | Statue des Gouverneurs braucht | Überregionaler Kolonialmarkt | Städtischer Markt |
 | Assets/XML/GameInfo/CIV4FatherInfos.xml, Events/CIV4EventInfos.xml | Geschenkte Landtransporte | Treck, Postkutsche | Planwagen |
 | Assets/XML/CivEffects/CIV4CivEffectsInfos.xml, GameInfo/CIV4FatherInfos.xml | Treck (4 Plätze) | gesperrt, Geschenk Planwagen | wieder baubar, Geschenk Treck |
+
+### Version 0.11
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Project Files/DLLSources/CasualEconomy.cpp/.h (neu) | Gewinnmodell | – | Warenwert (Mitte der Europa-Preise, Rohware = max(eigener Preis, 70 % der Fertigware)), Feldwert mit Experte und bester Modernisierung, Platzwert, vier Rollen, Mindestwald 5/9 |
+| Project Files/DLLSources/CvGame.cpp, CvGameTextMgr.cpp | Siedlungsplan | 3×3-Wertung, Rollen Werkstatt/Versorger | Plan nach Gewinnmodell: Hafenstadt + 2 Plätze nach Zugewinn (vorhandene Ware halb, fehlende Rolle +50 %), Abstand ≥ 5; Tooltip mit Rolle, Kette, Gewinn, Wald |
+| Project Files/DLLSources/Cy*.cpp | Python-Zugang | – | getCasualSite*, getCasualRole, getCasualSuggestedRole, getCasualForestPlots u. a. |
+| Project Files/DLLSources/CvCity.cpp | setProductionAutomated: Bauliste leeren | nur auf dem eigenen Rechner (Synchronisationsfehler) | auf allen Rechnern |
+| Assets/XML/GameInfo/CIV4EmphasizeInfo.xml, Text/CIV4GameText_Casual_Roles.xml | Stadtrollen | – | 4 Rollen-Schwerpunkte (Hafen-, Wald-, Pflanzer-, Jäger- und Bergstadt), im Kolonie-Bildschirm unsichtbar |
+| Assets/XML/CivEffects/CIV4CivEffectsInfos.xml | Aufforsten | gesperrt (0.10) | für Menschen wieder erlaubt |
+| Assets/Python/Screens/CasualDashboard.py, Text/CIV4GameText_Casual_Lagebild.xml | Lagebild Einstieg | 7 erste Schritte | ein nächster Schritt mit „zeig mir wo“, Checkliste mit 12 Punkten für Zug 1–20 |

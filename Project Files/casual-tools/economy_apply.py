@@ -338,11 +338,9 @@ def units():
 	log.append('units: %d changed' % n)
 
 # ---------------------------------------------------------------- 7. CivEffect: forbid professions, buildings, units, goods
-# pioneer orders that make nothing any more (their goods are gone) or only add depth
-REMOVED_BUILDS = """QUARRY CLAY_PIT SALINA VINEYARD COLLECTORS_POST COLLECTORS_POST2 DESERT_IRRIGATION
-REFORESTATION_GRASS REFORESTATION_WETLAND REFORESTATION_PLAINS REFORESTATION_SHRUBLAND
-REFORESTATION_PLAINS_FERTILE REFORESTATION_MARSH REFORESTATION_SAVANNAH REFORESTATION_TUNDRA
-REFORESTATION_TAIGA""".split()
+# pioneer orders that make nothing any more (their goods are gone) or only add depth.
+# Reforestation is allowed again (1.0, design section 8); the AI stays locked out via DEFAULT_AI as in the original.
+REMOVED_BUILDS = """QUARRY CLAY_PIT SALINA VINEYARD COLLECTORS_POST COLLECTORS_POST2 DESERT_IRRIGATION""".split()
 
 def civeffect():
 	rel = 'CivEffects/CIV4CivEffectsInfos.xml'

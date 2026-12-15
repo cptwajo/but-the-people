@@ -133,5 +133,13 @@ void CyCityPythonInterface5(python::class_<CyCity>& x)
 
 		.def("isOrderWaitingForYield", &CyCity::isOrderWaitingForYield, "python::tuple isOrderWaitingForYield(int /*YieldTypes*/ eYield)")
 		.def("getCenterPlotTerrainType", &CyCity::getCenterPlotTerrainType, "int /*TerrainTypes*/ getCenterPlotTerrainType()")// WTP, ray, Center Plot specific Backgrounds - Start
+		// Casual: roles (profit model)
+		.def("getCasualRole", &CyCity::getCasualRole, "int /*CasualRoleTypes*/ getCasualRole() - confirmed role, -1 if none")
+		.def("getCasualSuggestedRole", &CyCity::getCasualSuggestedRole, "int /*CasualRoleTypes*/ getCasualSuggestedRole()")
+		.def("getCasualMainYield", &CyCity::getCasualMainYield, "int /*YieldTypes*/ getCasualMainYield()")
+		.def("getCasualForestPlots", &CyCity::getCasualForestPlots, "int getCasualForestPlots()")
+		.def("getCasualMinForest", &CyCity::getCasualMinForest, "int getCasualMinForest()")
+		.def("getCasualRoleBuildingCount", &CyCity::getCasualRoleBuildingCount, "int getCasualRoleBuildingCount()")
+		.def("getCasualRoleBuilding", &CyCity::getCasualRoleBuilding, "int /*BuildingClassTypes*/ getCasualRoleBuilding(int iIndex)")
 		;
 }

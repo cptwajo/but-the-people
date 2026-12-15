@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- Casual 1.0: city roles (emphasize types EMPHASIZE_CASUAL_ROLE_*) -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_ROLE_PORT</Tag>
+		<English>Port City</English>
+		<French>Port City</French>
+		<German>Hafenstadt</German>
+		<Italian>Port City</Italian>
+		<Spanish>Port City</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_ROLE_FOREST</Tag>
+		<English>Forest City</English>
+		<French>Forest City</French>
+		<German>Waldstadt</German>
+		<Italian>Forest City</Italian>
+		<Spanish>Forest City</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_ROLE_PLANTATION</Tag>
+		<English>Plantation City</English>
+		<French>Plantation City</French>
+		<German>Pflanzerstadt</German>
+		<Italian>Plantation City</Italian>
+		<Spanish>Plantation City</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_ROLE_MINING</Tag>
+		<English>Hunting and Mining City</English>
+		<French>Hunting and Mining City</French>
+		<German>Jäger- und Bergstadt</German>
+		<Italian>Hunting and Mining City</Italian>
+		<Spanish>Hunting and Mining City</Spanish>
+	</TEXT>
+</Civ4GameText>
