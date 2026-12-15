@@ -67,11 +67,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_FOODWOOD_DO</Tag>
-		<English>Double-click your colony. Put one colonist on a field with food and one on a forest field (lumber). Only one colonist in the colony? Walk your second settler into the colony and press B (Join settlement) - then he works there too. The soldier stays in the colony as its guard.</English>
-		<French>Double-click your colony. Put one colonist on a field with food and one on a forest field (lumber). Only one colonist in the colony? Walk your second settler into the colony and press B (Join settlement) - then he works there too. The soldier stays in the colony as its guard.</French>
-		<German>Doppelklick auf deine Kolonie. Setz einen Kolonisten auf ein Feld mit Nahrung und einen auf ein Waldfeld (Holz). Nur ein Kolonist in der Kolonie? Lauf mit dem zweiten Siedlungsgründer in die Kolonie und drück B (Anschluss an Siedlung) - dann arbeitet er dort mit. Der Soldat bleibt als Wache in der Kolonie.</German>
-		<Italian>Double-click your colony. Put one colonist on a field with food and one on a forest field (lumber). Only one colonist in the colony? Walk your second settler into the colony and press B (Join settlement) - then he works there too. The soldier stays in the colony as its guard.</Italian>
-		<Spanish>Double-click your colony. Put one colonist on a field with food and one on a forest field (lumber). Only one colonist in the colony? Walk your second settler into the colony and press B (Join settlement) - then he works there too. The soldier stays in the colony as its guard.</Spanish>
+		<English>First choose what your colony builds. Your colonists then find their own work: lumber, carpentry and food. Walk your second settler into the colony and press B (Join settlement) - then he works there too. The soldier stays in the colony as its guard. Anyone you drag to a job yourself stays there.</English>
+		<French>First choose what your colony builds. Your colonists then find their own work: lumber, carpentry and food. Walk your second settler into the colony and press B (Join settlement) - then he works there too. The soldier stays in the colony as its guard. Anyone you drag to a job yourself stays there.</French>
+		<German>Wähl zuerst, was deine Kolonie bauen soll. Ihre Arbeit suchen sich die Kolonisten dann selbst: Holz, Zimmerei und Nahrung. Lauf mit dem zweiten Siedlungsgründer in die Kolonie und drück B (Anschluss an Siedlung) - dann arbeitet er dort mit. Der Soldat bleibt als Wache in der Kolonie. Wen du selbst auf einen Platz ziehst, der bleibt dort.</German>
+		<Italian>First choose what your colony builds. Your colonists then find their own work: lumber, carpentry and food. Walk your second settler into the colony and press B (Join settlement) - then he works there too. The soldier stays in the colony as its guard. Anyone you drag to a job yourself stays there.</Italian>
+		<Spanish>First choose what your colony builds. Your colonists then find their own work: lumber, carpentry and food. Walk your second settler into the colony and press B (Join settlement) - then he works there too. The soldier stays in the colony as its guard. Anyone you drag to a job yourself stays there.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_FOODWOOD_WHY</Tag>
@@ -91,11 +91,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_CARPENTER_DO</Tag>
-		<English>Double-click your colony and drag a colonist onto the building Carpenter's Shop.</English>
-		<French>Double-click your colony and drag a colonist onto the building Carpenter's Shop.</French>
-		<German>Doppelklick auf deine Kolonie und einen Kolonisten auf das Gebäude Zimmerei ziehen.</German>
-		<Italian>Double-click your colony and drag a colonist onto the building Carpenter's Shop.</Italian>
-		<Spanish>Double-click your colony and drag a colonist onto the building Carpenter's Shop.</Spanish>
+		<English>A carpenter starts work by himself once two colonists live in the colony and something is being built. So walk your second settler into the colony and press B (Join settlement).</English>
+		<French>A carpenter starts work by himself once two colonists live in the colony and something is being built. So walk your second settler into the colony and press B (Join settlement).</French>
+		<German>Ein Zimmermann geht von selbst an die Arbeit, sobald zwei Kolonisten in der Kolonie leben und etwas gebaut wird. Lauf also mit dem zweiten Siedlungsgründer in die Kolonie und drück B (Anschluss an Siedlung).</German>
+		<Italian>A carpenter starts work by himself once two colonists live in the colony and something is being built. So walk your second settler into the colony and press B (Join settlement).</Italian>
+		<Spanish>A carpenter starts work by himself once two colonists live in the colony and something is being built. So walk your second settler into the colony and press B (Join settlement).</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_CARPENTER_WHY</Tag>

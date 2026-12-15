@@ -345,3 +345,4 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Errungenschaft protestantischer Missionar | CIV4AchieveInfos.xml (über economy_apply.py, ACHIEVES_OFF) | ACHIEVE_FIRST_CHRISTIAN_MISSIONARY_PROT bActive 1 | bActive 0 (wie die anderen fünf) |
 | Doku | MEHRSPIELER.md, SCHNELLSTART.md, ENTWURF-1.0.md, UMSETZUNG-1.0.md, WAS-IST-NEU.md | König landet „bei seinen Kolonien“; alter Optionshinweis; Gut zu wissen ohne Versklavte, Schwur, Kirchenspende, erste Bürger | König landet an jeder Küstenkolonie des Teams; „Optionen prüfen (n)“ mit der Liste der geprüften Optionen; neue Punkte in Gut zu wissen; Nachträge zu 0.19/0.20 |
 | Build | CasualVersion.h | CASUAL_DLL_BUILD 1300 | 1310 |
+| Lagebild: Schritte „Bürger auf Nahrung und Holz“ und „Zimmermann“ | Assets/XML/Text/CIV4GameText_Casual_Lagebild.xml | Anleitung, Bürger von Hand zu setzen | Kolonisten suchen sich ihre Arbeit selbst; zweiter Siedlungsgründer mit B in die Kolonie |
