@@ -78,6 +78,13 @@ Eine neue Datei `CasualEconomy.cpp/.h` mit reinen Rechenfunktionen (lesen nur Sp
 3. Abstand: keine gemeinsamen Arbeitsfelder (≥ 5 Felder Abstand bei Radius 2), höchstens 8 Felder von der Hauptstadt oder Küste (Transport), Plätze anderer Spieler sind tabu.
 Gleichstand entscheidet der Feldindex. Kein Zufall.
 
+**5.7 Grundsatz 90 % (wajo, 15.12.).** Kein Bedarf wird zu 100 % gedeckt, wenn die letzten Prozente etwas Wertvolleres blockieren: Eine Deckung von etwa 90 % gilt überall als erfüllt (Pareto: mit wenig Aufwand das meiste erreichen). **Einzige Ausnahme ist Nahrung** – sie wird immer voll gedeckt. Das gilt für:
+- Mindestwald (5 statt 6 Felder),
+- Eingangswaren der Verarbeiter (ein Gebäude gilt als versorgt, wenn 90 % des Bedarfs aus Vorrat und Zulauf kommen; die Automatik zieht dafür keinen Bürger von einer wertvolleren Ware ab),
+- Nachschub- und Lagerschwellen (aufgefüllt wird bis 90 % des Solls),
+- Bauliste (ein Gebäude wird begonnen, wenn 90 % des Werkzeugs da oder im Zulauf sind),
+- die Bewertung der Stadtplätze (ein Platz, der eine Rolle zu 90 % erfüllt, gilt als gleichwertig; dann entscheidet der Gewinn).
+
 **5.6 Wo gerechnet wird.** Der Plan ist reine Anzeige und wird wie bisher je Rechner berechnet (kein Spielzustand, kein Speichern nötig). Die Rolle einer **bestehenden** Stadt dagegen ist Spielzustand: Sie wird beim Bestätigen des Plans über einen vorhandenen, synchronisierten Auftrag gesetzt (siehe 6.1).
 
 ## 6. Automatik
@@ -123,11 +130,11 @@ Am Anfang von `AI_chooseProduction`: die Bauliste der Rolle (5.4) der Reihe nach
 
 ### 6.5 Pioniere
 
-**Holzbedarf einer großen Stadt** (aus den Spieldateien): 4 Zimmerleute in der Wagnerei verbrauchen 28 Holz je Runde, als Experten 56; die Möbelfabrik weitere 24 (Experten 48). Ein Holzfäller-Experte schlägt auf einem Waldfeld 7 Holz, mit Holzfällerlager 10. Für die Hämmer einer voll ausgebauten Stadt mit Experten braucht es also 6 Waldfelder (6 × 10 = 60 ≥ 56); mit Möbelkette 10.
+**Holzbedarf einer großen Stadt** (aus den Spieldateien): 4 Zimmerleute in der Wagnerei verbrauchen 28 Holz je Runde, als Experten 56; die Möbelfabrik weitere 24 (Experten 48). Ein Holzfäller-Experte schlägt auf einem Waldfeld 7 Holz, mit Holzfällerlager 10. Volle Deckung der Hämmer einer voll ausgebauten Stadt mit Experten wären 6 Waldfelder (60 ≥ 56), mit Möbelkette 10. Nach dem 90-%-Grundsatz (siehe 5.7) reichen 5 Felder (50 von 56 = 89 %) bzw. 9; das sechste Feld bleibt für wertvollere Waren frei.
 
 Die Waldregel gilt für alle automatischen Pioniere menschlicher Spieler (der Automatik-Befehl des Pioniers ist hier der Schalter); von Hand gesteuerte Pioniere sind nie betroffen.
 
-**Regel Mindestwald:** Hafen- und Pflanzerstadt 6 Waldfelder, Waldstadt 10, Jäger-/Bergstadt 6; Stadt ohne Rolle 6. Gezählt werden Felder im Radius mit Holzertrag ≥ 3.
+**Regel Mindestwald:** Hafen- und Pflanzerstadt 5 Waldfelder, Waldstadt 9, Jäger-/Bergstadt 5; Stadt ohne Rolle 5. Gezählt werden Felder im Radius mit Holzertrag ≥ 3.
 
 Eingriff in `AI_bestPlotBuild` (bei CvCityAI.cpp:5513), nur für menschliche Spieler:
 1. Liegt die Stadt **über** dem Mindestwald: Roden ist erlaubt, und zwar zuerst auf Sonderfeldern (Bodenschatz unter Wald: Tabak, Zucker, Baumwolle, Erz, Silber) – hoher Festwert –, danach nur dort, wo der Feldwert laut Gewinnmodell ohne Wald um mindestens die Hälfte höher ist.
@@ -178,7 +185,7 @@ Eingriff in `AI_bestPlotBuild` (bei CvCityAI.cpp:5513), nur für menschliche Spi
 
 1. Streifenkarte, 4 Spieler: Jeder Plan enthält Hafenstadt, Waldstadt und eine Pflanzer- oder Bergstadt; kein Platz teilt Felder mit einem anderen.
 2. Eine Stadt mit bestätigtem Plan läuft 30 Runden ohne Eingriff: nie negative Nahrung, Experten in ihrem Beruf, Bauliste folgt der Rolle, Lager läuft nicht über, solange ein Wagen da ist.
-3. Zwei automatische Pioniere, 30 Runden: Jede Stadt hat danach mindestens ihren Mindestwald; Sonderfelder über dem Mindestwald sind erschlossen.
+3. Zwei automatische Pioniere, 30 Runden: Jede Stadt hat danach mindestens ihren Mindestwald (5, Waldstadt 9); Sonderfelder über dem Mindestwald sind erschlossen.
 4. Der Neuling gründet in Zug 1–2 und hat bis Zug 20 die Checkliste ohne Hilfe von außen erledigt.
 5. Zwei Testabende ohne Synchronisationsfehler.
 
