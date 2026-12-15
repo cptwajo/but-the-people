@@ -136,3 +136,4 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Assets/XML/CivEffects/CIV4CivEffectsInfos.xml | DEFAULT_EUROPEAN: Gebäude und Landtransporte | alle erlaubt | 12 Gebäude (4./5. Stufen) und Treck, Postkutsche, Conestoga-Wagen, Fuhrwerk gesperrt |
 | Assets/XML/Buildings/CIV4BuildingInfos.xml | Statue des Gouverneurs braucht | Überregionaler Kolonialmarkt | Städtischer Markt |
 | Assets/XML/GameInfo/CIV4FatherInfos.xml, Events/CIV4EventInfos.xml | Geschenkte Landtransporte | Treck, Postkutsche | Planwagen |
+| Assets/XML/CivEffects/CIV4CivEffectsInfos.xml, GameInfo/CIV4FatherInfos.xml | Treck (4 Plätze) | gesperrt, Geschenk Planwagen | wieder baubar, Geschenk Treck |

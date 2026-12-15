@@ -1386,7 +1386,7 @@
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_WAGON_TRAIN</UnitClass>
+					<UnitClass>UNITCLASS_TREK</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>

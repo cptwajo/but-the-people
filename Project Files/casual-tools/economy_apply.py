@@ -70,7 +70,7 @@ REPLACEMENT = {
 	'SHIP_OF_THE_LINE': 'FRIGATE', 'COLONIAL_MAN_O_WAR': 'FRIGATE', 'FLUYT': 'MERCHANTMAN', 'CARRACK': 'MERCHANTMAN',
 	'WEST_INDIAMAN': 'MERCHANTMAN', 'BIG_COASTAL_SHIP': 'MERCHANTMAN', 'SMALL_COASTAL_SHIP': 'CARAVEL',
 	'FISHING_BOAT': 'CARAVEL', 'WHALING_BOAT': 'CARAVEL',
-	'TREK': 'WAGON_TRAIN', 'STAGECOACH': 'WAGON_TRAIN', 'CARRIER': 'WAGON_TRAIN', 'TRAIN': 'WAGON_TRAIN',
+	'STAGECOACH': 'WAGON_TRAIN', 'CARRIER': 'WAGON_TRAIN', 'TRAIN': 'WAGON_TRAIN',
 }
 
 # national experts give way to the general expert of their class (PLAN-1.0.md G3)
@@ -512,11 +512,12 @@ def trait_remap():
 	log.append('founding father bonuses moved to remaining workshops: %d' % n[0])
 
 # ---------------------------------------------------------------- 12. less depth (KOMPLEXITAET.md 2 and 4), colonial players only
-# 4th and 5th steps of a building chain, and four of six land transports. Locked in DEFAULT_EUROPEAN, not DEFAULT_ALL,
+# 4th and 5th steps of a building chain, and three of six land transports. Locked in DEFAULT_EUROPEAN, not DEFAULT_ALL,
 # because natives use the classes GREAT_BASTION (native wall) and CUSTOM_OFFICE (chickee) for their own buildings.
 SLIM_BUILDING_CLASSES = """GREAT_TOOL_FACTORY GREAT_ARSENAL GREAT_WHEELWRIGHTS_WORKSHOP GREAT_CATHEDRAL MINSTER
 GREAT_UNIVERSITY GREAT_SHIPYARD CITADEL GREAT_BASTION CUSTOM_OFFICE CENTRAL_CITY_MARKET TRAIN_STATION""".split()
-SLIM_UNIT_CLASSES = 'TREK STAGECOACH CARRIER TRAIN'.split()
+# the trek (4 slots, needs a lumber mill) stays as the big wagon
+SLIM_UNIT_CLASSES = 'STAGECOACH CARRIER TRAIN'.split()
 
 def slim():
 	rel = 'CivEffects/CIV4CivEffectsInfos.xml'

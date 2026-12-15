@@ -681,10 +681,6 @@
 			</AllowConqueringCities>
 			<AllowUnitClasses>
 				<AllowUnitClass>
-					<eUnitClass>UNITCLASS_TREK</eUnitClass>
-					<iAllow>-50</iAllow>
-				</AllowUnitClass>
-				<AllowUnitClass>
 					<eUnitClass>UNITCLASS_STAGECOACH</eUnitClass>
 					<iAllow>-50</iAllow>
 				</AllowUnitClass>
