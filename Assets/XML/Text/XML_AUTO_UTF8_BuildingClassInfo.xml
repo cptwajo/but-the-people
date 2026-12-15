@@ -158,14 +158,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDINGCLASS_CATHEDRAL</Tag>
-		<English>Cathedral</English>
+		<English>Abbey</English>
 		<French>
 			<Text>Cathédrale:Cathédrales</Text>
 			<Gender>Female</Gender>
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Kathedrale:Kathedralen</Text>
+			<Text>Abtei</Text>
 			<Gender>Female</Gender>
 			<Plural>0:1</Plural>
 		</German>
@@ -329,7 +329,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Kontinentalkongress</Text>
+			<Text>Kolonialkongress</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -751,14 +751,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDINGCLASS_HORSE_MARKET</Tag>
-		<English>Grand Horse and Cattle Market</English>
+		<English>Grand Horse Market</English>
 		<French>
 			<Text>Grande Halle aux bestiaux</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Großer Viehmarkt</Text>
+			<Text>Großer Pferdemarkt</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -870,7 +870,7 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Dorfmarkt:Dofrmärkte</Text>
+			<Text>Dorfmarkt:Dorfmärkte</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1019,13 +1019,13 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDINGCLASS_RANCH</Tag>
-		<English>Ranch</English>
+		<English>Large Stable</English>
 		<French>
 			<Text>Ranch:Ranchs</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</French>
-		<German>Ranch</German>
+		<German>Große Stallungen</German>
 		<Italian>
 			<Text>Fattoria</Text>
 			<Gender>Female</Gender>
@@ -1132,25 +1132,25 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDINGCLASS_SPICE_TRADERS_HALL</Tag>
-		<English>Spice Trader's Hall</English>
+		<English>Silverworks</English>
 		<French>Halle aux Épices</French>
-		<German>Gewürzhandelshalle</German>
+		<German>Silbermanufaktur</German>
 		<Italian>Spice Traders Hall</Italian>
 		<Spanish>Spice Traders Hall</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDINGCLASS_SPICE_TRADERS_HOUSE</Tag>
-		<English>Spice Trader's House</English>
+		<English>Silversmith's House</English>
 		<French>Maison de l'épicier</French>
-		<German>Haus des Gewürzhändlers</German>
+		<German>Haus des Silberschmieds</German>
 		<Italian>Spice Trader's House</Italian>
 		<Spanish>Spice Trader's House</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDINGCLASS_SPICE_TRADERS_POST</Tag>
-		<English>Spice Trading Post</English>
+		<English>Silversmithy</English>
 		<French>Épicerie</French>
-		<German>Gewürzhandelsposten</German>
+		<German>Silberschmiede</German>
 		<Italian>Spice Trading Post</Italian>
 		<Spanish>Spice Trading Post</Spanish>
 	</TEXT>
@@ -1294,7 +1294,7 @@
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</French>
-		<German>Tabakhaus</German>
+		<German>Haus des Tabakhändlers</German>
 		<Italian>
 			<Text>Casa del tabaccaio</Text>
 			<Gender>Female</Gender>
@@ -1314,7 +1314,7 @@
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</French>
-		<German>Tabakwarenbetrieb</German>
+		<German>Tabakladen</German>
 		<Italian>
 			<Text>Negozio del tabaccaio</Text>
 			<Gender>Male</Gender>

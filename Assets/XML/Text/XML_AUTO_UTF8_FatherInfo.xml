@@ -387,9 +387,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_BETSY_ROSS_STRATEGY</Tag>
-		<English>Turn your woolcloth industry into a force to be reckoned with by convincing [COLOR_TECH_TEXT]Betsy Ross[COLOR_REVERT] to join your Continental Congress! All cloth-producing buildings generate additional [COLOR_HIGHLIGHT_TEXT]Woolcloth[COLOR_REVERT] every turn with Ross on your side. The breeding rate of [COLOR_HIGHLIGHT_TEXT]Sheep[COLOR_REVERT] is also increased.</English>
+		<English>[COLOR_TECH_TEXT]Betsy Ross[COLOR_REVERT] brings an [LINK=UNIT_RANCHER]expert horse breeder[\LINK] and a [LINK=UNIT_WEAVER]master weaver[\LINK]. In the [LINK=BUILDING_TAILOR_HOUSE]tailor's house[\LINK], [LINK=BUILDING_TAILOR_SHOP]tailor's shop[\LINK] and [LINK=BUILDING_TAILOR_FACTORY]clothing factory[\LINK] your colonists make 1, 2 and 3 more [LINK=YIELD_FESTIVE_CLOTHES]formal clothes[\LINK].</English>
 		<French>Transformez votre production de draps de laine en une industrie qui se respecte en convaincant [COLOR_TECH_TEXT]Betsy Ross[COLOR_REVERT] de rejoindre votre Congrès Continental ! Les bâtiments de tissage généreront un bonus de production en [COLOR_HIGHLIGHT_TEXT]drap de laine[COLOR_REVERT] à chaque tour. Le taux de reproduction des [COLOR_HIGHLIGHT_TEXT]moutons[COLOR_REVERT] augmente également.</French>
-		<German>Geben Sie Ihrer Stoffindustrie den entscheidenden Impuls, indem Sie [COLOR_TECH_TEXT]Betsy Ross[COLOR_REVERT] überzeugen, Ihrem Kontinentalkongress beizutreten! Mit Ross auf Ihrer Seite erzeugen alle Stoff produzierenden Gebäude in jeder Runde zusätzlichen [COLOR_HIGHLIGHT_TEXT]Wollstoff[COLOR_REVERT] und die Zucht von [COLOR_HIGHLIGHT_TEXT]Schafen[COLOR_REVERT] wird ebenfalls gesteigert.</German>
+		<German>[COLOR_TECH_TEXT]Betsy Ross[COLOR_REVERT] bringt einen [LINK=UNIT_RANCHER]Erfahrenen Pferdezüchter[\LINK] und einen [LINK=UNIT_WEAVER]Meister-Weber[\LINK]. In dem [LINK=BUILDING_TAILOR_HOUSE]Haus des Schneiders[\LINK], dem [LINK=BUILDING_TAILOR_SHOP]Schneiderladen[\LINK] und der [LINK=BUILDING_TAILOR_FACTORY]Schneiderei[\LINK] stellen Ihre Kolonisten 1, 2 und 3 [LINK=YIELD_FESTIVE_CLOTHES]Festliche Kleidung[\LINK] mehr her.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_BLACKBEARD</Tag>
@@ -991,9 +991,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_FRANCISCO_PIZARRO_STRATEGY</Tag>
-		<English>Claim the wealth of the New World as your own with [COLOR_TECH_TEXT]Francisco Pizarro[COLOR_REVERT] by your side. With Pizarro as a Founding Father, all your Gunpowder units will receive extra gold when pillaging enemy settlements.</English>
+		<English>[COLOR_TECH_TEXT]Francisco Pizarro[COLOR_REVERT] brings two [LINK=UNIT_MOUNTED_CONQUISTADOR]mounted conquistadores[\LINK], and all your land combat units receive the [LINK=PROMOTION_LOOTER]Looter[\LINK] promotion.</English>
 		<French>Appropriez-vous les richesses du Nouveau monde en accueillant le Père fondateur [COLOR_TECH_TEXT]Francisco Pizarro[COLOR_REVERT] au sein de votre colonie. Grâce à Pizzaro, vos unités utilisant la poudre à canon amasseront davantage d'or lorsqu'elles pilleront les colonies ennemies.</French>
-		<German>[COLOR_TECH_TEXT]Francisco Pizarro[COLOR_REVERT] hilft Ihnen, sich die Reichtümer der Neuen Welt anzueignen. Mit Pizarro als Gründervater erhalten Ihre sämtlichen Schießpulver-Einheiten zusätzliches Gold, wenn sie feindliche Siedlungen plündern.</German>
+		<German>[COLOR_TECH_TEXT]Francisco Pizarro[COLOR_REVERT] bringt zwei [LINK=UNIT_MOUNTED_CONQUISTADOR]Berittene Konquistadoren[\LINK], und alle Ihre Kampfeinheiten an Land erhalten die Beförderung [LINK=PROMOTION_LOOTER]Plünderer[\LINK].</German>
 		<Italian>Rivendica le ricchezze del Nuovo Mondo, con [COLOR_TECH_TEXT]Francisco Pizarro[COLOR_REVERT] al tuo fianco. Con Pizarro come Padre Fondatore tutte le tue unità con armi da fuoco otterranno oro extra, quando saccheggeranno gli insediamenti nemici.</Italian>
 		<Spanish>Apoderaos de la riqueza del Nuevo Mundo con [COLOR_TECH_TEXT]Francisco Pizarro[COLOR_REVERT] de vuestro lado. Con Pizarro como Padre fundador, todas vuestras unidades con armas de pólvora recibirán Oro adicional al saquear asentamientos enemigos.</Spanish>
 	</TEXT>
@@ -1116,9 +1116,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_GABRIEL_DE_CLIEU_STRATEGY</Tag>
-		<English>Increase the production of [COLOR_HIGHLIGHT_TEXT]Coffeeberries[COLOR_REVERT] on your plantations dramatically by adding [COLOR_TECH_TEXT]Sieur de Clieu[COLOR_REVERT] to your colony as a Founding Father.</English>
+		<English>[COLOR_TECH_TEXT]Sieur de Clieu[COLOR_REVERT] brings an [LINK=UNIT_TOBACCO_PLANTER]expert tobacco planter[\LINK] and a [LINK=UNIT_DISTILLER]master distiller[\LINK]. In the [LINK=BUILDING_BAKER_HOUSE]baker's house[\LINK], [LINK=BUILDING_BAKER_SHOP]baker's shop[\LINK] and [LINK=BUILDING_BAKERY]bakery[\LINK] your colonists make 1, 2 and 3 more [LINK=YIELD_BAKERY_GOODS]provisions[\LINK].</English>
 		<French>Augmentez drastiquement la production de [COLOR_HIGHLIGHT_TEXT]grains de café[COLOR_REVERT] dans vos plantations en ralliant [COLOR_TECH_TEXT]Sieur de Clieu[COLOR_REVERT] à vos Pères Fondateurs.</French>
-		<German>[COLOR_TECH_TEXT]Sieur de Clieu[COLOR_REVERT] ebnet Euch den Weg zum führenden Kaffee-Produzenten der Neuen Welt! Mit Sieur de Clieu an Eurer Seite wird die Produktion von [COLOR_HIGHLIGHT_TEXT]Kaffeebeeren[COLOR_REVERT] in Euren Kolonien deutlich gesteigert, zudem erhaltet Ihr [COLOR_HIGHLIGHT_TEXT]1 Kaffepflanzer[COLOR_REVERT] sowie [COLOR_HIGHLIGHT_TEXT]1 Fermentierer[COLOR_REVERT].</German>
+		<German>[COLOR_TECH_TEXT]Sieur de Clieu[COLOR_REVERT] bringt einen [LINK=UNIT_TOBACCO_PLANTER]Erfahrenen Tabakpflanzer[\LINK] und einen [LINK=UNIT_DISTILLER]Brennermeister[\LINK]. In dem [LINK=BUILDING_BAKER_HOUSE]Haus des Bäckers[\LINK], dem [LINK=BUILDING_BAKER_SHOP]Bäckerladen[\LINK] und der [LINK=BUILDING_BAKERY]Bäckerei[\LINK] stellen Ihre Kolonisten 1, 2 und 3 [LINK=YIELD_BAKERY_GOODS]Proviant[\LINK] mehr her.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_GABRIEL_LALLEMANT</Tag>
@@ -1333,9 +1333,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_GREGORIO_DE_MATTOS_E_GUERRA_STRATEGY</Tag>
-		<English>Add a ring of liberty to your sermons by adopting [COLOR_TECH_TEXT]Gregório de Matos[COLOR_REVERT] as a Founding Father. With Matos e Guerra on your side, all your [COLOR_BUILDING_TEXT]Churches[COLOR_REVERT] and [COLOR_BUILDING_TEXT]Cathedrals[COLOR_REVERT] will produce [COLOR_HIGHLIGHT_TEXT]Liberty Bells[COLOR_REVERT]!</English>
+		<English>Add a ring of liberty to your sermons by adopting [COLOR_TECH_TEXT]Gregório de Matos[COLOR_REVERT] as a Founding Father. With Matos e Guerra on your side, all your [COLOR_BUILDING_TEXT]Churches[COLOR_REVERT] and [COLOR_BUILDING_TEXT]Abbeys[COLOR_REVERT] will produce [COLOR_HIGHLIGHT_TEXT]Liberty Bells[COLOR_REVERT]!</English>
 		<French>Adoptez le Père fondateur [COLOR_TECH_TEXT]Gregório de Matos[COLOR_REVERT] et vos sermons porteront la liberté aux nues. Avec Matos e Guerra de votre côté, vos [COLOR_BUILDING_TEXT]églises[COLOR_REVERT] et vos [COLOR_BUILDING_TEXT]cathédrales[COLOR_REVERT] produiront des [COLOR_HIGHLIGHT_TEXT]Cloches de la liberté[COLOR_REVERT] !</French>
-		<German>Predigen Sie Freiheit, indem Sie [COLOR_TECH_TEXT]Gregório de Matos[COLOR_REVERT] als Gründervater einsetzen. Wenn Matos e Guerra auf Ihrer Seite ist, produzieren all Ihre [COLOR_BUILDING_TEXT]Kirchen[COLOR_REVERT] und [COLOR_BUILDING_TEXT]Kathedralen[COLOR_REVERT] [COLOR_HIGHLIGHT_TEXT]Freiheitsglocken[COLOR_REVERT]!</German>
+		<German>Predigen Sie Freiheit, indem Sie [COLOR_TECH_TEXT]Gregório de Matos[COLOR_REVERT] als Gründervater einsetzen. Wenn Matos e Guerra auf Ihrer Seite ist, produzieren all Ihre [COLOR_BUILDING_TEXT]Kirchen[COLOR_REVERT] und [COLOR_BUILDING_TEXT]Abteien[COLOR_REVERT] [COLOR_HIGHLIGHT_TEXT]Freiheitsglocken[COLOR_REVERT]!</German>
 		<Italian>Aggiungi una nota di libertà ai tuoi sermoni, adottando [COLOR_TECH_TEXT]Gregório de Matos[COLOR_REVERT] come Padre Fondatore. Con Matos e Guerra al tuo fianco, tutte le tue [COLOR_BUILDING_TEXT]chiese[COLOR_REVERT] e le tue [COLOR_BUILDING_TEXT]cattedrali[COLOR_REVERT] produrranno [COLOR_HIGHLIGHT_TEXT]campane della libertà[COLOR_REVERT]!</Italian>
 		<Spanish>Agregue un halo de libertad a vuestros sermones con [COLOR_TECH_TEXT]Gregório de Matos[COLOR_REVERT] como Padre fundador. Con de Matos e Guerrade vuestro lado, todas vuestras [COLOR_BUILDING_TEXT]Iglesias[COLOR_REVERT] y [COLOR_BUILDING_TEXT]Catedrales[COLOR_REVERT] producirán [COLOR_HIGHLIGHT_TEXT]Campanas de la libertad[COLOR_REVERT].</Spanish>
 	</TEXT>
@@ -1775,9 +1775,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_JACQUES_CARTIER_STRATEGY</Tag>
-		<English>Sail boldly through the oceans by adding [COLOR_TECH_TEXT]Jacques Cartier[COLOR_REVERT] to your colony as a Founding Father. When Cartier joins your colony, all [COLOR_HIGHLIGHT_TEXT]Storms and Winds[COLOR_REVERT] will cost less movement and will give you an advantage when fighting against other ships.</English>
+		<English>[COLOR_TECH_TEXT]Jacques Cartier[COLOR_REVERT] brings two [LINK=UNIT_PRIVATEER]privateers[\LINK], and all your ships receive the [LINK=PROMOTION_SEA_EXPLORER]Sea Explorer[\LINK] and [LINK=PROMOTION_MOBILITY2]Mobility II[\LINK] promotions.</English>
 		<French>Naviguez avec audace à travers les océances en ajoutant [COLOR_TECH_TEXT]Jacques Cartier[COLOR_REVERT] à vos Pères Fondateurs. Lorsque Cartier rejoint vos colonies, tous les [COLOR_HIGHLIGHT_TEXT]vents[COLOR_REVERT] et les [COLOR_HIGHLIGHT_TEXT]tempêtes[COLOR_REVERT] vous reduiront de manière moindre votre vitesse et vous apporteront un avantage supplémentaire lors des combats.</French>
-		<German>Wollt Ihr kühn und unerschrocken die rauhe See befahren, so kann Euch [COLOR_TECH_TEXT]Jacques Cartier[COLOR_REVERT] dabei sehr dienlich sein: Mit diesem seetüchtigen Gründervater in Euren Reihen kosten Euch [COLOR_HIGHLIGHT_TEXT]Stürme und Winde[COLOR_REVERT] weniger Bewegungspunkte, ausserdem erhaltet Ihr [COLOR_HIGHLIGHT_TEXT]1 Brigantine[COLOR_REVERT].</German>
+		<German>[COLOR_TECH_TEXT]Jacques Cartier[COLOR_REVERT] bringt zwei [LINK=UNIT_PRIVATEER]Kaperschiffe[\LINK], und alle Ihre Schiffe erhalten die Beförderungen [LINK=PROMOTION_SEA_EXPLORER]Entdecker der Meere[\LINK] und [LINK=PROMOTION_MOBILITY2]Mobilität II[\LINK].</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_JACQUES_MARQUETTE</Tag>
@@ -1863,9 +1863,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_JAKOB_FUGGER_STRATEGY</Tag>
-		<English>The famous merchant [COLOR_TECH_TEXT]Jakob Fugger[COLOR_REVERT] can help our colonies to great wealth. If Fugger joins the Continental Congress, the production of precious [COLOR_HIGHLIGHT_TEXT]spices[COLOR_REVERT] and [COLOR_HIGHLIGHT_TEXT]salt[COLOR_REVERT] in our colonies will be significantly increased. He also provides one [COLOR_HIGHLIGHT_TEXT]pepper planter[COLOR_REVERT] and one [COLOR_HIGHLIGHT_TEXT]spice merchant[COLOR_REVERT].</English>
+		<English>[COLOR_TECH_TEXT]Jakob Fugger[COLOR_REVERT] brings an [LINK=UNIT_TOBACCO_PLANTER]expert tobacco planter[\LINK] and a [LINK=UNIT_SPICE_TRADER]master silversmith[\LINK]. In the [LINK=BUILDING_SPICE_TRADERS_HOUSE]silversmith's house[\LINK], [LINK=BUILDING_SPICE_TRADERS_POST]silversmithy[\LINK] and [LINK=BUILDING_SPICE_TRADERS_HALL]silverworks[\LINK] your colonists make 1, 2 and 3 more [LINK=YIELD_LUXURY_GOODS]silverware[\LINK].</English>
 		<French>Amplifiez votre production d'[COLOR_HIGHLIGHT_TEXT]épices[COLOR_REVERT] et de [COLOR_HIGHLIGHT_TEXT]sel[COLOR_REVERT] en ajoutant [COLOR_TECH_TEXT]Jakob Fugger[COLOR_REVERT] à vos Pères Fondateurs. Lorsque Fugger vous a rejoint, il utilisera son empire commerciale pour augmenter l'efficacité de toute la ligne de production.</French>
-		<German>Der berühmte Kaufmann [COLOR_TECH_TEXT]Jakob Fugger[COLOR_REVERT] kann unseren Kolonien zu grossem Reichtum verhelfen. Tritt Fugger dem Kontinentalkongress bei, wird die Produktion von kostbaren [COLOR_HIGHLIGHT_TEXT]Gewürzen[COLOR_REVERT] und [COLOR_HIGHLIGHT_TEXT]Salz[COLOR_REVERT] in unseren Kolonien deutlich gesteigert, ausserdem erhalten wir [COLOR_HIGHLIGHT_TEXT]1 Pfefferplanzer[COLOR_REVERT] sowie [COLOR_HIGHLIGHT_TEXT]1 Gewürzhändler[COLOR_REVERT].</German>
+		<German>[COLOR_TECH_TEXT]Jakob Fugger[COLOR_REVERT] bringt einen [LINK=UNIT_TOBACCO_PLANTER]Erfahrenen Tabakpflanzer[\LINK] und einen [LINK=UNIT_SPICE_TRADER]Silberschmiedemeister[\LINK]. In dem [LINK=BUILDING_SPICE_TRADERS_HOUSE]Haus des Silberschmieds[\LINK], der [LINK=BUILDING_SPICE_TRADERS_POST]Silberschmiede[\LINK] und der [LINK=BUILDING_SPICE_TRADERS_HALL]Silbermanufaktur[\LINK] stellen Ihre Kolonisten 1, 2 und 3 [LINK=YIELD_LUXURY_GOODS]Silberwaren[\LINK] mehr her.</German>
 		<Italian>Il famoso mercante [COLOR_TECH_TEXT]Jakob Fugger[COLOR_REVERT] può aiutare le nostre colonie a raggiungere grandi ricchezze. Se Fugger si unisce al Congresso Continentale, la produzione di preziose spezie [COLOR_HIGHLIGHT_TEXT]spezie[COLOR_REVERT] e [COLOR_HIGHLIGHT_TEXT]sale [COLOR_REVERT] nelle nostre colonie aumenterà in modo significativo, Inoltre otteniamo [COLOR_HIGHLIGHT_TEXT]1 piantagione di peperoni[COLOR_REVERT] e [COLOR_HIGHLIGHT_TEXT]1 commerciante di spezie[COLOR_REVERT].</Italian>
 		<Spanish>El famoso comerciante [COLOR_TECH_TEXT]Jakob Fugger[COLOR_REVERT] puede ayudar a nuestras colonias a conseguir grandes riquezas. Si Fugger se une al Congreso Continental, la producción de las preciosas [COLOR_HIGHLIGHT_TEXT]especias[COLOR_REVERT] y la [COLOR_HIGHLIGHT_TEXT]sal[COLOR_REVERT] en nuestras colonias se incrementará significativamente, además obtenemos [COLOR_HIGHLIGHT_TEXT]1 plantador de pimienta[COLOR_REVERT] y [COLOR_HIGHLIGHT_TEXT]1 comerciante de especias[COLOR_REVERT].</Spanish>
 	</TEXT>
@@ -1908,9 +1908,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_JAMES_MADISON_STRATEGY</Tag>
-		<English>With [COLOR_TECH_TEXT]James Madison[COLOR_REVERT] on your side, you'll be able to arm your citizens like never before! This Founding Father improves [COLOR_HIGHLIGHT_TEXT]Gun[COLOR_REVERT] production in all your settlements!</English>
+		<English>With [COLOR_TECH_TEXT]James Madison[COLOR_REVERT] the [LINK=BUILDING_ARMORY]armoury[\LINK], [LINK=BUILDING_MAGAZINE]magazine[\LINK] and [LINK=BUILDING_ARSENAL]arsenal[\LINK] make 1, 2 and 4 more [LINK=YIELD_MUSKETS]guns[\LINK] and [LINK=YIELD_CANNONS]cannons[\LINK].</English>
 		<French>Le Père fondateur [COLOR_TECH_TEXT]James Madison[COLOR_REVERT] vous permet d'armer vos citoyens comme jamais auparavant en augmentant la production d'[COLOR_HIGHLIGHT_TEXT]armes à feu[COLOR_REVERT] de toutes vos colonies !</French>
-		<German>Mit [COLOR_TECH_TEXT]James Madison[COLOR_REVERT] auf Ihrer Seite können Sie Ihre Bürger bewaffnen wie nie zuvor! Dieser Gründervater steigert die Produktion von [COLOR_HIGHLIGHT_TEXT]Gewehren[COLOR_REVERT] in all Ihren Siedlungen!</German>
+		<German>Mit [COLOR_TECH_TEXT]James Madison[COLOR_REVERT] stellen [LINK=BUILDING_ARMORY]Waffenkammer[\LINK], [LINK=BUILDING_MAGAZINE]Magazin[\LINK] und [LINK=BUILDING_ARSENAL]Arsenal[\LINK] 1, 2 und 4 [LINK=YIELD_MUSKETS]Schusswaffen[\LINK] und [LINK=YIELD_CANNONS]Kanonen[\LINK] mehr her.</German>
 		<Italian>Con [COLOR_TECH_TEXT]James Madison[COLOR_REVERT] al tuo fianco, potrai armare i tuoi cittadini come non hai mai fatto prima! Questo Padre Fondatore migliora la produzione di [COLOR_HIGHLIGHT_TEXT]armi[COLOR_REVERT] in tutti i tuoi insediamenti!</Italian>
 		<Spanish>Con [COLOR_TECH_TEXT]James Madison[COLOR_REVERT] de vuestro lado, podréis armar a más ciudadanos que nunca. Este Padre fundador mejora la producción de [COLOR_HIGHLIGHT_TEXT]Mosquetes[COLOR_REVERT] en todos vuestros asentamientos.</Spanish>
 	</TEXT>
@@ -2119,9 +2119,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_JOHN_ADAMS_STRATEGY</Tag>
-		<English>With [COLOR_TECH_TEXT]John Adams[COLOR_REVERT] in your Continental Congress, education will improve by 25% everywhere and each [COLOR_BUILDING_TEXT]University[COLOR_REVERT] and [COLOR_BUILDING_TEXT]Great University[COLOR_REVERT]in your colony will produce [COLOR_HIGHLIGHT_TEXT]Bells[COLOR_REVERT]!</English>
+		<English>With [COLOR_TECH_TEXT]John Adams[COLOR_REVERT] education improves by 25% everywhere, and each [LINK=BUILDING_UNIVERSITY]university[\LINK] produces 10 [LINK=YIELD_BELLS]liberty bells[\LINK].</English>
 		<French>Avec [COLOR_TECH_TEXT]John Adams[COLOR_REVERT] dans votre Congrès continental, l'éducation s'améliorera de 25% partout et chaque [COLOR_BUILDING_TEXT]Université[COLOR_REVERT] et [COLOR_BUILDING_TEXT]Grande Université[COLOR_REVERT]de votre colonie produira des [COLOR_HIGHLIGHT_TEXT]Cloches[COLOR_REVERT] !</French>
-		<German>Mit [COLOR_TECH_TEXT]John Adams[COLOR_REVERT] in Ihrem Kontinentalkongress wird sich die Bildung überall um 25% verbessern und jede [COLOR_BUILDING_TEXT]Universität[COLOR_REVERT] und [COLOR_BUILDING_TEXT]Große Universität[COLOR_REVERT]in Ihrer Kolonie wird [COLOR_HIGHLIGHT_TEXT]Freiheitsglocken[COLOR_REVERT] produzieren!</German>
+		<German>Mit [COLOR_TECH_TEXT]John Adams[COLOR_REVERT] verbessert sich die Bildung überall um 25 %, und jede [LINK=BUILDING_UNIVERSITY]Universität[\LINK] erzeugt 10 [LINK=YIELD_BELLS]Freiheitsglocken[\LINK].</German>
 		<Italian>Con [COLOR_TECH_TEXT]John Adams[COLOR_REVERT] nel vostro Congresso Continentale, l'istruzione migliorerà del 25% ovunque e ogni [COLOR_BUILDING_TEXT]Università[COLOR_REVERT] e [COLOR_BUILDING_TEXT]Grande Università[COLOR_REVERT]nella vostra colonia produrrà [COLOR_HIGHLIGHT_TEXT]Campane[COLOR_REVERT]!</Italian>
 		<Spanish>¡Con [COLOR_TECH_TEXT]John Adams[COLOR_REVERT] en su Congreso Continental, la educación mejorará en un 25% en todas partes y cada [COLOR_BUILDING_TEXT]Universidad[COLOR_REVERT] y [COLOR_BUILDING_TEXT]Gran Universidad[COLOR_REVERT]en su colonia producirá [COLOR_HIGHLIGHT_TEXT]Campanas[COLOR_REVERT]!</Spanish>
 	</TEXT>
@@ -2162,9 +2162,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_JOHN_AUGUST_SUTTER_STRATEGY</Tag>
-		<English>Improve your livestock breeding by adopting [COLOR_TECH_TEXT]Johann August Sutter[COLOR_REVERT] as a Founding Father. He will supply two [COLOR_HIGHLIGHT_TEXT]Master Ranchers[COLOR_REVERT] and [COLOR_HIGHLIGHT_TEXT]breeding rates for Cattle, Sheep and Horses[COLOR_REVERT] will go up by 20%.</English>
+		<English>[COLOR_TECH_TEXT]Johann August Sutter[COLOR_REVERT] brings two [LINK=UNIT_RANCHER]expert horse breeders[\LINK], raises the breeding of [LINK=YIELD_HORSES]horses[\LINK] by 25% and gives you free [LINK=BUILDING_STABLE]stables[\LINK].</English>
 		<French>Rendez vos élevages plus fertiles en adoptant [COLOR_TECH_TEXT]Johann August Sutter[COLOR_REVERT] en tant que Père Fondateur. Il vous fournira [COLOR_HIGHLIGHT_TEXT]2 experts éleveurs[COLOR_REVERT] et augmentera de 20% le taux de reproduction [COLOR_HIGHLIGHT_TEXT]du bétail, des moutons et des chevaux[COLOR_REVERT].</French>
-		<German>Wenn Ihr die Viehzucht nachhaltig zu stärken wünscht, könnte Euch [COLOR_TECH_TEXT]Johann August Sutter[COLOR_REVERT] als Gründervater äusserst nützlich sein. Sutter wird unseren Kolonien nicht nur augenblicklich [COLOR_HIGHLIGHT_TEXT]2 erfahrene Züchter[COLOR_REVERT] überlassen, sondern auch die Erträge bei der [COLOR_HIGHLIGHT_TEXT]Zucht von Kühen, Schafen und Pferden[COLOR_REVERT] um 20% steigern.</German>
+		<German>[COLOR_TECH_TEXT]Johann August Sutter[COLOR_REVERT] bringt zwei [LINK=UNIT_RANCHER]Erfahrene Pferdezüchter[\LINK], steigert die Zucht von [LINK=YIELD_HORSES]Pferden[\LINK] um 25 % und schenkt Ihnen [LINK=BUILDING_STABLE]Stallungen[\LINK].</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_JOHN_HARVARD</Tag>
@@ -2473,9 +2473,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_JOHN_WINTHROP_STRATEGY</Tag>
-		<English>Motivate the masses in your colony to hard work by adopting [COLOR_TECH_TEXT]John Winthrop[COLOR_REVERT] as a Founding Father. With Winthrop on your side, [COLOR_BUILDING_TEXT]Chapels[COLOR_REVERT], [COLOR_BUILDING_TEXT]Churches[COLOR_REVERT], [COLOR_BUILDING_TEXT]Abbeys[COLOR_REVERT] and [COLOR_BUILDING_TEXT]Cathedrals[COLOR_REVERT] produce additional [COLOR_HIGHLIGHT_TEXT]Hammers[COLOR_REVERT]!</English>
+		<English>With [COLOR_TECH_TEXT]John Winthrop[COLOR_REVERT] the [LINK=BUILDING_CHAPEL]chapel[\LINK], [LINK=BUILDING_CHURCH]church[\LINK] and [LINK=BUILDING_CATHEDRAL]abbey[\LINK] produce 1, 2 and 4 more [LINK=YIELD_HAMMERS]production[\LINK].</English>
 		<French>Motivez les travailleurs de vos colonies en adoptant [COLOR_TECH_TEXT]John Winthrop[COLOR_REVERT] en tant que Père Fondateur. Avec Winthrop à vos côtés, les [COLOR_BUILDING_TEXT]chapelles[COLOR_REVERT], [COLOR_BUILDING_TEXT]églises[COLOR_REVERT], [COLOR_BUILDING_TEXT]abbayes[COLOR_REVERT] et [COLOR_BUILDING_TEXT]cathédrales[COLOR_REVERT] produiront davantage de [COLOR_HIGHLIGHT_TEXT]marteaux[COLOR_REVERT] !</French>
-		<German>Die Massen in Ihre Kolonie werden zu den Hämmern greifen, wenn Sie Gründervater [COLOR_TECH_TEXT]John Winthrop[COLOR_REVERT] vorweisen können. Wenn Winthrop bei Ihnen ist, produzieren die [COLOR_BUILDING_TEXT]Kapellen, Kirchen und Kathedralen[COLOR_REVERT] zusätzliche [COLOR_HIGHLIGHT_TEXT]Hämmer[COLOR_REVERT]!</German>
+		<German>Mit [COLOR_TECH_TEXT]John Winthrop[COLOR_REVERT] erzeugen [LINK=BUILDING_CHAPEL]Kapelle[\LINK], [LINK=BUILDING_CHURCH]Kirche[\LINK] und [LINK=BUILDING_CATHEDRAL]Abtei[\LINK] 1, 2 und 4 [LINK=YIELD_HAMMERS]Produktion[\LINK] mehr.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_JOSE_DE_SAN_MARTIN</Tag>
@@ -2599,8 +2599,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_THOMAS_CHIPPENDALE_STRATEGY</Tag>
-		<English>When [COLOR_TECH_TEXT]Thomas Chippendale[COLOR_REVERT] joins your side as a Founding Father, you will receive two free [COLOR_UNIT_TEXT]Master Cabinetmakers[COLOR_REVERT] and one free [COLOR_UNIT_TEXT]Expert Lumberjack[COLOR_REVERT] in your capital! He will also increase production of [COLOR_HIGHLIGHT_TEXT]Furniture[COLOR_REVERT] and [COLOR_HIGHLIGHT_TEXT]Exotic Wood[COLOR_REVERT].</English>
-		<German>Wenn [COLOR_TECH_TEXT]Thomas Chippendale[COLOR_REVERT] sich Ihnen als Gründervater anschliesst, steigt eure Produktion von [COLOR_HIGHLIGHT_TEXT]Möbeln[COLOR_REVERT] und [COLOR_HIGHLIGHT_TEXT]Edelholz[COLOR_REVERT] und Ihre Hauptstadt erhält unentgeltlich zwei [COLOR_UNIT_TEXT]Schreinermeister[COLOR_REVERT] und einen [COLOR_UNIT_TEXT]Erfahrenen Holzfäller[COLOR_REVERT].</German>
+		<English>[COLOR_TECH_TEXT]Thomas Chippendale[COLOR_REVERT] brings a [LINK=UNIT_FURNITURE_MAKER]master cabinetmaker[\LINK] and an [LINK=UNIT_LUMBERJACK]expert lumberjack[\LINK]. In the cabinetmaker's buildings your colonists make 1, 2 and 3 more [LINK=YIELD_FURNITURE]furniture[\LINK] and [LINK=YIELD_PADDED_FURNITURE]upholstered furniture[\LINK].</English>
+		<German>[COLOR_TECH_TEXT]Thomas Chippendale[COLOR_REVERT] bringt einen [LINK=UNIT_FURNITURE_MAKER]Schreinermeister[\LINK] und einen [LINK=UNIT_LUMBERJACK]Erfahrenen Holzfäller[\LINK]. In den Gebäuden des Möbelschreiners stellen Ihre Kolonisten 1, 2 und 3 [LINK=YIELD_FURNITURE]Möbel[\LINK] und [LINK=YIELD_PADDED_FURNITURE]Polstermöbel[\LINK] mehr her.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_JUAN_PONCE_DE_LEON</Tag>
@@ -2682,9 +2682,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_JUNIPERO_SERRA_STRATEGY</Tag>
-		<English>Increase your production of [COLOR_HIGHLIGHT_TEXT]Barley[COLOR_REVERT] and [COLOR_HIGHLIGHT_TEXT]Beer[COLOR_REVERT] by having [COLOR_TECH_TEXT]Junípero Serra[COLOR_REVERT] join your colony as a Founding Father. When Junípero Serra is on your side, he will also bring a [COLOR_HIGHLIGHT_TEXT]Missionary[COLOR_REVERT], an [COLOR_HIGHLIGHT_TEXT]Expert Farmer[COLOR_REVERT] and a [COLOR_HIGHLIGHT_TEXT]Master Brewer[COLOR_REVERT].</English>
+		<English>[COLOR_TECH_TEXT]Junípero Serra[COLOR_REVERT] brings a [LINK=UNIT_CHRISTIAN_MISSIONARY]Jesuit missionary[\LINK], an [LINK=UNIT_FARMER]expert farmer[\LINK] and a [LINK=UNIT_BREWER]master brewer[\LINK]. In the [LINK=BUILDING_BREWERS_HOUSE]brewer's house[\LINK], [LINK=BUILDING_BREWERY]brewery[\LINK] and [LINK=BUILDING_BEER_FACTORY]beer factory[\LINK] your colonists make 1, 2 and 3 more [LINK=YIELD_BEER]beer[\LINK].</English>
 		<French>Augmentez votre production d'[COLOR_HIGHLIGHT_TEXT]orge[COLOR_REVERT] et de [COLOR_HIGHLIGHT_TEXT]bière[COLOR_REVERT] en ralliant [COLOR_TECH_TEXT]Junípero Serra[COLOR_REVERT] à vos Pères Fondateurs. Serra apportera également avec lui un [COLOR_HIGHLIGHT_TEXT]missionaire[COLOR_REVERT], un [COLOR_HIGHLIGHT_TEXT]expert fermier[COLOR_REVERT] et un [COLOR_HIGHLIGHT_TEXT]maître brasseur[COLOR_REVERT].</French>
-		<German>Mit [COLOR_TECH_TEXT]Junípero Serra[COLOR_REVERT] an Eurer Seite könnt Ihr die Produktion von [COLOR_HIGHLIGHT_TEXT]Gerste[COLOR_REVERT] und [COLOR_HIGHLIGHT_TEXT]Bier[COLOR_REVERT] in Euren Kolonien deutlich steigern! Zusätzlich vermittelt Euch dieser Gründervater auch die Dienste dreier Experten : 1 [COLOR_HIGHLIGHT_TEXT]Missionar[COLOR_REVERT], 1 [COLOR_HIGHLIGHT_TEXT]Erfahrenen Bauern[COLOR_REVERT] und 1 [COLOR_HIGHLIGHT_TEXT]Braumeister[COLOR_REVERT].</German>
+		<German>[COLOR_TECH_TEXT]Junípero Serra[COLOR_REVERT] bringt einen [LINK=UNIT_CHRISTIAN_MISSIONARY]Jesuitenmissionar[\LINK], einen [LINK=UNIT_FARMER]Erfahrenen Bauern[\LINK] und einen [LINK=UNIT_BREWER]Braumeister[\LINK]. In dem [LINK=BUILDING_BREWERS_HOUSE]Haus des Brauers[\LINK], der [LINK=BUILDING_BREWERY]Brauerei[\LINK] und der [LINK=BUILDING_BEER_FACTORY]Bierfabrik[\LINK] stellen Ihre Kolonisten 1, 2 und 3 [LINK=YIELD_BEER]Bier[\LINK] mehr her.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_LEWIS_AND_CLARK</Tag>
@@ -3024,9 +3024,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_NICOLAS_DE_VILLEGAGNON_STRATEGY</Tag>
-		<English>Increase the production of [COLOR_HIGHLIGHT_TEXT]Exotic Wood[COLOR_REVERT] and [COLOR_HIGHLIGHT_TEXT]Furniture[COLOR_REVERT] in your colony by adding [COLOR_TECH_TEXT]Sieur de Villegaignon[COLOR_REVERT] as a Founding Father. He will also supply two [COLOR_HIGHLIGHT_TEXT]Expert Lumberjacks[COLOR_REVERT].</English>
+		<English>[COLOR_TECH_TEXT]Nicolas Durand de Villegaignon[COLOR_REVERT] brings two [LINK=UNIT_VETERAN_TOWN_GUARD]veteran town guards[\LINK], and all your land combat units receive the [LINK=PROMOTION_HOMELAND_GUARD1]Homeland Guard I[\LINK] promotion.</English>
 		<French>Augmentez votre production de [COLOR_HIGHLIGHT_TEXT]bois précieux[COLOR_REVERT] et de [COLOR_HIGHLIGHT_TEXT]meubles[COLOR_REVERT] en ajoutant [COLOR_TECH_TEXT]Sieur de Villegaignon[COLOR_REVERT] à vos Pères Fondateurs. Il apportera également avec lui [COLOR_HIGHLIGHT_TEXT]deux experts bûcherons[COLOR_REVERT].</French>
-		<German>Wenn es Euch interessant erscheint, die Verarbeitung von [COLOR_HIGHLIGHT_TEXT]Edelholz[COLOR_REVERT] und [COLOR_HIGHLIGHT_TEXT]Möbel[COLOR_REVERT] in Euren Kolonien merklich zu steigern, wäre [COLOR_TECH_TEXT]Sieur de Villegaignon[COLOR_REVERT] als Gründervater eine gute Wahl. Neben den Produktionsboni erhaltet Ihr ausserdem [COLOR_HIGHLIGHT_TEXT]2 Holzfäller[COLOR_REVERT].</German>
+		<German>[COLOR_TECH_TEXT]Nicolas Durand de Villegaignon[COLOR_REVERT] bringt zwei [LINK=UNIT_VETERAN_TOWN_GUARD]Erfahrene Stadtwachen[\LINK], und alle Ihre Kampfeinheiten an Land erhalten die Beförderung [LINK=PROMOTION_HOMELAND_GUARD1]Heimatverteidigung I[\LINK].</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_PATRICK_HENRY</Tag>
@@ -3368,9 +3368,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_PIET_HEYN_STRATEGY</Tag>
-		<English>Increase your fleet by adding Admiral [COLOR_TECH_TEXT]Piet Hein[COLOR_REVERT] to your colony as a Founding Father. He will bring two [COLOR_HIGHLIGHT_TEXT]West Indiamen[COLOR_REVERT] with him.</English>
+		<English>Admiral [COLOR_TECH_TEXT]Piet Hein[COLOR_REVERT] brings two [LINK=UNIT_MERCHANTMAN]merchantmen[\LINK] and a [LINK=UNIT_PIRATE_CUTTER]pirate cutter[\LINK].</English>
 		<French>Augmentez votre flotte en ajoutant l'Amiral [COLOR_TECH_TEXT]Piet Hein[COLOR_REVERT] à vos Pères Fondateurs. Il apportera avec lui [COLOR_HIGHLIGHT_TEXT]2 navires des Indes Occidentales[COLOR_REVERT].</French>
-		<German>Admiral [COLOR_TECH_TEXT]Piet Hein[COLOR_REVERT] kann sehr gelegen kommen, falls Ihr eine Erweiterung der Handelsflotte in Erwägung zieht. Als Gründervater rekrutiert Piet Hein [COLOR_HIGHLIGHT_TEXT]2 Westindienfahrer[COLOR_REVERT] für den Dienst in Eurer ruhmreichen Marine.</German>
+		<German>Admiral [COLOR_TECH_TEXT]Piet Hein[COLOR_REVERT] bringt zwei [LINK=UNIT_MERCHANTMAN]Handelsschiffe[\LINK] und einen [LINK=UNIT_PIRATE_CUTTER]Piratenkutter[\LINK].</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_POCAHONTAS</Tag>
@@ -3497,9 +3497,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_ROBERT_MORRIS_STRATEGY</Tag>
-		<English>Strengthen your [COLOR_HIGHLIGHT_TEXT]Shipbuilding[COLOR_REVERT] by having [COLOR_TECH_TEXT]Robert Morris[COLOR_REVERT] join your colony as a Founding Father. With Robert Morris on your side, hemp, rope and sailcloth are produced much more efficiently.</English>
+		<English>Strengthen your shipbuilding with [COLOR_TECH_TEXT]Robert Morris[COLOR_REVERT]: the [LINK=BUILDING_DOCK]dock[\LINK], [LINK=BUILDING_DRYDOCK]drydock[\LINK] and [LINK=BUILDING_SHIPYARD]shipyard[\LINK] produce 1, 2 and 3 more [LINK=YIELD_HAMMERS]production[\LINK].</English>
 		<French>Renforcez votre [COLOR_HIGHLIGHT_TEXT]production navale[COLOR_REVERT] en ralliant [COLOR_TECH_TEXT]Robert Morris[COLOR_REVERT] à vos Pères Fondateurs. Avec Morris à vos côtés, le chanvre, le cordelage et les voiles seront produits avec une plus grande efficacité.</French>
-		<German>Milord, wenn wir den [COLOR_HIGHLIGHT_TEXT]Schiffbau[COLOR_REVERT] für unsere Kriegs- und Handelsmarine fördern wollen, sollten wir [COLOR_TECH_TEXT]Robert Morris[COLOR_REVERT] im Kontinentalkongress willkommen heissen. Mit Robert Morris als Gründervater wird die Produktion von [COLOR_HIGHLIGHT_TEXT]Hanf, Seilen und Segeltuch[COLOR_REVERT] in unseren Kolonien deutlich gesteigert.</German>
+		<German>Stärken Sie Ihren Schiffbau mit [COLOR_TECH_TEXT]Robert Morris[COLOR_REVERT]: [LINK=BUILDING_DOCK]Hafen[\LINK], [LINK=BUILDING_DRYDOCK]Trockendock[\LINK] und [LINK=BUILDING_SHIPYARD]Schiffswerft[\LINK] erzeugen 1, 2 und 3 [LINK=YIELD_HAMMERS]Produktion[\LINK] mehr.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_ROGER_WILLIAMS</Tag>
@@ -3628,9 +3628,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_SAMUEL_BLOMMAERT_STRATEGY</Tag>
-		<English>Increase your merchant fleet by adding [COLOR_TECH_TEXT]Samuel Blommaert[COLOR_REVERT] to your colony as a Founding Father. He will bring two [COLOR_HIGHLIGHT_TEXT]Brigantines[COLOR_REVERT] with him.</English>
+		<English>[COLOR_TECH_TEXT]Samuel Blommaert[COLOR_REVERT] brings an [LINK=UNIT_COTTON_PLANTER]expert cotton planter[\LINK] and a [LINK=UNIT_WEAVER]master weaver[\LINK]. In the [LINK=BUILDING_WEAVERS_HOUSE]weaver's house[\LINK], [LINK=BUILDING_WEAVERS_SHOP]weaver's shop[\LINK] and [LINK=BUILDING_TEXTILE_MILL]textile mill[\LINK] your colonists make 1, 2 and 3 more [LINK=YIELD_CLOTH]cloth[\LINK].</English>
 		<French>Augmentez votre flotte en ralliant [COLOR_TECH_TEXT]Samuel Blommaert[COLOR_REVERT] à votre cause. Il vous apportera [COLOR_HIGHLIGHT_TEXT]2 Brigantins[COLOR_REVERT] avec lui</French>
-		<German>Ihr könntet Eure Handelsmarine vergrössern, indem Ihr [COLOR_TECH_TEXT]Samuel Blommaert[COLOR_REVERT] im Kontinentalkongress aufnehmt. Bei seiner Ankunft wird uns dieser Gründervater sogleich [COLOR_HIGHLIGHT_TEXT]2 Brigantinen[COLOR_REVERT] zur freien Verfügung stellen.</German>
+		<German>[COLOR_TECH_TEXT]Samuel Blommaert[COLOR_REVERT] bringt einen [LINK=UNIT_COTTON_PLANTER]Erfahrenen Baumwollpflanzer[\LINK] und einen [LINK=UNIT_WEAVER]Meister-Weber[\LINK]. In dem [LINK=BUILDING_WEAVERS_HOUSE]Haus des Webers[\LINK], dem [LINK=BUILDING_WEAVERS_SHOP]Webereibetrieb[\LINK] und der [LINK=BUILDING_TEXTILE_MILL]Textilfabrik[\LINK] stellen Ihre Kolonisten 1, 2 und 3 [LINK=YIELD_CLOTH]Stoffe[\LINK] mehr her.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_SAMUEL_NICOLAS_MONARDES</Tag>
@@ -3669,9 +3669,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_SAMUEL_NICOLAS_MONARDES_STRATEGY</Tag>
-		<English>Increase the production of [COLOR_HIGHLIGHT_TEXT]Coca[COLOR_REVERT] in your colony by adding [COLOR_TECH_TEXT]Nicolás Monardes[COLOR_REVERT] as a Founding Father. He will also supply two [COLOR_HIGHLIGHT_TEXT]Expert Coca Planters[COLOR_REVERT] and two [COLOR_HIGHLIGHT_TEXT]Native Slaves[COLOR_REVERT].</English>
+		<English>[COLOR_TECH_TEXT]Nicolás Monardes[COLOR_REVERT] brings two [LINK=UNIT_TOBACCO_PLANTER]expert tobacco planters[\LINK] and two [LINK=UNIT_NATIVE_SLAVE]native slaves[\LINK] and raises health in your colonies by 25%.</English>
 		<French>Augmentez votre production de [COLOR_HIGHLIGHT_TEXT]coca[COLOR_REVERT] en ajoutant [COLOR_TECH_TEXT]Nicolás Monardes[COLOR_REVERT] à vos Pères Fondateurs. Il apportera également avec lui [COLOR_HIGHLIGHT_TEXT]deux experts planteurs de coca[COLOR_REVERT].</French>
-		<German>Wenn es Euch interessant erscheint, die Produktion von [COLOR_HIGHLIGHT_TEXT]Coca-Blättern[COLOR_REVERT] in Euren Kolonien merklich zu steigern, wäre [COLOR_TECH_TEXT]Nicolás Monardes[COLOR_REVERT] als Gründervater eine gute Wahl. Neben den Produktionsboni erhaltet Ihr ausserdem [COLOR_HIGHLIGHT_TEXT]2 Erfahrene Cocasammler[COLOR_REVERT] und [COLOR_HIGHLIGHT_TEXT]2 Ureinwohnersklaven[COLOR_REVERT].</German>
+		<German>[COLOR_TECH_TEXT]Nicolás Monardes[COLOR_REVERT] bringt zwei [LINK=UNIT_TOBACCO_PLANTER]Erfahrene Tabakpflanzer[\LINK] und zwei [LINK=UNIT_NATIVE_SLAVE]Versklavte Ureinwohner[\LINK] und steigert die Gesundheit in Ihren Kolonien um 25 %.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_SOR_JUANA</Tag>
@@ -3712,9 +3712,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_SOR_JUANA_STRATEGY</Tag>
-		<English>Make your colony holier than ever with [COLOR_TECH_TEXT]Sor Juana Inés de la Cruz[COLOR_REVERT] in your Continental Congress. All [COLOR_BUILDING_TEXT]Churches[COLOR_REVERT] and [COLOR_BUILDING_TEXT]Cathedrals[COLOR_REVERT] in your colony will provide bonus [COLOR_HIGHLIGHT_TEXT]Crosses[COLOR_REVERT]!</English>
+		<English>Make your colony holier than ever with [COLOR_TECH_TEXT]Sor Juana Inés de la Cruz[COLOR_REVERT] in your Continental Congress. All [COLOR_BUILDING_TEXT]Churches[COLOR_REVERT] and [COLOR_BUILDING_TEXT]Abbeys[COLOR_REVERT] in your colony will provide bonus [COLOR_HIGHLIGHT_TEXT]Crosses[COLOR_REVERT]!</English>
 		<French>Faites de vos colonies un bastion de la foi en offrant à [COLOR_TECH_TEXT]Sor Juana Inés de la Cruz[COLOR_REVERT] un siège au Congrès continental. Grâce à elle, les [COLOR_BUILDING_TEXT]églises[COLOR_REVERT] et les [COLOR_BUILDING_TEXT]cathédrales[COLOR_REVERT] de votre colonie produiront des [COLOR_HIGHLIGHT_TEXT]croix[COLOR_REVERT] supplémentaires !</French>
-		<German>Mit [COLOR_TECH_TEXT]Sor Juana Inés de la Cruz[COLOR_REVERT] in Ihrem Kontinentalkongress erfährt Ihre Kolonie geistlichen Beistand. Alle [COLOR_BUILDING_TEXT]Kirchen[COLOR_REVERT] und [COLOR_BUILDING_TEXT]Kathedralen[COLOR_REVERT] in Ihrer Kolonie erzeugen zusätzliche [COLOR_HIGHLIGHT_TEXT]Kreuze[COLOR_REVERT]!</German>
+		<German>Mit [COLOR_TECH_TEXT]Sor Juana Inés de la Cruz[COLOR_REVERT] in Ihrem Kontinentalkongress erfährt Ihre Kolonie geistlichen Beistand. Alle [COLOR_BUILDING_TEXT]Kirchen[COLOR_REVERT] und [COLOR_BUILDING_TEXT]Abteien[COLOR_REVERT] in Ihrer Kolonie erzeugen zusätzliche [COLOR_HIGHLIGHT_TEXT]Kreuze[COLOR_REVERT]!</German>
 		<Italian>Santifica la tua colonia, facendo entrare [COLOR_TECH_TEXT]Sor Juana Inés de la Cruz[COLOR_REVERT] nel tuo congresso continentale. Tutte le [COLOR_BUILDING_TEXT]chiese[COLOR_REVERT] e le [COLOR_BUILDING_TEXT]cattedrali[COLOR_REVERT] della tua colonia produrranno [COLOR_HIGHLIGHT_TEXT]croci[COLOR_REVERT] bonus!</Italian>
 		<Spanish>Haced vuestra colonia más sacra que nunca con [COLOR_TECH_TEXT]Sor Juana Inés de la Cruz[COLOR_REVERT] en vuestro Congreso Continental. Todas las [COLOR_BUILDING_TEXT]Iglesias[COLOR_REVERT] y [COLOR_BUILDING_TEXT]Catedrales[COLOR_REVERT] de vuestra colonia darán [COLOR_HIGHLIGHT_TEXT]Cruces[COLOR_REVERT] de bonificación.</Spanish>
 	</TEXT>
@@ -3972,9 +3972,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_WALTER_RALEIGH_STRATEGY</Tag>
-		<English>Increase your fleet by adding [COLOR_TECH_TEXT]Sir Walter Raleigh[COLOR_REVERT] to your colony as a Founding Father. He will bring two [COLOR_HIGHLIGHT_TEXT]Ships of the Line[COLOR_REVERT] with him.</English>
+		<English>[COLOR_TECH_TEXT]Sir Walter Raleigh[COLOR_REVERT] brings two [LINK=UNIT_FRIGATE]frigates[\LINK].</English>
 		<French>Augmentez votre flotte en ajoutant [COLOR_TECH_TEXT]Sir Walter Raleigh[COLOR_REVERT] à vos Pères Fondateurs. Raleigh apportera avec lui [COLOR_HIGHLIGHT_TEXT]2 galions de guerre[COLOR_REVERT].</French>
-		<German>Mit Sir [COLOR_TECH_TEXT]Sir Walter Raleigh[COLOR_REVERT] hätten wir die Gelegenheit, die [COLOR_HIGHLIGHT_TEXT]Kriegsflotte[COLOR_REVERT] auf einen Schlag signifikant zu vergrössern: Der Mann verspricht, Euch bei seiner Ankunft augenblicklich [COLOR_HIGHLIGHT_TEXT]2 Linienschiffe[COLOR_REVERT] zur Verfügung zu stellen.</German>
+		<German>[COLOR_TECH_TEXT]Sir Walter Raleigh[COLOR_REVERT] bringt zwei [LINK=UNIT_FRIGATE]Fregatten[\LINK].</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_WASHINGTON_IRVING</Tag>

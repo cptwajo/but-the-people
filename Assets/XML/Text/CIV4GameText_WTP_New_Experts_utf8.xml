@@ -688,8 +688,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LEATHER_TAYLOR_STRATEGY</Tag>
-		<English>[COLOR_HIGHLIGHT_TEXT]Master leatherworkers[COLOR_REVERT] are trained for the professions of [LINK=PROFESSION_LEATHER_PADDER_COATS]coat maker[\LINK] or [LINK=PROFESSION_LEATHER_PADDER_BOOTS]bootmaker[\LINK] in the [LINK=BUILDING_LEATHER_PADDER_HOUSE]leatherworker's house[\LINK]. They work much faster than than free colonists.</English>
-		<German>[COLOR_HIGHLIGHT_TEXT]Meister-Lederschneider[COLOR_REVERT] produzieren als [LINK=PROFESSION_LEATHER_PADDER_COATS]Polsterer[\LINK] oder [LINK=PROFESSION_LEATHER_PADDER_BOOTS]Stiefelmacher[\LINK] im [LINK=BUILDING_LEATHER_PADDER_HOUSE]Haus des Lederschneiders[\LINK] mehr gefütterte [LINK=YIELD_PADDED_LEATHER_COATS]Ledermäntel[\LINK] aus [LINK=YIELD_HIDES]Rindshäuten[\LINK] und [LINK=YIELD_DOWNS]Daunen[\LINK] als freie Kolonisten.</German>
+		<English>[COLOR_HIGHLIGHT_TEXT]Master upholsterers[COLOR_REVERT] are trained for the [LINK=PROFESSION_LEATHER_PADDER_COATS_DOWNS]upholsterer (coats)[\LINK] profession in the [LINK=BUILDING_LEATHER_PADDER_HOUSE]upholsterer's house[\LINK]. They line [LINK=YIELD_COATS]coats[\LINK] with [LINK=YIELD_CLOTH]cloth[\LINK] and make twice as many [LINK=YIELD_PADDED_LEATHER_COATS]lined coats[\LINK] as free colonists.</English>
+		<German>[COLOR_HIGHLIGHT_TEXT]Polsterermeister[COLOR_REVERT] sind für den Beruf [LINK=PROFESSION_LEATHER_PADDER_COATS_DOWNS]Polsterer (Mäntel)[\LINK] im [LINK=BUILDING_LEATHER_PADDER_HOUSE]Haus des Polsterers[\LINK] ausgebildet. Sie füttern [LINK=YIELD_COATS]Pelzmäntel[\LINK] mit [LINK=YIELD_CLOTH]Stoffen[\LINK] und schaffen doppelt so viele [LINK=YIELD_PADDED_LEATHER_COATS]Gefütterte Mäntel[\LINK] wie freie Kolonisten.</German>
 	</TEXT>
 	<!-- CLOTH_TAYLOR -->
 	<TEXT>
@@ -752,9 +752,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_CLOTH_TAYLOR_STRATEGY</Tag>
-		<English>The tailor creates the well-dressed man, stylish and ready to succeed at diplomacy, business and romance. The tailor can make [LINK=YIELD_FESTIVE_CLOTHES]formal outfits[\LINK] from [LINK=YIELD_COLOURED_CLOTH]coloured cloth[\LINK] or [LINK=YIELD_EVERYDAY_CLOTHES]everyday clothes[\LINK] from [LINK=YIELD_COLOURED_WOOL_CLOTH]coloured wool cloth[\LINK].[NEWLINE]When assigned to the Tailor profession, the master tailor can complete twice the clothes in the same time as a regular colonist.</English>
+		<English>The tailor creates the well-dressed man, stylish and ready to succeed at diplomacy, business and romance. The [COLOR_UNIT_TEXT]master tailor[COLOR_REVERT] makes [LINK=YIELD_FESTIVE_CLOTHES]formal clothes[\LINK] from [LINK=YIELD_CLOTH]cloth[\LINK].[NEWLINE]In the [LINK=PROFESSION_FESTIVE_CLOTHES_TAILOR]tailor[\LINK] profession he makes twice as much as a regular colonist.</English>
 		<French>Le tailleur crée l'homme bien habillé, élégant et prêt à réussir dans la diplomatie, les affaires et la romance.[NEWLINE]Lorsqu'il est affecté à la profession de tailleur, le maître tailleur peut réaliser deux fois plus de vêtements dans le même temps qu'un colon ordinaire.</French>
-		<German>Der Schneider erschafft den gut gekleideten Mann, stilvoll und bereit, in der Diplomatie, im Geschäftsleben und in der Romantik erfolgreich zu sein.[NEWLINE]Wenn er dem Beruf des Schneiders zugewiesen wird, kann der Schneidermeister doppelt so viele Kleidungsstücke in derselben Zeit anfertigen wie ein normaler Kolonist.</German>
+		<German>Der Schneider macht den Mann elegant und bereit für Diplomatie, Geschäft und Liebe. Der [COLOR_UNIT_TEXT]Schneidermeister[COLOR_REVERT] näht aus [LINK=YIELD_CLOTH]Stoffen[\LINK] [LINK=YIELD_FESTIVE_CLOTHES]Festliche Kleidung[\LINK].[NEWLINE]Im Beruf [LINK=PROFESSION_FESTIVE_CLOTHES_TAILOR]Schneider[\LINK] schafft er doppelt so viel wie ein gewöhnlicher Kolonist.</German>
 		<Italian>Il sarto crea l'uomo ben vestito, elegante e pronto ad avere successo nella diplomazia, negli affari e nel romanticismo.[NEWLINE]Quando è assegnato alla professione di sarto, il mastro sarto può completare il doppio dei vestiti nello stesso tempo di un normale colono.</Italian>
 		<Spanish>El sastre crea al hombre bien vestido, con estilo y listo para triunfar en la diplomacia, los negocios y el romance.[NEWLINE]Cuando se le asigna la profesión de Sastre, el maestro sastre puede completar el doble de ropa en el mismo tiempo que un colono normal.</Spanish>
 	</TEXT>
@@ -925,8 +925,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_BAKER_STRATEGY</Tag>
-		<English>The [COLOR_HIGHLIGHT_TEXT]baker[COLOR_REVERT] may be employed in the [LINK=BUILDING_BAKER_HOUSE]baker's house[\LINK] or one of its extensions supplying provisions made from ([LINK=PROFESSION_BAKER_BARLEY]barley[\LINK], [LINK=PROFESSION_BAKER_RICE]rice[\LINK] or [LINK=PROFESSION_BAKER_CASSAVA]cassava[\LINK]). The master baker will produce twice as many [LINK=YIELD_BAKERY_GOODS]provisions[\LINK] in the same time as a typical colonist.</English>
-		<German>Der [COLOR_HIGHLIGHT_TEXT]Bäckermeister[COLOR_REVERT] kann im [LINK=BUILDING_BAKER_HOUSE]Haus des Bäckers[\LINK] bzw. einer seiner Erweiterungen als [COLOR_HIGHLIGHT_TEXT]Bäcker[COLOR_REVERT] ([LINK=PROFESSION_BAKER_BARLEY]Gerste[\LINK], [LINK=PROFESSION_BAKER_RICE]Reis[\LINK], [LINK=PROFESSION_BAKER_CASSAVA]Maniok[\LINK]) in der gleichen Zeit doppelt so viel [LINK=YIELD_BAKERY_GOODS]Proviant[\LINK] herstellen, wie ein normaler Kolonist.</German>
+		<English>The [COLOR_UNIT_TEXT]master baker[COLOR_REVERT] works in the [LINK=PROFESSION_BAKER_BARLEY]baker[\LINK] profession in the [LINK=BUILDING_BAKER_HOUSE]baker's house[\LINK] or one of its upgrades and bakes twice as many [LINK=YIELD_BAKERY_GOODS]provisions[\LINK] from [LINK=YIELD_FOOD]food[\LINK] as a regular colonist.</English>
+		<German>Der [COLOR_UNIT_TEXT]Bäckermeister[COLOR_REVERT] arbeitet im Beruf [LINK=PROFESSION_BAKER_BARLEY]Bäcker[\LINK] im [LINK=BUILDING_BAKER_HOUSE]Haus des Bäckers[\LINK] oder dessen Ausbaustufen und backt aus [LINK=YIELD_FOOD]Nahrung[\LINK] doppelt so viel [LINK=YIELD_BAKERY_GOODS]Proviant[\LINK] wie ein gewöhnlicher Kolonist.</German>
 	</TEXT>
 	<!-- FIREWORKER -->
 	<TEXT>

@@ -31,7 +31,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_BEAR_ARMS_STRATEGY</Tag>
-		<English>????</English>
+		<English>The [COLOR_TECH_TEXT]Right to Bear Arms[COLOR_REVERT] gives unarmed [LINK=PROFESSION_COLONIST]colonists[\LINK] +2 combat strength.</English>
+		<German>Das [COLOR_TECH_TEXT]Recht auf Waffenbesitz[COLOR_REVERT] gibt unbewaffneten [LINK=PROFESSION_COLONIST]Kolonisten[\LINK] +2 Kampfstärke.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_CONTROLLED_ARMS</Tag>
@@ -64,7 +65,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_CONTROLLED_ARMS_STRATEGY</Tag>
-		<English>????</English>
+		<English>[COLOR_TECH_TEXT]Controlled Arms[COLOR_REVERT] let great generals appear 50% faster.</English>
+		<German>[COLOR_TECH_TEXT]Waffenkontrolle[COLOR_REVERT] lässt große Generäle 50 % schneller erscheinen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_ELECTIONS</Tag>
@@ -97,7 +99,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_ELECTIONS_STRATEGY</Tag>
-		<English>????</English>
+		<English>[COLOR_TECH_TEXT]Elections[COLOR_REVERT] raise the production of [LINK=YIELD_BELLS]liberty bells[\LINK] by 50%.</English>
+		<German>[COLOR_TECH_TEXT]Wahlen[COLOR_REVERT] steigern die Erzeugung von [LINK=YIELD_BELLS]Freiheitsglocken[\LINK] um 50 %.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_FREEDOM</Tag>
@@ -130,7 +133,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_FREEDOM_STRATEGY</Tag>
-		<English>????</English>
+		<English>[COLOR_TECH_TEXT]Freedom[COLOR_REVERT] gives you two free [LINK=UNIT_INDENTURED_SERVANT]indentured servants[\LINK].</English>
+		<German>[COLOR_TECH_TEXT]Freiheit[COLOR_REVERT] schenkt Ihnen zwei [LINK=UNIT_INDENTURED_SERVANT]Schuldknechte[\LINK].</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_MANIFEST_DESTINY</Tag>
@@ -163,7 +167,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_MANIFEST_DESTINY_STRATEGY</Tag>
-		<English>????</English>
+		<English>[COLOR_TECH_TEXT]Manifest Destiny[COLOR_REVERT] gives your units +50% strength against Natives, and your borders push back theirs.</English>
+		<German>[COLOR_TECH_TEXT]Manifest Destiny[COLOR_REVERT] gibt Ihren Einheiten +50 % Stärke gegen Ureinwohner, und Ihre Grenzen verdrängen die der Ureinwohner.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_MONARCHY</Tag>
@@ -196,7 +201,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_MONARCHY_STRATEGY</Tag>
-		<English>????</English>
+		<English>Under [COLOR_TECH_TEXT]Monarchy[COLOR_REVERT] you can keep trading with Europe even after the declaration of independence.</English>
+		<German>Mit der [COLOR_TECH_TEXT]Monarchie[COLOR_REVERT] können Sie auch nach der Unabhängigkeitserklärung weiter mit Europa handeln.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_NATIVE_RIGHTS</Tag>
@@ -229,7 +235,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_NATIVE_RIGHTS_STRATEGY</Tag>
-		<English>????</English>
+		<English>[COLOR_TECH_TEXT]Native Rights[COLOR_REVERT] improve the attitude of all Natives towards you.</English>
+		<German>[COLOR_TECH_TEXT]Rechte der Ureinwohner[COLOR_REVERT] verbessern die Haltung aller Ureinwohner Ihnen gegenüber.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_SEPARATION_CHURCH_STATE</Tag>
@@ -262,7 +269,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_SEPARATION_CHURCH_STATE_STRATEGY</Tag>
-		<English>????</English>
+		<English>Under [COLOR_TECH_TEXT]Separation of Church and State[COLOR_REVERT] your [LINK=YIELD_CROSSES]crosses[\LINK] are converted into [LINK=YIELD_BELLS]liberty bells[\LINK].</English>
+		<German>Mit der [COLOR_TECH_TEXT]Trennung von Kirche und Staat[COLOR_REVERT] werden Ihre [LINK=YIELD_CROSSES]Kreuze[\LINK] in [LINK=YIELD_BELLS]Freiheitsglocken[\LINK] umgewandelt.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_SLAVERY</Tag>
@@ -295,7 +303,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_SLAVERY_STRATEGY</Tag>
-		<English>????</English>
+		<English>[COLOR_TECH_TEXT]Slavery[COLOR_REVERT] raises the output of food, lumber, ore, silver, tobacco, cotton, fur, sugar and production in your colonies by 50%.</English>
+		<German>[COLOR_TECH_TEXT]Sklaverei[COLOR_REVERT] steigert in Ihren Kolonien die Erzeugung von Nahrung, Holz, Eisenerz, Silber, Tabak, Baumwolle, Fellen, Zucker und Produktion um 50 %.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_THEOCRACY</Tag>
@@ -328,6 +337,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CIVIC_THEOCRACY_STRATEGY</Tag>
-		<English>????</English>
+		<English>Under [COLOR_TECH_TEXT]Theocracy[COLOR_REVERT] your [LINK=YIELD_CROSSES]crosses[\LINK] are converted into [LINK=YIELD_HAMMERS]production[\LINK].</English>
+		<German>Mit der [COLOR_TECH_TEXT]Theokratie[COLOR_REVERT] werden Ihre [LINK=YIELD_CROSSES]Kreuze[\LINK] in [LINK=YIELD_HAMMERS]Produktion[\LINK] umgewandelt.</German>
 	</TEXT>
 </Civ4GameText>

@@ -6,6 +6,14 @@
 <!-- Game Text - New -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_PROFESSION_ROYAL_HELP</Tag>
+		<English>Siege unit of the King's Royal Expeditionary Force. It cannot be built in the New World.</English>
+		<French>Siege unit of the King's Royal Expeditionary Force. It cannot be built in the New World.</French>
+		<German>Belagerungseinheit der königlichen Expeditionsarmee. Kann in der Neuen Welt nicht gebaut werden.</German>
+		<Italian>Siege unit of the King's Royal Expeditionary Force. It cannot be built in the New World.</Italian>
+		<Spanish>Siege unit of the King's Royal Expeditionary Force. It cannot be built in the New World.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CASUAL_YIELD_SILVER</Tag>
 		<English>Silver</English>
 		<French>Silver</French>

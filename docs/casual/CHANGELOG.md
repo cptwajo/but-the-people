@@ -199,3 +199,4 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Lagebild | CasualDashboard.py, CIV4GameText_Casual_*.xml | – | Schritt „erst Land ansteuern“, Hinweis auf fremde Felder, Hinweis bei Nicht-Casual-Einstellung |
 | Streifenkarte | Casual_Faire_Streifen.py | – | Warnung bei zusätzlicher KI-Kolonialmacht, robuste Stammverteilung |
 | Build-Nummer | CasualVersion.h | 1200 | 1210 |
+| Hilfetexte | Assets/XML/Text (21 Dateien, über names_apply.py) | 244 Texte nennen gestrichene Waren, Gebäude, Einheiten; Klassennamen veraltet; fehlende deutsche Texte | auf aktuelle Ketten umgeschrieben, Namen angeglichen, Deutsch ergänzt |

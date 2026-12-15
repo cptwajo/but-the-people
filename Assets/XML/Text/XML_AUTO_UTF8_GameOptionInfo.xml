@@ -69,21 +69,25 @@
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_TWO_PLOT_CITY_RADIUS</Tag>
 		<English>Two plot colony catchment radius</English>
+		<German>Koloniegebiet mit Radius 2</German>
 		<Russian>Радиус колонии равен двум клеткам</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_TWO_PLOT_CITY_RADIUS_HELP</Tag>
 		<English>Enables colonies to use plots within a range of 2 plots instead of the 1 plot used in vanilla.</English>
+		<German>Kolonien können Felder im Umkreis von 2 Feldern bewirtschaften statt nur 1 Feld wie im Originalspiel.</German>
 		<Russian>Позволяет колониям использовать участки в диапазоне 2 клеток вокруг центра поселения вместо 1, как в оригинальной версии</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_NEW_MOVEMENT_COST</Tag>
 		<English>New movement cost system</English>
+		<German>Neues Bewegungskostensystem</German>
 		<Russian>Новая система перемещения</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_NEW_MOVEMENT_COST_HELP</Tag>
 		<English>Units using more moves than they have will carry over the loss to the next turn. Like a unit with 2 moves using 3 will only have one move the following turn. 1 move units can spend multiple turns getting through rough terrain.</English>
+		<German>Verbraucht eine Einheit mehr Bewegungspunkte, als sie hat, wird der Rest auf die nächste Runde übertragen: Eine Einheit mit 2 Bewegungspunkten, die 3 verbraucht, hat in der nächsten Runde nur noch einen. Einheiten mit nur 1 Bewegungspunkt brauchen für schwieriges Gelände unter Umständen mehrere Runden.</German>
 		<Russian>Юниты, использовавшие больше очков перемещения (ОП), чем у них есть, на следующий ход получат штраф. Например, подразделение с 2 ОП, переместившись на клетку со стоимостью перемещения 3, будет иметь только 1 ОП на следующем ходу. Подразделения с 1 ОП могут потратить несколько ходов, пробираясь по пересеченной местности.</Russian>
 	</TEXT>
 	<TEXT>
@@ -243,7 +247,7 @@
 		<Tag>TXT_KEY_GAMEOPTION_NO_EVENTS_HELP</Tag>
 		<English>Random events do not occur.</English>
 		<French>Les événements aléatoires ne se produisent pas.</French>
-		<German>Es finden keine Zufallsereignisse ausgelöst.</German>
+		<German>Es finden keine Zufallsereignisse statt.</German>
 		<Italian>Non si verificano eventi casuali</Italian>
 		<Spanish>No ocurren sucesos al azar.</Spanish>
 		<Russian>Не происходят случайные события. Например, никто не сможет найти "Фонтан молодости".</Russian>
