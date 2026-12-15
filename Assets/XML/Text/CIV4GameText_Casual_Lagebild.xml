@@ -1338,4 +1338,20 @@
 		<Italian>On the green square stands: %s1 - this unit cannot found a colony. Take the colonist in the profession %s2 there and press B.</Italian>
 		<Spanish>On the green square stands: %s1 - this unit cannot found a colony. Take the colonist in the profession %s2 there and press B.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_SLAVES</Tag>
+		<English>%d1 enslaved in your colonies</English>
+		<French>%d1 enslaved in your colonies</French>
+		<German>%d1 Versklavte in deinen Kolonien</German>
+		<Italian>%d1 enslaved in your colonies</Italian>
+		<Spanish>%d1 enslaved in your colonies</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_SLAVES_REC</Tag>
+		<English>Each enslaved citizen: +1 unhappiness, no bells, no soldier; they count in the rebel percentage. After about 40 turns of field work they become free. You do not need overseers or slave hunters.</English>
+		<French>Each enslaved citizen: +1 unhappiness, no bells, no soldier; they count in the rebel percentage. After about 40 turns of field work they become free. You do not need overseers or slave hunters.</French>
+		<German>Je Versklavtem +1 Unzufriedenheit, keine Glocken, kein Soldat; sie zählen beim Rebellenanteil mit. Nach etwa 40 Runden Feldarbeit werden sie frei. Aufseher und Sklavenjäger brauchst du nicht.</German>
+		<Italian>Each enslaved citizen: +1 unhappiness, no bells, no soldier; they count in the rebel percentage. After about 40 turns of field work they become free. You do not need overseers or slave hunters.</Italian>
+		<Spanish>Each enslaved citizen: +1 unhappiness, no bells, no soldier; they count in the rebel percentage. After about 40 turns of field work they become free. You do not need overseers or slave hunters.</Spanish>
+	</TEXT>
 </Civ4GameText>

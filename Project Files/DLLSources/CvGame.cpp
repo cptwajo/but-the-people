@@ -2193,8 +2193,10 @@ namespace
 			// player earlier in the list. Casual 0.18: a better rated site found later (more land revealed, sea food
 			// seen, a forest cleared, a unit on the plot) no longer replaces it - the old 20 % switch moved the
 			// square while the player's colonist was walking there. Display only, nothing here writes game state.
+			// Casual 0.20: the keep rule only for the active player (his own green square); other players get the
+			// fresh pick, so that all machines show the same sites of teammates (the memory differs per machine)
 			const int iShown = s_aiCasualShownCapital[ePlayer];
-			if (iShown != -1 && iShown != iPlot)
+			if (iShown != -1 && iShown != iPlot && ePlayer == GC.getGameINLINE().getActivePlayer())
 			{
 				const CvPlot* pShown = GC.getMap().plotByIndexINLINE(iShown);
 				CasualEconomy::SiteInfo kShownInfo;

@@ -135,12 +135,21 @@ def collectItems(iPlayer):
 		capital = None
 
 	iBells = 0
+	# 0.20: enslaved citizens of all colonies - one low-priority line per player, the number first
+	szSlaveClassA = "UNITCLASS_AFRICAN_SLAVE"
+	szSlaveClassN = "UNITCLASS_NATIVE_SLAVE"
+	slaveClasses = (gc.getInfoTypeForString(szSlaveClassA), gc.getInfoTypeForString(szSlaveClassN))
+	iSlaves = 0
 	(city, iter) = player.firstCity(False)
 	while city:
 		if not city.isNone():
 			iCity = city.getID()
 			szName = city.getName()
 			sKey = str(iCity) + ":"
+			for iUnit in range(city.getPopulation()):
+				unit = city.getPopulationUnitByIndex(iUnit)
+				if unit and not unit.isNone() and gc.getUnitInfo(unit.getUnitType()).getUnitClassType() in slaveClasses:
+					iSlaves += 1
 			netList = list(city.calculateNetYieldList())
 
 			# surplus of a colony that is not yet sent to the capital (template "supply the capital")
@@ -265,6 +274,9 @@ def collectItems(iPlayer):
 				else:
 					items.append((SEV_INFO, sKey + "built", text("TXT_KEY_CASUAL_HINT_BUILT", (szName, city.getProductionName())), "TXT_KEY_CASUAL_HINT_BUILT_REC", iCity))
 		(city, iter) = player.nextCity(iter, False)
+
+	if iSlaves > 0:
+		items.append((SEV_INFO, "slaves", text("TXT_KEY_CASUAL_HINT_SLAVES", (iSlaves,)), (text("TXT_KEY_CASUAL_HINT_SLAVES", (iSlaves,)), text("TXT_KEY_CASUAL_HINT_SLAVES_REC", ())), -1))
 
 	# advisor: no liberty bells at all (founding fathers and the production bonus at 50 % rebels need them)
 	if player.getNumCities() > 0 and iBells <= 0 and not player.isInRevolution() and gc.getGame().getElapsedGameTurns() >= ADVICE_BELLS_TURN:
@@ -1353,7 +1365,7 @@ def collectIndependence(iPlayer, iWrap):
 	if iGapCity < 0:
 		iGapCity = iCapital
 
-	rows.append((yellow, text("TXT_KEY_CASUAL_INDEP_DEF_HEAD", ()), False, text("TXT_KEY_CASUAL_INDEP_DEF_HELP", (iPerSoldier, iPerDragoon)) + u"\n" + szAuto, -1))
+	rows.append((yellow, text("TXT_KEY_CASUAL_INDEP_DEF_HEAD", ()), False, text("TXT_KEY_CASUAL_INDEP_DEF_HELP", (iPerSoldier, iPerDragoon)) + u"\n" + szAuto, -1, "defhead"))
 	# 0.17: armed units against the royal army actually present (own king), the factor from the odds table
 	(iRoyalNow, iOwnNow) = armyStrength(player)
 	if iRoyalNow <= 0 and not bWar:
@@ -2971,9 +2983,10 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 				for r in range(len(indep)):
 					if indep[r][0] == u"<color=230,230,230>" or indep[r][5:] == ("declare",):
 						iDrop = r
+			# 0.20: the defence heading stays while colony lines remain (they are dropped from the end below)
 			if iDrop < 0:
 				for r in range(len(indep)):
-					if indep[r][5:] != ("colony",):
+					if indep[r][5:] != ("colony",) and indep[r][5:] != ("defhead",):
 						iDrop = r
 			if iDrop < 0:
 				iDrop = len(indep) - 1

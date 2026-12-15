@@ -4252,7 +4252,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_FIRST_CHRISTIAN_MISSIONARY_PROT</Type>
 		<Description>TXT_KEY_ACHIEVE_FIRST_CHRISTIAN_MISSIONARY_PROT</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_FIRST_CHRISTIAN_MISSIONARY_PROT_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_FIRST_CHRISTIAN_MISSIONARY_PROT_TEXT</BodyTextKey>

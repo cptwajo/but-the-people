@@ -27,7 +27,7 @@
 
 1. Karte ohne geeigneten Platz für eine Rolle (winzige Insel, nur Tundra): Plan zeigt weniger Plätze, kein Absturz, keine Endlosschleife.
 2. Spieler ohne Stadt / Stadt ohne Küste / Stadt Größe 1: alle Funktionen liefern definierte Werte.
-3. Alte Spielstände ohne Rollen-Schwerpunkt: Städte verhalten sich wie 0.10.
+3. Alte Spielstände ohne Rollen-Schwerpunkt: Städte verhalten sich wie 0.10. *Nachtrag 15.12.2026:* Ausnahme seit 0.19: menschliche Kolonien ohne Rolle unter 4 Einwohnern bekommen die Schritte für Nahrung und Holz (`AI_casualBasicNeedsFollowUp`, seit 0.20 `AI_casualSmallColonyLumber`).
 4. Zwei Rollen-Schalter gleichzeitig gesetzt (Klick im Kolonie-Bildschirm): niedrigster Rollenindex gilt.
 5. Stadt verliert ihr letztes Nahrungsfeld (Feind, fremde Stadt): Bürger-Nachlauf endet (begrenzte Schleife).
 

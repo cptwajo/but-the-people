@@ -337,12 +337,13 @@ protected:
 	const CvPlot* AI_casualFindReforestTarget() const;
 	int AI_casualPendingForestClears(const CvPlot* pExcludePlot) const;
 	int AI_casualYieldValue(YieldTypes eYield, int iAmount, bool bInput) const;
-	void AI_casualBasicNeedsFollowUp();
+	void AI_casualBasicNeedsFollowUp(bool bHadCarpenter);
+	void AI_casualSmallColonyLumber(bool bHadCarpenter);	// Casual 0.20: lumberjack + carpenter of young colonies without a role
 	ProfessionTypes AI_casualNextBasicNeed() const;
 	ProfessionTypes AI_casualIndoorProfession(YieldTypes eYield) const;	// Casual: first citizen building profession making eYield
 	CvUnit* AI_casualPickCitizen(ProfessionTypes eProfession) const;
 	bool AI_casualMoveCitizen(CvUnit* pUnit, ProfessionTypes eProfession, CityPlotTypes ePlot);
-	bool AI_casualAddLumberjack();
+	bool AI_casualAddLumberjack(CvUnit* pForceUnit = NULL);
 	BuildingTypes AI_casualResolveBuilding(BuildingTypes eBuilding, int iDepth) const;
 
 	// added so under cheat mode we can call protected functions for testing

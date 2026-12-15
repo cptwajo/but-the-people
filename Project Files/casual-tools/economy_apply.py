@@ -480,7 +480,7 @@ def event_params():
 # Wilden" (ACHIEVE_FIRST_*_MISSIONARY, from turn 2 with the missionary a nation starts with) - seen as event popups
 # on turns 2-3 in a test game; achievements only record the turn and give nothing.
 FLAVOUR_TRIGGERS = ['EVENTTRIGGER_PACIFIC']
-ACHIEVES_OFF = ['ACHIEVE_ATLANTIC', 'ACHIEVE_LANDFALL', 'ACHIEVE_FOUNDING', 'ACHIEVE_FIRST_CHRISTIAN_MISSIONARY', 'ACHIEVE_FIRST_RUSSIAN_MISSIONARY']
+ACHIEVES_OFF = ['ACHIEVE_ATLANTIC', 'ACHIEVE_LANDFALL', 'ACHIEVE_FOUNDING', 'ACHIEVE_FIRST_CHRISTIAN_MISSIONARY', 'ACHIEVE_FIRST_CHRISTIAN_MISSIONARY_PROT', 'ACHIEVE_FIRST_RUSSIAN_MISSIONARY']
 
 def flavour_off():
 	rel = 'Events/CIV4EventTriggerInfos.xml'

@@ -330,3 +330,18 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Punkt | Datei | Alt | Neu |
 | --- | --- | --- | --- |
 | Junge Kolonie ohne Rolle: Bürger | Project Files/DLLSources/CvCityAI.cpp (AI_assignWorkingPlots, AI_citizenProfessionValue), CasualVersion.h | alte Bewertung (Glocke ≈ 13,75, Nahrung 5): der einzige Bürger ging nach dem Gemeindehaus als Staatsmann ins Rathaus, kein Nahrungs- oder Holzfeld | menschliche Städte unter Größe 4: Staatsmann nur als letzte Wahl; Städte ohne Rolle unter Größe 4 bekommen die Regeln 1 und 5 (Nahrung bis +2, Holzfäller, Zimmermann); ab Größe 4 ohne Rolle wie bisher; Build 1300 |
+
+### Version 0.20
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Erste Bürger (Größe 2–3) | CvCityAI.cpp/.h (AI_casualSmallColonyLumber, AI_casualBasicNeedsFollowUp, AI_assignWorkingPlots) | menschliche Kolonie ohne Rolle unter 4: Holzfäller nur bei unter 30 Holz und ohne Holzproduktion; Rest vom Optimierer, oft Bauer + Zimmermann oder Holzfäller + Bauer mit leerem Zimmermann | ab Größe 2 immer Holzfäller + Zimmermann, Nahrungsarbeiter wechseln nur, wenn die Nahrung ≥ 0 bleibt; nur ein freier Bürger: Wechsel Holz/Zimmermann mit Hysterese |
+| Größe 1 Holz/Zimmermann | CvCityAI.cpp (AI_casualSmallColonyLumber) | Holzfäller unter 30 Holz, Zimmermann ab 30: Wechsel um die Schwelle alle paar Runden | Zimmermann ab 30 Holz, zurück zum Holz erst, wenn der Vorrat nicht mehr für eine Runde des Zimmermanns reicht |
+| Experten in kleinen Kolonien | CvCityAI.cpp (AI_casualPickCitizen) | Holzfäller/Zimmermann-Schritte nahmen auch Experten aus ihrem Beruf (z. B. Fischer) | Kolonien ohne Rolle lassen Experten in ihrem Beruf; Rollenstädte unverändert |
+| Staatsmann-Wert unter Größe 4 | CvCityAI.cpp (AI_citizenProfessionValue) | Staatsmann immer mit Wert 1 | erfahrener Staatsmann behält seinen normalen Wert |
+| Gezeigter Hauptstadtplatz | CvGame.cpp (Siedlungsplan) | Halteregel des grünen Felds für alle Spieler (Speicher je Rechner verschieden) | Halteregel nur für den aktiven Spieler, andere Spieler bekommen die frische Wahl; nur Anzeige |
+| Lagebild Unabhängigkeit | CasualDashboard.py | bei Platzmangel konnte die Überschrift „Verteidigung“ vor den Kolonie-Zeilen wegfallen | Kolonie-Zeilen fallen zuerst weg, die Überschrift zuletzt |
+| Lagebild Versklavte | CasualDashboard.py, CIV4GameText_Casual_Lagebild.xml (TXT_KEY_CASUAL_HINT_SLAVES, _REC) | kein Hinweis | eine Info-Zeile je Spieler mit der Zahl der Versklavten in den Kolonien und ihren Folgen |
+| Errungenschaft protestantischer Missionar | CIV4AchieveInfos.xml (über economy_apply.py, ACHIEVES_OFF) | ACHIEVE_FIRST_CHRISTIAN_MISSIONARY_PROT bActive 1 | bActive 0 (wie die anderen fünf) |
+| Doku | MEHRSPIELER.md, SCHNELLSTART.md, ENTWURF-1.0.md, UMSETZUNG-1.0.md, WAS-IST-NEU.md | König landet „bei seinen Kolonien“; alter Optionshinweis; Gut zu wissen ohne Versklavte, Schwur, Kirchenspende, erste Bürger | König landet an jeder Küstenkolonie des Teams; „Optionen prüfen (n)“ mit der Liste der geprüften Optionen; neue Punkte in Gut zu wissen; Nachträge zu 0.19/0.20 |
+| Build | CasualVersion.h | CASUAL_DLL_BUILD 1300 | 1310 |

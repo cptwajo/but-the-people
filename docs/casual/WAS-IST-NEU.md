@@ -81,6 +81,12 @@ Im Spiel steht eine Kurzfassung in der Zivilopädie unter **Konzepte → Casual:
 - **Ladung für Europa:** Ist das Lager einer Hafenkolonie über 80 % voll oder warten dort Waren für 500 Gold (nach Steuer), und liegt ein eigenes Schiff untätig im Hafen oder bis 2 Felder davor, schlägt das Lagebild „beladen und nach Europa segeln“ vor; „Schiff wählen“ wählt das Schiff und zeigt es. Die Fahrt selbst bleibt Handarbeit. Ist kein Schiff in der Nähe, steht dort, wo das nächste ist.
 - **Wald-Mindestzahl** auf der Plan-Karte kommt jetzt aus der DLL (5, bei Holzstädten 9, höchstens die Hälfte der Landfelder), wie bei den Pionieren.
 
+### Neu in 0.19 und 0.20
+
+- **Erste Bürger:** Menschliche Kolonien ohne Rolle unter 4 Einwohnern setzen ihre Kolonisten selbst: ab 2 Einwohnern ein Holzfäller und ein Zimmermann, Nahrung nur, wenn sie sonst unter null fiele, der dritte auf das beste Feld (Nahrung zuerst). Mit einem Einwohner wechselt er zwischen Holz und Zimmermann erst bei 30 Holz und zurück, wenn das Holz nicht mehr für eine Runde reicht. Experten bleiben in ihrem Beruf. Staatsmänner erst ab 4 Einwohnern.
+- **Errungenschaften:** Sechs Errungenschafts-Fenster sind aus (Atlantik, Landung, Gründung und die drei Fenster „erster Missionar“).
+- **Versklavte:** Das Lagebild nennt ihre Zahl und was sie bedeuten (Unzufriedenheit, keine Glocken, keine Soldaten, Rebellenanteil).
+
 ## 3. Was gleich bleibt
 
 Regeln, Einheiten, Gründerväter, KI und Unabhängigkeitskrieg sind die von BTP. Casual ändert vor allem Tempo, Startbedingungen und Bedienung, nicht das Spielprinzip.

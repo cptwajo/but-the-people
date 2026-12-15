@@ -131,6 +131,7 @@ Hinweise:
 | 17:44 | Königsheer über REDUCED_REF_PERCENT 30 verkleinert | statt Einheitenstärken zu ändern | trifft nur neue Spiele mit der Option, kein Eingriff in Kämpfe | Landeziele der Könige und Nahrungsregel unverändert |
 | 18:08 | Hauptstadt-Vorschlag wechselt nur, wenn dort nicht mehr gegründet werden kann | statt bei 20 % besserem Platz | der Vorschlag sprang zwischen zwei Runden | CvGame.cpp |
 | 18:26 | Kolonien unter Größe 4 ohne Rolle bekommen die Nahrungs- und Holz-Schritte | weicht von 'ohne Rolle exakt wie bisher' ab | ein Bürger als Staatsmann bei Größe 1 lässt die Kolonie stehen | nur Menschen, ab Größe 4 unverändert |
+| 19:13 | Sklavenhandel bleibt aktiv (Nutzerentscheid) | abschalten | keine Aufstände in Casual; Kosten sind Rebellenanteil und Unzufriedenheit | Hinweis im Lagebild und im Schnellstart |
 
 ## Verlauf
 
@@ -210,3 +211,4 @@ Hinweise:
 | 17:44 | Spielsitzung und Prüfrunde G | Build 1260 im Spiel geprüft (Gründung, Kolonie-Bildschirm, Import, Berater, Colopädie, Europa, Afrika; kein Python-Fehler). Sechs Funde daraus und die Funde der Runde G (spätes Spiel, Unabhängigkeit; Rechenmodell) behoben. Build 1280; lädt fehlerfrei, im Spiel noch nicht gesehen (Renderer-Fehler bei ausgeschaltetem Bildschirm). | siehe CHANGELOG 0.17 |
 | 18:08 | Zweite Spielsitzung und Prüfung von 0.17 | Build 1280 im Spiel: Gründungstext, Kolonie-Bildschirm ohne Hilfe-Fenster, Schwerpunkt-Liste, Options-Warnung bestätigt; kein Python-Fehler. Funde (grünes Feld sprang, Warte-Schritt erschien nicht, Pionier ohne Rückmeldung, abgeschnittene Hinweise, Königsheer im Krieg zu niedrig gezählt) behoben. Build 1290 lädt fehlerfrei, im Spiel noch nicht gesehen. | siehe CHANGELOG 0.18 |
 | 18:26 | Dritte Spielsitzung | Build 1290 im Spiel: stabiles grünes Feld, Hinweise bei falscher und richtiger Einheit, kürzeres Lagebild bestätigt; neun Runden ohne Python-Fehler. Fund: einziger Bürger wurde Staatsmann, weil die Casual-Regeln ohne Rolle nicht liefen. Behoben, Build 1300; im Spiel noch nicht gesehen. | CvCityAI.cpp |
+| 19:13 | Vierte Spielsitzung und Runde 0.20 | Build 1300 im Spiel: erster Bürger Zimmermann, bei Größe 2 blieb die Zimmerei ohne Holz leer. Zwei Opus-Prüfungen (Commits 0.18/0.19; Sklaven, Afrika, frühe Ereignisse): kein Absturz- oder Sync-Risiko. Behoben: Bürgerregel unter Größe 4 mit Hysterese und Expertenschutz, grünes Feld der Mitspieler, Sklaven-Hinweis im Lagebild, sechstes Erfolgsfenster aus, Doku. Build 1310, im Spiel noch nicht gesehen. | CvCityAI.cpp, CvGame.cpp, CasualDashboard.py, docs |
