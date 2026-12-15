@@ -1407,7 +1407,10 @@ def collectIndependence(iPlayer, iWrap):
 		rows.append((orange, szLine, True, szLine + u"\n" + szAuto + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()), iCity, "colony"))
 	iMore = len(gaps) - INDEP_COLONY_LINES
 	if iMore > 0 or iReady > 0:
-		szLine = text("TXT_KEY_CASUAL_INDEP_REST", (max(0, iMore), iReady))
+		if iMore > 0:
+			szLine = text("TXT_KEY_CASUAL_INDEP_REST", (iMore, iReady))
+		else:
+			szLine = text("TXT_KEY_CASUAL_INDEP_READY", (iReady,))
 		rows.append((grey, szLine, False, szLine, -1))
 	return rows
 
@@ -2991,6 +2994,9 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 			if iDrop < 0:
 				iDrop = len(indep) - 1
 			del indep[iDrop]
+		# 0.21: no heading without a line below it
+		if len(indep) > 0 and indep[-1][5:] == ("defhead",):
+			del indep[-1]
 		iIndepLines = 1 + len(indep)
 
 	# plan cards and decisions (new DLL); a failure here must never cost the notes

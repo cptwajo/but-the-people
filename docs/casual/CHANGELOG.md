@@ -346,3 +346,19 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Doku | MEHRSPIELER.md, SCHNELLSTART.md, ENTWURF-1.0.md, UMSETZUNG-1.0.md, WAS-IST-NEU.md | König landet „bei seinen Kolonien“; alter Optionshinweis; Gut zu wissen ohne Versklavte, Schwur, Kirchenspende, erste Bürger | König landet an jeder Küstenkolonie des Teams; „Optionen prüfen (n)“ mit der Liste der geprüften Optionen; neue Punkte in Gut zu wissen; Nachträge zu 0.19/0.20 |
 | Build | CasualVersion.h | CASUAL_DLL_BUILD 1300 | 1310 |
 | Lagebild: Schritte „Bürger auf Nahrung und Holz“ und „Zimmermann“ | Assets/XML/Text/CIV4GameText_Casual_Lagebild.xml | Anleitung, Bürger von Hand zu setzen | Kolonisten suchen sich ihre Arbeit selbst; zweiter Siedlungsgründer mit B in die Kolonie |
+
+### Version 0.21
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Rebellenanteil des Teams | CvTeam.cpp (getRebelPercent) | geteilt durch alle Kolonisten, auch Soldaten, Pioniere und Einheiten in Europa | geteilt durch die Einwohner der Kolonien, je Kolonie höchstens 100 % |
+| Baufenster: Einheiten | CvDLLButtonPopup.cpp (launchProductionPopup) | „empfohlen“ auch ohne nötige Waren oder bei über 15 Runden | dann keine Empfehlung, weiter wählbar |
+| Baufenster: Gebäude | CvCityAI.cpp (AI_bestBuildingThreshold, nur bAsync) | „empfohlen“ auch ohne nötige Waren | dann keine Empfehlung, weiter wählbar |
+| Zimmermann ohne Schwerpunkt | CvCityAI.cpp (AI_assignWorkingPlots) | Grundregel nur unter Größe 4 | für jede Größe menschlicher Kolonien |
+| Zimmermann aus Holzfällern | CvCityAI.cpp (AI_casualPickCitizen) | ohne freien Bürger kein Zimmermann, auch bei mehreren Holzfällern | ab zwei Holzfällern wird einer Zimmermann (kein Experte, nicht gesperrt) |
+| Nahrung bei Mangel | CvCityAI.cpp (AI_casualFoodFollowUp) | der Bürger mit dem kleinsten Wert geht aufs Feld, auch der einzige Zimmermann | einziger Zimmermann oder Staatsmann geht zuletzt |
+| Lagebild Unabhängigkeit | CasualDashboard.py, CIV4GameText_Casual_Lagebild.xml (TXT_KEY_CASUAL_INDEP_READY) | „+0 Kolonien mit Lücken“; Überschrift ohne Inhalt | „Kolonien bereit: n“; leere Überschrift entfällt |
+| Hinweise zur Erklärung | CIV4GameText_Casual_Lagebild.xml, CIV4GameText_Colonization_utf8.xml (TXT_KEY_CASUAL_HINT_REVOLUTION_REC) | verweist auf den Kontinentalkongress | Revolutionsberater (F3), „Revolution starten“ |
+| Lagebild: Schritt „Zimmermann“ | CIV4GameText_Casual_Lagebild.xml (CARPENTER_DO) | ohne Bedingung | nennt, wann der Zimmermann von selbst anfängt |
+| Doku | MEHRSPIELER.md, SCHNELLSTART.md, WAS-IST-NEU.md | alter Rebellenanteil, falscher Bildschirm | angepasst |
+| Build | CasualVersion.h | CASUAL_DLL_BUILD 1310 | 1350 |

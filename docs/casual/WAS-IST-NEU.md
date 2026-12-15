@@ -87,6 +87,12 @@ Im Spiel steht eine Kurzfassung in der Zivilopädie unter **Konzepte → Casual:
 - **Errungenschaften:** Sechs Errungenschafts-Fenster sind aus (Atlantik, Landung, Gründung und die drei Fenster „erster Missionar“).
 - **Versklavte:** Das Lagebild nennt ihre Zahl und was sie bedeuten (Unzufriedenheit, keine Glocken, keine Soldaten, Rebellenanteil).
 
+### Neu in 0.21
+
+- **Rebellenanteil des Teams:** Es zählen nur noch die Einwohner der Kolonien. Vorher drückte jeder Soldat, Pionier und Kolonist außerhalb den Anteil: Mit der empfohlenen Armee fiel er im Test von 58 % je Kolonie auf 25 % im Team, und die Unabhängigkeit blieb unerreichbar.
+- **Baufenster:** „Empfohlen“ steht nicht mehr an Einheiten, für die der Kolonie Waren fehlen (Planwagen ohne Eisenwaren) oder die länger als 15 Runden dauern. Dasselbe gilt für Gebäude, denen Waren fehlen. Wählbar bleiben sie.
+- **Zimmermann in kleinen Kolonien:** Eine Kolonie ohne Schwerpunkt behält ihren Zimmermann jetzt auch ab Größe 4. Vorher sammelten sich dort Holzfäller und Holz, aber niemand baute.
+
 ## 3. Was gleich bleibt
 
 Regeln, Einheiten, Gründerväter, KI und Unabhängigkeitskrieg sind die von BTP. Casual ändert vor allem Tempo, Startbedingungen und Bedienung, nicht das Spielprinzip.

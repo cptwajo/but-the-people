@@ -91,11 +91,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_CARPENTER_DO</Tag>
-		<English>A carpenter starts work by himself once two colonists live in the colony and something is being built. So walk your second settler into the colony and press B (Join settlement).</English>
-		<French>A carpenter starts work by himself once two colonists live in the colony and something is being built. So walk your second settler into the colony and press B (Join settlement).</French>
-		<German>Ein Zimmermann geht von selbst an die Arbeit, sobald zwei Kolonisten in der Kolonie leben und etwas gebaut wird. Lauf also mit dem zweiten Siedlungsgründer in die Kolonie und drück B (Anschluss an Siedlung).</German>
-		<Italian>A carpenter starts work by himself once two colonists live in the colony and something is being built. So walk your second settler into the colony and press B (Join settlement).</Italian>
-		<Spanish>A carpenter starts work by himself once two colonists live in the colony and something is being built. So walk your second settler into the colony and press B (Join settlement).</Spanish>
+		<English>A carpenter starts work by himself once there are enough people or lumber and something is being built. Walk your second settler into the colony and press B (Join settlement).</English>
+		<French>A carpenter starts work by himself once there are enough people or lumber and something is being built. Walk your second settler into the colony and press B (Join settlement).</French>
+		<German>Ein Zimmermann geht von selbst an die Arbeit, sobald genug Leute oder Holz da sind und etwas gebaut wird. Lauf mit dem zweiten Siedlungsgründer in die Kolonie und drück B (Anschluss an Siedlung).</German>
+		<Italian>A carpenter starts work by himself once there are enough people or lumber and something is being built. Walk your second settler into the colony and press B (Join settlement).</Italian>
+		<Spanish>A carpenter starts work by himself once there are enough people or lumber and something is being built. Walk your second settler into the colony and press B (Join settlement).</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_CARPENTER_WHY</Tag>
@@ -1028,11 +1028,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_DECLARE_HELP</Tag>
-		<English>The declaration is made in the Continental Congress and counts for the whole team. Bring your ships home and sell what you want to sell before.</English>
-		<French>The declaration is made in the Continental Congress and counts for the whole team. Bring your ships home and sell what you want to sell before.</French>
-		<German>Die Erklärung erfolgt im Kontinentalkongress und gilt für das ganze Team. Holt vorher eure Schiffe heim und verkauft, was ihr verkaufen wollt.</German>
-		<Italian>The declaration is made in the Continental Congress and counts for the whole team. Bring your ships home and sell what you want to sell before.</Italian>
-		<Spanish>The declaration is made in the Continental Congress and counts for the whole team. Bring your ships home and sell what you want to sell before.</Spanish>
+		<English>The declaration is made in the Revolution Advisor (F3, Start Revolution) and counts for the whole team. Bring your ships home and sell what you want to sell before.</English>
+		<French>The declaration is made in the Revolution Advisor (F3, Start Revolution) and counts for the whole team. Bring your ships home and sell what you want to sell before.</French>
+		<German>Die Erklärung erfolgt im Revolutionsberater (F3, „Revolution starten“) und gilt für das ganze Team. Holt vorher eure Schiffe heim und verkauft, was ihr verkaufen wollt.</German>
+		<Italian>The declaration is made in the Revolution Advisor (F3, Start Revolution) and counts for the whole team. Bring your ships home and sell what you want to sell before.</Italian>
+		<Spanish>The declaration is made in the Revolution Advisor (F3, Start Revolution) and counts for the whole team. Bring your ships home and sell what you want to sell before.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_LOST</Tag>
@@ -1153,6 +1153,14 @@
 		<German>+%d1 Kolonien mit Lücken, %d2 bereit</German>
 		<Italian>+%d1 colonies with gaps, %d2 ready</Italian>
 		<Spanish>+%d1 colonies with gaps, %d2 ready</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_READY</Tag>
+		<English>Colonies ready: %d1</English>
+		<French>Colonies ready: %d1</French>
+		<German>Kolonien bereit: %d1</German>
+		<Italian>Colonies ready: %d1</Italian>
+		<Spanish>Colonies ready: %d1</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DECIDE_SAIL</Tag>

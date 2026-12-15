@@ -759,11 +759,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_REVOLUTION_REC</Tag>
-		<English>Get your army ready, then declare independence in the Continental Congress.</English>
-		<French>Get your army ready, then declare independence in the Continental Congress.</French>
-		<German>Armee bereitstellen, dann im Kontinentalkongress die Unabhängigkeit erklären.</German>
-		<Italian>Get your army ready, then declare independence in the Continental Congress.</Italian>
-		<Spanish>Get your army ready, then declare independence in the Continental Congress.</Spanish>
+		<English>Get your army ready, then declare independence in the Revolution Advisor (F3).</English>
+		<French>Get your army ready, then declare independence in the Revolution Advisor (F3).</French>
+		<German>Armee bereitstellen, dann im Revolutionsberater (F3) „Revolution starten“ klicken.</German>
+		<Italian>Get your army ready, then declare independence in the Revolution Advisor (F3).</Italian>
+		<Spanish>Get your army ready, then declare independence in the Revolution Advisor (F3).</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_REVOLUTION</Tag>

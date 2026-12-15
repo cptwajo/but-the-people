@@ -94,7 +94,7 @@ Das Lagebild („Optionen prüfen (n)“) prüft genau diese Zeilen: Fairer Star
 
 Was „ein Team“ im Spiel bedeutet (so steht es im Code der DLL):
 
-- **Rebellenanteil gemeinsam:** Der Anteil wird über alle Kolonien des Teams zusammen gerechnet (`CvTeam::getRebelPercent`). Die Unabhängigkeit ist möglich, sobald das ganze Team 50 % erreicht, nicht jeder einzeln.
+- **Rebellenanteil gemeinsam:** Der Anteil wird über alle Kolonien des Teams zusammen gerechnet (`CvTeam::getRebelPercent`). Die Unabhängigkeit ist möglich, sobald das ganze Team 50 % erreicht, nicht jeder einzeln. Seit 0.21 zählen dabei nur die Einwohner der Kolonien: Soldaten, Pioniere und Kolonisten außerhalb drücken den Anteil nicht mehr.
 - **Eine Erklärung für alle:** Erklärt ein Spieler die Unabhängigkeit, erklären die Könige aller vier Spieler dem Team den Krieg, und alle Königsarmeen setzen über (`CvTeam::doRevolution`). Niemand kann zurückbleiben.
 - **Gemeinsamer Sieg:** Der Unabhängigkeitssieg zählt für das Team. Er tritt ein, wenn alle Könige des Teams geschlagen sind (`CvTeam::checkIndependence`, `CvPlayer::checkIndependence`); dann haben alle vier gewonnen.
 - Dazu teilen Teammitglieder Sicht und Diplomatie: Krieg und Frieden gelten für das ganze Team.
@@ -105,7 +105,7 @@ Was „ein Team“ im Spiel bedeutet (so steht es im Code der DLL):
 
 ## Unabhängigkeit: was vorher zu tun ist
 
-Das Lagebild zeigt ab 30 % Rebellen im Team den Abschnitt „Unabhängigkeit“ (je Spieler seine eigene Verteidigung), ab 40 % auch die Folgen der Erklärung. Vor dem Klick im Kontinentalkongress sollten **alle vier**:
+Das Lagebild zeigt ab 30 % Rebellen im Team den Abschnitt „Unabhängigkeit“ (je Spieler seine eigene Verteidigung), ab 40 % auch die Folgen der Erklärung. Vor dem Klick auf „Revolution starten“ im Revolutionsberater (F3) sollten **alle vier**:
 
 1. **Schiffe heimholen.** Alles, was in Europa oder Afrika ist oder dorthin segelt, geht bei der Erklärung verloren.
 2. **Lager leeren oder verkaufen.** Danach gibt es keinen Europahandel mehr; Überlauf verdirbt, statt verkauft zu werden.

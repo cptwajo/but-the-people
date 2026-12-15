@@ -446,7 +446,9 @@ void CvCityAI::AI_assignWorkingPlots()
 	// value scale; then the food follow-up (rule 1, food first); then the rules end with this assignment
 	// Casual 0.19: also for young human colonies without a role (below size 4), so that a new colony is fed,
 	// gets its lumberjack and carpenter and does not put its only citizen into the town hall
-	if (m_bCasualCitizenRules || (isHuman() && getPopulation() < CASUAL_STATESMAN_MIN_POP))
+	// Casual 0.21: every size (was below size 4): a colony that grew to 5 without a role lost its carpenter and
+	// piled up 118 lumber with four lumberjacks
+	if (m_bCasualCitizenRules || isHuman())
 	{
 		AI_casualBasicNeedsFollowUp(bCasualHadCarpenter);
 		AI_casualFoodFollowUp();
@@ -1097,6 +1099,11 @@ BuildingTypes CvCityAI::AI_bestBuildingThreshold(int iFocusFlags, int iMaxTurns,
 					// non-hammer yields!
 					if (getBuildingProduction(eLoopBuilding) >= getYieldProductionNeeded(eLoopBuilding, YIELD_HAMMERS) &&
 					 	!checkRequiredYields(ORDER_CONSTRUCT, eLoopBuilding, YIELD_HAMMERS))
+						continue;
+
+					// Casual 0.21: the "recommended" entry of the production popup (the only caller with bAsync) never
+					// names a building the colony cannot finish because tools or other goods are missing
+					if (bAsync && !checkRequiredYields(ORDER_CONSTRUCT, eLoopBuilding, YIELD_HAMMERS))
 						continue;
 
 					if (bAsync)
@@ -7189,6 +7196,7 @@ void CvCityAI::AI_casualFoodFollowUp()
 
 		CvUnit* pBestUnit = NULL;
 		int iBestUnitValue = MAX_INT;
+		bool bBestProtected = true;
 		CityPlotTypes eBestPlot = NO_CITY_PLOT;
 		ProfessionTypes eBestProfession = NO_PROFESSION;
 
@@ -7203,7 +7211,8 @@ void CvCityAI::AI_casualFoodFollowUp()
 			{
 				continue;
 			}
-			if (bSurplusStep && AI_casualIsFoodSurplusProtected(*pLoopUnit))
+			const bool bProtected = AI_casualIsFoodSurplusProtected(*pLoopUnit);
+			if (bSurplusStep && bProtected)
 			{
 				continue;
 			}
@@ -7253,9 +7262,12 @@ void CvCityAI::AI_casualFoodFollowUp()
 			}
 
 			const int iValue = AI_citizenProfessionValue(pLoopUnit->getProfession(), *pLoopUnit, getPlotWorkedByUnit(pLoopUnit), NULL);
-			if (iValue < iBestUnitValue)
+			// Casual 0.21: with negative food the only carpenter/statesman goes to the field last, not when a
+			// second lumberjack could go instead
+			if (pBestUnit == NULL || (bBestProtected && !bProtected) || (bBestProtected == bProtected && iValue < iBestUnitValue))
 			{
 				iBestUnitValue = iValue;
+				bBestProtected = bProtected;
 				pBestUnit = pLoopUnit;
 				eBestPlot = eUnitPlot;
 				eBestProfession = eUnitProfession;
@@ -7909,9 +7921,21 @@ CvUnit* CvCityAI::AI_casualPickCitizen(ProfessionTypes eProfession) const
 	CvUnit* pBestUnit = NULL;
 	bool bBestExpert = false;
 	int iBestValue = MAX_INT;
+	int iLumberjacks = 0;
+	CvUnit* pSpareLumberjack = NULL;
 	for (uint iUnit = 0; iUnit < m_aPopulationUnits.size(); ++iUnit)
 	{
 		CvUnit* pLoopUnit = m_aPopulationUnits[iUnit];
+		if (pLoopUnit != NULL && pLoopUnit->getProfession() != NO_PROFESSION && GC.getProfessionInfo(pLoopUnit->getProfession()).isWorkPlot()
+			&& casualProfessionProduces(GC.getProfessionInfo(pLoopUnit->getProfession()), YIELD_LUMBER))
+		{
+			++iLumberjacks;
+			const bool bLoopExpert = (GC.getProfessionInfo(pLoopUnit->getProfession()).LbD_getExpert() == (int)pLoopUnit->getUnitClassType());
+			if (!bLoopExpert && pSpareLumberjack == NULL && !pLoopUnit->isColonistLocked() && canHaveCitizenProfession(*pLoopUnit, eProfession, kTarget.isWorkPlot()))
+			{
+				pSpareLumberjack = pLoopUnit;
+			}
+		}
 		if (pLoopUnit == NULL || pLoopUnit->isColonistLocked() || pLoopUnit->getProfession() == NO_PROFESSION || pLoopUnit->getProfession() == eProfession)
 		{
 			continue;
@@ -7948,6 +7972,12 @@ CvUnit* CvCityAI::AI_casualPickCitizen(ProfessionTypes eProfession) const
 			bBestExpert = bExpert;
 			iBestValue = iValue;
 		}
+	}
+	// Casual 0.21: nobody else is free, but at least two cut wood: one of them becomes the carpenter. Before, a
+	// colony of farmers and lumberjacks piled up lumber without a carpenter.
+	if (pBestUnit == NULL && iLumberjacks >= 2 && !kTarget.isWorkPlot() && casualProfessionProduces(kTarget, YIELD_HAMMERS))
+	{
+		return pSpareLumberjack;
 	}
 	return pBestUnit;
 }
@@ -8046,7 +8076,7 @@ bool CvCityAI::AI_casualAddLumberjack(CvUnit* pForceUnit)
 	return false;
 }
 
-// Casual 0.20: young human colony without a role (below size 4). From size 2 always a lumberjack and a carpenter;
+// Casual 0.20: human colony without a role (0.21: any size). From size 2 always a lumberjack and a carpenter;
 // food producers move only while the food stays >= 0 and experts stay in their trade (AI_casualPickCitizen).
 // If only one citizen is free (size 1, or the others are needed for food) it swings between lumber and
 // carpentry with hysteresis: carpenter from CASUAL_LUMBER_MIN_STOCK lumber, back to lumber only when the stock
@@ -8131,8 +8161,8 @@ void CvCityAI::AI_casualBasicNeedsFollowUp(bool bHadCarpenter)
 {
 	if (!m_bCasualCitizenRules)
 	{
-		// Casual 0.20: young human colony without a role (below size 4): lumberjack and one carpenter, nothing
-		// else (the statesman part below needs size 4 and does not apply)
+		// Casual 0.20: human colony without a role (0.21: any size): lumberjack and one carpenter, nothing else;
+		// statesmen of such a colony stay with the normal assignment or the player
 		AI_casualSmallColonyLumber(bHadCarpenter);
 		return;
 	}

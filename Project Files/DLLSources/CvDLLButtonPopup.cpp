@@ -1974,6 +1974,25 @@ bool CvDLLButtonPopup::launchProductionPopup(CvPopup* pPopup, CvPopupInfo &info)
 		eProductionBuilding = pCity->AI_bestBuilding(0, 50, true);
 	}
 
+	// Casual 0.21: do not recommend a unit the colony cannot finish (a wagon without the tools for it) or that
+	// blocks a small colony for very long; it stays in the list below. Display only, no game state.
+	if (eProductionUnit != NO_UNIT)
+	{
+		bool bGoodAdvice = (pCity->getProductionTurnsLeft(eProductionUnit, 0) <= 15);
+		for (int iYield = 0; iYield < NUM_YIELD_TYPES && bGoodAdvice; ++iYield)
+		{
+			if (GC.getYieldInfo((YieldTypes) iYield).isCargo()
+				&& GET_PLAYER(pCity->getOwnerINLINE()).getYieldProductionNeeded(eProductionUnit, (YieldTypes) iYield) > pCity->getYieldStored((YieldTypes) iYield))
+			{
+				bGoodAdvice = false;
+			}
+		}
+		if (!bGoodAdvice)
+		{
+			eProductionUnit = NO_UNIT;
+		}
+	}
+
 	if (eProductionUnit != NO_UNIT)
 	{
 		if ((eProductionUnit != eTrainUnit) || bFinish)

@@ -2921,22 +2921,32 @@ int CvTeam::getRebelPercent() const
 {
 	PROFILE_FUNC();
 
+	// Casual 0.21: share of the citizens living in the team's colonies. getTotalPopulation also counts every
+	// colonist outside (soldiers, pioneers, scouts, units in Europe): arming 15 men for the war of independence
+	// pushed the team value from 58% to 25% and kept it below the 50% needed for the declaration.
 	int iRebelSentiment = 0;
+	int iCitizens = 0;
 
 	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
 	{
 		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes) iPlayer);
-		if (kPlayer.isAlive() && kPlayer.getTeam() == getID() && kPlayer.getParent() != NO_PLAYER && GET_PLAYER(kPlayer.getParent()).isAlive())
+		if (kPlayer.isAlive() && kPlayer.getTeam() == getID())
 		{
+			const bool bKingAlive = (kPlayer.getParent() != NO_PLAYER && GET_PLAYER(kPlayer.getParent()).isAlive());
 			int iLoop;
 			for (CvCity* pCity = kPlayer.firstCity(&iLoop); pCity != NULL; pCity = kPlayer.nextCity(&iLoop))
 			{
-				iRebelSentiment += pCity->getRebelSentiment();
+				iCitizens += pCity->getPopulation();
+				if (bKingAlive)
+				{
+					// a colony never counts for more than 100%
+					iRebelSentiment += std::min(pCity->getRebelSentiment(), 100 * pCity->getPopulation());
+				}
 			}
 		}
 	}
 
-	return std::max(0, std::min(100, (iRebelSentiment / std::max(1, getTotalPopulation()))));
+	return std::max(0, std::min(100, (iRebelSentiment / std::max(1, iCitizens))));
 }
 
 bool CvTeam::canDoRevolution() const
