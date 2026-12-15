@@ -35,9 +35,13 @@ UNIT_SOUND_ORDER = 2
 # Colonization Casual: Europe sell prices per player as seen this turn and in an earlier turn (display only, not saved)
 g_CasualPriceMemory = {}
 
+# Colonization Casual: goods last bought for a ship, per player ("repeat last cargo"; local, not saved)
+g_CasualCargoMemory = {}
+
 def casualResetPriceMemory():
-	' Colonization Casual: forget the prices of the previous game (CvEventManager onGameStart/onLoadGame) '
+	' Colonization Casual: forget prices and last cargo of the previous game (CvEventManager onGameStart/onLoadGame) '
 	g_CasualPriceMemory.clear()
+	g_CasualCargoMemory.clear()
 
 class CvEuropeScreen:
 
@@ -85,6 +89,7 @@ class CvEuropeScreen:
 		self.SAIL_WEST_SFrigid = 36
 		self.EMIGRANT_SHIP = 37 # Colonization Casual: emigrant ship
 		self.SELL_ALL_EXEC = 38 # Colonization Casual: confirm selling at a high tax rate
+		self.REPEAT_CARGO = 39 # Colonization Casual: buy the last cargo again
 		self.SELL_ALL_CONFIRM_TAX = 30 # Colonization Casual: ask before selling from this tax rate on
 		self.SectorNames = dict([(0, 'NFrigid'), (1, 'NTemperate'), (2, 'NTropic'), (3, 'STropic'), (4, 'STemperate'), (5, 'SFrigid')])		
 		# R&R, vetiarvind, Navigation Sectors - END
@@ -352,6 +357,10 @@ class CvEuropeScreen:
 			# Colonization Casual: emigrant ship - sends everyone waiting on the docks to the main colony
 			screen.setImageButton("EmigrantShipButton", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_SAIL").getPath(), self.XResolution - self.RECRUIT_W * 2 - self.STANDARD_MARGIN * 2, self.RECRUIT_Y + self.RECRUIT_H - self.RECRUIT_W, self.RECRUIT_W, self.RECRUIT_W, WidgetTypes.WIDGET_GENERAL, self.EMIGRANT_SHIP, -1)
 		
+		# Colonization Casual: orders from an earlier visit to this screen are settled by now
+		if g_CasualCargoMemory.has_key(self.player_id):
+			g_CasualCargoMemory[self.player_id]['pending'] = []
+
 		# draw the contents
 		self.drawContents()
 
@@ -362,6 +371,7 @@ class CvEuropeScreen:
 
 		self.deleteAllWidgets()
 		self.setSound(INIT_SOUND)
+		self.updateCargoMemory() # Colonization Casual: notice what was bought since the last redraw
 	
 		if self.iThisWinter:
 			hudColor = "[COLOR_FONT_GOLD]"
@@ -450,6 +460,10 @@ class CvEuropeScreen:
 
 			if (not unit.isFull() and player.getNumEuropeUnits() > 0 and unit.specialCargo() == SpecialUnitTypes.NO_SPECIALUNIT):
 				screen.setImageButtonAt(self.getNextWidgetName(), "LoadingList", gc.getCommandInfo(CommandTypes.COMMAND_LOAD).getButton(), iX + self.INPORT_SHIP_W * 15 / 16 - self.CARGO_ICON_SIZE * 17 / 8, self.INPORT_SHIP_H * 9 / 20, self.CARGO_ICON_SIZE * 5 / 4, self.CARGO_ICON_SIZE * 5 / 4, WidgetTypes.WIDGET_GENERAL, self.LOAD_ALL, unit.getID())
+
+			# Colonization Casual: repeat the last cargo; sits above the sell button, the row itself has no room left
+			if len(self.getRepeatCargoPlan(unit.getID())[0]) > 0:
+				screen.setImageButtonAt(self.getNextWidgetName(), "LoadingList", gc.getCommandInfo(CommandTypes.COMMAND_LOAD_CARGO).getButton(), iX + self.INPORT_SHIP_W * 15 / 16 - self.CARGO_ICON_SIZE * 5 / 4, self.INPORT_SHIP_H * 9 / 20 - self.CARGO_ICON_SIZE * 5 / 4, self.CARGO_ICON_SIZE * 5 / 4, self.CARGO_ICON_SIZE * 5 / 4, WidgetTypes.WIDGET_GENERAL, self.REPEAT_CARGO, unit.getID())
 			
 			screen.setImageButtonAt(self.getNextWidgetName(), "LoadingList", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_SAIL").getPath(), iX + self.INPORT_SHIP_W / 8, self.INPORT_SHIP_H * 9 / 20, self.CARGO_ICON_SIZE * 5 / 4, self.CARGO_ICON_SIZE * 5 / 4, WidgetTypes.WIDGET_GENERAL, self.SAIL_TO_NEW_WORLD, unit.getID())
 
@@ -795,6 +809,9 @@ class CvEuropeScreen:
 					self.sellAllCargo(inputClass.getData2())
 					self.hideDialogBox(-1)
 
+				elif (inputClass.getData1() == self.REPEAT_CARGO) :
+					self.repeatCargo(inputClass.getData2())
+
 				elif (inputClass.getData1() == self.LOAD_ALL) :
 					#player = gc.getPlayer(gc.getGame().getActivePlayer())# R&R, vetiarvind, navigation sectors 
 					transport = player.getUnit(inputClass.getData2())
@@ -941,6 +958,8 @@ class CvEuropeScreen:
 				# Colonization Casual: show the expected proceeds
 				(iGross, iTax) = self.getSellAllEstimate(iData2)
 				return localText.getText("TXT_KEY_SELL_ALL", ()) + u"\n" + localText.getText("TXT_KEY_CASUAL_SELL_ALL_ESTIMATE", (iGross - iTax, iTax, player.getTaxRate()))
+			elif iData1 == self.REPEAT_CARGO:
+				return self.getRepeatCargoHelp(iData2)
 			elif iData1 == self.LOAD_ALL:
 				return localText.getText("TXT_KEY_LOAD_ALL_EUROPE", ())
 			elif iData1 == self.BUY_UNIT_BUTTON_ID:
@@ -1139,6 +1158,232 @@ class CvEuropeScreen:
 			state['cur'] = dPrices
 		g_CasualPriceMemory[player.getID()] = state
 		return state['prev']
+
+	# Colonization Casual: goods aboard the player's ships in port: {ship id: {yield: [amount per hold]}}
+	def getDockedCargo(self):
+		player = self.player
+		dDock = {}
+		lGoods = []
+		(unit, iter) = player.firstUnit()
+		while (unit):
+			if (unit.getUnitTravelState() == UnitTravelStates.UNIT_TRAVEL_STATE_IN_EUROPE and not unit.isDelayedDeath()):
+				if not unit.isCargo():
+					dDock[unit.getID()] = {}
+				elif unit.isGoods() and unit.getYield() != YieldTypes.NO_YIELD:
+					lGoods.append((unit.getTransportUnit().getID(), unit.getYield(), unit.getYieldStored()))
+			(unit, iter) = player.nextUnit(iter)
+		for (iShip, iYield, iAmount) in lGoods:
+			if dDock.has_key(iShip):
+				dDock[iShip].setdefault(iYield, []).append(iAmount)
+		return dDock
+
+	# Colonization Casual: notice purchases since the last redraw. The normal purchase runs in the DLL without telling
+	# Python, so the trade log (what was bought) is matched with the goods aboard (which ship). Reads only, changes no game state.
+	#	bought: {ship id: [[yield, amount]]} bought during the current stay in port
+	#	last: [[yield, amount]] the cargo to repeat; lastShip: the ship it was bought for while that is still in port
+	#	before: the cargo to repeat if the purchases for lastShip are all sold back
+	#	pending: [[ship id, yield, reserved gold]] orders of the repeat button that are not carried out yet
+	def updateCargoMemory(self):
+		player = self.player
+		iTurn = CyGame().getGameTurn()
+		iNumMessages = player.getNumTradeMessages()
+		dDock = self.getDockedCargo()
+		state = g_CasualCargoMemory.get(player.getID())
+		if state is None or state['turn'] > iTurn:
+			g_CasualCargoMemory[player.getID()] = {'turn': iTurn, 'seen': iNumMessages, 'dock': dDock, 'bought': {}, 'last': [], 'lastShip': -1, 'before': [], 'pending': []}
+			return
+
+		dRise = {}
+		for iShip in dDock.keys():
+			if state['dock'].has_key(iShip):
+				for iYield in dDock[iShip].keys():
+					iRise = sum(dDock[iShip][iYield]) - sum(state['dock'][iShip].get(iYield, []))
+					if iRise > 0:
+						dRise[(iShip, iYield)] = iRise
+
+		# the trade log is emptied every turn
+		iFirst = state['seen']
+		if iNumMessages < iFirst or state['turn'] != iTurn:
+			iFirst = 0
+		for i in range(iFirst, iNumMessages):
+			iType = player.getTradeMessageType(i)
+			if iType == TradeMessageTypes.TRADE_MESSAGE_LACK_FUNDS:
+				state['pending'] = state['pending'][1:]
+			elif iType == TradeMessageTypes.TRADE_MESSAGE_EUROPE_YIELD_BOUGHT:
+				self.rememberPurchase(state, dRise, player.getTradeMessageYield(i), player.getTradeMessageAmount(i))
+
+		# goods sold back no longer count; a ship that has left starts a new cargo on its next visit
+		for iShip in state['bought'].keys():
+			if not dDock.has_key(iShip):
+				del state['bought'][iShip]
+				if state['lastShip'] == iShip:
+					state['lastShip'] = -1
+				continue
+			lKept = []
+			for (iYield, iAmount) in state['bought'][iShip]:
+				iAmount = min(iAmount, sum(dDock[iShip].get(iYield, [])))
+				if iAmount > 0:
+					lKept.append([iYield, iAmount])
+			if lKept != state['bought'][iShip]:
+				state['bought'][iShip] = lKept
+				if state['lastShip'] == iShip:
+					state['last'] = [entry[:] for entry in lKept]
+			if len(lKept) == 0:
+				del state['bought'][iShip]
+				if state['lastShip'] == iShip:
+					state['last'] = state['before']
+					state['lastShip'] = -1
+
+		if state['turn'] != iTurn:
+			state['pending'] = []
+		state['turn'] = iTurn
+		state['seen'] = iNumMessages
+		state['dock'] = dDock
+
+	# Colonization Casual: book one purchase from the trade log to the ship whose cargo grew
+	def rememberPurchase(self, state, dRise, iYield, iAmount):
+		iShip = -1
+		bRepeat = False
+		for i in range(len(state['pending'])):
+			entry = state['pending'][i]
+			if entry[1] == iYield and dRise.get((entry[0], iYield), 0) >= iAmount:
+				iShip = entry[0]
+				bRepeat = True
+				state['pending'] = state['pending'][i + 1:] # orders are carried out in sequence, earlier ones were refused
+				break
+		if not bRepeat:
+			for (iLoopShip, iLoopYield) in dRise.keys():
+				if iLoopYield == iYield and dRise[(iLoopShip, iLoopYield)] >= iAmount:
+					iShip = iLoopShip
+					break
+		if iShip == -1:
+			return # bought in another port or not for a ship we know
+
+		dRise[(iShip, iYield)] -= iAmount
+		if not bRepeat and state['lastShip'] != iShip and not state['bought'].has_key(iShip):
+			state['before'] = state['last']
+		lBought = state['bought'].setdefault(iShip, [])
+		for entry in lBought:
+			if entry[0] == iYield:
+				entry[1] += iAmount
+				break
+		else:
+			lBought.append([iYield, iAmount])
+		# a repeated cargo may be cut short by gold or space and must not replace the original
+		if not bRepeat:
+			state['last'] = [entry[:] for entry in lBought]
+			state['lastShip'] = iShip
+
+	# Colonization Casual: what the repeat button would order now: ([[yield, amount, reserved gold]], bEverything)
+	# One entry is one purchase as in CvPlayer::buyYieldUnit, at most one hold. Prices may rise by 1 after every purchase
+	# (CvPlayer::doPrices), so that much gold is reserved. What this ship already got during this stay is not bought twice.
+	def getRepeatCargoPlan(self, iTransport):
+		player = self.player
+		lPlan = []
+		state = g_CasualCargoMemory.get(player.getID())
+		if state is None or len(state['last']) == 0:
+			return (lPlan, True)
+		transport = player.getUnit(iTransport)
+		if transport.isNone() or transport.getUnitTravelState() != UnitTravelStates.UNIT_TRAVEL_STATE_IN_EUROPE or transport.isFull():
+			return (lPlan, True)
+
+		iGold = player.getGold()
+		iPriceRise = 0
+		for entry in state['pending']:
+			if entry[0] == iTransport:
+				return (lPlan, True) # still being loaded
+			iGold -= entry[2]
+			iPriceRise += 1
+
+		iCapacity = gc.getGame().getCargoYieldCapacity()
+		iFreeHolds = transport.cargoSpace() - transport.getCargo()
+		dAboard = self.getDockedCargo().get(iTransport, {})
+		dBought = {}
+		for (iYield, iAmount) in state['bought'].get(iTransport, []):
+			dBought[iYield] = iAmount
+
+		bEverything = True
+		for (iYield, iAmount) in state['last']:
+			iMissing = iAmount - dBought.get(iYield, 0)
+			if iMissing <= 0:
+				continue
+			if not iYield in self.YieldList or not player.isYieldEuropeTradable(iYield):
+				bEverything = False
+				continue
+			iUnitType = gc.getCivilizationInfo(player.getCivilizationType()).getCivilizationUnits(gc.getYieldInfo(iYield).getUnitClass())
+			if iUnitType == UnitTypes.NO_UNIT:
+				bEverything = False
+				continue
+			kUnit = gc.getUnitInfo(iUnitType)
+			if transport.cargoSpaceAvailable(kUnit.getSpecialUnitType(), kUnit.getDomainType()) <= 0 or transport.cargoSpace() < kUnit.getRequiredTransportSize():
+				bEverything = False
+				continue
+
+			iPrice = self.playerEurope.getYieldSellPrice(iYield) # price the player pays
+			# space left in holds that already carry this good; a full ship fills only one of them per purchase
+			lRoom = [iCapacity - iStored for iStored in dAboard.get(iYield, []) if iStored < iCapacity]
+			while iMissing > 0:
+				if iFreeHolds > 0:
+					iBuy = min(iMissing, iCapacity)
+				elif len(lRoom) > 0:
+					iBuy = min(iMissing, min(lRoom))
+				else:
+					iBuy = 0
+				iBuy = min(iBuy, max(0, iGold) / (iPrice + iPriceRise))
+				if iBuy <= 0:
+					bEverything = False
+					break
+				iCost = iBuy * (iPrice + iPriceRise)
+				lPlan.append([iYield, iBuy, iCost])
+				iGold -= iCost
+				iPriceRise += 1
+				iMissing -= iBuy
+				iRoom = sum(lRoom) - iBuy
+				if iRoom < 0:
+					iRoom += iCapacity
+					iFreeHolds -= 1
+				elif len(lRoom) > 1:
+					iRoom = 0 # which hold was filled is not known here, so count on none of them
+				lRoom = []
+				if iRoom > 0:
+					lRoom.append(iRoom)
+		return (lPlan, bEverything)
+
+	# Colonization Casual: buy the last cargo again, with the same network message as dragging goods onto the ship
+	def repeatCargo(self, iTransport):
+		player = self.player
+		(lPlan, bEverything) = self.getRepeatCargoPlan(iTransport)
+		if len(lPlan) == 0:
+			return
+		# note all orders first, in single player they may be carried out at once
+		for (iYield, iAmount, iCost) in lPlan:
+			g_CasualCargoMemory[player.getID()]['pending'].append([iTransport, iYield, iCost])
+		for (iYield, iAmount, iCost) in lPlan:
+			CyMessageControl().sendPlayerAction(player.getID(), PlayerActionTypes.PLAYER_ACTION_BUY_YIELD_UNIT, iYield, iAmount, iTransport)
+		self.getScreen().setSoundId(CyAudioGame().Play2DSound("AS2D_BUILD_BANK"))
+
+	# Colonization Casual: tooltip of the repeat button: goods, amounts and cost at today's prices
+	def getRepeatCargoHelp(self, iTransport):
+		(lPlan, bEverything) = self.getRepeatCargoPlan(iTransport)
+		if len(lPlan) == 0:
+			return u""
+		lYields = []
+		dAmount = {}
+		for (iYield, iAmount, iCost) in lPlan:
+			if not dAmount.has_key(iYield):
+				lYields.append(iYield)
+				dAmount[iYield] = 0
+			dAmount[iYield] += iAmount
+		szText = localText.getText("TXT_KEY_CASUAL_REPEAT_CARGO", ())
+		iTotal = 0
+		for iYield in lYields:
+			iCost = dAmount[iYield] * self.playerEurope.getYieldSellPrice(iYield)
+			iTotal += iCost
+			szText += u"\n" + localText.getText("TXT_KEY_CASUAL_REPEAT_CARGO_LINE", (dAmount[iYield], gc.getYieldInfo(iYield).getDescription(), iCost))
+		szText += u"\n" + localText.getText("TXT_KEY_CASUAL_REPEAT_CARGO_TOTAL", (iTotal, ))
+		if not bEverything:
+			szText += u"\n" + localText.getText("TXT_KEY_CASUAL_REPEAT_CARGO_PARTIAL", ())
+		return szText
 
 	def liftBoycott(self, iYield):
 		screen = self.getScreen()

@@ -98,6 +98,8 @@ BTP bringt schon 467 Ereignis-Auslöser aus We The People mit; darauf bauen sech
 | Ereignisse mit Wahl | Sturm, Missernte, Flüchtlinge, Schmuggler | Aus den 467 Auslösern auswählen, Häufigkeit in der Spielmitte erhöhen (XML) |
 | Rivalen und Piraten | KI-Kolonialmacht konkurriert; Piraten ab der Ausbauphase | Vorhandene KI und Piraten, Schwierigkeitsstufe (XML) |
 
+**Stand 0.22 (15.12.2026):** Noch nicht gebaut: Aufträge der Krone als Koop-Aufträge, Marktzyklen, Erschöpfung der Silberminen, gemeinsame Meilensteine. Ebenfalls offen: Startoption „Bekannte Küste“, automatischer Verkauf in Europa (Entscheidung offen), Komplexitätsstufe (mit den 24 Waren seit 0.10 kaum noch nötig), Warenleiste auf 32:9 begrenzen, erstes Dorf höchstens 6 Felder entfernt, Zwischenspeicher nach dem Laden neu aufbauen (braucht einen Test mit 4 Rechnern).
+
 ## Warenset Casual
 
 24 Waren in 11 Ketten: die 16 des Originals plus acht aus BTP. Silber kommt aus We The People zurück.

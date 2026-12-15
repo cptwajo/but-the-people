@@ -362,3 +362,9 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Lagebild: Schritt „Zimmermann“ | CIV4GameText_Casual_Lagebild.xml (CARPENTER_DO) | ohne Bedingung | nennt, wann der Zimmermann von selbst anfängt |
 | Doku | MEHRSPIELER.md, SCHNELLSTART.md, WAS-IST-NEU.md | alter Rebellenanteil, falscher Bildschirm | angepasst |
 | Build | CasualVersion.h | CASUAL_DLL_BUILD 1310 | 1350 |
+
+### Version 0.22
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Staatsmänner-Hinweis | CasualDashboard.py (collectStatesmen), CvTeam (getCasualTurnsToRebels), CvCity (getCasualStatesmenWaiting, getCasualStatesmanFreeSlots, getCasualBellsFull) | kein Hinweis | Lagebild nennt wartende Experten, freie Plätze und die Runden bis 50 % Rebellen nach dem Wechsel; nur Anzeige |

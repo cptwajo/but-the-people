@@ -138,6 +138,11 @@ UNIT_COST_MAP = {'SAILCLOTH': ('HAMMERS', 100), 'LUMBER': ('HAMMERS', 100), 'CAT
 SHIP_COSTS = {'CARAVEL': (100, 40), 'CARAVELA_REDONDA': (140, 50), 'MERCHANTMAN': (160, 60),
 	'GALLEON': (240, 100), 'PRIVATEER': (160, 80), 'FRIGATE': (240, 120)}
 
+# ships that stay but are bought, never built (PLAN-1.0.md G5: slave barque, Africa only). Same form as the Port
+# Royal ships: no building needed and no building cost, so canTrain refuses them. Not DISABLED_PREREQ, because the
+# help text of a ship one can still buy would then ask for a building that is gone.
+BOUGHT_ONLY_SHIPS = ['SLAVE_BARQUE']
+
 log = []
 
 def path(rel):
@@ -355,6 +360,9 @@ def units():
 			b = re.sub(r'(<iImmigrationWeight>)\d+(</iImmigrationWeight>)', r'\g<1>0\g<2>', b)
 		if c in REMOVED_SHIPS:
 			b = re.sub(r'<PrereqBuilding>\w+</PrereqBuilding>', '<PrereqBuilding>%s</PrereqBuilding>' % DISABLED_PREREQ, b, count=1)
+		if c in BOUGHT_ONLY_SHIPS:
+			b = re.sub(r'<PrereqBuilding>\w+</PrereqBuilding>', '<PrereqBuilding>NONE</PrereqBuilding>', b, count=1)
+			b = re.sub(r'<YieldCosts>.*?</YieldCosts>', '<YieldCosts/>', b, count=1, flags=re.S)
 		if t in AFRICA_EXPERTS:
 			# schema order: Europe, Port Royal, Africa - a wrong order stops the game at "XML Load Error"
 			b = re.sub(r'([ \t]*<iAfricaCost>[^<]*</iAfricaCost>\r?\n[ \t]*<iAfricaCostIncrease>[^<]*</iAfricaCostIncrease>\r?\n)([ \t]*<iPortRoyalCost>[^<]*</iPortRoyalCost>\r?\n[ \t]*<iPortRoyalCostIncrease>[^<]*</iPortRoyalCostIncrease>\r?\n)', r'\2\1', b)

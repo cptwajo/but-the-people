@@ -1690,6 +1690,21 @@ int CyCity::getCasualMinForest() const
 	return CasualEconomy::cityMinForestPlots(m_pCity);
 }
 
+int CyCity::getCasualStatesmanFreeSlots() const
+{
+	return m_pCity ? m_pCity->getCasualStatesmanFreeSlots() : 0;
+}
+
+int CyCity::getCasualStatesmenWaiting() const
+{
+	return m_pCity ? m_pCity->getCasualStatesmenWaiting() : 0;
+}
+
+int CyCity::getCasualBellsFull() const
+{
+	return m_pCity ? m_pCity->getCasualBellsFull() : 0;
+}
+
 // buildings of the confirmed role, or of the suggested one while none is confirmed
 int CyCity::getCasualRoleBuildingCount() const
 {

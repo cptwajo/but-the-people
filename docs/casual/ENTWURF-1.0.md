@@ -180,7 +180,7 @@ Eingriff in `AI_bestPlotBuild` (bei CvCityAI.cpp:5513), nur für menschliche Spi
 - Der Siedlungsplan bleibt reine Anzeige und speist nie den Spielzustand.
 - Bekannter Fehler in `setProductionAutomated` wird behoben.
 - An beiden Testabenden laufen die Zufallsprotokolle mit; Speichern alle 30 Minuten.
-- Notschalter: Städte ohne bestätigte Rolle und ihre Routen verhalten sich wie in 0.10; Pioniere ohne Automatik-Befehl ebenso. *Nachtrag 15.12.2026:* Seit 0.19 bekommen menschliche Kolonien ohne Rolle unter 4 Einwohnern die Schritte für Nahrung und Holz (Holzfäller, Zimmermann, Nahrung zuerst); seit 0.20 ab 2 Einwohnern immer Holzfäller und Zimmermann, Experten bleiben in ihrem Beruf.
+- Notschalter: Städte ohne bestätigte Rolle und ihre Routen verhalten sich wie in 0.10; Pioniere ohne Automatik-Befehl ebenso. *Nachtrag 15.12.2026:* Seit 0.19 bekommen menschliche Kolonien ohne Rolle unter 4 Einwohnern die Schritte für Nahrung und Holz (Holzfäller, Zimmermann, Nahrung zuerst); seit 0.20 ab 2 Einwohnern immer Holzfäller und Zimmermann, Experten bleiben in ihrem Beruf; seit 0.21 gilt das in jeder Größe, nicht nur unter 4 Einwohnern.
 - Alle neuen Zweige prüfen `isHuman()`; Computergegner, Ureinwohner und König bleiben unverändert.
 - **Streichreihenfolge**, falls Freitag nicht alles fertig wird: zuerst Nachschub, dann Abtransport-Ergänzungen, dann Bauliste. Bürger, Pioniere und Stadtplätze haben Vorrang.
 

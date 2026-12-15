@@ -6798,6 +6798,44 @@ void CvGameTextMgr::setBuildingHelp(CvWStringBuffer &szBuffer, BuildingTypes eBu
 		}
 	}
 
+	// Casual 0.22: "what for?" line of the town hall, church and school lines: places and what the work there brings.
+	// Found by the product of the building's profession, so every step of a line gets its own numbers.
+	if (kBuilding.getMaxWorkers() > 0)
+	{
+		const char* szPurposeKey = NULL;
+		for (ProfessionTypes eProfession = FIRST_PROFESSION; eProfession < NUM_PROFESSION_TYPES && szPurposeKey == NULL; ++eProfession)
+		{
+			const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+			if (kProfession.getSpecialBuilding() != kBuilding.getSpecialBuildingType() || kProfession.getNumYieldsProduced() <= 0)
+			{
+				continue;
+			}
+			switch (kProfession.getYieldsProduced(0))
+			{
+			case YIELD_BELLS:
+				szPurposeKey = "TXT_KEY_CASUAL_BUILDING_FOR_BELLS";
+				break;
+			case YIELD_CROSSES:
+				szPurposeKey = "TXT_KEY_CASUAL_BUILDING_FOR_CROSSES";
+				break;
+			case YIELD_EDUCATION:
+				// teach level 1 to 3 of the experts (iTeachLevel in CIV4UnitInfos.xml), see CvCity::getSpecialistTuition
+				switch (kBuilding.NBMOD_GetTeachLevel())
+				{
+				case 1: szPurposeKey = "TXT_KEY_CASUAL_BUILDING_FOR_SCHOOL_1"; break;
+				case 2: szPurposeKey = "TXT_KEY_CASUAL_BUILDING_FOR_SCHOOL_2"; break;
+				case 3: szPurposeKey = "TXT_KEY_CASUAL_BUILDING_FOR_SCHOOL_3"; break;
+				}
+				break;
+			}
+		}
+		if (szPurposeKey != NULL)
+		{
+			szBuffer.append(NEWLINE);
+			szBuffer.append(gDLL->getText(szPurposeKey, kBuilding.getMaxWorkers()));
+		}
+	}
+
 	CvWString szYieldsDemandedList;
 	const InfoArray<YieldTypes, int> &infoYieldDemands = kBuilding.getYieldDemands();
 	for (int iI = 0; iI < infoYieldDemands.getLength(); ++iI)

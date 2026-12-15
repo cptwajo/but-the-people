@@ -26,7 +26,7 @@ Kurzanleitung für eine Testpartie, allein oder zu mehreren. Ziel: sehen, ob die
 - **Erste Schritte** (12 Aufgaben) hakt sich selbst ab.
 - **Hinweise:** kritisch (rot), Warnung (orange), Info. Neu:
   - „X baut nichts; Vorschlag: …“ und „… fertig nächste Runde, danach …?“ mit **bauen**. Achtung: Solange das Spielfenster „Was wollt Ihr errichten?“ offen ist, reagiert das Lagebild nicht. Am besten „bauen“ eine Runde vor Fertigstellung klicken.
-  - „Feinde in der Nähe“: feindliche Einheiten oder wilde Tiere bis 2 Felder an einer Kolonie.
+  - „Feinde in der Nähe“: sichtbare feindliche Einheiten bis 2 Felder an einer Kolonie (wilde Tiere zählen nicht, sie greifen Kolonien nicht an).
   - „Überschuss geht nicht zur Hauptstadt“ mit **einrichten** (setzt Export/Import, danach Wagenzug automatisieren).
 - **Vergleich** der Kolonialmächte, **Königsarmee** gegen eigene Kampfeinheiten.
 - Fragen: Welche Hinweise helfen, welche nerven? Stimmt der Bauvorschlag?

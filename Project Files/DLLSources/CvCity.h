@@ -532,6 +532,10 @@ public:
 
 	int getRebelPercent() const;
 	int getRebelSentiment() const;
+	// Casual 0.22: statesman plan (display only)
+	int getCasualStatesmanFreeSlots() const;
+	int getCasualStatesmenWaiting() const;
+	int getCasualBellsFull() const;
 	void setRebelSentiment(int iValue);
 
 	// R&R, ray, Health - START

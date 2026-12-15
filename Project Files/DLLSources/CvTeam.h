@@ -186,6 +186,7 @@ public:
 	bool isTurnActive() const;
 
 	int getRebelPercent() const;
+	int getCasualTurnsToRebels(int iPercent, bool bFull) const; // Casual 0.22: display only
 	bool canDoRevolution() const;
 	bool isInRevolution() const;
 	void doRevolution();

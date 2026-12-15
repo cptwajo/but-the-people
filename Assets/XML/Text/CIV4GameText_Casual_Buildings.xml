@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- Casual 0.22: "what for?" lines of the building help (CvGameTextMgr::setBuildingHelp) -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_BUILDING_FOR_BELLS</Tag>
+		<English>[ICON_BULLET]%d1 [NUM1:place:places] for statesmen: their bells raise the rebel share and bring founding fathers</English>
+		<French>[ICON_BULLET]%d1 [NUM1:place:places] for statesmen: their bells raise the rebel share and bring founding fathers</French>
+		<German>[ICON_BULLET]%d1 [NUM1:Platz:Plätze] für Staatsmänner: Ihre Glocken heben den Rebellenanteil und bringen Gründerväter</German>
+		<Italian>[ICON_BULLET]%d1 [NUM1:place:places] for statesmen: their bells raise the rebel share and bring founding fathers</Italian>
+		<Spanish>[ICON_BULLET]%d1 [NUM1:place:places] for statesmen: their bells raise the rebel share and bring founding fathers</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_BUILDING_FOR_CROSSES</Tag>
+		<English>[ICON_BULLET]%d1 [NUM1:place:places] for preachers: their crosses bring new colonists to the docks in Europe</English>
+		<French>[ICON_BULLET]%d1 [NUM1:place:places] for preachers: their crosses bring new colonists to the docks in Europe</French>
+		<German>[ICON_BULLET]%d1 [NUM1:Platz:Plätze] für Prediger: Ihre Kreuze bringen neue Kolonisten an den Kai in Europa</German>
+		<Italian>[ICON_BULLET]%d1 [NUM1:place:places] for preachers: their crosses bring new colonists to the docks in Europe</Italian>
+		<Spanish>[ICON_BULLET]%d1 [NUM1:place:places] for preachers: their crosses bring new colonists to the docks in Europe</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_BUILDING_FOR_SCHOOL_1</Tag>
+		<English>[ICON_BULLET]%d1 [NUM1:place:places] for students: simple trades (level 1 of 3), e.g. farmer or lumberjack</English>
+		<French>[ICON_BULLET]%d1 [NUM1:place:places] for students: simple trades (level 1 of 3), e.g. farmer or lumberjack</French>
+		<German>[ICON_BULLET]%d1 [NUM1:Platz:Plätze] für Schüler: einfache Berufe (Stufe 1 von 3), z. B. Bauer oder Holzfäller</German>
+		<Italian>[ICON_BULLET]%d1 [NUM1:place:places] for students: simple trades (level 1 of 3), e.g. farmer or lumberjack</Italian>
+		<Spanish>[ICON_BULLET]%d1 [NUM1:place:places] for students: simple trades (level 1 of 3), e.g. farmer or lumberjack</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_BUILDING_FOR_SCHOOL_2</Tag>
+		<English>[ICON_BULLET]%d1 [NUM1:place:places] for students: trades up to level 2 of 3, also planters and master craftsmen</English>
+		<French>[ICON_BULLET]%d1 [NUM1:place:places] for students: trades up to level 2 of 3, also planters and master craftsmen</French>
+		<German>[ICON_BULLET]%d1 [NUM1:Platz:Plätze] für Schüler: Berufe bis Stufe 2 von 3, auch Pflanzer und Handwerksmeister</German>
+		<Italian>[ICON_BULLET]%d1 [NUM1:place:places] for students: trades up to level 2 of 3, also planters and master craftsmen</Italian>
+		<Spanish>[ICON_BULLET]%d1 [NUM1:place:places] for students: trades up to level 2 of 3, also planters and master craftsmen</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_BUILDING_FOR_SCHOOL_3</Tag>
+		<English>[ICON_BULLET]%d1 [NUM1:place:places] for students: trades of all 3 levels, also statesmen, preachers and veterans</English>
+		<French>[ICON_BULLET]%d1 [NUM1:place:places] for students: trades of all 3 levels, also statesmen, preachers and veterans</French>
+		<German>[ICON_BULLET]%d1 [NUM1:Platz:Plätze] für Schüler: Berufe aller 3 Stufen, auch Staatsmänner, Prediger und Veteranen</German>
+		<Italian>[ICON_BULLET]%d1 [NUM1:place:places] for students: trades of all 3 levels, also statesmen, preachers and veterans</Italian>
+		<Spanish>[ICON_BULLET]%d1 [NUM1:place:places] for students: trades of all 3 levels, also statesmen, preachers and veterans</Spanish>
+	</TEXT>
+</Civ4GameText>

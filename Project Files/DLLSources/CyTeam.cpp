@@ -360,6 +360,10 @@ int CyTeam::getRebelPercent() const
 {
 	return m_pTeam ? m_pTeam->getRebelPercent() : -1;
 }
+int CyTeam::getCasualTurnsToRebels(int iPercent, bool bFull) const
+{
+	return m_pTeam ? m_pTeam->getCasualTurnsToRebels(iPercent, bFull) : -1;
+}
 void CyTeam::doRevolution()
 {
 	if (m_pTeam)

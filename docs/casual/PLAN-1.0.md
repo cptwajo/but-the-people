@@ -206,13 +206,13 @@ Heute 101. Künftig etwa 40.
 | Galeone | 6 | Europa | 240 / 100 | Handel, Schätze |
 | Freibeuter | 2 | Europa | 160 / 80 | Kaperfahrt, Port Royal |
 | Fregatte | 2 | Europa | 240 / 120 | Kriegsschiff |
-| Sklavenbark | 5 | Afrika | – | Port Royal (bleibt, weil Afrika bleibt) |
+| Sklavenbark | 5 | Afrika | – (seit 0.22 auch in den Dateien gesperrt) | Port Royal (bleibt, weil Afrika bleibt) |
 | Piratenschiffe, Schmugglerschiff | | Port Royal | – | bleiben |
 
 **(Claude, Kosten)**
 
 - **Wegfallend** (nicht mehr kaufbar oder baubar): kleines und großes Küstenschiff, Fleute, Karacke, Brigantine, Westindienfahrer, Schaluppe, Schoner, Korvette, Marinebrigg, Linienschiff, Koloniales Kriegsschiff, **Fischerboot, Walfangboot**.
-- Die Einheiten bleiben in den Dateien, weil DLL und Ereignisse sie mit Namen kennen. Sie sind nur nicht mehr zu bekommen. Die Startschiffe der Nationen (Fleute, Karacke) gelten nur ohne „Fairer Start“.
+- Die Einheiten bleiben in den Dateien, weil DLL und Ereignisse sie mit Namen kennen. Sie sind nur nicht mehr zu bekommen. Mit „Fairer Start“ beginnt jede Kolonialnation mit der Caravela Redonda (`CvPlayer.cpp`); ohne die Option gelten die Startschiffe der Nationen, wobei Fleute und Karacke durch die Karavelle ersetzt sind.
 - Fischer arbeiten Küstenfelder direkt von der Stadt aus, ohne Boot.
 - Die Schiffe des Königs bleiben unverändert.
 
@@ -285,11 +285,11 @@ Nach dem Umbau werden alle verbleibenden Namen von Waren, Berufen, Einheiten, Ge
 
 ## J. Noch komplexer als das Grundspiel
 
-Übersicht und Vorschläge in `KOMPLEXITAET.md` (Stadtwerte Gesundheit/Zufriedenheit/Verbrechen, 4. und 5. Ausbaustufen, Flucht und Aufstand, sechs Landtransporte, Nachfrage-Ereignisse). Wartet auf wajos Entscheidung.
+Übersicht und Vorschläge in `KOMPLEXITAET.md` (Stadtwerte Gesundheit/Zufriedenheit/Verbrechen, 4. und 5. Ausbaustufen, Flucht und Aufstand, sechs Landtransporte, Nachfrage-Ereignisse). **Freigegeben am 15.12. und umgesetzt in 0.10** (Abschnitt „Umsetzung“ dort).
 
 ## J. Noch komplexer als das Grundspiel
 
-Übersicht und Vorschläge in `KOMPLEXITAET.md` (Stadtwerte Gesundheit/Zufriedenheit/Verbrechen, 4. und 5. Ausbaustufen, Flucht und Aufstand, sechs Landtransporte, Nachfrage-Ereignisse). Wartet auf wajos Entscheidung.
+Übersicht und Vorschläge in `KOMPLEXITAET.md` (Stadtwerte Gesundheit/Zufriedenheit/Verbrechen, 4. und 5. Ausbaustufen, Flucht und Aufstand, sechs Landtransporte, Nachfrage-Ereignisse). **Freigegeben am 15.12. und umgesetzt in 0.10** (Abschnitt „Umsetzung“ dort).
 
 ## H. Was bleibt wie es ist
 

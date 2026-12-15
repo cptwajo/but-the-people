@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- Casual: Europe screen - repeat the last cargo -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_REPEAT_CARGO</Tag>
+		<English>Buy the last cargo again: the same goods and amounts you last bought for a ship.</English>
+		<French>Buy the last cargo again: the same goods and amounts you last bought for a ship.</French>
+		<German>Letzte Ladung noch einmal kaufen: dieselben Waren und Mengen, die du zuletzt für ein Schiff gekauft hast.</German>
+		<Italian>Buy the last cargo again: the same goods and amounts you last bought for a ship.</Italian>
+		<Spanish>Buy the last cargo again: the same goods and amounts you last bought for a ship.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_REPEAT_CARGO_LINE</Tag>
+		<English>%d1 %s2: %d3[ICON_GOLD]</English>
+		<French>%d1 %s2: %d3[ICON_GOLD]</French>
+		<German>%d1 %s2: %d3[ICON_GOLD]</German>
+		<Italian>%d1 %s2: %d3[ICON_GOLD]</Italian>
+		<Spanish>%d1 %s2: %d3[ICON_GOLD]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_REPEAT_CARGO_TOTAL</Tag>
+		<English>Total at today's prices: %d1[ICON_GOLD]</English>
+		<French>Total at today's prices: %d1[ICON_GOLD]</French>
+		<German>Zusammen zu heutigen Preisen: %d1[ICON_GOLD]</German>
+		<Italian>Total at today's prices: %d1[ICON_GOLD]</Italian>
+		<Spanish>Total at today's prices: %d1[ICON_GOLD]</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_REPEAT_CARGO_PARTIAL</Tag>
+		<English>[COLOR_WARNING_TEXT]Not the whole cargo: gold, free holds or a boycott limit the purchase.[COLOR_REVERT]</English>
+		<French>[COLOR_WARNING_TEXT]Not the whole cargo: gold, free holds or a boycott limit the purchase.[COLOR_REVERT]</French>
+		<German>[COLOR_WARNING_TEXT]Nicht die ganze Ladung: Dein Gold, der freie Laderaum oder ein Boykott begrenzt den Kauf.[COLOR_REVERT]</German>
+		<Italian>[COLOR_WARNING_TEXT]Not the whole cargo: gold, free holds or a boycott limit the purchase.[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_WARNING_TEXT]Not the whole cargo: gold, free holds or a boycott limit the purchase.[COLOR_REVERT]</Spanish>
+	</TEXT>
+</Civ4GameText>

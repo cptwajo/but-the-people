@@ -56393,20 +56393,11 @@
 				</UnitAI>
 			</NotUnitAIs>
 			<Builds/>
-			<PrereqBuilding>BUILDINGCLASS_DRYDOCK</PrereqBuilding>
+			<PrereqBuilding>NONE</PrereqBuilding>
 			<PrereqOrBuildings/>
 			<ProductionTraits/>
 			<iAIWeight>0</iAIWeight>
-			<YieldCosts>
-				<YieldCost>
-					<YieldType>YIELD_HAMMERS</YieldType>
-					<iCost>325</iCost>
-				</YieldCost>
-				<YieldCost>
-					<YieldType>YIELD_TOOLS</YieldType>
-					<iCost>160</iCost>
-				</YieldCost>
-			</YieldCosts>
+			<YieldCosts/>
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>100</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>

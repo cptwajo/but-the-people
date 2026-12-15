@@ -611,6 +611,22 @@
 		<Spanish>forest: %d1 of %d2 fields - let a pioneer plant forest</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_UNUSED</Tag>
+		<English>Special field %s1 stays unused - too little forest</English>
+		<French>Special field %s1 stays unused - too little forest</French>
+		<German>Sonderfeld %s1 bleibt ungenutzt - zu wenig Wald</German>
+		<Italian>Special field %s1 stays unused - too little forest</Italian>
+		<Spanish>Special field %s1 stays unused - too little forest</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_UNUSED_HELP</Tag>
+		<English>The resource lies under forest. This colony has no forest to spare, so automated pioneers leave it standing. Clear the field by hand or plant forest elsewhere first.</English>
+		<French>The resource lies under forest. This colony has no forest to spare, so automated pioneers leave it standing. Clear the field by hand or plant forest elsewhere first.</French>
+		<German>Der Bodenschatz liegt unter Wald. Diese Kolonie hat keinen Wald übrig, deshalb lassen automatische Pioniere ihn stehen. Rode das Feld von Hand oder lass zuerst an anderer Stelle aufforsten.</German>
+		<Italian>The resource lies under forest. This colony has no forest to spare, so automated pioneers leave it standing. Clear the field by hand or plant forest elsewhere first.</Italian>
+		<Spanish>The resource lies under forest. This colony has no forest to spare, so automated pioneers leave it standing. Clear the field by hand or plant forest elsewhere first.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_NEXT</Tag>
 		<English>Next buildings: %s1</English>
 		<French>Next buildings: %s1</French>
@@ -1012,11 +1028,91 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_TITLE_HELP</Tag>
-		<English>Click to fold or unfold. Shown from 30%% team rebels on and during the war: what the declaration costs and what your defence still lacks.</English>
-		<French>Click to fold or unfold. Shown from 30%% team rebels on and during the war: what the declaration costs and what your defence still lacks.</French>
-		<German>Klick klappt auf oder zu. Erscheint ab 30%% Rebellen im Team und im Krieg: was die Erklärung kostet und was deiner Verteidigung noch fehlt.</German>
-		<Italian>Click to fold or unfold. Shown from 30%% team rebels on and during the war: what the declaration costs and what your defence still lacks.</Italian>
-		<Spanish>Click to fold or unfold. Shown from 30%% team rebels on and during the war: what the declaration costs and what your defence still lacks.</Spanish>
+		<English>Click to fold or unfold. Shown from 30%% team rebels on, during the war and as soon as statesmen wait for the switch: what the declaration costs and what your defence still lacks.</English>
+		<French>Click to fold or unfold. Shown from 30%% team rebels on, during the war and as soon as statesmen wait for the switch: what the declaration costs and what your defence still lacks.</French>
+		<German>Klick klappt auf oder zu. Erscheint ab 30%% Rebellen im Team, im Krieg und sobald Staatsmänner auf den Wechsel ins Rathaus warten: was die Erklärung kostet und was deiner Verteidigung noch fehlt.</German>
+		<Italian>Click to fold or unfold. Shown from 30%% team rebels on, during the war and as soon as statesmen wait for the switch: what the declaration costs and what your defence still lacks.</Italian>
+		<Spanish>Click to fold or unfold. Shown from 30%% team rebels on, during the war and as soon as statesmen wait for the switch: what the declaration costs and what your defence still lacks.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SWITCH_GOOD</Tag>
+		<English>Switch statesmen now: 50%% in %d1 turns</English>
+		<French>Switch statesmen now: 50%% in %d1 turns</French>
+		<German>Staatsmänner jetzt wechseln: 50%% in %d1 Runden</German>
+		<Italian>Switch statesmen now: 50%% in %d1 turns</Italian>
+		<Spanish>Switch statesmen now: 50%% in %d1 turns</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SWITCH_SLOW</Tag>
+		<English>Statesmen: 50%% only in %d1 turns</English>
+		<French>Statesmen: 50%% only in %d1 turns</French>
+		<German>Staatsmänner: 50%% erst in %d1 Runden</German>
+		<Italian>Statesmen: 50%% only in %d1 turns</Italian>
+		<Spanish>Statesmen: 50%% only in %d1 turns</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SWITCH_NEVER</Tag>
+		<English>Statesmen: not enough for 50%% yet</English>
+		<French>Statesmen: not enough for 50%% yet</French>
+		<German>Staatsmänner: reichen noch nicht für 50%%</German>
+		<Italian>Statesmen: not enough for 50%% yet</Italian>
+		<Spanish>Statesmen: not enough for 50%% yet</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SWITCH_FULL</Tag>
+		<English>Statesmen wait, the town hall is full</English>
+		<French>Statesmen wait, the town hall is full</French>
+		<German>Staatsmänner warten, Rathaus ist voll</German>
+		<Italian>Statesmen wait, the town hall is full</Italian>
+		<Spanish>Statesmen wait, the town hall is full</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SWITCH_NOW_TURNS</Tag>
+		<English>Without switching: 50%% in %d1 turns.</English>
+		<French>Without switching: 50%% in %d1 turns.</French>
+		<German>Ohne Wechsel: 50%% in %d1 Runden.</German>
+		<Italian>Without switching: 50%% in %d1 turns.</Italian>
+		<Spanish>Without switching: 50%% in %d1 turns.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SWITCH_NOW_NEVER</Tag>
+		<English>Without switching you do not reach 50%% within 40 turns.</English>
+		<French>Without switching you do not reach 50%% within 40 turns.</French>
+		<German>Ohne Wechsel erreicht ihr 50%% in den nächsten 40 Runden nicht.</German>
+		<Italian>Without switching you do not reach 50%% within 40 turns.</Italian>
+		<Spanish>Without switching you do not reach 50%% within 40 turns.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SWITCH_MORE</Tag>
+		<English>What helps: more trained statesmen, a bigger town hall (more places) and a printing press or newspaper.</English>
+		<French>What helps: more trained statesmen, a bigger town hall (more places) and a printing press or newspaper.</French>
+		<German>Was hilft: mehr ausgebildete Staatsmänner, ein größeres Rathaus (mehr Plätze) und Druckerpresse oder Zeitung.</German>
+		<Italian>What helps: more trained statesmen, a bigger town hall (more places) and a printing press or newspaper.</Italian>
+		<Spanish>What helps: more trained statesmen, a bigger town hall (more places) and a printing press or newspaper.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SWITCH_HELP</Tag>
+		<English>The plan: expert statesmen work in other jobs until all colonies of the team put them into the town hall in the same turn. The number counts all colonies of the team with their present population. Lock a waiting statesman in his job, otherwise the automation may put him into the town hall earlier.</English>
+		<French>The plan: expert statesmen work in other jobs until all colonies of the team put them into the town hall in the same turn. The number counts all colonies of the team with their present population. Lock a waiting statesman in his job, otherwise the automation may put him into the town hall earlier.</French>
+		<German>Der Plan: Erfahrene Staatsmänner arbeiten woanders, bis alle Kolonien des Teams sie in derselben Runde ins Rathaus setzen. Die Zahl rechnet mit allen Kolonien des Teams und ihren heutigen Einwohnern. Sperre einen wartenden Staatsmann in seinem Beruf, sonst setzt ihn die Automatik vielleicht schon früher ins Rathaus.</German>
+		<Italian>The plan: expert statesmen work in other jobs until all colonies of the team put them into the town hall in the same turn. The number counts all colonies of the team with their present population. Lock a waiting statesman in his job, otherwise the automation may put him into the town hall earlier.</Italian>
+		<Spanish>The plan: expert statesmen work in other jobs until all colonies of the team put them into the town hall in the same turn. The number counts all colonies of the team with their present population. Lock a waiting statesman in his job, otherwise the automation may put him into the town hall earlier.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SWITCH_COLONY</Tag>
+		<English>%s1: %d2 waiting, %d3 free</English>
+		<French>%s1: %d2 waiting, %d3 free</French>
+		<German>%s1: %d2 warten, %d3 frei</German>
+		<Italian>%s1: %d2 waiting, %d3 free</Italian>
+		<Spanish>%s1: %d2 waiting, %d3 free</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SWITCH_COLONY_HELP</Tag>
+		<English>Liberty bells per turn: now %d1, after the switch %d2.</English>
+		<French>Liberty bells per turn: now %d1, after the switch %d2.</French>
+		<German>Freiheitsglocken je Runde: jetzt %d1, nach dem Wechsel %d2.</German>
+		<Italian>Liberty bells per turn: now %d1, after the switch %d2.</Italian>
+		<Spanish>Liberty bells per turn: now %d1, after the switch %d2.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_DECLARE_HEAD</Tag>

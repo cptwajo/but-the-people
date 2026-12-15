@@ -8,7 +8,7 @@ Colonization Casual baut auf **But the People (BTP)** auf, einer schlanken Fassu
 
 | Thema | Original | BTP |
 | --- | --- | --- |
-| Waren | 16 Handelswaren | rund 60 Handelswaren; Rohstoffe werden in Gebäuden veredelt, oft in mehreren Stufen |
+| Waren | 16 Handelswaren | 24 Handelswaren (BTP selbst rund 60); Rohstoffe werden in Gebäuden veredelt, oft in mehreren Stufen |
 | Ausrüstung | Siedler brauchen nichts, Pioniere Eisenwaren | Siedlungsgründer brauchen Nahrung, Holz, Pferde und Eisenwaren; Pioniere Proviant und Eisenwaren |
 | Märkte | Europa, ein Preis für alle | jeder König eigene Preise, schwach gekoppelt; dazu Afrika und Port Royal (`Umschalt`+`F2`, `Strg`+`F2`) und ein Binnenmarkt |
 | Kolonien | Nahrung, Glocken, Kreuze | dazu Gesundheit (Küste und Hügel helfen), Zufriedenheit (Unruhen oder Feste), Kriminalität und Ordnung |
@@ -23,7 +23,7 @@ Colonization Casual baut auf **But the People (BTP)** auf, einer schlanken Fassu
 | Siedlungsplan: grün Hauptstadt, grau Nebenkolonien, Tooltip mit Grund | Karte | Optionen → Spiel → Keine Einheitenempfehlungen |
 | Lagebild: Erste Schritte, Hinweise nach Dringlichkeit (Kritisch, Warnung, Info); darunter zuklappbar „Vergleich und Unabhängigkeit“ (zu: schmal, Ratschlag im Tooltip); „Hintergrund“ wechselt Pergament / durchscheinend / ohne | Karte oben links | `[-]` oder Titel: auf eine Zeile zuklappen, `[+]` wieder auf; ✕ je Hinweis, „Bereinigen“ |
 | Kartenskript „Casual_Faire_Streifen“: gleicher Landstreifen je Kolonialmacht, drei vorbereitete Küstenplätze, Dörfer nur im Ureinwohnerland | Spiel einrichten → Karte | Streifengröße als Kartenoption; Größe Klein + 8 Plätze = 4 Nationen mit je 1 Stamm |
-| Erste Schritte: 7 Aufgaben für die ersten etwa 30 Runden | im Lagebild | ✕ neben der Überschrift (bis zum nächsten Laden) |
+| Erste Schritte: 12 Aufgaben für die Anfangsphase | im Lagebild | ✕ neben der Überschrift (bis zum nächsten Laden) |
 | Kleineres Königliches Expeditionskorps verkleinert auch die Startarmee auf 30 % (etwa 12 Landeinheiten je König) | Spieloptionen | Option aus |
 | Lagebild: Zeile Königsarmee gegen eigene Kampfeinheiten; Hinweise zu Einheiten ohne Befehl und gelagerten Waffen | Karte oben links | wie Lagebild |
 | Gute Gründungsplätze: gelbe Kreise auf der ganzen aufgedeckten Karte in den ersten 5 Runden, zum fairen Aufteilen; keine Vorschläge auf ungesundem Gelände (Sumpf) | Karte | wie Siedlungsplan |
@@ -35,14 +35,19 @@ Schon in BTP vorhanden und nützlich: **Schwerpunkte** im Kolonie-Bildschirm (we
 
 ## Erste Schritte im Lagebild
 
-Die Liste prüft den Spielstand und hakt Aufgaben von selbst ab. Gezeigt werden die nächste offene Aufgabe mit Tipp und die übernächste.
+Die Liste prüft den Spielstand und hakt Aufgaben von selbst ab. Gezeigt wird die nächste offene Aufgabe mit Tipp; die ganze Liste klappt man auf.
 
-1. Erste Kolonie gründen
-2. Kolonisten vom Kai in Europa holen
-3. Ureinwohner treffen
-4. 4 Kolonisten in den Kolonien
-5. Zweite Kolonie gründen
-6. Dritte Kolonie gründen
-7. Ersten Gründervater gewinnen
+1. Hauptstadt auf grünem Feld gründen
+2. Bürger auf Nahrung und Holz
+3. Zimmermann in die Zimmerei
+4. Späher zu den Dörfern schicken
+5. Kolonisten im Dorf lernen lassen
+6. Erste Ladung in Europa verkaufen
+7. Fischer oder Bauer kaufen (Europa)
+8. Zweite Kolonie auf grauem Feld
+9. Pionier: Straße, erstes Sonderfeld
+10. Lagerhaus bauen
+11. Plan der Hauptstadt bestätigen
+12. Wagen bauen
 
 Sind alle erledigt, verschwindet der Abschnitt. Nichts davon wird gespeichert; die Liste ist reine Anzeige und mehrspielersicher.

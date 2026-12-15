@@ -10,7 +10,7 @@ Stand 15.12., nach dem Warenumbau. Vergleich mit dem Original-Colonization (2008
 | Berufe (verfügbar) | ca. 25 | 57 (davon 20 Militär und Ureinwohner) | bleibt |
 | Gebäude (baubar) | ca. 45 | 109 (davon 10 nur Ureinwohner) | **4. und 5. Stufen streichen** (siehe 2.) |
 | Gründerväter | 25 | 113 | bleibt (Auswahl schadet nicht) |
-| Pionier-Aufträge | 3 (Straße, Pflügen, Roden) | 27 (16 in 0.10 gesperrt) | bleibt |
+| Pionier-Aufträge | 3 (Straße, Pflügen, Roden) | 27 (16 in 0.10 gesperrt; seit 0.11 nur noch 7, weil die 9 Aufforst-Aufträge wieder erlaubt sind) | bleibt |
 | Landtransporte | 1 (Wagenzug) | 6 | **auf 2 kürzen** (siehe 4.) |
 | Gesellschaftsformen (Zivics) | keine | 10 | bleibt |
 

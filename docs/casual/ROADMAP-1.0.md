@@ -107,7 +107,7 @@ Annahme: Koop zu viert mit gleichzeitigen Zügen, im Schnitt 1–1,5 Minuten pro
 
 - **Umsetzung:** zwei weitere Einträge in `CIV4GameSpeedInfo.xml` am Listenende (Indizes alter Spielstände bleiben), Texte EN/DE, DLL neu bauen (Enums werden erzeugt). Etwa eine Stunde Arbeit plus Test.
 - **Falle 1:** Wachstum unter 50 % würde die Ostfahrt nach Europa auf 0 Runden drücken. Deshalb bei S Wachstum 50 % lassen und nur Ausbildung, Bau und Gründerväter senken; oder in C++ mindestens 1 Runde erzwingen.
-- **Falle 2:** Die Wellen der Königsarmee kommen in festen Abständen (alle 5 Runden, HC) und werden nicht skaliert. Für S passt das, für L eventuell auf 8 Runden erhöhen.
+- **Falle 2:** Die Wellen der Königsarmee kommen in festen Abständen (alle 5 Runden, HC) und werden nicht skaliert. Für S passt das, für L eventuell auf 8 Runden erhöhen. *Umgesetzt in 0.22:* Casual L alle 8 Runden, S und M weiter alle 5 (`casualWaveTurns` in `CvPlayerAI.cpp`).
 - Rebellenglättung, Lernen durch Arbeit, Auswandererschiff und Preise skalieren automatisch mit.
 
 ## 4. Bessere Züge (Lehren aus Civ VI und VII)
@@ -121,7 +121,7 @@ Annahme: Koop zu viert mit gleichzeitigen Zügen, im Schnitt 1–1,5 Minuten pro
 | **Kolonie-Schwerpunkt** | Civ VI Gouverneure, Civ VII Spezialisierung | Schalter „Nahrung / Produktion / Hauptware / Glocken“, steuert die vorhandene Bürger-Automatik (`CvCityAI::AI_assignWorkingPlots`) | C++ |
 | **Bauvorschlag** | Civ VI Produktionsempfehlung | Stern am empfohlenen Gebäude im Bauauswahlmenü | Python |
 | **Handelsrouten-Vorlagen** (M4) | Civ VI Händler-Ziele | „Überschuss nach Europa“, „Rohstoff zur Hauptstadt“ mit einem Klick | Python, C++ |
-| **Tooltips erklären alles** | Civ VI/VII | Erledigt für Waren (M7) und Lager (M1); weiter mit Gebäuden („wozu?“) und Berufen | C++ |
+| **Tooltips erklären alles** | Civ VI/VII | Erledigt für Waren (M7) und Lager (M1); seit 0.22 auch für Rathaus, Kirche und Schule (Plätze und Zweck); offen: Berufe | C++ |
 | **Weniger Klicks in Europa** | – | Sammelkauf „Schiff auffüllen“, letzte Ladung wiederholen | Python |
 
 ## 5. Siedlungsplan: nur lohnende Plätze markieren
@@ -185,7 +185,7 @@ Für die drei erfahrenen Spieler (Original-Colonization, neu bei BTP): Eine Seit
 2. **Leiste auf 16:9 begrenzen und mittig setzen:** `HUD_WIDTH = min(xResolution, yResolution * 16 / 9)`, `HUD_X = (xResolution - HUD_WIDTH) / 2`; anwenden auf Warentabelle und Ladefläche (870–980), Einheitenliste (1031–1035, `NUM_PLOT_LIST_BUTTONS` begrenzen), Beraterleiste (687–690), Kolonie-Panels (573–612). Auf 32:9 bleiben links und rechts die Karte sichtbar.
 3. **`ASPECT_ADJUSTMENT` bei 16:9 deckeln** (429), damit Transporte und Garnison Platz behalten.
 4. **Europa und Afrika:** Breite für `BOX_W` und `CARGO_ICON_SIZE` auf `YResolution * 16 / 9` begrenzen und zentrieren; `BOX_H` (202) mit Gleitkomma rechnen.
-5. **Schrift größer:** nur über die Theme-Datei des Grundspiels (Size3 16→20, Size4 22→26). Das betrifft alle Mods; als optionale Anleitung mit Sicherung anbieten, nicht automatisch.
+5. **Schrift größer:** nur über die Theme-Datei des Grundspiels (Size3 16→20, Size4 22→26). Das betrifft alle Mods; als optionale Anleitung mit Sicherung anbieten, nicht automatisch. *Stand 0.22:* In der Mod gibt es keinen Weg zu größerer Schrift (keine Option, keine eigene Theme-Datei; die Bildschirme wählen nur zwischen den festen Stufen 1–4). Die Größen stehen allein in der Grundspiel-Datei oben; eine Änderung dort ist nicht im Spiel geprüft, deshalb keine Anleitung für Spieler.
 
 Testen auf beiden Auflösungen: 2560x1440 Vollbild und 5120x1440 Vollbild, jeweils Karte, Kolonie-Bildschirm, Europa.
 

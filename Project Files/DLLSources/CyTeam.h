@@ -103,6 +103,7 @@ public:
 	int AI_getAtPeaceCounter(int /*TeamTypes*/ eTeam) const;
 	int AI_getWarSuccess(int /*TeamTypes*/ eIndex) const;
 	int getRebelPercent() const;
+	int getCasualTurnsToRebels(int iPercent, bool bFull) const;
 	void doRevolution();
 	bool canDoRevolution() const;
 	bool isParentOf(int /*TeamTypes*/ eChildTeam);

@@ -387,6 +387,9 @@ public:
 	int /*YieldTypes*/ getCasualMainYield() const;
 	int getCasualForestPlots() const;
 	int getCasualMinForest() const;
+	int getCasualStatesmanFreeSlots() const;
+	int getCasualStatesmenWaiting() const;
+	int getCasualBellsFull() const;
 	int getCasualRoleBuildingCount() const;
 	int /*BuildingClassTypes*/ getCasualRoleBuilding(int iIndex) const;
 

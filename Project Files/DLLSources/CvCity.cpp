@@ -9851,6 +9851,114 @@ int CvCity::getRebelSentiment() const
 	return m_iRebelSentiment;
 }
 
+// Casual 0.22: statesman plan of the Lagebild (read-only, display only, no randomness). The plan: expert
+// statesmen work elsewhere until every colony puts them into the town hall in the same turn.
+static bool casualIsStatesmanProfession(ProfessionTypes eProfession)
+{
+	if (eProfession == NO_PROFESSION)
+	{
+		return false;
+	}
+	const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
+	return kProfession.isCitizen() && !kProfession.isWorkPlot() && kProfession.getNumYieldsProduced() > 0 && kProfession.getYieldsProduced(0) == YIELD_BELLS;
+}
+
+static ProfessionTypes casualStatesmanProfession(const CvCity& kCity)
+{
+	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(kCity.getCivilizationType());
+	for (int iProf = 0; iProf < GC.getNumProfessionInfos(); ++iProf)
+	{
+		const ProfessionTypes eProfession = (ProfessionTypes)iProf;
+		if (kCiv.isValidProfession(eProfession) && casualIsStatesmanProfession(eProfession))
+		{
+			return eProfession;
+		}
+	}
+	return NO_PROFESSION;
+}
+
+// free places for statesmen in the town hall
+int CvCity::getCasualStatesmanFreeSlots() const
+{
+	const ProfessionTypes eStatesman = casualStatesmanProfession(*this);
+	if (eStatesman == NO_PROFESSION)
+	{
+		return 0;
+	}
+	int iSlots = getNumProfessionBuildingSlots(eStatesman);
+	for (int i = 0; i < getPopulation(); ++i)
+	{
+		const CvUnit* pLoopUnit = getPopulationUnitByIndex(i);
+		if (pLoopUnit != NULL && pLoopUnit->getProfession() == eStatesman)
+		{
+			--iSlots;
+		}
+	}
+	return std::max(0, iSlots);
+}
+
+// expert statesmen of this colony that work in another job
+int CvCity::getCasualStatesmenWaiting() const
+{
+	const ProfessionTypes eStatesman = casualStatesmanProfession(*this);
+	if (eStatesman == NO_PROFESSION)
+	{
+		return 0;
+	}
+	const int iExpert = GC.getProfessionInfo(eStatesman).LbD_getExpert();
+	int iCount = 0;
+	for (int i = 0; i < getPopulation(); ++i)
+	{
+		const CvUnit* pLoopUnit = getPopulationUnitByIndex(i);
+		if (pLoopUnit != NULL && pLoopUnit->getProfession() != eStatesman && (int)pLoopUnit->getUnitClassType() == iExpert)
+		{
+			++iCount;
+		}
+	}
+	return iCount;
+}
+
+// net bells per turn when the waiting expert statesmen take the town hall (free places first, then the
+// places of weaker statesmen)
+int CvCity::getCasualBellsFull() const
+{
+	const int iNet = calculateNetYield(YIELD_BELLS);
+	const ProfessionTypes eStatesman = casualStatesmanProfession(*this);
+	if (eStatesman == NO_PROFESSION)
+	{
+		return iNet;
+	}
+	const int iExpert = GC.getProfessionInfo(eStatesman).LbD_getExpert();
+	std::vector<int> aiOutputs;
+	int iNow = 0;
+	for (int i = 0; i < getPopulation(); ++i)
+	{
+		const CvUnit* pLoopUnit = getPopulationUnitByIndex(i);
+		if (pLoopUnit == NULL)
+		{
+			continue;
+		}
+		const bool bWorks = (pLoopUnit->getProfession() == eStatesman);
+		if (bWorks || (int)pLoopUnit->getUnitClassType() == iExpert)
+		{
+			const int iOutput = getProfessionOutput(eStatesman, pLoopUnit);
+			aiOutputs.push_back(iOutput);
+			if (bWorks)
+			{
+				iNow += iOutput;
+			}
+		}
+	}
+	std::sort(aiOutputs.begin(), aiOutputs.end());
+	const int iSlots = getNumProfessionBuildingSlots(eStatesman);
+	int iFull = 0;
+	for (int i = 0; i < iSlots && i < (int)aiOutputs.size(); ++i)
+	{
+		iFull += aiOutputs[aiOutputs.size() - 1 - i];
+	}
+	return iNet + std::max(0, iFull - iNow) * getBaseYieldRateModifier(YIELD_BELLS) / 100;
+}
+
 // R&R, ray, Health - START
 int CvCity::getCityHealth() const
 {

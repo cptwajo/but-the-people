@@ -83,7 +83,7 @@ Im Spiel steht eine Kurzfassung in der Zivilopädie unter **Konzepte → Casual:
 
 ### Neu in 0.19 und 0.20
 
-- **Erste Bürger:** Menschliche Kolonien ohne Rolle unter 4 Einwohnern setzen ihre Kolonisten selbst: ab 2 Einwohnern ein Holzfäller und ein Zimmermann, Nahrung nur, wenn sie sonst unter null fiele, der dritte auf das beste Feld (Nahrung zuerst). Mit einem Einwohner wechselt er zwischen Holz und Zimmermann erst bei 30 Holz und zurück, wenn das Holz nicht mehr für eine Runde reicht. Experten bleiben in ihrem Beruf. Staatsmänner erst ab 4 Einwohnern.
+- **Erste Bürger:** Menschliche Kolonien ohne Rolle (bis 0.20 nur unter 4 Einwohnern, seit 0.21 in jeder Größe) setzen ihre Kolonisten selbst: ab 2 Einwohnern ein Holzfäller und ein Zimmermann, Nahrung nur, wenn sie sonst unter null fiele, der dritte auf das beste Feld (Nahrung zuerst). Mit einem Einwohner wechselt er zwischen Holz und Zimmermann erst bei 30 Holz und zurück, wenn das Holz nicht mehr für eine Runde reicht. Experten bleiben in ihrem Beruf. Staatsmänner erst ab 4 Einwohnern.
 - **Errungenschaften:** Sechs Errungenschafts-Fenster sind aus (Atlantik, Landung, Gründung und die drei Fenster „erster Missionar“).
 - **Versklavte:** Das Lagebild nennt ihre Zahl und was sie bedeuten (Unzufriedenheit, keine Glocken, keine Soldaten, Rebellenanteil).
 
@@ -92,6 +92,16 @@ Im Spiel steht eine Kurzfassung in der Zivilopädie unter **Konzepte → Casual:
 - **Rebellenanteil des Teams:** Es zählen nur noch die Einwohner der Kolonien. Vorher drückte jeder Soldat, Pionier und Kolonist außerhalb den Anteil: Mit der empfohlenen Armee fiel er im Test von 58 % je Kolonie auf 25 % im Team, und die Unabhängigkeit blieb unerreichbar.
 - **Baufenster:** „Empfohlen“ steht nicht mehr an Einheiten, für die der Kolonie Waren fehlen (Planwagen ohne Eisenwaren) oder die länger als 15 Runden dauern. Dasselbe gilt für Gebäude, denen Waren fehlen. Wählbar bleiben sie.
 - **Zimmermann in kleinen Kolonien:** Eine Kolonie ohne Schwerpunkt behält ihren Zimmermann jetzt auch ab Größe 4. Vorher sammelten sich dort Holzfäller und Holz, aber niemand baute.
+
+### Neu in 0.22
+
+- **Staatsmänner sammeln, dann wechseln:** Arbeiten Weise Staatsmänner noch in anderen Berufen, zeigt das Lagebild unter „Unabhängigkeit“, wie viele warten, wie viele Plätze im Rathaus frei sind und in wie vielen Runden ihr nach dem Wechsel 50 % erreicht. Sind alle Rathäuser voll, steht das dort.
+- **Europa, letzte Ladung wiederholen:** Über dem Verkaufsknopf eines Schiffs mit freiem Platz erscheint ein Knopf, sobald du für ein Schiff eingekauft hast. Ein Klick kauft dieselben Waren noch einmal; der Hinweis nennt Mengen und Preis.
+- **Ungenutzte Sonderfelder:** Die Plan-Karte sagt, wenn ein Sonderfeld unter Wald bleibt, weil die Kolonie sonst zu wenig Wald hätte.
+- **Rathaus, Kirche, Schule:** Der Hinweis am Gebäude nennt die Plätze und wofür sie gut sind.
+- **Casual L:** Der König greift alle 8 statt alle 5 Runden an. Die anderen Geschwindigkeiten bleiben gleich.
+- **Sklavenbarke:** Nur noch in Afrika zu kaufen, nicht mehr baubar.
+- **Fehler behoben:** Kolonienamen mit Akzent oder Umlaut lösten beim Wachsen eine Fehlermeldung aus.
 
 ## 3. Was gleich bleibt
 

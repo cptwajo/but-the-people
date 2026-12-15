@@ -37,6 +37,23 @@ DeferredPopEjectQueue* g_pDeferredPopEjectQ = NULL;
 
 namespace
 {
+	// Casual 0.22: turns between two waves of the king's army. Only on the long speed (Casual L) the value of the
+	// handicap is scaled by the growth percent relative to Casual, rounded up: 5 * 75 / 50 -> 8 turns.
+	// Casual, Casual S and the speeds of the original keep the handicap value. Integer arithmetic on XML values, no
+	// randomness. Every use of the wave timer must go through here: AI_doCounter caps the timer at this value, a
+	// larger limit in only one place would never be reached.
+	int casualWaveTurns(HandicapTypes eHandicap)
+	{
+		const int iWaveTurns = GC.getHandicapInfo(eHandicap).getWaveTurns();
+		const CvGameSpeedInfo& kSpeed = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType());
+		if (strcmp(kSpeed.getType(), "GAMESPEED_CASUAL_LONG") != 0)
+		{
+			return iWaveTurns;
+		}
+		const int iNormalGrowth = std::max(1, GC.getGameSpeedInfo(GLOBAL_DEFINE_STANDARD_GAMESPEED).getGrowthPercent());
+		return std::max(iWaveTurns, (iWaveTurns * kSpeed.getGrowthPercent() + iNormalGrowth - 1) / iNormalGrowth);
+	}
+
 	struct DeferredPopEjectKey
 	{
 		int iOwner;
@@ -6867,7 +6884,7 @@ void CvPlayerAI::AI_doCounter()
 		int iLast = AI_getLastWave();
 		if (iLast > -1)
 		{
-			int iNext = std::min(iLast + 1, GC.getHandicapInfo(eHandicap).getWaveTurns());
+			int iNext = std::min(iLast + 1, casualWaveTurns(eHandicap));
 			AI_setLastWave(iNext);
 	}
 	}
@@ -12999,7 +13016,7 @@ void CvPlayerAI::AI_doSuppressRevolution()
 		return;
 
 	// Delay logic: first wave fires immediately; later only after iWaveTurns
-	const int iWaveTurns = GC.getHandicapInfo(eHandicap).getWaveTurns();
+	const int iWaveTurns = casualWaveTurns(eHandicap);
 	const int iLast = AI_getLastWave();
 	if (iLast > 0 && iLast < iWaveTurns)
 		{
@@ -16294,7 +16311,7 @@ int CvPlayerAI::AI_getLastWave() const
 void CvPlayerAI::AI_setLastWave(int iTurn)
 {
 	FAssert(iTurn >= 0);
-	FAssert(iTurn <= GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getWaveTurns());
+	FAssert(iTurn <= casualWaveTurns(GC.getGameINLINE().getHandicapType()));
 	m_iLastWave = iTurn;
 }
 

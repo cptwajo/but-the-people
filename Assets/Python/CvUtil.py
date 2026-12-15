@@ -158,6 +158,9 @@ def myExceptHook(type, value, tb):
 
 def pyPrint(stuff):
 	stuff = 'PY:' + stuff + "\n"
+	# Casual 0.22: names with accents or umlauts (unicode) stopped the calling event handler with a UnicodeEncodeError
+	if isinstance(stuff, unicode):
+		stuff = stuff.encode('ascii', 'replace')
 	sys.stdout.write(stuff)
 
 def pyAssert(cond, msg):

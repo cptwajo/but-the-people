@@ -1195,6 +1195,9 @@ DASH_INDEP = 31016		# line of the independence section; data2 indexes g_indepAct
 DASH_INDEP_TOGGLE = 31017	# fold the independence section
 DASH_DECIDE_SHIP = 31018	# "select ship" of a decision line; data2 indexes g_decisions
 INDEP_DEFENCE_PCT = 30		# team rebels from which the defence checklist is shown
+INDEP_TARGET_PCT = 50		# team rebels needed for the declaration
+INDEP_SWITCH_TURNS = 8		# the statesman plan says "switch now" when the waiting statesmen bring 50 % within this many turns
+INDEP_SWITCH_LINES = 3		# colonies listed with waiting statesmen
 INDEP_DECLARE_PCT = 40		# team rebels from which the consequences of the declaration are shown
 INDEP_MUSKETS = 50		# muskets that arm one soldier, only when the game cannot tell (0.17: else getYieldEquipmentAmount)
 INDEP_HORSES = 50		# horses that make a soldier a dragoon, only when the game cannot tell
@@ -1291,6 +1294,48 @@ def teamAllHuman(player):
 	return iHumans > 1
 
 
+def collectStatesmen(player, team):
+	"""Rows of the statesman plan (0.22): expert statesmen wait in other jobs and all move into the town hall in the
+	same turn. Empty without waiting statesmen, at 50 % or with an older DLL. Reads only."""
+	rows = []
+	waiting = []
+	if not hasattr(team, "getCasualTurnsToRebels"):
+		return rows
+	(city, iter) = player.firstCity(False)
+	while city:
+		if not city.isNone():
+			iWait = city.getCasualStatesmenWaiting()
+			if iWait > 0:
+				iNow = city.calculateNetYield(YieldTypes.YIELD_BELLS)
+				iThen = city.getCasualBellsFull()
+				waiting.append((iWait, city.getID(), city.getName(), city.getCasualStatesmanFreeSlots(), iNow, iThen))
+		(city, iter) = player.nextCity(iter, False)
+	if len(waiting) == 0 or team.getRebelPercent() >= INDEP_TARGET_PCT:
+		return rows
+	iTurnsNow = team.getCasualTurnsToRebels(INDEP_TARGET_PCT, False)
+	iTurnsFull = team.getCasualTurnsToRebels(INDEP_TARGET_PCT, True)
+	if iTurnsNow > 0:
+		szNow = text("TXT_KEY_CASUAL_SWITCH_NOW_TURNS", (iTurnsNow,))
+	else:
+		szNow = text("TXT_KEY_CASUAL_SWITCH_NOW_NEVER", ())
+	szHelp = szNow + u"\n" + text("TXT_KEY_CASUAL_SWITCH_HELP", ())
+	if len([1 for row in waiting if row[3] > 0]) == 0:
+		# nobody can switch: every town hall of this player is full
+		rows.append((u"<color=255,220,120>", text("TXT_KEY_CASUAL_SWITCH_FULL", ()), False, text("TXT_KEY_CASUAL_SWITCH_MORE", ()) + u"\n" + szHelp, -1, "switch"))
+	elif 0 < iTurnsFull <= INDEP_SWITCH_TURNS:
+		rows.append((u"<color=120,230,120>", text("TXT_KEY_CASUAL_SWITCH_GOOD", (iTurnsFull,)), False, szHelp, -1, "switch"))
+	elif iTurnsFull > 0:
+		rows.append((u"<color=255,220,120>", text("TXT_KEY_CASUAL_SWITCH_SLOW", (iTurnsFull,)), False, text("TXT_KEY_CASUAL_SWITCH_MORE", ()) + u"\n" + szHelp, -1, "switch"))
+	else:
+		rows.append((u"<color=255,220,120>", text("TXT_KEY_CASUAL_SWITCH_NEVER", ()), False, text("TXT_KEY_CASUAL_SWITCH_MORE", ()) + u"\n" + szHelp, -1, "switch"))
+	waiting.sort()
+	waiting.reverse()
+	for (iWait, iCity, szName, iFree, iNow, iThen) in waiting[:INDEP_SWITCH_LINES]:
+		szLine = text("TXT_KEY_CASUAL_SWITCH_COLONY", (szName, iWait, iFree))
+		rows.append((u"<color=230,230,230>", szLine, True, szLine + u"\n" + text("TXT_KEY_CASUAL_SWITCH_COLONY_HELP", (iNow, iThen)) + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()), iCity))
+	return rows
+
+
 def collectIndependence(iPlayer, iWrap):
 	"""Rows of the independence section: (colour, text, "show me" mark, help, city id or -1[, "declare" / "colony"]);
 	None when it is not shown.
@@ -1299,9 +1344,17 @@ def collectIndependence(iPlayer, iWrap):
 	team = gc.getTeam(player.getTeam())
 	iTeamRebels = team.getRebelPercent()
 	bWar = player.isInRevolution()
-	if not bWar and iTeamRebels < INDEP_DEFENCE_PCT:
-		return None
 	if player.getNumCities() <= 0:
+		return None
+	# 0.22: the statesman plan is shown below 30 % too (the plan keeps the rebels low until the switch)
+	switch = []
+	if not bWar:
+		try:
+			switch = collectStatesmen(player, team)
+		except:
+			CvUtil.pyPrint("Casual statesman plan failed")
+			switch = []
+	if not bWar and iTeamRebels < INDEP_DEFENCE_PCT and len(switch) == 0:
 		return None
 	rows = []
 	if not g_bIndepExpanded:
@@ -1312,6 +1365,9 @@ def collectIndependence(iPlayer, iWrap):
 	white = u"<color=230,230,230>"
 	(iPerSoldier, iPerDragoon) = soldierEquipment(player)
 	szAuto = text("TXT_KEY_CASUAL_INDEP_AUTO", (iPerSoldier,))
+	rows.extend(switch)
+	if not bWar and iTeamRebels < INDEP_DEFENCE_PCT:
+		return rows
 
 	# what the declaration costs - before the player clicks
 	if not bWar and iTeamRebels >= INDEP_DECLARE_PCT:
@@ -1472,6 +1528,9 @@ PLAN_CAPITAL_TOOLS = 100	# the capital keeps this many tools for its own build l
 PLAN_STORAGE_PCT = 80		# a good above this share of the storage asks for a new proposal
 PLAN_MIN_FOREST = 5		# forest fields every colony keeps (ENTWURF 6.5)
 PLAN_MIN_FOREST_ROLE = 9	# forest fields of a forest city
+PLAN_FOREST_MIN_POP = 3	# the pioneers keep the minimum forest from this size on (CASUAL_FOREST_MIN_POP in CvCityAI.cpp)
+PLAN_FOREST_LUMBER = 3	# a forest field yields at least this much lumber (FOREST_MIN_LUMBER in CasualEconomy.cpp)
+PLAN_SPECIAL_YIELDS = ["YIELD_TOBACCO", "YIELD_SUGAR", "YIELD_COTTON", "YIELD_ORE", "YIELD_GOLD"]	# special fields the pioneers clear first
 PLAN_LINK_PLOTS = 600		# the road search gives up after this many plots
 PLAN_NO_HUB = ["YIELD_FOOD", "YIELD_HORSES", "YIELD_LUMBER", "YIELD_STONE", "YIELD_TOOLS"]	# never moved by the hub model
 DECIDE_MAX = 3
@@ -1867,6 +1926,46 @@ def minForest(city, iRole, iConfirmed):
 	return iBase
 
 
+def unusedSpecials(city, iPlayer, iForest, iMinForest):
+	"""Names of the bonus resources under forest nobody works because the colony has no forest to spare (ENTWURF 6.5
+	point 2: at or below the minimum forest the pioneers clear nothing). Each resource once, in plot order."""
+	names = []
+	if iForest < 1 or iForest > iMinForest or city.getPopulation() < PLAN_FOREST_MIN_POP:
+		return names
+	goods = [iYield for iYield in typeList(PLAN_SPECIAL_YIELDS) if casualYieldValue(iYield) > 0]
+	for iIndex in range(gc.getNUM_CITY_PLOTS()):
+		pPlot = city.getCityIndexPlot(iIndex)
+		if not pPlot or pPlot.isNone():
+			continue
+		# the bonus first: nearly every field ends here
+		iBonus = pPlot.getBonusType()
+		iFeature = pPlot.getFeatureType()
+		if iBonus < 0 or iFeature < 0 or pPlot.isWater() or pPlot.getOwner() != iPlayer or pPlot.isBeingWorked():
+			continue
+		info = gc.getBonusInfo(iBonus)
+		# a bonus that exists only with the forest gains nothing from clearing
+		if not info.isTerrain(pPlot.getTerrainType()):
+			continue
+		if len([iYield for iYield in goods if info.getYieldChange(iYield) > 0]) == 0:
+			continue
+		if pPlot.calculateNatureYield(YieldTypes.YIELD_LUMBER, TeamTypes.NO_TEAM, False) < PLAN_FOREST_LUMBER:
+			continue
+		working = pPlot.getWorkingCity()
+		if not working or working.isNone() or working.getID() != city.getID():
+			continue
+		# a pioneer is already clearing it
+		bClearing = False
+		for i in range(pPlot.getNumUnits()):
+			unit = pPlot.getUnit(i)
+			if unit and not unit.isNone() and unit.getBuildType() >= 0 and gc.getBuildInfo(unit.getBuildType()).isFeatureRemove(iFeature):
+				bClearing = True
+				break
+		szName = info.getDescription()
+		if not bClearing and szName not in names:
+			names.append(szName)
+	return names
+
+
 def cityPlan(player, iPlayer, city, capital, iWagons, iSatellites, iShips):
 	"""Plan card data of one colony (dict)."""
 	iCity = city.getID()
@@ -1887,6 +1986,7 @@ def cityPlan(player, iPlayer, city, capital, iWagons, iSatellites, iShips):
 	plan["triggers"] = []
 	plan["running"] = False
 	plan["tools"] = None
+	plan["unused"] = []
 	if not plan["ok"]:
 		return plan
 
@@ -1931,6 +2031,11 @@ def cityPlan(player, iPlayer, city, capital, iWagons, iSatellites, iShips):
 	iForest = cityInt(city, "getCasualForestPlots", -1)
 	if iForest >= 0 and iForest < iMinForest:
 		missing.append(text("TXT_KEY_CASUAL_CARD_NEED_FOREST", (iForest, iMinForest)))
+	try:
+		plan["unused"] = unusedSpecials(city, iPlayer, iForest, iMinForest)
+	except:
+		# only an information: never lose the card over it
+		CvUtil.pyPrint("Casual plan card: special fields failed")
 
 	# next buildings of the role (the list belongs to the game's role, not to a role picked here)
 	iNewBuilding = -1
@@ -2331,6 +2436,12 @@ def cityRows(plans, iOpen, iTx, iRx):
 				szColor = u"<color=255,170,40>"
 			iA = cardAction("look", iCity, 0, szHelp + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()))
 			rows.append([(iIx, CvUtil.FONT_LEFT_JUSTIFY, u"<font=2>" + szColor + cut(szLine, iSmallChars - 2) + u"</color></font>", DASH_CARD, iA)])
+		# special fields that stay under forest: information only, it does not ask for a new proposal
+		if len(plan["unused"]) > 0:
+			szNames = u", ".join(plan["unused"])
+			szLine = text("TXT_KEY_CASUAL_CARD_UNUSED", (szNames,))
+			iA = cardAction("look", iCity, 0, szLine + u"\n" + text("TXT_KEY_CASUAL_CARD_UNUSED_HELP", ()) + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()))
+			rows.append([(iIx, CvUtil.FONT_LEFT_JUSTIFY, u"<font=2><color=175,175,175>" + cut(szLine, iSmallChars - 2) + u"</color></font>", DASH_CARD, iA)])
 		# goods move on wagons and ships with full transport automation; name the button as the game does
 		if plan["capital"] or mods[MOD_EXPORT] or mods[MOD_SUPPLY]:
 			szLine = text("TXT_KEY_CASUAL_CARD_TRANSPORT", (automateName(),))
@@ -2989,7 +3100,7 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 			# 0.20: the defence heading stays while colony lines remain (they are dropped from the end below)
 			if iDrop < 0:
 				for r in range(len(indep)):
-					if indep[r][5:] != ("colony",) and indep[r][5:] != ("defhead",):
+					if indep[r][5:] not in (("colony",), ("defhead",), ("switch",)):
 						iDrop = r
 			if iDrop < 0:
 				iDrop = len(indep) - 1

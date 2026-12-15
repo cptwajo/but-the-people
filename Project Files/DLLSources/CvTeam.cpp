@@ -2949,6 +2949,64 @@ int CvTeam::getRebelPercent() const
 	return std::max(0, std::min(100, (iRebelSentiment / std::max(1, iCitizens))));
 }
 
+// Casual 0.22: turns until the team has iPercent rebels with the bells of today (bFull: with the waiting expert
+// statesmen of every colony in the town hall, see CvCity::getCasualBellsFull). Same formula as
+// CvCity::doRebelSentiment and getRebelPercent, population taken as constant. 0: reached now, -1: not within
+// 40 turns. Read-only, only for the Lagebild.
+int CvTeam::getCasualTurnsToRebels(int iPercent, bool bFull) const
+{
+	const int iMaxTurns = 40;
+	if (getRebelPercent() >= iPercent)
+	{
+		return 0;
+	}
+	const int iTurnFactor = std::max(1, GC.getDefineINT("REBEL_SENTIMENT_TURN_WEIGHT") * GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent() / 100);
+	const int iBellsFactor = GC.getDefineINT("REBEL_SENTIMENT_BELLS_FACTOR");
+	std::vector<int> aiSentiment;
+	std::vector<int> aiNew;
+	std::vector<int> aiPopulation;
+	int iCitizens = 0;
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
+	{
+		const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes) iPlayer);
+		if (!kPlayer.isAlive() || kPlayer.getTeam() != getID())
+		{
+			continue;
+		}
+		const bool bKingAlive = (kPlayer.getParent() != NO_PLAYER && GET_PLAYER(kPlayer.getParent()).isAlive());
+		int iLoop;
+		for (const CvCity* pCity = kPlayer.firstCity(&iLoop); pCity != NULL; pCity = kPlayer.nextCity(&iLoop))
+		{
+			iCitizens += pCity->getPopulation();
+			if (bKingAlive)
+			{
+				int iNew = (bFull ? pCity->getCasualBellsFull() : pCity->calculateNetYield(YIELD_BELLS)) * iBellsFactor;
+				if (!kPlayer.isHuman())
+				{
+					iNew = iNew * (100 + GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getAIRebelModifier()) / 100;
+				}
+				aiSentiment.push_back(pCity->getRebelSentiment());
+				aiNew.push_back(iNew);
+				aiPopulation.push_back(pCity->getPopulation());
+			}
+		}
+	}
+	for (int iTurn = 1; iTurn <= iMaxTurns; ++iTurn)
+	{
+		int iSum = 0;
+		for (uint i = 0; i < aiSentiment.size(); ++i)
+		{
+			aiSentiment[i] = (aiNew[i] + (iTurnFactor - 1) * aiSentiment[i]) / iTurnFactor;
+			iSum += std::min(aiSentiment[i], 100 * aiPopulation[i]);
+		}
+		if (iSum / std::max(1, iCitizens) >= iPercent)
+		{
+			return iTurn;
+		}
+	}
+	return -1;
+}
+
 bool CvTeam::canDoRevolution() const
 {
 	if (GC.getGameINLINE().getGameState() != GAMESTATE_ON)

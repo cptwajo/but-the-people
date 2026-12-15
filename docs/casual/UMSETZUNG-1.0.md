@@ -27,11 +27,13 @@
 
 1. Karte ohne geeigneten Platz für eine Rolle (winzige Insel, nur Tundra): Plan zeigt weniger Plätze, kein Absturz, keine Endlosschleife.
 2. Spieler ohne Stadt / Stadt ohne Küste / Stadt Größe 1: alle Funktionen liefern definierte Werte.
-3. Alte Spielstände ohne Rollen-Schwerpunkt: Städte verhalten sich wie 0.10. *Nachtrag 15.12.2026:* Ausnahme seit 0.19: menschliche Kolonien ohne Rolle unter 4 Einwohnern bekommen die Schritte für Nahrung und Holz (`AI_casualBasicNeedsFollowUp`, seit 0.20 `AI_casualSmallColonyLumber`).
+3. Alte Spielstände ohne Rollen-Schwerpunkt: Städte verhalten sich wie 0.10. *Nachtrag 15.12.2026:* Ausnahme seit 0.19: menschliche Kolonien ohne Rolle unter 4 Einwohnern (seit 0.21 in jeder Größe) bekommen die Schritte für Nahrung und Holz (`AI_casualBasicNeedsFollowUp`, seit 0.20 `AI_casualSmallColonyLumber`).
 4. Zwei Rollen-Schalter gleichzeitig gesetzt (Klick im Kolonie-Bildschirm): niedrigster Rollenindex gilt.
 5. Stadt verliert ihr letztes Nahrungsfeld (Feind, fremde Stadt): Bürger-Nachlauf endet (begrenzte Schleife).
 
 ---
+
+*Stand 0.22:* Die Haken der Aufgaben 1–8 sind gegen den Code geprüft. Spätere Versionen haben einzelne Zahlen geändert (z. B. Staatsmann ab 4 statt 6 Einwohnern, Artillerie in der Bauliste); es gilt der Code.
 
 ## Aufgabe 1 (0.11): Aufräumen und Rollen-Schwerpunkte
 
@@ -39,11 +41,11 @@
 
 **Liefert:** Schwerpunkt-Typen `EMPHASIZE_CASUAL_ROLE_PORT`, `EMPHASIZE_CASUAL_ROLE_FOREST`, `EMPHASIZE_CASUAL_ROLE_PLANTATION`, `EMPHASIZE_CASUAL_ROLE_MINING` (ans Ende der Datei, ohne Ertragswirkung), Texte `TXT_KEY_CASUAL_ROLE_PORT|FOREST|PLANTATION|MINING` (Hafenstadt / Waldstadt / Pflanzerstadt / Jäger- und Bergstadt; Port City / Forest City / Plantation City / Hunting and Mining City).
 
-- [ ] `economy_apply.py`: die neun `REFORESTATION_*` aus `REMOVED_BUILDS` entfernen; Skript laufen lassen; prüfen, dass `DEFAULT_ALL` sie nicht mehr sperrt und `DEFAULT_AI` unverändert ist.
-- [ ] Vier Rollen-Schwerpunkte + Texte anlegen.
-- [ ] Kolonie-Bildschirm: Schwerpunkte stillgelegter Waren (Liste in `economy_apply.py`, `REMOVED`) und die vier Rollen nicht anzeigen. Einträge **nicht** löschen. Weg selbst wählen (Filter in der Anzeige bevorzugt); begründen.
-- [ ] `CvCity::setProductionAutomated` (CvCity.cpp ≈ 3948): `clearOrderQueue()` aus dem Block „aktiver Spieler und Stadt ausgewählt“ herausziehen, so dass es bei `bClear` auf allen Rechnern läuft; nur die Anzeige-Aktualisierung bleibt im Block.
-- [ ] `xmlcheck.py`, `economy_check.py` → 0 Fehler. Kein DLL-Bau.
+- [x] `economy_apply.py`: die neun `REFORESTATION_*` aus `REMOVED_BUILDS` entfernen; Skript laufen lassen; prüfen, dass `DEFAULT_ALL` sie nicht mehr sperrt und `DEFAULT_AI` unverändert ist.
+- [x] Vier Rollen-Schwerpunkte + Texte anlegen.
+- [x] Kolonie-Bildschirm: Schwerpunkte stillgelegter Waren (Liste in `economy_apply.py`, `REMOVED`) und die vier Rollen nicht anzeigen. Einträge **nicht** löschen. Weg selbst wählen (Filter in der Anzeige bevorzugt); begründen.
+- [x] `CvCity::setProductionAutomated` (CvCity.cpp ≈ 3948): `clearOrderQueue()` aus dem Block „aktiver Spieler und Stadt ausgewählt“ herausziehen, so dass es bei `bClear` auf allen Rechnern läuft; nur die Anzeige-Aktualisierung bleibt im Block.
+- [x] `xmlcheck.py`, `economy_check.py` → 0 Fehler. Kein DLL-Bau.
 
 ## Aufgabe 2 (0.11): Gewinnmodell und neuer Siedlungsplan
 
@@ -69,59 +71,59 @@ namespace CasualEconomy
 }
 ```
 
-- [ ] `CasualEconomy` schreiben. Warenwert: Mitte aus `iBuyLowInit`/`iBuyHighInit` der Ware (Europa); Rohware mit Kette = Wert der Fertigware × 70 %; Nahrung = Durchschnitt der drei besten Rohwaren-Werte ÷ 2; Holz wie Hämmer-Kette (fester Wert = Werkzeugwert ÷ 2). Zahlen als benannte Konstanten oben in der Datei.
-- [ ] `siteValue`: Bedingungen und Besetzung nach Entwurf 5.3 (Zielgröße 16 Hauptstadt, 10 sonst; 2 Nahrung je Bürger; Stadtfeld zählt mit).
-- [ ] Siedlungsplan neu nach Entwurf 5.5: Gebiet = Landfelder derselben Landmasse im Umkreis 12 um den Startplatz (bzw. Hauptstadt); 3 Plätze; Zugewinn-Regel (vorhandene Ware halb, fehlende Rolle +50 %, zuerst Waldstadt); Abstand ≥ 5, ≤ 8 von der Hauptstadt; Plätze früherer Spieler tabu; Gleichstand nach Feldindex. Vorhandene Datenstruktur, Auslöser (Runde/Städte-Hash), Farben und die Rollen-Anzeige weiterverwenden; alte Rollen WORKSHOP/SUPPLY/SUPPORT durch die vier neuen ersetzen. Rechenaufwand begrenzen (Kandidaten nur im Gebiet; Ergebnis je Feld zwischenspeichern, solange der Auslöser gleich ist).
-- [ ] Tooltip am Platz: Rolle, Hauptware mit Kette („Tabak → Zigarren“), erwarteter Gewinn je Runde bei Zielgröße, Waldfelder. Texte in neuer Datei `Assets/XML/Text/CIV4GameText_Casual_Plan.xml`.
-- [ ] Python-Zugang für Aufgaben 3 und 8 in `CyGame`/`CyCity`/`CyPlayer` (vorhandene Cy-Dateien, Muster dort): `CyGame.getCasualSiteCount(ePlayer)`, `getCasualSitePlot(ePlayer, i)` (vorhanden? dann erweitern), `getCasualSiteRole(ePlayer, i)`, `getCasualSiteMainYield(ePlayer, i)`, `getCasualSiteValue(ePlayer, i)`; `CyCity.getCasualRole()`, `getCasualSuggestedRole()`, `getCasualMainYield()`, `getCasualForestPlots()`, `getCasualMinForest()`, `getCasualRoleBuilding(i)`/`getCasualRoleBuildingCount()`.
-- [ ] DLL bauen (erst wenn Aufgabe 1 `CvCity.cpp` fertig gemeldet hat oder nach 20 min), eigene Fehler beheben, Erfolg melden.
-- [ ] Prüf-Schwerpunkte 1 und 2 im Code absichern (Grenzen, `NULL`, leere Listen).
+- [x] `CasualEconomy` schreiben. Warenwert: Mitte aus `iBuyLowInit`/`iBuyHighInit` der Ware (Europa); Rohware mit Kette = Wert der Fertigware × 70 %; Nahrung = Durchschnitt der drei besten Rohwaren-Werte ÷ 2; Holz wie Hämmer-Kette (fester Wert = Werkzeugwert ÷ 2). Zahlen als benannte Konstanten oben in der Datei.
+- [x] `siteValue`: Bedingungen und Besetzung nach Entwurf 5.3 (Zielgröße 16 Hauptstadt, 10 sonst; 2 Nahrung je Bürger; Stadtfeld zählt mit).
+- [x] Siedlungsplan neu nach Entwurf 5.5: Gebiet = Landfelder derselben Landmasse im Umkreis 12 um den Startplatz (bzw. Hauptstadt); 3 Plätze; Zugewinn-Regel (vorhandene Ware halb, fehlende Rolle +50 %, zuerst Waldstadt); Abstand ≥ 5, ≤ 8 von der Hauptstadt; Plätze früherer Spieler tabu; Gleichstand nach Feldindex. Vorhandene Datenstruktur, Auslöser (Runde/Städte-Hash), Farben und die Rollen-Anzeige weiterverwenden; alte Rollen WORKSHOP/SUPPLY/SUPPORT durch die vier neuen ersetzen. Rechenaufwand begrenzen (Kandidaten nur im Gebiet; Ergebnis je Feld zwischenspeichern, solange der Auslöser gleich ist).
+- [x] Tooltip am Platz: Rolle, Hauptware mit Kette („Tabak → Zigarren“), erwarteter Gewinn je Runde bei Zielgröße, Waldfelder. Texte in neuer Datei `Assets/XML/Text/CIV4GameText_Casual_Plan.xml`.
+- [x] Python-Zugang für Aufgaben 3 und 8 in `CyGame`/`CyCity`/`CyPlayer` (vorhandene Cy-Dateien, Muster dort): `CyGame.getCasualSiteCount(ePlayer)`, `getCasualSitePlot(ePlayer, i)` (vorhanden? dann erweitern), `getCasualSiteRole(ePlayer, i)`, `getCasualSiteMainYield(ePlayer, i)`, `getCasualSiteValue(ePlayer, i)`; `CyCity.getCasualRole()`, `getCasualSuggestedRole()`, `getCasualMainYield()`, `getCasualForestPlots()`, `getCasualMinForest()`, `getCasualRoleBuilding(i)`/`getCasualRoleBuildingCount()`.
+- [x] DLL bauen (erst wenn Aufgabe 1 `CvCity.cpp` fertig gemeldet hat oder nach 20 min), eigene Fehler beheben, Erfolg melden.
+- [x] Prüf-Schwerpunkte 1 und 2 im Code absichern (Grenzen, `NULL`, leere Listen).
 
 ## Aufgabe 3 (0.11): Lagebild – nächster Schritt und Checkliste
 
 **Dateien:** `Assets/Python/Screens/CasualDashboard.py`, neu `Assets/XML/Text/CIV4GameText_Casual_Lagebild.xml`.
 
-- [ ] Vorhandene „Erste Schritte“ lesen und zu Entwurf 7.1/7.2 ausbauen: oben genau ein nächster Schritt (Satz + Knopf „zeig mir wo“, zentriert die Karte auf Feld/Einheit/Stadt), darunter aufklappbare Checkliste mit den 12 Punkten aus Entwurf 7.2, je Punkt Haken (aus dem Spielzustand erkannt, nichts gespeichert) und ein Satz „warum“. Abschaltbar wie die vorhandenen Lagebild-Teile.
-- [ ] Erkennung je Punkt nur über vorhandene Cy-Funktionen (Städte, Gebäude, Einheiten, Berufe, Gold, Anzahl Verkäufe sofern abfragbar – sonst Ersatzmerkmal wählen und nennen). Neue Cy-Funktionen aus Aufgabe 2 nur mit `hasattr`-Prüfung benutzen, damit das Lagebild auch mit alter DLL läuft.
-- [ ] Texte Englisch/Deutsch, für komplette Neulinge: kurze Sätze, keine Fachwörter ohne Erklärung.
-- [ ] Python-2.4-Syntax prüfen (`python -m py_compile` mit Python 3 reicht nicht – von Hand gegen die Regeln oben prüfen).
+- [x] Vorhandene „Erste Schritte“ lesen und zu Entwurf 7.1/7.2 ausbauen: oben genau ein nächster Schritt (Satz + Knopf „zeig mir wo“, zentriert die Karte auf Feld/Einheit/Stadt), darunter aufklappbare Checkliste mit den 12 Punkten aus Entwurf 7.2, je Punkt Haken (aus dem Spielzustand erkannt, nichts gespeichert) und ein Satz „warum“. Abschaltbar wie die vorhandenen Lagebild-Teile.
+- [x] Erkennung je Punkt nur über vorhandene Cy-Funktionen (Städte, Gebäude, Einheiten, Berufe, Gold, Anzahl Verkäufe sofern abfragbar – sonst Ersatzmerkmal wählen und nennen). Neue Cy-Funktionen aus Aufgabe 2 nur mit `hasattr`-Prüfung benutzen, damit das Lagebild auch mit alter DLL läuft.
+- [x] Texte Englisch/Deutsch, für komplette Neulinge: kurze Sätze, keine Fachwörter ohne Erklärung.
+- [x] Python-2.4-Syntax prüfen (`python -m py_compile` mit Python 3 reicht nicht – von Hand gegen die Regeln oben prüfen).
 
 ## Aufgabe 4 (0.12): Bürger-Regeln
 
 **Dateien:** `CvCityAI.cpp` (`AI_assignWorkingPlots` ≈ 163, `AI_citizenProfessionValue` ≈ 3858, `AI_estimateYieldValue` ≈ 4425). **Nutzt:** `CasualEconomy::getCityRole`, `yieldValue`.
 
-- [ ] Nur wenn Besitzer Mensch und `getCityRole(this) != NO_CASUAL_ROLE`: Regeln 2–5 aus Entwurf 6.2 in der Bewertung (Experten-Vorrang als fester Aufschlag; Rollenware × 1,5 – Rollenwaren = Hauptware, ihre Fertigware und die Eingangswaren der Rollen-Gebäude; Lager > 90 % × 0,5; Eingangsware: Wert anteilig nach `min(100, (Vorrat + Erzeugung) × 100 / Bedarf)`, ab 90 % voll).
-- [ ] Nahrungs-Nachlauf in `AI_assignWorkingPlots` (Regel 1), Schleife höchstens Einwohnerzahl Durchläufe; gesperrte Bürger nie anfassen.
-- [ ] Bau (zusammen mit 5 und 6), keine Zufallsaufrufe hinzugefügt (der vorhandene Assert auf unveränderten Zufallszustand muss halten).
+- [x] Nur wenn Besitzer Mensch und `getCityRole(this) != NO_CASUAL_ROLE`: Regeln 2–5 aus Entwurf 6.2 in der Bewertung (Experten-Vorrang als fester Aufschlag; Rollenware × 1,5 – Rollenwaren = Hauptware, ihre Fertigware und die Eingangswaren der Rollen-Gebäude; Lager > 90 % × 0,5; Eingangsware: Wert anteilig nach `min(100, (Vorrat + Erzeugung) × 100 / Bedarf)`, ab 90 % voll).
+- [x] Nahrungs-Nachlauf in `AI_assignWorkingPlots` (Regel 1), Schleife höchstens Einwohnerzahl Durchläufe; gesperrte Bürger nie anfassen.
+- [x] Bau (zusammen mit 5 und 6), keine Zufallsaufrufe hinzugefügt (der vorhandene Assert auf unveränderten Zufallszustand muss halten).
 
 ## Aufgabe 5 (0.12): Bauliste
 
 **Dateien:** `CvCityAI.cpp` (`AI_chooseProduction` ≈ 440). **Nutzt:** `roleBuilding`, `roleBuildingCount`, `getCityRole`, `suggestRole`.
 
-- [ ] Für menschliche Stadt mit Rolle und automatischer Bauliste, vor der alten Reihenfolge: Entwurf 6.3. Werkzeugbedarf zu 90 % im Lager oder als Einfuhr markiert. Allgemeine Gebäude danach: nächste Rathaus-Stufe, nächste Lager-Stufe, ab Größe 8 `MEDICAL_OFFICE`, `TAVERN`, `VILLAGE_WELL`. Wagen (`UNITCLASS_WAGON_TRAIN`) nur, wenn der Spieler weniger als 1 Wagen je 2 Städte mit Rolle hat. Sonst nichts bauen lassen als Gebäude; ist nichts baubar, alte Logik **ohne** Einheiten.
+- [x] Für menschliche Stadt mit Rolle und automatischer Bauliste, vor der alten Reihenfolge: Entwurf 6.3. Werkzeugbedarf zu 90 % im Lager oder als Einfuhr markiert. Allgemeine Gebäude danach: nächste Rathaus-Stufe, nächste Lager-Stufe, ab Größe 8 `MEDICAL_OFFICE`, `TAVERN`, `VILLAGE_WELL`. Wagen (`UNITCLASS_WAGON_TRAIN`) nur, wenn der Spieler weniger als 1 Wagen je 2 Städte mit Rolle hat. Sonst nichts bauen lassen als Gebäude; ist nichts baubar, alte Logik **ohne** Einheiten.
 
 ## Aufgabe 6 (0.12): Pioniere
 
 **Dateien:** `CvCityAI.cpp` (`AI_bestPlotBuild` ≈ 5346, Einstieg ≈ 5513), `CvPlayerAI.cpp` (`AI_doTurnPre` ≈ 240: Preisgewichte auch für Menschen aktualisieren – nur der Aufruf `AI_updateYieldValues`, sonst nichts aus dem KI-Teil). **Nutzt:** `countForestPlots`, `minForestPlots`, `isForestPlot`, `plotValue`.
 
-- [ ] Entwurf 6.5 Punkte 1–3, 5, 6 für menschliche Besitzer. Aufforsten: Aufträge mit Ergebnis-Geländemerkmal Wald bekommen Wert, wenn `countForestPlots < minForestPlots`, auf dem Feld mit kleinstem `plotValue`.
-- [ ] Fehler bei CvCityAI.cpp ≈ 5552 (`break` verlässt die ganze Schleife bei reiner Grafik-Route) zu `continue` korrigieren, falls bestätigt.
+- [x] Entwurf 6.5 Punkte 1–3, 5, 6 für menschliche Besitzer. Aufforsten: Aufträge mit Ergebnis-Geländemerkmal Wald bekommen Wert, wenn `countForestPlots < minForestPlots`, auf dem Feld mit kleinstem `plotValue`.
+- [x] Fehler bei CvCityAI.cpp ≈ 5552 (`break` verlässt die ganze Schleife bei reiner Grafik-Route) zu `continue` korrigieren, falls bestätigt.
 
 ## Aufgabe 7 (0.12): Transport-Ergänzungen
 
 **Dateien:** `CvSelectionGroupAI.cpp` (`AI_tradeRoutes` ≈ 909).
 
-- [ ] Entwurf 6.4, zweiter Punkt: nur für Routen, deren Quell- oder Zielstadt eine Rolle hat; 12 Felder Luftlinie (`stepDistance`) für Landtransporte; Laden erst ab halber Ladung außer Werkzeug, Musketen, Kanonen. Kein Europa.
+- [x] Entwurf 6.4, zweiter Punkt: nur für Routen, deren Quell- oder Zielstadt eine Rolle hat; 12 Felder Luftlinie (`stepDistance`) für Landtransporte; Laden erst ab halber Ladung außer Werkzeug, Musketen, Kanonen. Kein Europa.
 
 ## Aufgabe 8 (0.12): Lagebild – Plan-Karten und Entscheidungen
 
 **Dateien:** `CasualDashboard.py`, `CIV4GameText_Casual_Lagebild.xml`. **Nutzt:** Cy-Funktionen aus Aufgabe 2, `sendDoTask` mit `TASK_SET_EMPHASIZE`, `TASK_SET_ALL_CITIZENS_AUTOMATED`, `TASK_SET_AUTOMATED_PRODUCTION`, `TASK_YIELD_EXPORT/IMPORT/LEVEL`.
 
-- [ ] Karten nach Entwurf 6.1 (vier Bausteine einzeln wählbar, „Plan bestätigen“, „Rolle ändern“, „alle Städte bestätigen“, Voraussetzungen mit Weg dorthin, Anlässe für neuen Vorschlag). Beim Bestätigen die drei anderen Rollen-Schalter ausschalten.
-- [ ] Ein-/Ausfuhr nach Entwurf 6.4 erster Punkt und 5.7 (Schwelle 50, Soll 100 → auffüllen bis 90).
-- [ ] Entscheidungen nach Entwurf 7.4 (höchstens drei), „Ladung für Europa bereit (Wert ≈ X)“.
+- [x] Karten nach Entwurf 6.1 (vier Bausteine einzeln wählbar, „Plan bestätigen“, „Rolle ändern“, „alle Städte bestätigen“, Voraussetzungen mit Weg dorthin, Anlässe für neuen Vorschlag). Beim Bestätigen die drei anderen Rollen-Schalter ausschalten.
+- [x] Ein-/Ausfuhr nach Entwurf 6.4 erster Punkt und 5.7 (Schwelle 50, Soll 100 → auffüllen bis 90).
+- [x] Entscheidungen nach Entwurf 7.4 (höchstens drei), „Ladung für Europa bereit (Wert ≈ X)“.
 
 ## Abschluss je Version
 
-- [ ] `xmlcheck`, `economy_check`, `economy_apply` zweimal (gleiche Prüfsumme), DLL-Bau, Karten-Testlauf (90 Karten) → fehlerfrei.
-- [ ] CHANGELOG-Zeilen, NIGHTLOG, WAS-IST-NEU, Commit (Englisch), Push.
+- [ ] (je Version neu) `xmlcheck`, `economy_check`, `economy_apply` zweimal (gleiche Prüfsumme), DLL-Bau, Karten-Testlauf (90 Karten) → fehlerfrei.
+- [ ] (je Version neu) CHANGELOG-Zeilen, NIGHTLOG, WAS-IST-NEU, Commit (Englisch), Push.
