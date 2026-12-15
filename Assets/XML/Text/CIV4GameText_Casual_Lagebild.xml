@@ -834,4 +834,36 @@
 		<Italian>Build %s1</Italian>
 		<Spanish>Build %s1</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_SITE_HAVE</Tag>
+		<English> Your settler is already on the way: walk to the square and press B.</English>
+		<French> Your settler is already on the way: walk to the square and press B.</French>
+		<German> Dein Siedlungsgründer ist schon unterwegs: zum Feld laufen und B drücken.</German>
+		<Italian> Your settler is already on the way: walk to the square and press B.</Italian>
+		<Spanish> Your settler is already on the way: walk to the square and press B.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_SITE_READY</Tag>
+		<English> %s1 has everything for a settler: open the colony, click a colonist and choose the job Settler.</English>
+		<French> %s1 has everything for a settler: open the colony, click a colonist and choose the job Settler.</French>
+		<German> In %s1 liegt alles für einen Siedlungsgründer bereit: Kolonie öffnen, einen Kolonisten anklicken und den Beruf Siedlungsgründer wählen.</German>
+		<Italian> %s1 has everything for a settler: open the colony, click a colonist and choose the job Settler.</Italian>
+		<Spanish> %s1 has everything for a settler: open the colony, click a colonist and choose the job Settler.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_SITE_MISSING</Tag>
+		<English> A settler needs %s1 in one colony. %s2 is closest; still missing there: %s3.</English>
+		<French> A settler needs %s1 in one colony. %s2 is closest; still missing there: %s3.</French>
+		<German> Ein Siedlungsgründer braucht %s1 im Lager einer Kolonie. Am nächsten dran ist %s2; dort fehlen noch: %s3.</German>
+		<Italian> A settler needs %s1 in one colony. %s2 is closest; still missing there: %s3.</Italian>
+		<Spanish> A settler needs %s1 in one colony. %s2 is closest; still missing there: %s3.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_SITE_BUY</Tag>
+		<English> Buying the missing horses and tools in Europe costs about %d1 gold.</English>
+		<French> Buying the missing horses and tools in Europe costs about %d1 gold.</French>
+		<German> Die fehlenden Pferde und Werkzeuge kosten in Europa etwa %d1 Gold.</German>
+		<Italian> Buying the missing horses and tools in Europe costs about %d1 gold.</Italian>
+		<Spanish> Buying the missing horses and tools in Europe costs about %d1 gold.</Spanish>
+	</TEXT>
 </Civ4GameText>

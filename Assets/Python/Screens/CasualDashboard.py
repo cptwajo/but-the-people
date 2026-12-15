@@ -1845,8 +1845,68 @@ def decideSite(iPlayer, player, capital):
 			szText = text("TXT_KEY_CASUAL_DECIDE_SITE", (iDist, colony.getName(), roleName(iRole), gc.getYieldInfo(iMain).getDescription(), iValue))
 		else:
 			szText = text("TXT_KEY_CASUAL_DECIDE_SITE_NOMAIN", (iDist, colony.getName(), roleName(iRole), iValue))
+		szText = szText + settlerNeeds(player)
 		return (szText, plot.getX(), plot.getY())
 	return None
+
+
+def settlerNeeds(player):
+	"""What is still missing for a settler (the equipment of the Settler job): the colony that lacks least,
+	the missing amounts and what the horses and tools cost in Europe. Display only; "" if anything is unknown."""
+	try:
+		iSettler = int(ProfessionTypes.PROFESSION_SETTLER)
+		needs = []
+		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+			iAmount = player.getYieldEquipmentAmount(iSettler, iYield)
+			if iAmount > 0:
+				needs.append((iYield, iAmount))
+		if len(needs) == 0:
+			return ""
+		# a settler on the map already
+		(unit, iter) = player.firstUnit()
+		while unit:
+			if not unit.isNone() and unit.getProfession() == iSettler and not unit.plot().isNone():
+				return text("TXT_KEY_CASUAL_DECIDE_SITE_HAVE", ())
+			(unit, iter) = player.nextUnit(iter)
+		best = None
+		iBestMissing = -1
+		(city, iter) = player.firstCity(False)
+		while city:
+			iMissing = 0
+			for (iYield, iAmount) in needs:
+				iMissing += max(0, iAmount - city.getYieldStored(iYield))
+			if best is None or iMissing < iBestMissing:
+				best = city
+				iBestMissing = iMissing
+			(city, iter) = player.nextCity(iter, False)
+		if best is None:
+			return ""
+		if iBestMissing <= 0:
+			return text("TXT_KEY_CASUAL_DECIDE_SITE_READY", (best.getName(),))
+		szNeeds = ""
+		szMissing = ""
+		iGold = 0
+		europe = None
+		if player.getParent() != PlayerTypes.NO_PLAYER:
+			europe = gc.getPlayer(player.getParent())
+		for (iYield, iAmount) in needs:
+			szName = gc.getYieldInfo(iYield).getDescription()
+			if szNeeds != "":
+				szNeeds = szNeeds + ", "
+			szNeeds = szNeeds + u"%d %s" % (iAmount, szName)
+			iLack = iAmount - best.getYieldStored(iYield)
+			if iLack > 0:
+				if szMissing != "":
+					szMissing = szMissing + ", "
+				szMissing = szMissing + u"%d %s" % (iLack, szName)
+				if europe is not None and iYield in (int(YieldTypes.YIELD_HORSES), int(YieldTypes.YIELD_TOOLS)):
+					iGold += iLack * europe.getYieldSellPrice(iYield)
+		szText = text("TXT_KEY_CASUAL_DECIDE_SITE_MISSING", (szNeeds, best.getName(), szMissing))
+		if iGold > 0:
+			szText = szText + text("TXT_KEY_CASUAL_DECIDE_SITE_BUY", (iGold,))
+		return szText
+	except:
+		return ""
 
 
 def decideExpert(iPlayer, player, capital):

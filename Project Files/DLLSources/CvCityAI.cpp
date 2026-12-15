@@ -7580,7 +7580,9 @@ ProfessionTypes CvCityAI::AI_casualNextBasicNeed() const
 					}
 				}
 			}
-			const int iSupply = getYieldStored(YIELD_LUMBER) + getRawYieldProduced(YIELD_LUMBER);
+			// Casual: only a tenth of the stock counts, so that a full store does not pull every
+			// citizen into the carpenter shop for a few turns and back again
+			const int iSupply = getYieldStored(YIELD_LUMBER) / 10 + getRawYieldProduced(YIELD_LUMBER);
 			if (iCarpenters == 0)
 			{
 				if (iSupply > 0)

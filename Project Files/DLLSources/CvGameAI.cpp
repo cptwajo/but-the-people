@@ -8,6 +8,7 @@
 #include "CvInfos.h"
 
 #include "CvSavegame.h"
+#include "CasualEconomy.h"
 
 
 // Public Functions...
@@ -130,6 +131,10 @@ void CvGameAI::read(FDataStreamBase* pStream)
 	CvSavegameReader reader(readerbase);
 
 	read(reader);
+
+	// Casual: build the economy lookup tables after loading a save (XML infos are loaded).
+	// This override is the one the engine calls; CvGame::read(FDataStreamBase*) is never reached.
+	CasualEconomy::initTables();
 }
 
 
