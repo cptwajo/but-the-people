@@ -1328,7 +1328,12 @@ int CyPlayer::getYieldBuyPrice(int /*YieldTypes*/ eYield)
 void CyPlayer::setYieldBuyPrice(int /*YieldTypes*/ eYield, int iPrice, bool bMessage)
 {
 	if (m_pPlayer)
-		pointer(CREATE_ASSERT_DATA)->setYieldBuyPrice((YieldTypes)eYield, iPrice, bMessage);
+	{
+		// Casual 0.23: Python events add to the price they see; keep a running market event out of the stored price
+		CvPlayer* pPlayer = pointer(CREATE_ASSERT_DATA);
+		const int iChange = iPrice - pPlayer->getYieldBuyPrice((YieldTypes)eYield);
+		pPlayer->setYieldBuyPrice((YieldTypes)eYield, pPlayer->getYieldBasePrice((YieldTypes)eYield) + iChange, bMessage);
+	}
 }
 // R&R, ray, Africa
 int CyPlayer::getYieldAfricaSellPrice(int /*YieldTypes*/ eYield)

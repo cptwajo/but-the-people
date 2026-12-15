@@ -368,3 +368,22 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Punkt | Datei | Alt | Neu |
 | --- | --- | --- | --- |
 | Staatsmänner-Hinweis | CasualDashboard.py (collectStatesmen), CvTeam (getCasualTurnsToRebels), CvCity (getCasualStatesmenWaiting, getCasualStatesmanFreeSlots, getCasualBellsFull) | kein Hinweis | Lagebild nennt wartende Experten, freie Plätze und die Runden bis 50 % Rebellen nach dem Wechsel; nur Anzeige |
+
+### Version 0.23
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Aufträge der Krone | CasualDynamics.cpp/.h (neu), GAMEOPTION_CROWN_ORDERS | nicht vorhanden | gemeinsamer Auftrag aller Menschen: Verkäufe minus Einkäufe einer selbst hergestellten Ware in fester Frist; Belohnung 200–1200 Gold je Spieler oder ein Experte, sonst Steuer; ab der Hälfte straffrei |
+| Marktzyklen | CasualDynamics.cpp, CvPlayer.cpp (getYieldBasePrice, getYieldBuyPrice, getYieldSellPrice), GAMEOPTION_MARKET_CYCLES | nicht vorhanden | Preisereignis in Europa, 3 Runden vorher angekündigt; Grundpreis und Binnenmarkt bleiben unberührt |
+| Silberrausch | CasualDynamics.cpp, GAMEOPTION_SILVER_RUSH | Silbervorkommen unerschöpflich | am Anfang Zusatzertrag, danach leer; nicht für Vorkommen, die auch Erz geben |
+| Gemeinsame Meilensteine | CasualDynamics.cpp, GAMEOPTION_MILESTONES | nicht vorhanden | 7 Ziele mit Belohnung für alle menschlichen Spieler |
+| Spielstand | CvGameSavegame.cpp, CvGame.h | – | Zustand der vier Systeme wird gespeichert; Spielstände aus 0.22 laden mit leerem Zustand |
+| Lagebild | CasualDashboard.py (collectDynamics), CyGame (getCasualDynamics), CIV4GameText_Casual_Dynamics.xml | – | Zeilen für Auftrag, Markt, Silber und nächstes Ziel; Optionsprüfung erweitert |
+| Automatischer Verkauf in Europa | CvSelectionGroupAI.cpp, CvSelectionGroup.cpp, CvUnitAI.cpp, CvUnit.cpp, CvEuropeScreen.py, CIV4GameText_Casual_AutoEurope.xml | automatisierte Schiffe menschlicher Spieler fahren nicht nach Europa | mit Route Kolonie → Europa laden, fahren, verkaufen, zurückkehren; Stopp-Knopf im Europa-Bildschirm |
+| Einfache Wirtschaft | CasualEconomy.cpp/.h, CvInfos.cpp, CvPlayer.cpp, CvCityAI.cpp, CvGameTextMgr.cpp, CvMainInterface.py, CIV4GameText_Casual_Simple.xml, GAMEOPTION_SIMPLE_ECONOMY (aus) | 24 Waren | an: Silberwaren, Polstermöbel, gefütterte Mäntel und festliche Kleidung kann niemand herstellen |
+| Bekannte Küste | CvGame.cpp (casualRevealKnownCoast), GAMEOPTION_KNOWN_COAST (aus) | – | an: Meer und Küstenland zu Beginn aufgedeckt, nur das Gelände; die grünen Kreise zeigen nur noch Fundstellen, die das Team gesehen hat |
+| Erstes Dorf | Casual_Faire_Streifen.py, CvPlayerAI.cpp (AI_createNativeCities) | 7, 9 oder 11 Felder entfernt | 6 Felder in jedem Streifen; wird als zweites Dorf des Stammes gegründet |
+| Karte ein zweites Mal erzeugen | Casual_Faire_Streifen.py (getGridSize) | Startplätze und Dörfer der vorigen Karte blieben im Speicher | werden geleert |
+| Leiste auf 32:9 | CvMainInterface.py (HUD_WIDTH, HUD_X) | über die ganze Breite | auf 16:9 begrenzt und mittig, ab 1,8:1 |
+| Zwischenspeicher | CvGame.cpp, CvPlayerAI.cpp, CvCity.cpp, CvPlayer.cpp, CvUnit.cpp | Wegsuche, Haltung, Ranglisten und Kulturwerte konnten nach dem Laden von den anderen Rechnern abweichen | werden auf allen Rechnern beim Rundenwechsel gleich erneuert |
+| Build | CasualVersion.h | CASUAL_DLL_BUILD 1370 | 1400 |

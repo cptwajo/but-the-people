@@ -397,6 +397,13 @@ bool CvUnitAI::AI_europeUpdate()
 	}
 	else
 	{
+		// Casual 0.23: ships of human players with an assigned route to Europe sell and sail back on their own
+		if (getUnitTravelState() == UNIT_TRAVEL_STATE_IN_EUROPE && getGroup()->hasCasualEuropeRoute())
+		{
+			AI_casualEuropeSale();
+			return false;
+		}
+
 		if (getGroup()->isAutomated() && (getGroup()->getAutomateType() == AUTOMATE_FULL))
 		{
 			if (getUnitTravelState() == UNIT_TRAVEL_STATE_IN_EUROPE)
@@ -3960,12 +3967,134 @@ void CvUnitAI::AI_transportMove()
 	return;
 }
 
+// Casual 0.23: enemy ships in sight that could attack this ship. Unlike AI_getUnitDanger, water that merely
+// belongs to an enemy does not count, otherwise a port beside it would stop the ship until there is peace.
+static bool casualEnemyShipInSight(const CvUnit& kShip)
+{
+	const CvPlot* pShipPlot = kShip.plot();
+	if (pShipPlot == NULL)
+	{
+		return false;
+	}
+	const CvArea* pArea = kShip.area();
+	const int iRange = kShip.visibilityRange();
+	for (int iDX = -iRange; iDX <= iRange; ++iDX)
+	{
+		for (int iDY = -iRange; iDY <= iRange; ++iDY)
+		{
+			const CvPlot* pLoopPlot = plotXY(pShipPlot->getX_INLINE(), pShipPlot->getY_INLINE(), iDX, iDY);
+			if (pLoopPlot == NULL || pLoopPlot->area() != pArea)
+			{
+				continue;
+			}
+			CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
+			while (pUnitNode != NULL)
+			{
+				const CvUnit* pLoopUnit = pLoopPlot->getUnitNodeLoop(pUnitNode);
+				if (pLoopUnit != NULL && pLoopUnit->getDomainType() == DOMAIN_SEA && atWar(pLoopUnit->getTeam(), kShip.getTeam())
+					&& pLoopUnit->canAttack() && !pLoopUnit->getUnitInfo().isAnimal() && !pLoopUnit->isInvisible(kShip.getTeam(), false)
+					&& (pShipPlot->isCity() || pLoopUnit->canMoveOrAttackInto(pShipPlot)))
+				{
+					return true;
+				}
+			}
+		}
+	}
+	return false;
+}
+
+// Casual 0.23: sells the goods on board that Europe buys today and starts the trip home. Never buys anything,
+// never sells people or treasure, nor goods that were bought in Europe. Boycotted goods stay on board and are unloaded in the next own colony.
+// Called from the unit automation, which runs on every computer.
+void CvUnitAI::AI_casualEuropeSale()
+{
+	CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
+	const int iGoldBefore = kOwner.getGold();
+
+	if (kOwner.getParent() != NO_PLAYER && kOwner.canTradeWithEurope())
+	{
+		CvPlot* pPlot = plot();
+		std::vector<CvUnit*> apGoods;
+		CLLNode<IDInfo>* pUnitNode = pPlot->headUnitNode();
+		while (pUnitNode != NULL)
+		{
+			CvUnit* pLoopUnit = pPlot->getUnitNodeLoop(pUnitNode);
+			if (pLoopUnit != NULL && pLoopUnit->getTransportUnit() == this && pLoopUnit->getYield() != NO_YIELD && pLoopUnit->isGoods())
+			{
+				if (kOwner.isYieldEuropeTradable(pLoopUnit->getYield()) && !pLoopUnit->is(UNITAI_STATE_YIELD_BOUGHT_OFFMAP))
+				{
+					apGoods.push_back(pLoopUnit);
+				}
+			}
+		}
+
+		for (uint i = 0; i < apGoods.size(); ++i)
+		{
+			kOwner.sellYieldUnitToEurope(apGoods[i], apGoods[i]->getYieldStored(), 0);
+		}
+	}
+
+	const int iGoldReceived = kOwner.getGold() - iGoldBefore;
+	if (iGoldReceived > 0)
+	{
+		CvWString szBuffer = gDLL->getText("TXT_KEY_CASUAL_AUTO_EUROPE_SOLD", getNameKey(), iGoldReceived);
+		gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_BUILD_BANK", MESSAGE_TYPE_MINOR_EVENT, getButton(), COLOR_GREEN);
+	}
+
+	crossOcean(UNIT_TRAVEL_STATE_FROM_EUROPE);
+	if (getUnitTravelState() == UNIT_TRAVEL_STATE_IN_EUROPE)
+	{
+		// should not happen: the ship cannot leave, so hand it back to the player
+		getGroup()->setAutomateType(NO_AUTOMATE);
+		return;
+	}
+	finishMoves();
+}
+
 void CvUnitAI::AI_transportMoveRoutes()
 {
+	// Casual 0.23: ship of a human player with an assigned route to Europe (always false for the AI)
+	const bool bCasualEurope = getGroup()->hasCasualEuropeRoute();
+	if (bCasualEurope)
+	{
+		// an enemy ship in sight while the ship lies in an own port: stay there and keep the order
+		const CvCity* pCasualCity = plot()->getPlotCity();
+		if (pCasualCity != NULL && pCasualCity->getOwnerINLINE() == getOwnerINLINE() && !isIgnoreDanger()
+			&& casualEnemyShipInSight(*this))
+		{
+			getGroup()->pushMission(MISSION_SKIP);
+			return;
+		}
+	}
 
 	if (AI_breakAutomation())
 	{
+		// Casual 0.23: the order to sail to Europe is lost, say so
+		if (bCasualEurope)
+		{
+			CvWString szBuffer = gDLL->getText("TXT_KEY_CASUAL_AUTO_EUROPE_DANGER", getNameKey());
+			gDLL->UI().addPlayerMessage(getOwnerINLINE(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, plot(), "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_MINOR_EVENT, getButton(), COLOR_RED, true, true);
+		}
 		return;
+	}
+
+	if (bCasualEurope)
+	{
+		AI_getGroup()->AI_casualSplitEuropeShips();
+		if (!getGroup()->isAutomated())
+		{
+			return;
+		}
+	}
+
+	// Casual 0.23: under way to Europe, but the route was removed or nothing on board can be sold any more
+	if (isHuman() && AI_getUnitAIState() == UNITAI_STATE_SAIL)
+	{
+		bool bOnlyEuropeCargo = false;
+		if (!bCasualEurope || AI_getGroup()->AI_casualEuropeCargo(bOnlyEuropeCargo) <= 0)
+		{
+			AI_setUnitAIState(UNITAI_STATE_DEFAULT);
+		}
 	}
 
 	if (AI_getUnitAIState() == UNITAI_STATE_SAIL)
@@ -3987,6 +4116,12 @@ void CvUnitAI::AI_transportMoveRoutes()
 		{
 			return;
 		}
+	}
+
+	// Casual 0.23: wait in the colony that delivers the goods for Europe
+	if (bCasualEurope && AI_getGroup()->AI_casualWaitForEuropeCargo())
+	{
+		return;
 	}
 
 	if (AI_retreatToCity())
@@ -9901,7 +10036,9 @@ bool CvUnitAI::AI_breakAutomation()
 		}
 	}
 
-	if (!bBreak && GET_PLAYER(getOwnerINLINE()).AI_getUnitDanger(this, visibilityRange(), false, false))
+	// Casual 0.23: for a ship of a human player with a route to Europe only real enemy ships count
+	if (!bBreak && (getGroup()->hasCasualEuropeRoute() ? casualEnemyShipInSight(*this)
+		: GET_PLAYER(getOwnerINLINE()).AI_getUnitDanger(this, visibilityRange(), false, false) > 0))
 	{
 		// TAC - Trade Routes Advisor - koma13 - START
 		//bBreak = true;

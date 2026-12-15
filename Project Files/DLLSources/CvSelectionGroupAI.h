@@ -70,6 +70,11 @@ public:
 
 	bool AI_tradeRoutes();
 
+	// Casual 0.23: ships of human players with a transport route to Europe (see CvSelectionGroup::hasCasualEuropeRoute)
+	int AI_casualEuropeCargo(bool& bOnlyEuropeCargo) const;
+	void AI_casualSplitEuropeShips();
+	bool AI_casualWaitForEuropeCargo();
+
 	void read(CvSavegameReader reader);
 	void write(CvSavegameWriter writer);
 
@@ -112,6 +117,11 @@ private:
 	int estimateYieldsToLoad(const CvCity* pDestinationCity, int maxYieldsToLoad, YieldTypes eYield, int turnsToReach, int alreadyLoaded) const;
 	void unloadToCity(CvCity* pCity, CvUnit* unit, UnloadMode um = NoForce);
 	// R&R mod, vetiarvind, max yield import limit - end
+
+	// Casual 0.23: ships of human players with a transport route to Europe
+	bool casualIsEuropeYield(YieldTypes eYield) const;
+	int casualEuropeAvailable(const CvCity* pSourceCity) const;
+	int casualEuropeThreshold(const CvCity* pSourceCity) const;
 
 	void processTradeRoute(CvTradeRoute* pRoute, std::map<IDInfo, int>& cityValues, std::vector<CvTradeRoute*>& routes, std::vector<int>& routeValues, std::vector<bool>& yieldsDelivered, std::vector<bool>& yieldsToUnload);
 };

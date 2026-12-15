@@ -10,7 +10,8 @@
 #
 # Only the native villages themselves are placed later by the game (from the
 # tribe territories); they come out the same in each band as far as the game's
-# territory dice allow.
+# territory dice allow. One village per band is fixed: it stands in the colonist
+# land, exactly NEAR_VILLAGE plots west of a prepared colony site (Casual 0.23).
 #
 
 from CvPythonExtensions import *
@@ -22,8 +23,8 @@ localText = CyTranslator()
 # a map option of its own because the world size also fixes the number of native tribes
 # (tiny 3, small 4, standard 7, large 9, huge 12): pick the world size for the tribes and the
 # strip size for the land.
-# The colonist land is narrow on purpose: the native villages start right behind it, so the
-# first village is about as far from the colony sites as the colonist land is wide.
+# The colonist land is narrow on purpose: the native villages start right behind it. Only the near
+# village of each band (NEAR_VILLAGE) stands in front of that line, the same on every strip size.
 BAND_SIZES = [
 	(18, 7, 8),	# 18 rows: three sites 5 rows apart fit with their full two-plot radius
 	(20, 9, 10),
@@ -38,6 +39,7 @@ WEST_SEA = 2	# water columns at the west edge
 SEA_GAP = 6		# open sea between the outermost coast and Europe
 EUROPE_W = 5	# Europe columns at the east edge
 NUM_SITES = 3
+NEAR_VILLAGE = 6	# Casual 0.23: the first village of every band is this many plots west of one of its sites
 
 OPTION_SIZE = 0
 OPTION_NATIONS = 1
@@ -222,8 +224,12 @@ def isBonusIgnoreLatitude():
 
 def getGridSize(argsList):
 	"Colonization: the numbers are the actual map size in plots"
+	global g_starts
 	if argsList[0] == -1:
 		return []
+	# 0.23: a new map must not use the starts and villages of the map before (the module stays loaded)
+	g_starts = None
+	G.clear()
 	(iBand, iColonist, iNative) = bandSize()
 	iWidth = WEST_SEA + iNative + iColonist + SEA_GAP + EUROPE_W
 	iBands = countBands()
@@ -287,6 +293,15 @@ def nativeSpots(iPerBand):
 		x = WEST_SEA + (2 * iCol + 1) * G["native"] // (2 * iCols)
 		aSpots.append((x, y))
 	return aSpots
+
+def nearVillageSpots():
+	"""Casual 0.23: the plots in band 0 where the near village may stand, straight west of each site, the
+	capital site first. One of them is used in every band, see getNativeVillagePlots."""
+	aSites = [G["sites"][CAPITAL_SITE]]
+	for iSite in range(len(G["sites"])):
+		if iSite != CAPITAL_SITE:
+			aSites.append(G["sites"][iSite])
+	return [(sx - NEAR_VILLAGE, sy) for (sx, sy) in aSites]
 
 def isSiteArea(x, y, iRadius):
 	for (sx, sy) in G["sites"]:
@@ -394,6 +409,11 @@ def buildTemplate():
 		for (x, y) in nativeSpots(iPerBand):
 			aPlot[y][x] = PlotTypes.PLOT_LAND
 			aTerrain[y][x] = "TERRAIN_GRASS"
+
+	# Casual 0.23: flat grassland for the near village
+	for (x, y) in nearVillageSpots():
+		aPlot[y][x] = PlotTypes.PLOT_LAND
+		aTerrain[y][x] = "TERRAIN_GRASS"
 
 	# water next to land is coast, the rest is ocean
 	for y in range(iBand):
@@ -529,6 +549,8 @@ def afterGeneration():
 	if not G.has_key("plot"):
 		setup()
 	tidySites()
+	for (x, y) in nearVillageSpots():
+		gc.getMap().plot(x, y).setFeatureType(FeatureTypes.NO_FEATURE, 0)
 	forEachCopy(copyRiversAndFeatures)
 	setEurope()
 
@@ -591,6 +613,9 @@ def addBonuses():
 	CyMapGenerator().addBonuses()
 	g_bDefault = False
 	feedSites()
+	# Casual 0.23: no resource under the near village; before ensureSilver, so the band keeps its silver
+	for (x, y) in nearVillageSpots():
+		gc.getMap().plot(x, y).setBonusType(BonusTypes.NO_BONUS)
 	ensureSilver()
 	forEachCopy(copyBonus)
 
@@ -641,6 +666,8 @@ def addGoodies():
 	g_bDefault = True
 	CyMapGenerator().addGoodies()
 	g_bDefault = False
+	for (x, y) in nearVillageSpots():
+		gc.getMap().plot(x, y).setImprovementType(ImprovementTypes.NO_IMPROVEMENT)
 	forEachCopy(copyImprovement)
 	checkSymmetry()
 
@@ -730,7 +757,8 @@ def plotDistance(x1, y1, x2, y2):
 	return max(iDX, iDY) + min(iDX, iDY) // 2
 
 def getNativeVillagePlots(argsList):
-	"""1 where a village may stand: the native land in the west (so the colony sites stay free),
+	"""2 where a village stands for sure (Casual 0.23: the near village, one per band, founded first by the
+	tribe that owns the plot), 1 where a village may stand: the native land in the west (so the colony sites stay free),
 	and only where the tribe territories come out the same in every band. The game hands out
 	the territories by distance to the tribe centres plus up to 1.5 plots of dice; a plot is sure
 	when its own centre is at least 2 plots nearer than any other. A village plot needs all plots
@@ -795,5 +823,19 @@ def getNativeVillagePlots(argsList):
 	for i in aResult:
 		iCount += i
 	print "Casual fair strips: %d tribes, %d plots allowed for villages (margin %d), fewest per tribe %d" % (len(aCentres), iCount, iRadius, min(aPerTribe))
+	# Casual 0.23: the near village stands in the same row of every band. The capital row is preferred; another row
+	# only if its territory is sure in more bands, so that the same tribe founds it everywhere. No dice.
+	if len(aCentres) > 0:
+		iBestSure = -1
+		for (x, y) in nearVillageSpots():
+			iSure = 0
+			for k in range(G["bands"]):
+				iSure += aSure[(y + k * G["band"]) * iW + x]
+			if iSure > iBestSure:
+				iBestSure = iSure
+				aNear = (x, y)
+		for k in range(G["bands"]):
+			aResult[(aNear[1] + k * G["band"]) * iW + aNear[0]] = 2
+		print "Casual fair strips: near village at %d,%d in every band, territory sure in %d of %d bands" % (aNear[0], aNear[1], iBestSure, G["bands"])
 	G["villages"] = aResult
 	return aResult

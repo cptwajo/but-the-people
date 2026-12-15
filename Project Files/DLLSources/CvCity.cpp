@@ -299,6 +299,10 @@ void CvCity::init(int iID, PlayerTypes eOwner, Coordinates initCoord, bool bBump
 		{
 			kPlayer.AI_invalidateCloseBordersAttitudeCache();
 			kPlayer.AI_diplomaticHissyFit(getOwnerINLINE(), kPlayer.AI_getStolenPlotsAttitude(eOwner) - aOldAttitude[i]);
+			if (GC.getGameINLINE().isFinalInitialized())	// at game start CvGame::setInitialItems does it once at the end
+			{
+				kPlayer.AI_fillBorderAttitudeCaches();	// Casual 0.23
+			}
 		}
 	}
 
@@ -4425,10 +4429,12 @@ int CvCity::getCultureRate() const
 
 void CvCity::setYieldRateDirty()
 {
+	// Casual 0.23: the ranks are saved and used by rules, so they are dropped on every machine, not only on the owner's
+	GET_PLAYER(getOwnerINLINE()).invalidateYieldRankCache(NO_YIELD);
+
 	if (getTeam() == GC.getGameINLINE().getActiveTeam())
 	{
 		GET_PLAYER(getOwnerINLINE()).setCityBillboardDirty(true);
-		GET_PLAYER(getOwnerINLINE()).invalidateYieldRankCache(NO_YIELD);
 
 		if (isCitySelected())
 		{
@@ -7666,6 +7672,10 @@ void CvCity::doYields()
 						int iDiscountedLoss = iOverflowYieldSellPercent * iLoss / 100;
 						const TradeLocationTypes BestPort = iEuropeProfit > iAfricaProfit ? TRADE_LOCATION_EUROPE : TRADE_LOCATION_AFRICA;
 						kPlayerEurope.changeYieldTradedCounters(BestPort, eYield, iDiscountedLoss);
+						if (BestPort == TRADE_LOCATION_EUROPE)
+						{
+							GC.getGameINLINE().getCasualDynamics().onTradeInEurope(GET_PLAYER(getOwnerINLINE()), eYield, iDiscountedLoss);	// Casual 0.23
+						}
 
 						// R&R, ray , Changes to Custom House - START
 						// Selling with Custom House will get Trade Founding Father Points
@@ -13881,7 +13891,7 @@ int CvCity::getYieldBuyPriceUnmodified(YieldTypes eYield) const
 	PlayerTypes eParent = GET_PLAYER(getOwnerINLINE()).getParent();
 	if (eParent != NO_PLAYER)
 	{
-		iPrice += GET_PLAYER(eParent).getYieldBuyPrice(eYield);
+		iPrice += GET_PLAYER(eParent).getYieldBasePrice(eYield);	// Casual 0.23: market events concern Europe only
 	}
 	return iPrice;
 }

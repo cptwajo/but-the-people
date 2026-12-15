@@ -36,6 +36,7 @@
 
 #include "CvSavegame.h"
 #include "BetterBTSAI.h"
+#include "CasualEconomy.h"
 
 #include <algorithm>
 #include <numeric>
@@ -6455,6 +6456,12 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 		return false;
 	}
 
+	// Casual 0.23: "Simple" economy: silversmith, tailor and leather padder cannot be built by anyone
+	if (CasualEconomy::isBuildingDisabled(eBuilding))
+	{
+		return false;
+	}
+
 	if (!bIgnoreCost)
 	{
 		bool bCanBuild = false;
@@ -8136,6 +8143,7 @@ void CvPlayer::setCombatExperience(int iExperience)
 			CvCity* pBestCity = NULL;
 			int iBestValue = MAX_INT;
 			int iLoop;
+			invalidateYieldRankCache();	// Casual 0.23: the production popup may have filled the ranks on one machine only
 			for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 			{
 				int iValue = 4 * GC.getGameINLINE().getSorenRandNum(getNumCities(), "Warlord City Selection");
@@ -8206,6 +8214,7 @@ void CvPlayer::setSeaCombatExperience(int iExperience)
 			CvCity* pBestCity = NULL;
 			int iBestValue = MAX_INT;
 			int iLoop;
+			invalidateYieldRankCache();	// Casual 0.23: the production popup may have filled the ranks on one machine only
 			for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 			{
 				int iValue = 4 * GC.getGameINLINE().getSorenRandNum(getNumCities(), "Warlord City Selection");
@@ -11278,7 +11287,18 @@ bool CvPlayer::removeTradeRoute(int iId, bool bRemoveImport) // auto traderoute 
 	int iLoop;
 	for(CvSelectionGroup* pLoopSelectionGroup = firstSelectionGroup(&iLoop); pLoopSelectionGroup; pLoopSelectionGroup = nextSelectionGroup(&iLoop))
 	{
+		// Casual 0.23: a ship loses its last route to Europe (war with the king, boycott, export switched off): tell the player
+		const bool bCasualEuropeOrder = pLoopSelectionGroup->isAssignedTradeRoute(iId) && pLoopSelectionGroup->hasCasualEuropeRoute();
 		pLoopSelectionGroup->assignTradeRoute(iId, false);
+		if (bCasualEuropeOrder && !pLoopSelectionGroup->hasCasualEuropeRoute())
+		{
+			const CvUnit* pShip = pLoopSelectionGroup->getHeadUnit();
+			if (pShip != NULL)
+			{
+				CvWString szBuffer = gDLL->getText(pShip->isOnMap() ? "TXT_KEY_CASUAL_AUTO_EUROPE_ENDED" : "TXT_KEY_CASUAL_AUTO_EUROPE_ENDED_AWAY", pShip->getNameKey());
+				gDLL->UI().addPlayerMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), szBuffer, "AS2D_DEAL_CANCELLED", MESSAGE_TYPE_MINOR_EVENT, pShip->getButton(), COLOR_RED);
+			}
+		}
 	}
 
 	CvCity* pSourceCity = ::getCity(pTradeRoute->getSourceCity());
@@ -16499,7 +16519,9 @@ int CvPlayer::getYieldSellPrice(YieldTypes eYield) const
 	FAssert(eYield < NUM_YIELD_TYPES);
 	FAssert(is(CIV_CATEGORY_KING));
 
-	return std::max(1, getYieldBuyPrice(eYield) + GC.getYieldInfo(eYield).price(TRADE_LOCATION_EUROPE).sellPriceDifference);
+	// Casual 0.23: what the players pay follows an announced boom at once and ignores a slump, so nobody can buy and sell in the harbour with a profit
+	const int iPrice = GC.getGameINLINE().getCasualDynamics().getMarketPrice(eYield, getYieldBasePrice(eYield), true);
+	return std::max(1, iPrice + GC.getYieldInfo(eYield).price(TRADE_LOCATION_EUROPE).sellPriceDifference);
 }
 
 int CvPlayer::getYieldBuyPrice(YieldTypes eYield) const
@@ -16507,6 +16529,12 @@ int CvPlayer::getYieldBuyPrice(YieldTypes eYield) const
 	FAssert(eYield >= 0);
 	FAssert(eYield < NUM_YIELD_TYPES);
 	FAssert(is(CIV_CATEGORY_KING));
+	return GC.getGameINLINE().getCasualDynamics().getMarketPrice(eYield, m_em_iYieldBuyPrice.get(eYield), false);	// Casual 0.23: market events
+}
+
+// Casual 0.23: the price without a market event; the price movement works with this one
+int CvPlayer::getYieldBasePrice(YieldTypes eYield) const
+{
 	return m_em_iYieldBuyPrice.get(eYield);
 }
 
@@ -16523,231 +16551,231 @@ void CvPlayer::setYieldBuyPrice(YieldTypes eYield, int iPrice, bool bMessage)
 
 	// NEW PRICING MECHANISM to keep difference between manufactured goods and raw goods
 	int price_diff = GC.getPRICE_DIFF_MAN_TO_RAW();
-	int iOldPrice = getYieldBuyPrice(eYield);
+	int iOldPrice = getYieldBasePrice(eYield);
 	if (iPrice < iOldPrice)
 	{
 		switch (eYield)
 		{
 			case YIELD_BAKERY_GOODS:
-				if (getYieldBuyPrice(eYield) - getYieldBuyPrice(YIELD_BARLEY) <= price_diff)
+				if (getYieldBasePrice(eYield) - getYieldBasePrice(YIELD_BARLEY) <= price_diff)
 				{
 					eYield = YIELD_BARLEY;
-					iPrice = getYieldBuyPrice(YIELD_BARLEY) - 1;
+					iPrice = getYieldBasePrice(YIELD_BARLEY) - 1;
 				}
 				break;
 			case YIELD_SAILCLOTH:
-				if (getYieldBuyPrice(eYield) - getYieldBuyPrice(YIELD_HEMP) <= price_diff)
+				if (getYieldBasePrice(eYield) - getYieldBasePrice(YIELD_HEMP) <= price_diff)
 				{
 					eYield = YIELD_HEMP;
-					iPrice = getYieldBuyPrice(YIELD_HEMP) - 1;
+					iPrice = getYieldBasePrice(YIELD_HEMP) - 1;
 				}
 				break;
 			case YIELD_COFFEE:
-				if (getYieldBuyPrice(eYield) - getYieldBuyPrice(YIELD_COFFEE_BERRIES) <= price_diff)
+				if (getYieldBasePrice(eYield) - getYieldBasePrice(YIELD_COFFEE_BERRIES) <= price_diff)
 				{
 					eYield = YIELD_COFFEE_BERRIES;
-					iPrice = getYieldBuyPrice(YIELD_COFFEE_BERRIES) - 1;
+					iPrice = getYieldBasePrice(YIELD_COFFEE_BERRIES) - 1;
 				}
 				break;
 			case YIELD_CIGARS:
-				if (getYieldBuyPrice(eYield) - getYieldBuyPrice(YIELD_TOBACCO) <= price_diff)
+				if (getYieldBasePrice(eYield) - getYieldBasePrice(YIELD_TOBACCO) <= price_diff)
 				{
 					eYield = YIELD_TOBACCO;
-					iPrice = getYieldBuyPrice(YIELD_TOBACCO) - 1;
+					iPrice = getYieldBasePrice(YIELD_TOBACCO) - 1;
 				}
 				break;
 			case YIELD_WOOL_CLOTH:
-				if (getYieldBuyPrice(eYield) - getYieldBuyPrice(YIELD_WOOL) <= price_diff)
+				if (getYieldBasePrice(eYield) - getYieldBasePrice(YIELD_WOOL) <= price_diff)
 				{
 					eYield = YIELD_WOOL;
-					iPrice = getYieldBuyPrice(YIELD_WOOL) - 1;
+					iPrice = getYieldBasePrice(YIELD_WOOL) - 1;
 				}
 				break;
 			case YIELD_CLOTH:
-				if (getYieldBuyPrice(eYield) - getYieldBuyPrice(YIELD_COTTON) <= price_diff)
+				if (getYieldBasePrice(eYield) - getYieldBasePrice(YIELD_COTTON) <= price_diff)
 				{
 					eYield = YIELD_COTTON;
-					iPrice = getYieldBuyPrice(YIELD_COTTON) - 1;
+					iPrice = getYieldBasePrice(YIELD_COTTON) - 1;
 				}
 				break;
 			case YIELD_COLOURED_CLOTH:
-				if (getYieldBuyPrice(eYield) - (getYieldBuyPrice(YIELD_INDIGO) + getYieldBuyPrice(YIELD_CLOTH)) <= price_diff)
+				if (getYieldBasePrice(eYield) - (getYieldBasePrice(YIELD_INDIGO) + getYieldBasePrice(YIELD_CLOTH)) <= price_diff)
 				{
-					if (getYieldBuyPrice(YIELD_CLOTH) - getYieldBuyPrice(YIELD_INDIGO) <= price_diff)
+					if (getYieldBasePrice(YIELD_CLOTH) - getYieldBasePrice(YIELD_INDIGO) <= price_diff)
 					{
 						eYield = YIELD_INDIGO;
-						iPrice = getYieldBuyPrice(YIELD_INDIGO) - 1;
+						iPrice = getYieldBasePrice(YIELD_INDIGO) - 1;
 					}
 					else
 					{
 						eYield = YIELD_CLOTH;
-						iPrice = getYieldBuyPrice(YIELD_CLOTH) - 1;
+						iPrice = getYieldBasePrice(YIELD_CLOTH) - 1;
 					}
 				}
 				break;
 			case YIELD_FESTIVE_CLOTHES:
-				if (getYieldBuyPrice(eYield) - getYieldBuyPrice(YIELD_COLOURED_CLOTH) <= price_diff)
+				if (getYieldBasePrice(eYield) - getYieldBasePrice(YIELD_COLOURED_CLOTH) <= price_diff)
 				{
 					eYield = YIELD_COLOURED_CLOTH;
-					iPrice = getYieldBuyPrice(YIELD_COLOURED_CLOTH) - 1;
+					iPrice = getYieldBasePrice(YIELD_COLOURED_CLOTH) - 1;
 				}
 				break;
 			case YIELD_COLOURED_WOOL_CLOTH:
-				if (getYieldBuyPrice(eYield) - (getYieldBuyPrice(YIELD_WOOL_CLOTH) + getYieldBuyPrice(YIELD_INDIGO)) <= price_diff)
+				if (getYieldBasePrice(eYield) - (getYieldBasePrice(YIELD_WOOL_CLOTH) + getYieldBasePrice(YIELD_INDIGO)) <= price_diff)
 				{
-					if (getYieldBuyPrice(YIELD_WOOL_CLOTH) - getYieldBuyPrice(YIELD_INDIGO) <= price_diff)
+					if (getYieldBasePrice(YIELD_WOOL_CLOTH) - getYieldBasePrice(YIELD_INDIGO) <= price_diff)
 					{
 						eYield = YIELD_INDIGO;
-						iPrice = getYieldBuyPrice(YIELD_INDIGO) - 1;
+						iPrice = getYieldBasePrice(YIELD_INDIGO) - 1;
 					}
 					else
 					{
 						eYield = YIELD_WOOL_CLOTH;
-						iPrice = getYieldBuyPrice(YIELD_WOOL_CLOTH) - 1;
+						iPrice = getYieldBasePrice(YIELD_WOOL_CLOTH) - 1;
 					}
 				}
 				break;
 			case YIELD_EVERYDAY_CLOTHES:
-				if (getYieldBuyPrice(eYield) - getYieldBuyPrice(YIELD_COLOURED_WOOL_CLOTH) <= price_diff)
+				if (getYieldBasePrice(eYield) - getYieldBasePrice(YIELD_COLOURED_WOOL_CLOTH) <= price_diff)
 				{
 					eYield = YIELD_COLOURED_WOOL_CLOTH;
-					iPrice = getYieldBuyPrice(YIELD_COLOURED_WOOL_CLOTH) - 1;
+					iPrice = getYieldBasePrice(YIELD_COLOURED_WOOL_CLOTH) - 1;
 				}
 				break;
 			case YIELD_LEATHER:
-				if (getYieldBuyPrice(eYield) - getYieldBuyPrice(YIELD_HIDES) <= price_diff)
+				if (getYieldBasePrice(eYield) - getYieldBasePrice(YIELD_HIDES) <= price_diff)
 				{
 					eYield = YIELD_HIDES;
-					iPrice = getYieldBuyPrice(YIELD_HIDES) - 1;
+					iPrice = getYieldBasePrice(YIELD_HIDES) - 1;
 				}
 				break;
 			case YIELD_PADDED_LEATHER_COATS:
-				if (getYieldBuyPrice(eYield) - (getYieldBuyPrice(YIELD_HIDES) + getYieldBuyPrice(YIELD_DOWNS)) <= price_diff)
+				if (getYieldBasePrice(eYield) - (getYieldBasePrice(YIELD_HIDES) + getYieldBasePrice(YIELD_DOWNS)) <= price_diff)
 				{
-					if (getYieldBuyPrice(YIELD_HIDES) > getYieldBuyPrice(YIELD_DOWNS))
+					if (getYieldBasePrice(YIELD_HIDES) > getYieldBasePrice(YIELD_DOWNS))
 					{
 						eYield = YIELD_HIDES;
-						iPrice = getYieldBuyPrice(YIELD_HIDES) - 1;
+						iPrice = getYieldBasePrice(YIELD_HIDES) - 1;
 					}
 					else
 					{
 						eYield = YIELD_DOWNS;
-						iPrice = getYieldBuyPrice(YIELD_DOWNS) - 1;
+						iPrice = getYieldBasePrice(YIELD_DOWNS) - 1;
 					}
 				}
 				break;
 			case YIELD_COATS:
-				if (getYieldBuyPrice(eYield) - getYieldBuyPrice(YIELD_FUR) <= price_diff)
+				if (getYieldBasePrice(eYield) - getYieldBasePrice(YIELD_FUR) <= price_diff)
 				{
 					eYield = YIELD_FUR;
-					iPrice = getYieldBuyPrice(YIELD_FUR) - 1;
+					iPrice = getYieldBasePrice(YIELD_FUR) - 1;
 				}
 				break;
 			case YIELD_PREMIUM_COATS:
-				if (getYieldBuyPrice(eYield) - getYieldBuyPrice(YIELD_PREMIUM_FUR) <= price_diff)
+				if (getYieldBasePrice(eYield) - getYieldBasePrice(YIELD_PREMIUM_FUR) <= price_diff)
 				{
 					eYield = YIELD_PREMIUM_FUR;
-					iPrice = getYieldBuyPrice(YIELD_PREMIUM_FUR) - 1;
+					iPrice = getYieldBasePrice(YIELD_PREMIUM_FUR) - 1;
 				}
 				break;
 			case YIELD_SALT:
-				if (getYieldBuyPrice(eYield) - getYieldBuyPrice(YIELD_RAW_SALT) <= price_diff)
+				if (getYieldBasePrice(eYield) - getYieldBasePrice(YIELD_RAW_SALT) <= price_diff)
 				{
 					eYield = YIELD_RAW_SALT;
-					iPrice = getYieldBuyPrice(YIELD_RAW_SALT) - 1;
+					iPrice = getYieldBasePrice(YIELD_RAW_SALT) - 1;
 				}
 				break;
 			case YIELD_SPICES:
-				if (getYieldBuyPrice(eYield) - getYieldBuyPrice(YIELD_RED_PEPPER) <= price_diff)
+				if (getYieldBasePrice(eYield) - getYieldBasePrice(YIELD_RED_PEPPER) <= price_diff)
 				{
 					eYield = YIELD_RED_PEPPER;
-					iPrice = getYieldBuyPrice(YIELD_RED_PEPPER) - 1;
+					iPrice = getYieldBasePrice(YIELD_RED_PEPPER) - 1;
 				}
 				break;
 			case YIELD_BEER:
-				if (getYieldBuyPrice(eYield) - getYieldBuyPrice(YIELD_BARLEY) <= price_diff)
+				if (getYieldBasePrice(eYield) - getYieldBasePrice(YIELD_BARLEY) <= price_diff)
 				{
 					eYield = YIELD_BARLEY;
-					iPrice = getYieldBuyPrice(YIELD_BARLEY) - 1;
+					iPrice = getYieldBasePrice(YIELD_BARLEY) - 1;
 				}
 				break;
 			case YIELD_RUM:
-				if (getYieldBuyPrice(eYield) - getYieldBuyPrice(YIELD_SUGAR) <= price_diff)
+				if (getYieldBasePrice(eYield) - getYieldBasePrice(YIELD_SUGAR) <= price_diff)
 				{
 					eYield = YIELD_SUGAR;
-					iPrice = getYieldBuyPrice(YIELD_SUGAR) - 1;
+					iPrice = getYieldBasePrice(YIELD_SUGAR) - 1;
 				}
 				break;
 			case YIELD_WINE:
-				if (getYieldBuyPrice(eYield) - getYieldBuyPrice(YIELD_GRAPES) <= price_diff)
+				if (getYieldBasePrice(eYield) - getYieldBasePrice(YIELD_GRAPES) <= price_diff)
 				{
 					eYield = YIELD_GRAPES;
-					iPrice = getYieldBuyPrice(YIELD_GRAPES) - 1;
+					iPrice = getYieldBasePrice(YIELD_GRAPES) - 1;
 				}
 				break;
 			case YIELD_OLIVE_OIL:
-				if (getYieldBuyPrice(eYield) - getYieldBuyPrice(YIELD_OLIVES) <= price_diff)
+				if (getYieldBasePrice(eYield) - getYieldBasePrice(YIELD_OLIVES) <= price_diff)
 				{
 					eYield = YIELD_OLIVES;
-					iPrice = getYieldBuyPrice(YIELD_OLIVES) - 1;
+					iPrice = getYieldBasePrice(YIELD_OLIVES) - 1;
 				}
 				break;
 			case YIELD_WHALE_OIL:
-				if (getYieldBuyPrice(eYield) - getYieldBuyPrice(YIELD_WHALE_BLUBBER) <= price_diff)
+				if (getYieldBasePrice(eYield) - getYieldBasePrice(YIELD_WHALE_BLUBBER) <= price_diff)
 				{
 					eYield = YIELD_WHALE_BLUBBER;
-					iPrice = getYieldBuyPrice(YIELD_WHALE_BLUBBER) - 1;
+					iPrice = getYieldBasePrice(YIELD_WHALE_BLUBBER) - 1;
 				}
 				break;
 			case YIELD_FURNITURE:
-				if (getYieldBuyPrice(eYield) - getYieldBuyPrice(YIELD_VALUABLE_WOOD) <= price_diff)
+				if (getYieldBasePrice(eYield) - getYieldBasePrice(YIELD_VALUABLE_WOOD) <= price_diff)
 				{
 					eYield = YIELD_VALUABLE_WOOD;
-					iPrice = getYieldBuyPrice(YIELD_VALUABLE_WOOD) - 1;
+					iPrice = getYieldBasePrice(YIELD_VALUABLE_WOOD) - 1;
 				}
 				break;
 			case YIELD_PADDED_FURNITURE:
-				if (getYieldBuyPrice(eYield) - (getYieldBuyPrice(YIELD_VALUABLE_WOOD) + getYieldBuyPrice(YIELD_DOWNS)) <= price_diff)
+				if (getYieldBasePrice(eYield) - (getYieldBasePrice(YIELD_VALUABLE_WOOD) + getYieldBasePrice(YIELD_DOWNS)) <= price_diff)
 				{
-					if (getYieldBuyPrice(YIELD_VALUABLE_WOOD) > getYieldBuyPrice(YIELD_DOWNS))
+					if (getYieldBasePrice(YIELD_VALUABLE_WOOD) > getYieldBasePrice(YIELD_DOWNS))
 					{
 						eYield = YIELD_VALUABLE_WOOD;
-						iPrice = getYieldBuyPrice(YIELD_VALUABLE_WOOD) - 1;
+						iPrice = getYieldBasePrice(YIELD_VALUABLE_WOOD) - 1;
 					}
 					else
 					{
 						eYield = YIELD_DOWNS;
-						iPrice = getYieldBuyPrice(YIELD_DOWNS) - 1;
+						iPrice = getYieldBasePrice(YIELD_DOWNS) - 1;
 					}
 				}
 				break;
 			case YIELD_FIELD_WORKER_TOOLS:
-				if (getYieldBuyPrice(eYield) - (getYieldBuyPrice(YIELD_LUMBER) + getYieldBuyPrice(YIELD_LEATHER)) <= price_diff)
+				if (getYieldBasePrice(eYield) - (getYieldBasePrice(YIELD_LUMBER) + getYieldBasePrice(YIELD_LEATHER)) <= price_diff)
 				{
-					if (getYieldBuyPrice(YIELD_LUMBER) > getYieldBuyPrice(YIELD_LEATHER))
+					if (getYieldBasePrice(YIELD_LUMBER) > getYieldBasePrice(YIELD_LEATHER))
 					{
 						eYield = YIELD_LUMBER;
-						iPrice = getYieldBuyPrice(YIELD_LUMBER) - 1;
+						iPrice = getYieldBasePrice(YIELD_LUMBER) - 1;
 					}
 					else
 					{
 						eYield = YIELD_LEATHER;
-						iPrice = getYieldBuyPrice(YIELD_LEATHER) - 1;
+						iPrice = getYieldBasePrice(YIELD_LEATHER) - 1;
 					}
 				}
 				break;
 			case YIELD_HOUSEHOLD_GOODS:
-				if (getYieldBuyPrice(eYield) - (getYieldBuyPrice(YIELD_VALUABLE_WOOD) + getYieldBuyPrice(YIELD_LEATHER)) <= price_diff)
+				if (getYieldBasePrice(eYield) - (getYieldBasePrice(YIELD_VALUABLE_WOOD) + getYieldBasePrice(YIELD_LEATHER)) <= price_diff)
 				{
-					if (getYieldBuyPrice(YIELD_VALUABLE_WOOD) > getYieldBuyPrice(YIELD_LEATHER))
+					if (getYieldBasePrice(YIELD_VALUABLE_WOOD) > getYieldBasePrice(YIELD_LEATHER))
 					{
 						eYield = YIELD_VALUABLE_WOOD;
-						iPrice = getYieldBuyPrice(YIELD_VALUABLE_WOOD) - 1;
+						iPrice = getYieldBasePrice(YIELD_VALUABLE_WOOD) - 1;
 					}
 					else
 					{
 						eYield = YIELD_LEATHER;
-						iPrice = getYieldBuyPrice(YIELD_LEATHER) - 1;
+						iPrice = getYieldBasePrice(YIELD_LEATHER) - 1;
 					}
 				}
 				break;
@@ -16763,10 +16791,10 @@ void CvPlayer::setYieldBuyPrice(YieldTypes eYield, int iPrice, bool bMessage)
 
 	// TAC - Price Limits - Ray - END
 
-	if (iPrice != getYieldBuyPrice(eYield))
+	if (iPrice != getYieldBasePrice(eYield))
 	{
 		// TAC - Price Limits - Ray - START
-		//int iOldPrice = getYieldBuyPrice(eYield);
+		//int iOldPrice = getYieldBasePrice(eYield);
 		// TAC - Price Limits - Ray - END
 
 		m_em_iYieldBuyPrice.set(eYield, iPrice);
@@ -16865,6 +16893,7 @@ void CvPlayer::sellYieldUnitToEurope(CvUnit* pUnit, int iAmount, int iCommission
 				}
 				// R&R, ray, Smuggling - END
 				changeGold(iProfit * getExtraTradeMultiplier(kPlayerEurope.getID()) / 100);
+				GC.getGameINLINE().getCasualDynamics().onTradeInEurope(*this, eYield, iAmount);	// Casual 0.23: sales minus purchases count for crown orders and milestones
 
 				// R&R, vetiarvind, Price dependent tax rate change - Start
 				if (!pUnit->is(UNITAI_STATE_YIELD_BOUGHT_OFFMAP)) // don't count sales if the cargo was bought at an offmap trading location. This avoids a quest exploit - Nightinggale
@@ -17065,6 +17094,7 @@ CvUnit* CvPlayer::buyYieldUnit(YieldTypes eYield, int iAmount, CvUnit* pTranspor
 		// R&R, vetiarvind, Price dependent tax rate change - Start
 		const int iBuyValue = iYieldSellPrice / 2; // buying should only contribute 50% of sell to tax incr. score
 		changeYieldTradedCounters(eLocation, eYield, -iAmount, iBuyValue);
+		GC.getGameINLINE().getCasualDynamics().onTradeInEurope(*this, eYield, -iAmount);	// Casual 0.23: any port, so bought goods cannot meet an order
 
 		CvWStringBuffer szMessage;
 		GAMETEXT.setEuropeYieldBoughtHelp(szMessage, *this, eYield, iAmount);
@@ -19494,10 +19524,10 @@ void CvPlayer::doPrices()
 		int iNewPrice = kYield.price(TRADE_LOCATION_EUROPE).buyLow + GC.getGameINLINE().getSorenRandNum(kYield.price(TRADE_LOCATION_EUROPE).buyHigh - kYield.price(TRADE_LOCATION_EUROPE).buyLow + 1, "Price selection");
 		iNewPrice += getYieldBoughtTotal(TRADE_LOCATION_EUROPE, eYield) / std::max(1, iBaseThreshold);
 
-		if (GC.getGameINLINE().getSorenRandNum(100, "Price correction") < kYield.getPriceCorrectionPercent() * std::abs(iNewPrice - getYieldBuyPrice(eYield)))
+		if (GC.getGameINLINE().getSorenRandNum(100, "Price correction") < kYield.getPriceCorrectionPercent() * std::abs(iNewPrice - getYieldBasePrice(eYield)))
 		{
-			iNewPrice = std::min(iNewPrice, getYieldBuyPrice(eYield) + 1);
-			iNewPrice = std::max(iNewPrice, getYieldBuyPrice(eYield) - 1);
+			iNewPrice = std::min(iNewPrice, getYieldBasePrice(eYield) + 1);
+			iNewPrice = std::max(iNewPrice, getYieldBasePrice(eYield) - 1);
 			setYieldBuyPrice(eYield, iNewPrice, true);
 		}
 	}
@@ -19715,7 +19745,8 @@ UnitTypes CvPlayer::pickBestImmigrant()
 	std::vector<int> aiWeights(NUM_UNIT_TYPES, 0);
 	for (UnitTypes eUnit = FIRST_UNIT; eUnit < NUM_UNIT_TYPES; ++eUnit)
 	{
-		if (CivEffect().canUseUnit(eUnit) && CivEffect().canUseImmigrant(eUnit))
+		// Casual 0.23: no experts for goods that cannot be made ("Simple" economy)
+		if (CivEffect().canUseUnit(eUnit) && CivEffect().canUseImmigrant(eUnit) && !CasualEconomy::isExpertDisabled(eUnit))
 		{
 			const CvUnitInfo& kInfo = GC.getUnitInfo(eUnit);
 			int iWeight = kInfo.getImmigrationWeight();

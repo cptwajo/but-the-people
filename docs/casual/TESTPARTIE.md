@@ -31,6 +31,13 @@ Kurzanleitung für eine Testpartie, allein oder zu mehreren. Ziel: sehen, ob die
 - **Vergleich** der Kolonialmächte, **Königsarmee** gegen eigene Kampfeinheiten.
 - Fragen: Welche Hinweise helfen, welche nerven? Stimmt der Bauvorschlag?
 
+### Neu in 0.23
+
+- **Auftrag der Krone, Markt, Silber, nächstes Ziel** stehen als Zeilen im Lagebild; Maus darauf zeigt die Regeln.
+- **Automatischer Verkauf:** In der Kolonie Waren für die Ausfuhr markieren, Schiff wählen, Taste R, Route Kolonie → Europa ankreuzen. Fährt es von selbst, verkauft es, kommt es zurück?
+- Fragen: Sind die Aufträge zu schaffen? Ist die Belohnung zu groß oder zu klein? Bemerkt ihr die Marktänderungen rechtzeitig?
+- **Mehrspieler:** Erscheint die rote Meldung „nicht synchron“, bitte Runde und letzte Aktion notieren und wie in `MEHRSPIELER.md` vorgehen.
+
 ## Danach
 
 - Spielstand speichern (Strg+S) und bei Problemen mitschicken.

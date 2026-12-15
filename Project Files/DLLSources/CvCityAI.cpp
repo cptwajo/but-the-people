@@ -6988,7 +6988,8 @@ void CvCityAI::AI_casualUpdateCitizenRules()
 		for (int iProf = 0; iProf < GC.getNumProfessionInfos(); ++iProf)
 		{
 			const CvProfessionInfo& kProfession = GC.getProfessionInfo((ProfessionTypes)iProf);
-			if (!kProfession.isCitizen() || kProfession.getSpecialBuilding() != iSpecial)
+			// Casual 0.23: not the inputs of goods that cannot be made (furniture maker: furniture + cloth)
+			if (!kProfession.isCitizen() || kProfession.getSpecialBuilding() != iSpecial || CasualEconomy::isProfessionDisabled((ProfessionTypes)iProf))
 			{
 				continue;
 			}

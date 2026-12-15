@@ -13,6 +13,7 @@
 #include "CvTradeRoute.h"
 // Casual: city roles for the transport rules in AI_tradeRoutes
 #include "CasualEconomy.h"
+#include <algorithm>
 //TAC Whaling, ray
 #include "CvDLLInterfaceIFaceBase.h"
 //End TAC Whaling, ray
@@ -940,6 +941,236 @@ static bool casualLoadTooSmall(YieldTypes eYield, int iAmount)
 	return iAmount * 2 < GC.getGameINLINE().getCargoYieldCapacity();
 }
 
+// Casual 0.23: the warehouse is shared by all goods, so a nearly full one can never collect a big load for Europe
+static bool casualWarehouseNearlyFull(const CvCity* pCity)
+{
+	return pCity != NULL && pCity->getTotalYieldStored() * 100 >= pCity->getMaxYieldCapacity() * 85;
+}
+
+// Casual 0.23: automatic trips to Europe for ships of human players (hand-assigned route to Europe).
+// Everything here reads saved game data only and uses no random numbers, so all computers decide the same.
+
+// Does one of the assigned routes carry this good to Europe, and does Europe buy it today (no boycott, no war)?
+bool CvSelectionGroupAI::casualIsEuropeYield(YieldTypes eYield) const
+{
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	if (!kOwner.isYieldEuropeTradable(eYield))
+	{
+		return false;
+	}
+	for (std::set<int>::const_iterator it = m_aTradeRoutes.begin(); it != m_aTradeRoutes.end(); ++it)
+	{
+		const CvTradeRoute* pRoute = kOwner.getTradeRoute(*it);
+		if (pRoute != NULL && pRoute->getYield() == eYield && pRoute->getDestinationCity().iID == CvTradeRoute::EUROPE_CITY_ID)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+// Amount of goods on board that can be sold in Europe. bOnlyEuropeCargo: no other goods are on board.
+// Goods bought in Europe count as other goods, they belong into a colony.
+int CvSelectionGroupAI::AI_casualEuropeCargo(bool& bOnlyEuropeCargo) const
+{
+	CLinkList<IDInfo> unitList;
+	buildCargoUnitList(unitList);
+
+	int iEuropeCargo = 0;
+	bOnlyEuropeCargo = true;
+	CLLNode<IDInfo>* pUnitNode = unitList.head();
+	while (pUnitNode != NULL)
+	{
+		const CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = unitList.next(pUnitNode);
+		if (pLoopUnit != NULL && pLoopUnit->getYield() != NO_YIELD && pLoopUnit->getYieldStored() > 0 && !pLoopUnit->getUnitInfo().isTreasure())
+		{
+			if (casualIsEuropeYield(pLoopUnit->getYield()) && !pLoopUnit->is(UNITAI_STATE_YIELD_BOUGHT_OFFMAP))
+			{
+				iEuropeCargo += pLoopUnit->getYieldStored();
+			}
+			else
+			{
+				bOnlyEuropeCargo = false;
+			}
+		}
+	}
+	return iEuropeCargo;
+}
+
+// Amount of goods for Europe the ship could load in this colony with its free holds. The amount the colony
+// keeps (maintain level) is already left out by getExportAvailable.
+int CvSelectionGroupAI::casualEuropeAvailable(const CvCity* pSourceCity) const
+{
+	const CvUnit* pShip = getHeadUnit();
+	if (pSourceCity == NULL || pShip == NULL)
+	{
+		return 0;
+	}
+
+	const int iHold = std::max(1, GC.getGameINLINE().getCargoYieldCapacity());
+	const bool bNearlyFull = casualWarehouseNearlyFull(pSourceCity);
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	std::vector<int> aiHolds;
+
+	for (std::set<int>::const_iterator it = m_aTradeRoutes.begin(); it != m_aTradeRoutes.end(); ++it)
+	{
+		const CvTradeRoute* pRoute = kOwner.getTradeRoute(*it);
+		if (pRoute == NULL || pRoute->getDestinationCity().iID != CvTradeRoute::EUROPE_CITY_ID || ::getCity(pRoute->getSourceCity()) != pSourceCity)
+		{
+			continue;
+		}
+		const YieldTypes eYield = pRoute->getYield();
+		if (!kOwner.isYieldEuropeTradable(eYield))
+		{
+			continue;
+		}
+		int iAmount = pSourceCity->getExportAvailable(eYield);
+		while (iAmount > 0)
+		{
+			// the same rule as for loading: colonies with a role do not load less than half a hold
+			// (unless the warehouse is nearly full)
+			if (!bNearlyFull && casualRouteHasRole(pRoute) && casualLoadTooSmall(eYield, iAmount))
+			{
+				break;
+			}
+			aiHolds.push_back(std::min(iAmount, iHold));
+			iAmount -= iHold;
+		}
+	}
+
+	std::sort(aiHolds.begin(), aiHolds.end());
+
+	int iTotal = 0;
+	int iFreeHolds = pShip->cargoSpace() - pShip->getCargo();
+	while (iFreeHolds > 0 && !aiHolds.empty())
+	{
+		iTotal += aiHolds.back();
+		aiHolds.pop_back();
+		--iFreeHolds;
+	}
+	return iTotal;
+}
+
+// A trip pays from half of the ship's holds on. A small warehouse can never hold that much for a big ship,
+// so there half a warehouse is enough. When the warehouse is nearly full, half a hold is enough, waiting
+// would only waste goods. NULL: no colony involved.
+int CvSelectionGroupAI::casualEuropeThreshold(const CvCity* pSourceCity) const
+{
+	const CvUnit* pShip = getHeadUnit();
+	const int iHold = GC.getGameINLINE().getCargoYieldCapacity();
+	int iThreshold = (pShip != NULL) ? pShip->cargoSpace() * iHold / 2 : iHold;
+	if (pSourceCity != NULL)
+	{
+		iThreshold = casualWarehouseNearlyFull(pSourceCity) ? 0 : std::min(iThreshold, pSourceCity->getMaxYieldCapacity() / 2);
+	}
+	return std::max(1, std::max(iThreshold, iHold / 2));
+}
+
+// Ships are taken out of their group when they leave the map and would lose the order then. So each ship
+// gets its own group with the same routes before it starts.
+void CvSelectionGroupAI::AI_casualSplitEuropeShips()
+{
+	if (getNumUnits() <= 1)
+	{
+		return;
+	}
+
+	CvUnit* pHeadUnit = getHeadUnit();
+	if (pHeadUnit == NULL)
+	{
+		return;
+	}
+	const UnitAIStates eHeadState = pHeadUnit->AI_getUnitAIState();
+	std::vector<CvUnit*> apUnits;
+	CLLNode<IDInfo>* pUnitNode = headUnitNode();
+	while (pUnitNode != NULL)
+	{
+		CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		pUnitNode = nextUnitNode(pUnitNode);
+		if (pLoopUnit != NULL && pLoopUnit != pHeadUnit)
+		{
+			apUnits.push_back(pLoopUnit);
+		}
+	}
+
+	const std::set<int> aiRoutes(m_aTradeRoutes);
+	for (uint i = 0; i < apUnits.size(); ++i)
+	{
+		apUnits[i]->joinGroup(NULL);
+		CvSelectionGroup* pNewGroup = apUnits[i]->getGroup();
+		if (pNewGroup == NULL || pNewGroup == this)
+		{
+			continue;
+		}
+		for (std::set<int>::const_iterator it = aiRoutes.begin(); it != aiRoutes.end(); ++it)
+		{
+			// escorts without holds and coastal ships do not get the order, they wait for the player
+			if (apUnits[i]->canAssignTradeRoute(*it))
+			{
+				pNewGroup->assignTradeRoute(*it, true);
+			}
+		}
+	}
+
+	// a unit that leaves the group ends the automation of the group (deleteUnitNode), so give the order back
+	if (pHeadUnit->cargoSpace() > 0)
+	{
+		for (std::set<int>::const_iterator it = aiRoutes.begin(); it != aiRoutes.end(); ++it)
+		{
+			assignTradeRoute(*it, true);
+		}
+		pHeadUnit->AI_setUnitAIState(eHeadState);
+	}
+	else
+	{
+		setAutomateType(NO_AUTOMATE);
+	}
+}
+
+// Nothing to carry at the moment: wait in the nearest colony from which a route to Europe starts.
+// Returns false when there is none or it cannot be reached.
+bool CvSelectionGroupAI::AI_casualWaitForEuropeCargo()
+{
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	const int iFlags = getIgnoreDangerStatus() ? MOVE_IGNORE_DANGER : MOVE_NO_ENEMY_TERRITORY;
+	CvCity* pBestCity = NULL;
+	int iBestTurns = MAX_INT;
+
+	for (std::set<int>::const_iterator it = m_aTradeRoutes.begin(); it != m_aTradeRoutes.end(); ++it)
+	{
+		const CvTradeRoute* pRoute = kOwner.getTradeRoute(*it);
+		if (pRoute == NULL || pRoute->getDestinationCity().iID != CvTradeRoute::EUROPE_CITY_ID)
+		{
+			continue;
+		}
+		CvCity* pSourceCity = ::getCity(pRoute->getSourceCity());
+		if (pSourceCity == NULL || pSourceCity == pBestCity)
+		{
+			continue;
+		}
+		if (atPlot(pSourceCity->plot()))
+		{
+			pushMission(MISSION_SKIP);
+			return true;
+		}
+		int iTurns = 0;
+		if (generatePath(plot(), pSourceCity->plot(), iFlags, true, &iTurns) && iTurns < iBestTurns)
+		{
+			iBestTurns = iTurns;
+			pBestCity = pSourceCity;
+		}
+	}
+
+	if (pBestCity == NULL)
+	{
+		return false;
+	}
+
+	pushMission(MISSION_MOVE_TO, pBestCity->getX_INLINE(), pBestCity->getY_INLINE(), iFlags, false, false, MISSIONAI_TRANSPORT, pBestCity->plot());
+	return true;
+}
+
 bool CvSelectionGroupAI::AI_tradeRoutes()
 {
 	PROFILE_FUNC();
@@ -966,6 +1197,8 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 	// Casual: the casual transport rules only concern automated transports of human players
 	// (full automation and routes assigned by hand); each rule still checks casualRouteHasRole
 	const bool bCasualRules = isHuman() && ((getAutomateType() == AUTOMATE_TRANSPORT_FULL) || (getAutomateType() == AUTOMATE_TRANSPORT_ROUTES));
+	// Casual 0.23: a ship of a human player with an assigned route to Europe
+	const bool bCasualEurope = hasCasualEuropeRoute();
 	// Casual: set when the 12-plot rule removed at least one route of this group
 	bool bCasualFarRouteFiltered = false;
 
@@ -1076,6 +1309,13 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 				continue;
 			}
 
+			// Casual 0.23: Europe does not buy this good today. Without the route such goods on board are
+			// unloaded in the next own colony instead of blocking the holds for good.
+			if (bCasualEurope && pRoute != NULL && pRoute->getDestinationCity() == kEurope && !kOwner.isYieldEuropeTradable(pRoute->getYield()))
+			{
+				continue;
+			}
+
 			CvCity* pSourceCity = ::getCity(pRoute->getSourceCity());
 			if (pSourceCity != NULL)
 			{
@@ -1129,7 +1369,10 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 				YieldTypes eYield = pLoopUnit->getYield();
 				CvUnit* pTransport = pLoopUnit->getTransportUnit();
 
-				if ((eYield != NO_YIELD) && pTransport != NULL && (yieldsToUnload[eYield] || !(yieldsDelivered[eYield])))
+				// Casual 0.23: goods bought in Europe do not go back there, they are unloaded here
+				const bool bCasualBought = bCasualEurope && (eYield != NO_YIELD) && pLoopUnit->is(UNITAI_STATE_YIELD_BOUGHT_OFFMAP) && casualIsEuropeYield(eYield);
+
+				if ((eYield != NO_YIELD) && pTransport != NULL && (yieldsToUnload[eYield] || !(yieldsDelivered[eYield]) || bCasualBought))
 				{
 					if (pTransport->getGroup() == this && pLoopUnit->canUnload())
 					{
@@ -1160,6 +1403,19 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 
 	std::fill(aiYieldsLoaded, aiYieldsLoaded + NUM_YIELD_TYPES, 0);
 	const bool bNoCargo = (AI_getYieldsLoaded(aiYieldsLoaded) == 0);
+
+	// Casual 0.23: goods for Europe already on board. With enough of them the trip starts, with less the
+	// ship tops up in a colony.
+	int iCasualEuropeCargo = 0;
+	bool bCasualOnlyEuropeCargo = false;
+	if (bCasualEurope && !bNoCargo)
+	{
+		iCasualEuropeCargo = AI_casualEuropeCargo(bCasualOnlyEuropeCargo);
+		if (bCasualOnlyEuropeCargo && (isFull() || iCasualEuropeCargo >= casualEuropeThreshold(NULL)))
+		{
+			cityValues[kEurope] += iCasualEuropeCargo;
+		}
+	}
 
 	if (!bNoCargo)
 	{
@@ -1203,7 +1459,9 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 	{
 		CvCity* pSourceCity = ::getCity(routes[i]->getSourceCity());
 
-		if ((pSourceCity != NULL) && (bNoCargo || (cityValues[routes[i]->getSourceCity()] > 0)))
+		// Casual 0.23: ships that only carry goods for Europe may top up (a full ship makes no detour)
+		const bool bCasualEuropeRoute = bCasualEurope && (routes[i]->getDestinationCity() == kEurope);
+		if ((pSourceCity != NULL) && (bNoCargo || (cityValues[routes[i]->getSourceCity()] > 0) || (bCasualEuropeRoute && bCasualOnlyEuropeCargo && !isFull())))
 		{
 			CvCity* pDestinationCity = ::getCity(routes[i]->getDestinationCity());
 			YieldTypes eYield = routes[i]->getYield();
@@ -1254,7 +1512,16 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 			}
 
 			// Casual: a role route is not worth a trip below half a cargo slot (tools and weapons excepted)
-			if (bCasualRules && (iAmount > 0) && casualRouteHasRole(routes[i]) && casualLoadTooSmall(eYield, iAmount))
+			// Casual 0.23: goods for Europe from a nearly full warehouse are excepted too
+			if (bCasualRules && (iAmount > 0) && casualRouteHasRole(routes[i]) && casualLoadTooSmall(eYield, iAmount)
+				&& !(bCasualEuropeRoute && casualWarehouseNearlyFull(pSourceCity)))
+			{
+				iAmount = 0;
+			}
+
+			// Casual 0.23: no trip to Europe with a nearly empty ship
+			if (bCasualEuropeRoute && (iAmount > 0) && !isFull()
+				&& (iCasualEuropeCargo + casualEuropeAvailable(pSourceCity) < casualEuropeThreshold(pSourceCity)))
 			{
 				iAmount = 0;
 			}
@@ -1368,6 +1635,9 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 		//For example a city might have "101" of an item, we want to move the first 100 but not the 1.
 		//But it could also have 200, in which case we might want 2 loads of 100...
 		//But it could also have 200 of two resources, and we'd want to move 100 of each...
+
+		// Casual 0.23: checked once, because loading empties the warehouse
+		const bool bCasualClearWarehouse = bCasualEurope && (kBestDestination == kEurope) && casualWarehouseNearlyFull(pPlotCity);
 		while (!isFull())
 		{
 			int iBestRoute = -1;
@@ -1410,7 +1680,7 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 					}
 
 					// Casual: do not start loading a role route below half a cargo slot (tools and weapons excepted)
-					if (bCasualRules && (iAmount > 0) && casualRouteHasRole(routes[i]) && casualLoadTooSmall(eYield, iAmount))
+					if (bCasualRules && !bCasualClearWarehouse && (iAmount > 0) && casualRouteHasRole(routes[i]) && casualLoadTooSmall(eYield, iAmount))
 					{
 						iAmount = 0;
 					}
@@ -1437,6 +1707,8 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 
 			if (iBestRouteValue > 0)
 			{
+				// Casual 0.23: see below
+				const int iCasualLoadedBefore = aiYieldsLoaded[routes[iBestRoute]->getYield()];
 				CLLNode<IDInfo>* pUnitNode = headUnitNode();
 				while (pUnitNode != NULL)
 				{
@@ -1460,6 +1732,11 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 						}
 					}
 				}
+				// Casual 0.23: nothing could be loaded although there are free holds - never try the same again forever
+				if (bCasualEurope && aiYieldsLoaded[routes[iBestRoute]->getYield()] == iCasualLoadedBefore)
+				{
+					break;
+				}
 			}
 			else
 			{
@@ -1467,6 +1744,48 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 			}
 		}
 		//XXX fill hold.
+	}
+
+	// Casual 0.23: a few goods for Europe on board and nothing to top up. In a colony that delivers goods for
+	// Europe they go back into the warehouse, so that the ship is free for its other routes. They are loaded
+	// again only when there is enough for a trip. Elsewhere the ship sails to such a colony first.
+	if ((kBestDestination.eOwner == NO_PLAYER) && bCasualOnlyEuropeCargo)
+	{
+		bool bCasualSourceHere = false;
+		if (pPlotCity != NULL && pPlotCity->getOwnerINLINE() == getOwnerINLINE())
+		{
+			for (uint i = 0; i < routes.size(); ++i)
+			{
+				if (routes[i]->getDestinationCity() == kEurope && ::getCity(routes[i]->getSourceCity()) == pPlotCity)
+				{
+					bCasualSourceHere = true;
+					break;
+				}
+			}
+		}
+		if (bCasualSourceHere)
+		{
+			CLinkList<IDInfo> casualCargo;
+			buildCargoUnitList(casualCargo);
+			CLLNode<IDInfo>* pCasualNode = casualCargo.head();
+			while (pCasualNode != NULL)
+			{
+				CvUnit* pCargoUnit = ::getUnit(pCasualNode->m_data);
+				pCasualNode = casualCargo.next(pCasualNode);
+				if (pCargoUnit != NULL && pCargoUnit->getYield() != NO_YIELD && casualIsEuropeYield(pCargoUnit->getYield()) && pCargoUnit->canUnload())
+				{
+					unloadToCity(pPlotCity, pCargoUnit, UnloadMode::Force);
+				}
+			}
+
+			// plan again without cargo; happens once at most, because this block needs goods on board
+			bool bCasualUnused = false;
+			if (AI_casualEuropeCargo(bCasualUnused) <= 0)
+			{
+				return AI_tradeRoutes();
+			}
+		}
+		return false;
 	}
 
 	if ((kBestDestination.eOwner == NO_PLAYER) && hasCargo())
@@ -1573,7 +1892,8 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 	}
 	else
 	{
-		if (isHuman())
+		// Casual 0.23: never set out for Europe with empty holds
+		if (isHuman() && (!bCasualEurope || hasCargo()))
 		{
 			// Erik: Is this really ok for a coastal transport ?
 			getHeadUnit()->AI_setUnitAIState(UNITAI_STATE_SAIL);

@@ -22,7 +22,16 @@ enum CasualRoleTypes
 
 namespace CasualEconomy
 {
-	int yieldValue(YieldTypes eYield);                       // gold per unit x100, fixed table, incl. processing (Entwurf 5.2)
+	// Casual 0.23: complexity level "Simple" (GAMEOPTION_SIMPLE_ECONOMY, fixed at game start): silverware, padded
+	// furniture, padded coats and festive clothes cannot be made. The four functions are the only place that knows
+	// the set; they keep no state (safe to call from the citizen threads) and are always false with the option off.
+	// The goods themselves stay tradable (stock, Europe); only making them is off.
+	bool isYieldDisabled(YieldTypes eYield);
+	bool isProfessionDisabled(ProfessionTypes eProfession);   // makes such a good (CvCivilizationInfo::isValidProfession)
+	bool isBuildingDisabled(BuildingTypes eBuilding);         // its citizens could only make such goods (CvPlayer::canConstruct)
+	bool isExpertDisabled(UnitTypes eUnit);                   // expert of such professions only (CvPlayer::pickBestImmigrant)
+
+	int yieldValue(YieldTypes eYield);                       // gold per unit x100, fixed table, incl. processing (Entwurf 5.2); 0 = removed or disabled good
 	int plotValue(const CvPlot* pPlot, PlayerTypes ePlayer, YieldTypes* peBestYield, bool bKeepFeature); // best yield with expert + best allowed improvement, x100
 	bool isForestPlot(const CvPlot* pPlot);                   // nature lumber >= 3 with feature
 	int countForestPlots(const CvPlot* pCenter, PlayerTypes ePlayer);

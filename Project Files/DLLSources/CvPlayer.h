@@ -757,6 +757,7 @@ public:
 	int getSellToEuropeProfit(YieldTypes eYield, int iAmount) const;
 	int getYieldSellPrice(YieldTypes eYield) const;
 	int getYieldBuyPrice(YieldTypes eYield) const;
+	int getYieldBasePrice(YieldTypes eYield) const;	// Casual 0.23: without market events
 	void setYieldBuyPrice(YieldTypes eYield, int iPrice, bool bMessage);
 	/*** TRIANGLETRADE 10/24/08 by DPII ***/
 	void sellYieldUnitToAfrica(CvUnit* pUnit, int iAmount, int iCommission);

@@ -3,6 +3,7 @@
 
 #include "CvGameCoreDLL.h"
 #include "CasualEconomy.h"
+#include "CvInitCore.h"
 
 namespace
 {
@@ -35,7 +36,16 @@ namespace
 	// ---------------------------------------------------------------------------------
 	// value table
 
+	// Casual 0.23: "Simple" economy (GAMEOPTION_SIMPLE_ECONOMY)
+	bool casualIsSimpleEconomy()
+	{
+		return GC.getInitCore().getOption(GAMEOPTION_SIMPLE_ECONOMY);
+	}
+
 	bool s_bValuesInit = false;
+	// Casual 0.23: option the tables were filled for. They outlive a game (main menu -> next game), so they are
+	// filled again when the option differs; otherwise two computers of one game could use different values.
+	bool s_bValuesSimple = false;
 	int s_aiYieldValue[NUM_YIELD_TYPES];
 	YieldTypes s_aeProcessed[NUM_YIELD_TYPES];
 
@@ -87,6 +97,11 @@ namespace
 		const int iNum = casualChainTargets(eYield, aeTargets);
 		for (int i = 0; i < iNum; ++i)
 		{
+			// Casual 0.23: a good nobody can make adds nothing to its raw good
+			if (CasualEconomy::isYieldDisabled(aeTargets[i]))
+			{
+				continue;
+			}
 			const int iTarget = casualChainValue(aeTargets[i], iDepth + 1) * CHAIN_PERCENT / 100;
 			if (iTarget > iBestTarget)
 			{
@@ -113,7 +128,8 @@ namespace
 
 	void casualInitValues()
 	{
-		if (s_bValuesInit)
+		const bool bSimple = casualIsSimpleEconomy();
+		if (s_bValuesInit && s_bValuesSimple == bSimple)
 		{
 			return;
 		}
@@ -126,7 +142,8 @@ namespace
 		for (int i = 0; i < NUM_YIELD_TYPES; ++i)
 		{
 			const YieldTypes eYield = (YieldTypes)i;
-			if (eYield == YIELD_FOOD || eYield == YIELD_LUMBER)
+			// Casual 0.23: disabled goods keep the value 0, like removed goods
+			if (eYield == YIELD_FOOD || eYield == YIELD_LUMBER || CasualEconomy::isYieldDisabled(eYield))
 			{
 				continue;
 			}
@@ -171,6 +188,7 @@ namespace
 			}
 		}
 		s_aiYieldValue[YIELD_FOOD] = (iCount > 0) ? iSum / iCount / FOOD_DIVISOR : 100;
+		s_bValuesSimple = bSimple;
 		s_bValuesInit = true; // Casual: only now the table is complete
 	}
 
@@ -187,6 +205,7 @@ namespace
 		std::vector<YieldTypes> aaeSources[COMBINATION_MAX_INPUTS];
 	};
 	bool s_bCombinationsInit = false;
+	bool s_bCombinationsSimple = false;	// Casual 0.23: see s_bValuesSimple
 	std::vector<CasualCombination> s_aCombinations;
 
 	void casualAddSources(YieldTypes eYield, int iDepth, std::vector<YieldTypes>& aeSources)
@@ -218,7 +237,8 @@ namespace
 
 	void casualInitCombinations()
 	{
-		if (s_bCombinationsInit)
+		const bool bSimple = casualIsSimpleEconomy();
+		if (s_bCombinationsInit && s_bCombinationsSimple == bSimple)
 		{
 			return;
 		}
@@ -263,6 +283,7 @@ namespace
 				s_aCombinations.push_back(kComb);
 			}
 		}
+		s_bCombinationsSimple = bSimple;
 		s_bCombinationsInit = true; // Casual: only now the table is complete
 	}
 
@@ -629,6 +650,11 @@ namespace
 		{
 			return false;
 		}
+		// Casual 0.23: "Simple" economy: silversmith, tailor and leather padder are off
+		if (CasualEconomy::isBuildingDisabled((BuildingTypes)iBuilding))
+		{
+			return true;
+		}
 		const CvBuildingInfo& kBuilding = GC.getBuildingInfo((BuildingTypes)iBuilding);
 		const int iSpecial = kBuilding.getSpecialBuildingType();
 		if (iSpecial == NO_SPECIALBUILDING || kBuilding.getYieldStorage() > 0 || kBuilding.getDomesticMarketModifier() != 0 || kBuilding.isWater())
@@ -834,7 +860,8 @@ namespace
 		case CASUAL_ROLE_MINING:
 			aszNames[iNum++] = "BUILDINGCLASS_CARPENTER_SHOP";
 			aszNames[iNum++] = "BUILDINGCLASS_WAREHOUSE";
-			if (eMainYield == YIELD_GOLD)
+			// Casual 0.23: without silverware ("Simple" economy) silver is sold raw and needs no blacksmith
+			if (eMainYield == YIELD_GOLD && !CasualEconomy::isYieldDisabled(YIELD_LUXURY_GOODS))
 			{
 				// silverware needs tools
 				aszNames[iNum++] = "BUILDINGCLASS_BLACKSMITH_HOUSE";
@@ -863,6 +890,93 @@ namespace
 
 namespace CasualEconomy
 {
+	// Casual 0.23: goods that cannot be made in the "Simple" economy
+	bool isYieldDisabled(YieldTypes eYield)
+	{
+		switch (eYield)
+		{
+		case YIELD_LUXURY_GOODS:			// silverware
+		case YIELD_PADDED_FURNITURE:
+		case YIELD_PADDED_LEATHER_COATS:
+		case YIELD_FESTIVE_CLOTHES:
+			return casualIsSimpleEconomy();
+		default:
+			return false;
+		}
+	}
+
+	bool isProfessionDisabled(ProfessionTypes eProfession)
+	{
+		if (eProfession <= NO_PROFESSION || eProfession >= GC.getNumProfessionInfos() || !casualIsSimpleEconomy())
+		{
+			return false;
+		}
+		const CvProfessionInfo& kProf = GC.getProfessionInfo(eProfession);
+		return kProf.getNumYieldsProduced() > 0 && isYieldDisabled((YieldTypes)kProf.getYieldsProduced(0));
+	}
+
+	// The furniture maker's buildings also make plain furniture and stay. Professions of goods that were removed
+	// from the game (price 0: salt, everyday clothes) do not keep a building alive.
+	bool isBuildingDisabled(BuildingTypes eBuilding)
+	{
+		if (eBuilding <= NO_BUILDING || eBuilding >= GC.getNumBuildingInfos() || !casualIsSimpleEconomy())
+		{
+			return false;
+		}
+		const int iSpecial = GC.getBuildingInfo(eBuilding).getSpecialBuildingType();
+		if (iSpecial == NO_SPECIALBUILDING)
+		{
+			return false;
+		}
+		bool bDisabled = false;
+		for (int iProf = 0; iProf < GC.getNumProfessionInfos(); ++iProf)
+		{
+			const CvProfessionInfo& kProf = GC.getProfessionInfo((ProfessionTypes)iProf);
+			if (!kProf.isCitizen() || kProf.isWorkPlot() || kProf.getSpecialBuilding() != iSpecial)
+			{
+				continue;
+			}
+			const YieldTypes eOutput = (kProf.getNumYieldsProduced() > 0) ? (YieldTypes)kProf.getYieldsProduced(0) : NO_YIELD;
+			if (isYieldDisabled(eOutput))
+			{
+				bDisabled = true;
+			}
+			else if (eOutput <= NO_YIELD || eOutput >= NUM_YIELD_TYPES || !GC.getYieldInfo(eOutput).isCargo() || casualMidPrice(eOutput) > 0)
+			{
+				return false;
+			}
+		}
+		return bDisabled;
+	}
+
+	bool isExpertDisabled(UnitTypes eUnit)
+	{
+		if (eUnit <= NO_UNIT || eUnit >= GC.getNumUnitInfos() || !casualIsSimpleEconomy())
+		{
+			return false;
+		}
+		const int iClass = (int)GC.getUnitInfo(eUnit).getUnitClassType();
+		bool bDisabled = false;
+		for (int iProf = 0; iProf < GC.getNumProfessionInfos(); ++iProf)
+		{
+			const CvProfessionInfo& kProf = GC.getProfessionInfo((ProfessionTypes)iProf);
+			if (kProf.LbD_getExpert() != iClass)
+			{
+				continue;
+			}
+			const YieldTypes eOutput = (kProf.getNumYieldsProduced() > 0) ? (YieldTypes)kProf.getYieldsProduced(0) : NO_YIELD;
+			if (isYieldDisabled(eOutput))
+			{
+				bDisabled = true;
+			}
+			else if (eOutput <= NO_YIELD || eOutput >= NUM_YIELD_TYPES || !GC.getYieldInfo(eOutput).isCargo() || casualMidPrice(eOutput) > 0)
+			{
+				return false;
+			}
+		}
+		return bDisabled;
+	}
+
 	int yieldValue(YieldTypes eYield)
 	{
 		if (eYield < 0 || eYield >= NUM_YIELD_TYPES)

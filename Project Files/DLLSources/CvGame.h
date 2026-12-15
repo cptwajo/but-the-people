@@ -8,6 +8,7 @@
 //#include "CvStructs.h"
 #include "CvDeal.h"
 #include "CvRandom.h"
+#include "CasualDynamics.h"
 
 class CvPlot;
 class CvCity;
@@ -27,6 +28,9 @@ public:
 	// PatchMod: Victorys START
 	int iVictoriesSet;
 	// PatchMod: Victorys END
+	CasualDynamics& getCasualDynamics() { return m_casualDynamics; }	// Casual 0.23
+	const CasualDynamics& getCasualDynamics() const { return m_casualDynamics; }
+
 	DllExport void init(HandicapTypes eHandicap);
 	DllExport void reset(HandicapTypes eHandicap = NO_HANDICAP, bool bConstructorCall = false);
 
@@ -531,6 +535,8 @@ protected:
 	CvReplayInfo* m_pReplayInfo;
 
 	int m_iNumSessions;
+
+	CasualDynamics m_casualDynamics;	// Casual 0.23: crown orders, market cycles, silver rush, milestones
 
 	std::vector<PlotExtraYield> m_aPlotExtraYields;
 	std::vector<EventTriggerTypes> m_aeInactiveTriggers;

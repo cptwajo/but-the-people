@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- Casual 0.23: ships that sell in Europe on their own (transport route to Europe) -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_AUTO_EUROPE_SOLD</Tag>
+		<English>%s1: cargo sold in Europe for %d2[ICON_GOLD]. The ship is on its way home.</English>
+		<French>%s1: cargo sold in Europe for %d2[ICON_GOLD]. The ship is on its way home.</French>
+		<German>%s1: Ladung in Europa für %d2[ICON_GOLD] verkauft. Das Schiff ist auf dem Heimweg.</German>
+		<Italian>%s1: cargo sold in Europe for %d2[ICON_GOLD]. The ship is on its way home.</Italian>
+		<Spanish>%s1: cargo sold in Europe for %d2[ICON_GOLD]. The ship is on its way home.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_AUTO_EUROPE_DANGER</Tag>
+		<English>%s1 no longer sails to Europe on its own: an enemy is in sight, or there are people on board. Press R to give the ship its route again.</English>
+		<French>%s1 no longer sails to Europe on its own: an enemy is in sight, or there are people on board. Press R to give the ship its route again.</French>
+		<German>%s1 fährt nicht mehr von selbst nach Europa: Ein Feind ist in Sicht, oder es sind Leute an Bord. Mit R gibst du dem Schiff seine Route wieder.</German>
+		<Italian>%s1 no longer sails to Europe on its own: an enemy is in sight, or there are people on board. Press R to give the ship its route again.</Italian>
+		<Spanish>%s1 no longer sails to Europe on its own: an enemy is in sight, or there are people on board. Press R to give the ship its route again.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_AUTO_EUROPE_ENDED</Tag>
+		<English>%s1 no longer sails to Europe on its own: its route to Europe has ended. The ship waits for your orders.</English>
+		<French>%s1 no longer sails to Europe on its own: its route to Europe has ended. The ship waits for your orders.</French>
+		<German>%s1 fährt nicht mehr von selbst nach Europa: Die Route dorthin gibt es nicht mehr. Das Schiff wartet auf deine Befehle.</German>
+		<Italian>%s1 no longer sails to Europe on its own: its route to Europe has ended. The ship waits for your orders.</Italian>
+		<Spanish>%s1 no longer sails to Europe on its own: its route to Europe has ended. The ship waits for your orders.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_AUTO_EUROPE_ENDED_AWAY</Tag>
+		<English>%s1 no longer sails to Europe on its own: its route to Europe has ended. The ship finishes its current crossing; if it arrives in Europe, send it home from the Europe screen (F2).</English>
+		<French>%s1 no longer sails to Europe on its own: its route to Europe has ended. The ship finishes its current crossing; if it arrives in Europe, send it home from the Europe screen (F2).</French>
+		<German>%s1 fährt nicht mehr von selbst nach Europa: Die Route dorthin gibt es nicht mehr. Das Schiff beendet noch seine Überfahrt; kommt es in Europa an, schick es im Europa-Bildschirm (F2) nach Hause.</German>
+		<Italian>%s1 no longer sails to Europe on its own: its route to Europe has ended. The ship finishes its current crossing; if it arrives in Europe, send it home from the Europe screen (F2).</Italian>
+		<Spanish>%s1 no longer sails to Europe on its own: its route to Europe has ended. The ship finishes its current crossing; if it arrives in Europe, send it home from the Europe screen (F2).</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_AUTO_EUROPE_STOP</Tag>
+		<English>Stop the automatic trips of %s1. The ship finishes its current crossing and then waits for your orders.</English>
+		<French>Stop the automatic trips of %s1. The ship finishes its current crossing and then waits for your orders.</French>
+		<German>Automatische Fahrten von %s1 beenden. Das Schiff beendet noch seine Überfahrt und wartet dann auf deine Befehle.</German>
+		<Italian>Stop the automatic trips of %s1. The ship finishes its current crossing and then waits for your orders.</Italian>
+		<Spanish>Stop the automatic trips of %s1. The ship finishes its current crossing and then waits for your orders.</Spanish>
+	</TEXT>
+</Civ4GameText>

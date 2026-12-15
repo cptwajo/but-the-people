@@ -898,8 +898,8 @@ ADD.update({
 	'TXT_KEY_CASUAL_DECIDE_CARGO_LINE': ('%s1: cargo for %d2 gold', '%s1: Ladung für %d2 Gold'),
 	# custom house hint (0.15)
 	'TXT_KEY_CASUAL_HINT_CUSTOM_HOUSE': ('%s1: build a Custom House', '%s1: Zollhaus bauen'),
-	'TXT_KEY_CASUAL_HINT_CUSTOM_HOUSE_REC': ('Goods spoil in your port. The Custom House sells the surplus every turn by itself - ships never sail on their own.',
-		'In deinem Hafen verderben Waren. Das Zollhaus verkauft den Überschuss jede Runde von selbst - Schiffe segeln nie von allein.'),
+	'TXT_KEY_CASUAL_HINT_CUSTOM_HOUSE_REC': ('Goods spoil in your port. The Custom House sells the surplus every turn by itself. Or give a ship the route to Europe (key R).',
+		'In deinem Hafen verderben Waren. Das Zollhaus verkauft den Überschuss jede Runde von selbst. Oder gib einem Schiff die Route nach Europa (Taste R).'),
 })
 _GUN = ('DE', 'Schießpulver-Einheiten', 'Einheiten mit Schusswaffen')
 SUB.update({

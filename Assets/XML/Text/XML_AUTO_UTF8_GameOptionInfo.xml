@@ -17,6 +17,22 @@
 		<Spanish>The whole map is visible for all colonial nations from the first turn, so you can plan your colonies together.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_KNOWN_COAST</Tag>
+		<English>Known Coast</English>
+		<French>Known Coast</French>
+		<German>Bekannte Küste</German>
+		<Italian>Known Coast</Italian>
+		<Spanish>Known Coast</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_KNOWN_COAST_HELP</Tag>
+		<English>The whole sea and all coasts are visible for all colonial nations from the first turn, with the land up to two plots behind the coast of the sea you start in. Only the land itself is shown: villages, borders and lost city rumours stay hidden. These plots give no exploration points for Founding Fathers. The option has no effect if Revealed Map is switched on.</English>
+		<French>The whole sea and all coasts are visible for all colonial nations from the first turn, with the land up to two plots behind the coast of the sea you start in. Only the land itself is shown: villages, borders and lost city rumours stay hidden. These plots give no exploration points for Founding Fathers. The option has no effect if Revealed Map is switched on.</French>
+		<German>Alle Kolonialnationen sehen ab der ersten Runde das ganze Meer und alle Küsten, dazu das Land bis zwei Felder hinter der Küste des Meeres, in dem du startest. Du siehst nur das Gelände: Dörfer, Grenzen und Gerüchte über verlorene Städte bleiben verborgen. Für diese Felder bekommst du keine Entdeckerpunkte für Gründerväter. Ist die Option Aufgedeckte Karte an, hat diese Option keine Wirkung.</German>
+		<Italian>The whole sea and all coasts are visible for all colonial nations from the first turn, with the land up to two plots behind the coast of the sea you start in. Only the land itself is shown: villages, borders and lost city rumours stay hidden. These plots give no exploration points for Founding Fathers. The option has no effect if Revealed Map is switched on.</Italian>
+		<Spanish>The whole sea and all coasts are visible for all colonial nations from the first turn, with the land up to two plots behind the coast of the sea you start in. Only the land itself is shown: villages, borders and lost city rumours stay hidden. These plots give no exploration points for Founding Fathers. The option has no effect if Revealed Map is switched on.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_NATIVES_INLAND</Tag>
 		<English>Natives Inland</English>
 		<French>Natives Inland</French>

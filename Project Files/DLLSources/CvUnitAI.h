@@ -147,6 +147,7 @@ protected:
 	
 	void AI_transportMove();
 	void AI_transportMoveRoutes();
+	void AI_casualEuropeSale(); // Casual 0.23: ship of a human player with a route to Europe sells there and sails back
 	void AI_transportMoveFull();
 	void AI_pirateMove();
 

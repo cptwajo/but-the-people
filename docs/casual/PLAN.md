@@ -98,7 +98,7 @@ BTP bringt schon 467 Ereignis-Auslöser aus We The People mit; darauf bauen sech
 | Ereignisse mit Wahl | Sturm, Missernte, Flüchtlinge, Schmuggler | Aus den 467 Auslösern auswählen, Häufigkeit in der Spielmitte erhöhen (XML) |
 | Rivalen und Piraten | KI-Kolonialmacht konkurriert; Piraten ab der Ausbauphase | Vorhandene KI und Piraten, Schwierigkeitsstufe (XML) |
 
-**Stand 0.22 (15.12.2026):** Noch nicht gebaut: Aufträge der Krone als Koop-Aufträge, Marktzyklen, Erschöpfung der Silberminen, gemeinsame Meilensteine. Ebenfalls offen: Startoption „Bekannte Küste“, automatischer Verkauf in Europa (Entscheidung offen), Komplexitätsstufe (mit den 24 Waren seit 0.10 kaum noch nötig), Warenleiste auf 32:9 begrenzen, erstes Dorf höchstens 6 Felder entfernt, Zwischenspeicher nach dem Laden neu aufbauen (braucht einen Test mit 4 Rechnern).
+**Stand 0.23 (16.12.2026):** Gebaut, jeweils als Spieloption: Kronaufträge, Marktschwankungen, Silberrausch, gemeinsame Meilensteine (voreingestellt an), „Bekannte Küste“ und „Einfache Wirtschaft“ (voreingestellt aus). Dazu automatischer Verkauf in Europa, Leiste auf 32:9 begrenzt, erstes Dorf 6 Felder entfernt und mehrere Zwischenspeicher an Rundenwechsel und Laden angeglichen. Noch offen: Test mit 4 Rechnern, Anzeige auf einem echten 32:9-Monitor, Regeln nach einem Wechsel zwischen Mensch und KI mitten in der Partie (siehe NIGHTLOG).
 
 ## Warenset Casual
 
@@ -138,7 +138,7 @@ Die Waren sind im C++-Code namentlich verankert: 32 Quelldateien verweisen direk
 | M3 | Besserer Europa-Bildschirm | Sammelverkauf, Preisverlauf, Rückfrage bei hohen Zöllen | Python | zuerst |
 | M4 | Handelsrouten-Vorlagen | „Überschuss nach Europa“ mit einem Klick | Python, C++ | planen |
 | M5 | Kolonie-Statthalter | Automatische Einteilung nach Schwerpunkt, abschaltbar | C++ (`CvCityAI.cpp`) | planen |
-| M6 | Komplexitätsstufe | Einfach/Standard/Voll beim Spielstart | XML, C++ | planen |
+| M6 | Komplexitätsstufe | Option „Einfache Wirtschaft“ (an/aus statt drei Stufen) | XML, C++ | gebaut in 0.23 |
 | M7 | Kontext-Tooltips | Jede Ware erklärt, wofür sie gebraucht wird | XML, Python | zuerst |
 | M8 | Einstiegshilfe | Hinweise in den ersten 20 Runden | Python | zurückstellen |
 | M9 | Hotkeys | Nächste untätige Einheit, Schiff entladen, Kolonie wechseln | Python | nebenbei |

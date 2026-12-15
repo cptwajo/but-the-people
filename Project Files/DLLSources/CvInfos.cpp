@@ -17,6 +17,7 @@
 #include "CvGameCoreUtils.h"
 #include "lib/iconv/converters.h"
 #include "CvInitCore.h"
+#include "CasualEconomy.h"
 
 // static pointer used only by CvInfoBase
 // main purpose is to add read functions to CvInfoBase
@@ -6509,7 +6510,8 @@ bool CvCivilizationInfo::isValidProfession(ProfessionTypes eProfession) const
 {
 	FAssertMsg(eProfession < NUM_PROFESSION_TYPES, "Index out of bounds");
 	FAssertMsg(eProfession > NO_PROFESSION, "Index out of bounds");
-	return m_abValidProfessions ? m_abValidProfessions[eProfession] : false;
+	// Casual 0.23: "Simple" economy: professions that make combination goods are off for everyone
+	return m_abValidProfessions ? (m_abValidProfessions[eProfession] && !CasualEconomy::isProfessionDisabled(eProfession)) : false;
 }
 bool CvCivilizationInfo::hasTrait(TraitTypes eTrait) const
 {

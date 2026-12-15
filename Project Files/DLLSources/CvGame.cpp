@@ -314,6 +314,43 @@ void CvGame::init(HandicapTypes eHandicap)
 // placed in CvDLLButtonPopup.cpp as it needs local enum access there to function correctly
 void doNewGameErrorTesting();
 
+// Casual 0.23: option "known coast" - the plots a colonial team knows from the start: all water, every land plot by
+// the sea, and the land up to two plots behind the coast of the sea the player starts in. Only the terrain is shown,
+// so villages, borders and lost city rumours stay hidden. No randomness, the same on every machine.
+static void casualRevealKnownCoast(const CvPlayer& kPlayer)
+{
+	const TeamTypes eTeam = kPlayer.getTeam();
+	const CvPlot* const pStart = kPlayer.getStartingPlot();
+	// waterArea() of a water plot is its own area, of a land plot the biggest water next to it
+	const CvArea* const pStartSea = pStart != NULL ? pStart->waterArea() : NULL;
+
+	for (int iI = 0; iI < GC.getMap().numPlotsINLINE(); ++iI)
+	{
+		CvPlot* const pLoopPlot = GC.getMap().plotByIndexINLINE(iI);
+		bool bKnown = pLoopPlot->isWater() && !pLoopPlot->isLake() && pLoopPlot->getTerrainType() != TERRAIN_LARGE_RIVERS;
+
+		for (int iDX = -2; iDX <= 2 && !bKnown; ++iDX)
+		{
+			for (int iDY = -2; iDY <= 2 && !bKnown; ++iDY)
+			{
+				const CvPlot* const pSea = plotXY(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), iDX, iDY);
+				if (pSea == NULL || !pSea->isWater() || pSea->isLake() || pSea->getTerrainType() == TERRAIN_LARGE_RIVERS)
+				{
+					continue;
+				}
+				const bool bAdjacent = std::max(abs(iDX), abs(iDY)) <= 1;
+				// a start without any sea next to it: every coast counts as the starting side
+				bKnown = bAdjacent || pStartSea == NULL || pSea->area() == pStartSea;
+			}
+		}
+
+		if (bKnown)
+		{
+			pLoopPlot->setRevealed(eTeam, true, true, NO_TEAM);
+		}
+	}
+}
+
 //
 // Set initial items (units, techs, etc...)
 //
@@ -427,7 +464,9 @@ void CvGame::setInitialItems(bool bScenario)
 	initImmigration();
 
 	// Colonization Casual: revealed map - every colonial team sees the whole map from the start
-	if (isOption(GAMEOPTION_REVEAL_MAP))
+	// Casual 0.23: known coast - only the sea and the coast; without effect if the whole map is revealed
+	const bool bRevealMap = isOption(GAMEOPTION_REVEAL_MAP);
+	if (bRevealMap || isOption(GAMEOPTION_KNOWN_COAST))
 	{
 		for (PlayerTypes ePlayer = FIRST_PLAYER; ePlayer < NUM_PLAYER_TYPES; ++ePlayer)
 		{
@@ -441,7 +480,14 @@ void CvGame::setInitialItems(bool bScenario)
 				{
 					aiFatherPoints.push_back(kTeam.getFatherPoints((FatherPointTypes) i));
 				}
-				GC.getMap().setRevealedPlots(kPlayer.getTeam(), true);
+				if (bRevealMap)
+				{
+					GC.getMap().setRevealedPlots(kPlayer.getTeam(), true);
+				}
+				else
+				{
+					casualRevealKnownCoast(kPlayer);
+				}
 				for (int i = 0; i < GC.getNumFatherPointInfos(); ++i)
 				{
 					kTeam.changeFatherPoints((FatherPointTypes) i, aiFatherPoints[i] - kTeam.getFatherPoints((FatherPointTypes) i));
@@ -457,6 +503,7 @@ void CvGame::setInitialItems(bool bScenario)
 			continue;
 		kPlayer.AI_updateFoundValues();
 		kPlayer.initCounterForUsedShipAndForeignImmigrants();
+		GET_PLAYER(ePlayer).AI_fillBorderAttitudeCaches();	// Casual 0.23: never filled by the interface of one machine
 	}
 
 	doNewGameErrorTesting();
@@ -2642,7 +2689,7 @@ void CvGame::updateColoredPlots()
 			CvPlot* pLoopPlot = GC.getMap().plotByIndexINLINE(iPlotLoop);
 			if (pLoopPlot != NULL)
 			{
-				if (pLoopPlot->isGoody() && pLoopPlot->isRevealed(getActiveTeam(), false))
+				if (pLoopPlot->isRevealedGoody(getActiveTeam()) && pLoopPlot->isRevealed(getActiveTeam(), false))	// Casual 0.23: no circle on a site the team has not seen (known coast)
 				{
 					for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
 					{
@@ -6665,6 +6712,8 @@ void CvGame::doTurn()
 
 	GC.getMap().doTurn();
 
+	m_casualDynamics.doTurn();	// Casual 0.23: crown orders, market cycles, silver rush, milestones
+
 	// < JAnimals Mod Start >
 	createAnimalsLand();
 	createAnimalsSea();
@@ -8460,6 +8509,18 @@ void CvGame::doUpdateCacheOnTurn()
 					m_eCultureVictoryCultureLevel = kVictoryInfo.getCityCulture();
 				}
 			}
+		}
+	}
+
+	// Casual 0.23: caches that a loaded game starts empty, or that the interface of one machine can fill, are dropped on
+	// every machine at the same moment. Not during CvGame::init, where the map may not exist yet.
+	if (isFinalInitialized())
+	{
+		CvSelectionGroup::path_finder.Reset();
+		GC.getMap().resetPathDistance();
+		for (PlayerTypes ePlayer = FIRST_PLAYER; ePlayer < NUM_PLAYER_TYPES; ++ePlayer)
+		{
+			GET_PLAYER(ePlayer).invalidateYieldRankCache();
 		}
 	}
 }

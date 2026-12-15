@@ -103,6 +103,23 @@ Im Spiel steht eine Kurzfassung in der Zivilopädie unter **Konzepte → Casual:
 - **Sklavenbarke:** Nur noch in Afrika zu kaufen, nicht mehr baubar.
 - **Fehler behoben:** Kolonienamen mit Akzent oder Umlaut lösten beim Wachsen eine Fehlermeldung aus.
 
+### Neu in 0.23
+
+Vier neue Systeme für die Spielmitte. Alle gelten für alle menschlichen Spieler gemeinsam, sind beim Spielstart einzeln abschaltbar und stehen im Lagebild; die Maus auf der Zeile zeigt die Regeln.
+
+- **Kronaufträge:** Der König verlangt eine Ware, die ihr herstellt, in einer Frist. Es zählt, was alle Spieler in Europa verkaufen, abzüglich eurer Einkäufe derselben Ware. Geschafft: jeder bekommt Gold oder einen erfahrenen Siedler. Verfehlt: etwas höhere Steuern; ab der halben Menge bleibt die Strafe aus.
+- **Marktschwankungen:** Eine Ware wird in Europa für einige Runden teurer oder billiger. Die Ankündigung kommt 3 Runden vorher.
+- **Silberrausch:** Ein bearbeitetes Silbervorkommen bringt am Anfang mehr und ist irgendwann leer. Das Lagebild nennt den Rest.
+- **Gemeinsame Meilensteine:** Sieben Ziele (zum Beispiel zweite Kolonie, Handelsmenge, Freiheitsglocken) mit Belohnung für alle.
+
+Außerdem:
+
+- **Automatischer Verkauf in Europa:** Schiff wählen, Taste R, Route Kolonie → Europa ankreuzen. Das Schiff lädt die zur Ausfuhr markierten Waren, fährt, verkauft und kehrt zurück. Anhalten mit der Rücktaste auf der Karte oder dem Knopf im Europa-Bildschirm.
+- **Option „Einfache Wirtschaft“** (voreingestellt aus): Silberwaren, Polstermöbel, gefütterte Mäntel und festliche Kleidung kann niemand herstellen; jede Rohware hat dann höchstens eine Verarbeitung. In der Preisliste in Europa stehen die vier Waren weiterhin.
+- **Option „Bekannte Küste“** (voreingestellt aus): Meer und Küstenland sind von Anfang an aufgedeckt, Dörfer und Ruinen nicht. Wirkt nur, wenn „Aufgedeckte Karte“ aus ist.
+- **Faire Streifen:** Das erste Dorf liegt in jedem Streifen genau 6 Felder entfernt.
+- **Sehr breite Monitore (32:9):** Leisten und Knöpfe bleiben in der Mitte statt an den Rändern.
+
 ## 3. Was gleich bleibt
 
 Regeln, Einheiten, Gründerväter, KI und Unabhängigkeitskrieg sind die von BTP. Casual ändert vor allem Tempo, Startbedingungen und Bedienung, nicht das Spielprinzip.

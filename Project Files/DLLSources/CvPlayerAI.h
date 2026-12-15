@@ -134,6 +134,7 @@ public:
 	int AI_getAlarmAttitude(PlayerTypes ePlayer);
 	int AI_getRebelAttitude(PlayerTypes ePlayer);
 	void AI_invalidateCloseBordersAttitudeCache();
+	void AI_fillBorderAttitudeCaches();	// Casual 0.23
 	int AI_getWarAttitude(PlayerTypes ePlayer);
 	int AI_getPeaceAttitude(PlayerTypes ePlayer);
 	int AI_getOpenBordersAttitude(PlayerTypes ePlayer);
@@ -348,6 +349,7 @@ public:
 
 	void AI_createNatives();
 	void AI_createNativeCities();
+	void casualFoundNearVillages(const std::vector<int>& aiVillageAllowed);	// Casual 0.23
 
 	bool AI_isKing();
 

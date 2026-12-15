@@ -3249,7 +3249,9 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 			if (bRole)
 			{
 				szString.append(NEWLINE);
-				szString.append(gDLL->getText(aszRoleHelp[iRole]));
+				// Casual 0.23: "Simple" economy: the mining help without silverware
+				const bool bNoSilverware = (iRole == CASUAL_ROLE_MINING) && CasualEconomy::isYieldDisabled(YIELD_LUXURY_GOODS);
+				szString.append(gDLL->getText(bNoSilverware ? "TXT_KEY_CASUAL_PLAN_ROLE_MINING_SIMPLE_HELP" : aszRoleHelp[iRole]));
 			}
 
 			const YieldTypes eMain = (YieldTypes)kGame.getCasualSiteMainYield(eActive, iSite);

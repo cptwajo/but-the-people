@@ -202,6 +202,7 @@ public:
 	int getCasualSiteValue(int /*PlayerTypes*/ ePlayer, int iIndex);
 	int getCasualYieldValue(int /*YieldTypes*/ eYield);
 	int getCasualBuild(); // Casual: CASUAL_DLL_BUILD of the running DLL
+	int getCasualDynamics(int iKey, int iIndex); // Casual 0.23: CasualDynamics::ValueKeys
 	bool isCasualLandSighted(int /*PlayerTypes*/ ePlayer); // Casual: land of the plan region revealed
 	int getCasualSameAreaCities(int /*PlayerTypes*/ ePlayer); // Casual: largest number of the player's cities on one land area
 	int getCasualSiteForeignPlots(int /*PlayerTypes*/ ePlayer, int iIndex); // Casual: work area plots owned by others

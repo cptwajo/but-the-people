@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- Casual 0.23: complexity level "Simple" (GAMEOPTION_SIMPLE_ECONOMY) -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_SIMPLE_ECONOMY</Tag>
+		<English>Simple Economy (no combination goods)</English>
+		<French>Simple Economy (no combination goods)</French>
+		<German>Einfache Wirtschaft (ohne Kombinationswaren)</German>
+		<Italian>Simple Economy (no combination goods)</Italian>
+		<Spanish>Simple Economy (no combination goods)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_SIMPLE_ECONOMY_HELP</Tag>
+		<English>For beginners: silverware, upholstered furniture, lined coats and formal clothes cannot be made by anyone. The silversmith, the tailor and the upholsterer cannot be built, and the settlement plan does not count on these goods. Every raw good has one processing step at most; tools can still become muskets and cannons. You sell silver, cloth, furniture and coats directly. Applies to all players and is fixed for the whole game.</English>
+		<French>For beginners: silverware, upholstered furniture, lined coats and formal clothes cannot be made by anyone. The silversmith, the tailor and the upholsterer cannot be built, and the settlement plan does not count on these goods. Every raw good has one processing step at most; tools can still become muskets and cannons. You sell silver, cloth, furniture and coats directly. Applies to all players and is fixed for the whole game.</French>
+		<German>Für Einsteiger: Silberwaren, Polstermöbel, gefütterte Mäntel und festliche Kleidung kann niemand herstellen. Silberschmied, Schneider und Polsterer kannst du nicht bauen, und der Siedlungsplan rechnet nicht mit diesen Waren. Jede Rohware hat höchstens eine Verarbeitung; nur aus Eisenwaren werden weiterhin Musketen und Kanonen. Silber, Stoffe, Möbel und Mäntel verkaufst du direkt. Gilt für alle Spieler und bleibt für die ganze Partie fest.</German>
+		<Italian>For beginners: silverware, upholstered furniture, lined coats and formal clothes cannot be made by anyone. The silversmith, the tailor and the upholsterer cannot be built, and the settlement plan does not count on these goods. Every raw good has one processing step at most; tools can still become muskets and cannons. You sell silver, cloth, furniture and coats directly. Applies to all players and is fixed for the whole game.</Italian>
+		<Spanish>For beginners: silverware, upholstered furniture, lined coats and formal clothes cannot be made by anyone. The silversmith, the tailor and the upholsterer cannot be built, and the settlement plan does not count on these goods. Every raw good has one processing step at most; tools can still become muskets and cannons. You sell silver, cloth, furniture and coats directly. Applies to all players and is fixed for the whole game.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_PLAN_ROLE_MINING_SIMPLE_HELP</Tag>
+		<English>Furs, silver or much ore: hunters and miners. Furs become coats, ore becomes tools, silver is sold as it is.</English>
+		<French>Furs, silver or much ore: hunters and miners. Furs become coats, ore becomes tools, silver is sold as it is.</French>
+		<German>Felle, Silber oder viel Erz: Jäger und Bergleute. Aus Fellen werden Mäntel, aus Erz Eisenwaren, Silber verkaufst du roh.</German>
+		<Italian>Furs, silver or much ore: hunters and miners. Furs become coats, ore becomes tools, silver is sold as it is.</Italian>
+		<Spanish>Furs, silver or much ore: hunters and miners. Furs become coats, ore becomes tools, silver is sold as it is.</Spanish>
+	</TEXT>
+</Civ4GameText>

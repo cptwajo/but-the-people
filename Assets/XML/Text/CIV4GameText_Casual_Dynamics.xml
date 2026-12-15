@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- Casual 0.23: crown orders, market cycles, silver rush, shared milestones (CasualDynamics.cpp, CasualDashboard.py) -->
+<Civ4GameText xmlns="http://www.firaxis.com">
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_CROWN_ORDERS</Tag>
+		<English>Crown Orders</English>
+		<French>Crown Orders</French>
+		<German>Kronaufträge</German>
+		<Italian>Crown Orders</Italian>
+		<Spanish>Crown Orders</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_CROWN_ORDERS_HELP</Tag>
+		<English>From about turn 25 the crown asks all players together for a good, for example 200 sugar within 12 turns. Everything the players sell in Europe counts; purchases of the same good are subtracted. If the order is met, every player gets the reward (gold, an expert in Europe or a lower tax). Less than half delivered: the tax rises by 2 points for everyone.</English>
+		<French>From about turn 25 the crown asks all players together for a good, for example 200 sugar within 12 turns. Everything the players sell in Europe counts; purchases of the same good are subtracted. If the order is met, every player gets the reward (gold, an expert in Europe or a lower tax). Less than half delivered: the tax rises by 2 points for everyone.</French>
+		<German>Etwa ab Runde 25 verlangt die Krone von allen Spielern zusammen eine Ware, zum Beispiel 200 Zucker in 12 Runden. Es zählt alles, was die Spieler in Europa verkaufen; Einkäufe derselben Ware werden abgezogen. Ist der Auftrag erfüllt, bekommt jeder Spieler die Belohnung (Gold, einen Experten in Europa oder weniger Steuern). Kommt weniger als die Hälfte zusammen, steigt die Steuer für alle um 2 Punkte.</German>
+		<Italian>From about turn 25 the crown asks all players together for a good, for example 200 sugar within 12 turns. Everything the players sell in Europe counts; purchases of the same good are subtracted. If the order is met, every player gets the reward (gold, an expert in Europe or a lower tax). Less than half delivered: the tax rises by 2 points for everyone.</Italian>
+		<Spanish>From about turn 25 the crown asks all players together for a good, for example 200 sugar within 12 turns. Everything the players sell in Europe counts; purchases of the same good are subtracted. If the order is met, every player gets the reward (gold, an expert in Europe or a lower tax). Less than half delivered: the tax rises by 2 points for everyone.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_MARKET_CYCLES</Tag>
+		<English>Market Cycles</English>
+		<French>Market Cycles</French>
+		<German>Marktschwankungen</German>
+		<Italian>Market Cycles</Italian>
+		<Spanish>Market Cycles</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_MARKET_CYCLES_HELP</Tag>
+		<English>From about turn 20 the price of one good in Europe rises by half or falls by a third for about 8 turns. It is announced 3 turns ahead and only concerns goods that the players produce.</English>
+		<French>From about turn 20 the price of one good in Europe rises by half or falls by a third for about 8 turns. It is announced 3 turns ahead and only concerns goods that the players produce.</French>
+		<German>Etwa ab Runde 20 steigt der Preis einer Ware in Europa für ungefähr 8 Runden um die Hälfte oder fällt um ein Drittel. Das wird 3 Runden vorher angekündigt und betrifft nur Waren, die ihr selbst herstellt.</German>
+		<Italian>From about turn 20 the price of one good in Europe rises by half or falls by a third for about 8 turns. It is announced 3 turns ahead and only concerns goods that the players produce.</Italian>
+		<Spanish>From about turn 20 the price of one good in Europe rises by half or falls by a third for about 8 turns. It is announced 3 turns ahead and only concerns goods that the players produce.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_SILVER_RUSH</Tag>
+		<English>Silver Rush</English>
+		<French>Silver Rush</French>
+		<German>Silberrausch</German>
+		<Italian>Silver Rush</Italian>
+		<Spanish>Silver Rush</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_SILVER_RUSH_HELP</Tag>
+		<English>A silver deposit gives half as much silver again at first, but it runs out: after about 240 to 360 silver (speed Casual) the deposit is gone. You get a warning when a quarter is left. The square and its mine stay.</English>
+		<French>A silver deposit gives half as much silver again at first, but it runs out: after about 240 to 360 silver (speed Casual) the deposit is gone. You get a warning when a quarter is left. The square and its mine stay.</French>
+		<German>Ein Silbervorkommen liefert am Anfang anderthalbmal so viel Silber, ist aber endlich: Nach etwa 240 bis 360 Silber (Geschwindigkeit Casual) ist das Vorkommen erschöpft. Ist nur noch ein Viertel übrig, wirst du gewarnt. Das Feld und die Mine bleiben.</German>
+		<Italian>A silver deposit gives half as much silver again at first, but it runs out: after about 240 to 360 silver (speed Casual) the deposit is gone. You get a warning when a quarter is left. The square and its mine stay.</Italian>
+		<Spanish>A silver deposit gives half as much silver again at first, but it runs out: after about 240 to 360 silver (speed Casual) the deposit is gone. You get a warning when a quarter is left. The square and its mine stay.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_MILESTONES</Tag>
+		<English>Shared Milestones</English>
+		<French>Shared Milestones</French>
+		<German>Gemeinsame Meilensteine</German>
+		<Italian>Shared Milestones</Italian>
+		<Spanish>Shared Milestones</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_GAMEOPTION_MILESTONES_HELP</Tag>
+		<English>Seven goals that all players reach together, for example 2 colonies per player or the first school. When a goal is reached, every player gets the reward. Your situation panel shows the next goal.</English>
+		<French>Seven goals that all players reach together, for example 2 colonies per player or the first school. When a goal is reached, every player gets the reward. Your situation panel shows the next goal.</French>
+		<German>Sieben Ziele, die alle Spieler gemeinsam erreichen, zum Beispiel 2 Kolonien pro Spieler oder die erste Schule. Ist ein Ziel erreicht, bekommt jeder Spieler die Belohnung. Das Lagebild zeigt das nächste Ziel.</German>
+		<Italian>Seven goals that all players reach together, for example 2 colonies per player or the first school. When a goal is reached, every player gets the reward. Your situation panel shows the next goal.</Italian>
+		<Spanish>Seven goals that all players reach together, for example 2 colonies per player or the first school. When a goal is reached, every player gets the reward. Your situation panel shows the next goal.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_MARKET_BOOM_SOON</Tag>
+		<English>Merchants report: in %d3 turns the price of %s1 in Europe rises by %d2%% for a while.</English>
+		<French>Merchants report: in %d3 turns the price of %s1 in Europe rises by %d2%% for a while.</French>
+		<German>Händler berichten: In %d3 Runden steigt der Preis für %s1 in Europa für einige Zeit um %d2%%.</German>
+		<Italian>Merchants report: in %d3 turns the price of %s1 in Europe rises by %d2%% for a while.</Italian>
+		<Spanish>Merchants report: in %d3 turns the price of %s1 in Europe rises by %d2%% for a while.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_MARKET_CRASH_SOON</Tag>
+		<English>Merchants warn: in %d3 turns the price of %s1 in Europe falls by %d2%% for a while. Sell before that or wait.</English>
+		<French>Merchants warn: in %d3 turns the price of %s1 in Europe falls by %d2%% for a while. Sell before that or wait.</French>
+		<German>Händler warnen: In %d3 Runden fällt der Preis für %s1 in Europa für einige Zeit um %d2%%. Verkauf vorher oder warte ab.</German>
+		<Italian>Merchants warn: in %d3 turns the price of %s1 in Europe falls by %d2%% for a while. Sell before that or wait.</Italian>
+		<Spanish>Merchants warn: in %d3 turns the price of %s1 in Europe falls by %d2%% for a while. Sell before that or wait.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_MARKET_BOOM</Tag>
+		<English>High demand: for %d3 turns Europe pays %d2%% more for %s1.</English>
+		<French>High demand: for %d3 turns Europe pays %d2%% more for %s1.</French>
+		<German>Große Nachfrage: Europa zahlt %d3 Runden lang %d2%% mehr für %s1.</German>
+		<Italian>High demand: for %d3 turns Europe pays %d2%% more for %s1.</Italian>
+		<Spanish>High demand: for %d3 turns Europe pays %d2%% more for %s1.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_MARKET_CRASH</Tag>
+		<English>Glut on the market: for %d3 turns Europe pays %d2%% less for %s1.</English>
+		<French>Glut on the market: for %d3 turns Europe pays %d2%% less for %s1.</French>
+		<German>Überangebot: Europa zahlt %d3 Runden lang %d2%% weniger für %s1.</German>
+		<Italian>Glut on the market: for %d3 turns Europe pays %d2%% less for %s1.</Italian>
+		<Spanish>Glut on the market: for %d3 turns Europe pays %d2%% less for %s1.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_MARKET_OVER</Tag>
+		<English>The price of %s1 in Europe is back to normal.</English>
+		<French>The price of %s1 in Europe is back to normal.</French>
+		<German>Der Preis für %s1 in Europa ist wieder normal.</German>
+		<Italian>The price of %s1 in Europe is back to normal.</Italian>
+		<Spanish>The price of %s1 in Europe is back to normal.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_ORDER_REWARD_GOLD</Tag>
+		<English>%d1 gold for each player</English>
+		<French>%d1 gold for each player</French>
+		<German>%d1 Gold für jeden Spieler</German>
+		<Italian>%d1 gold for each player</Italian>
+		<Spanish>%d1 gold for each player</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_ORDER_REWARD_TAX</Tag>
+		<English>tax %d1 points lower for each player</English>
+		<French>tax %d1 points lower for each player</French>
+		<German>Steuer für jeden Spieler um %d1 Punkte niedriger</German>
+		<Italian>tax %d1 points lower for each player</Italian>
+		<Spanish>tax %d1 points lower for each player</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_ORDER_REWARD_EXPERT</Tag>
+		<English>one unit for each player, waiting in Europe: %s1</English>
+		<French>one unit for each player, waiting in Europe: %s1</French>
+		<German>eine Einheit für jeden Spieler, sie wartet in Europa: %s1</German>
+		<Italian>one unit for each player, waiting in Europe: %s1</Italian>
+		<Spanish>one unit for each player, waiting in Europe: %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_ORDER_NEW</Tag>
+		<English>Crown order for all players together: sell %d1 %s2 in Europe within %d3 turns. Reward: %s4.</English>
+		<French>Crown order for all players together: sell %d1 %s2 in Europe within %d3 turns. Reward: %s4.</French>
+		<German>Kronauftrag an alle zusammen: Verkauft in %d3 Runden %d1 %s2 in Europa. Belohnung: %s4.</German>
+		<Italian>Crown order for all players together: sell %d1 %s2 in Europe within %d3 turns. Reward: %s4.</Italian>
+		<Spanish>Crown order for all players together: sell %d1 %s2 in Europe within %d3 turns. Reward: %s4.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_ORDER_DONE</Tag>
+		<English>Crown order met: %d1 %s2 delivered. Reward: %s3.</English>
+		<French>Crown order met: %d1 %s2 delivered. Reward: %s3.</French>
+		<German>Kronauftrag erfüllt: %d1 %s2 geliefert. Belohnung: %s3.</German>
+		<Italian>Crown order met: %d1 %s2 delivered. Reward: %s3.</Italian>
+		<Spanish>Crown order met: %d1 %s2 delivered. Reward: %s3.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_ORDER_HALF</Tag>
+		<English>Crown order not met: %d1 of %d2 %s3. The crown accepts the effort, no penalty.</English>
+		<French>Crown order not met: %d1 of %d2 %s3. The crown accepts the effort, no penalty.</French>
+		<German>Kronauftrag nicht erfüllt: %d1 von %d2 %s3. Die Krone erkennt die Mühe an, es gibt keine Strafe.</German>
+		<Italian>Crown order not met: %d1 of %d2 %s3. The crown accepts the effort, no penalty.</Italian>
+		<Spanish>Crown order not met: %d1 of %d2 %s3. The crown accepts the effort, no penalty.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_ORDER_FAILED</Tag>
+		<English>Crown order failed: only %d1 of %d2 %s3. Your tax rises by %d4 points.</English>
+		<French>Crown order failed: only %d1 of %d2 %s3. Your tax rises by %d4 points.</French>
+		<German>Kronauftrag gescheitert: nur %d1 von %d2 %s3. Deine Steuer steigt um %d4 Punkte.</German>
+		<Italian>Crown order failed: only %d1 of %d2 %s3. Your tax rises by %d4 points.</Italian>
+		<Spanish>Crown order failed: only %d1 of %d2 %s3. Your tax rises by %d4 points.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SILVER_RUSH</Tag>
+		<English>Silver rush near %s1: the deposit holds about %d2 silver. At first it gives %d3%% more.</English>
+		<French>Silver rush near %s1: the deposit holds about %d2 silver. At first it gives %d3%% more.</French>
+		<German>Silberrausch bei %s1: Das Vorkommen birgt etwa %d2 Silber. Am Anfang liefert es %d3%% mehr.</German>
+		<Italian>Silver rush near %s1: the deposit holds about %d2 silver. At first it gives %d3%% more.</Italian>
+		<Spanish>Silver rush near %s1: the deposit holds about %d2 silver. At first it gives %d3%% more.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SILVER_LOW</Tag>
+		<English>The silver near %s1 is running out: about %d2 left, enough for %d3 turns.</English>
+		<French>The silver near %s1 is running out: about %d2 left, enough for %d3 turns.</French>
+		<German>Das Silber bei %s1 geht zu Ende: noch etwa %d2, das reicht für %d3 Runden.</German>
+		<Italian>The silver near %s1 is running out: about %d2 left, enough for %d3 turns.</Italian>
+		<Spanish>The silver near %s1 is running out: about %d2 left, enough for %d3 turns.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_SILVER_EMPTY</Tag>
+		<English>The silver deposit near %s1 is exhausted. Give the miner another job.</English>
+		<French>The silver deposit near %s1 is exhausted. Give the miner another job.</French>
+		<German>Das Silbervorkommen bei %s1 ist erschöpft. Gib dem Bergmann eine andere Arbeit.</German>
+		<Italian>The silver deposit near %s1 is exhausted. Give the miner another job.</Italian>
+		<Spanish>The silver deposit near %s1 is exhausted. Give the miner another job.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_MILESTONE_DONE</Tag>
+		<English>Milestone reached together: %s1.</English>
+		<French>Milestone reached together: %s1.</French>
+		<German>Gemeinsamer Meilenstein erreicht: %s1.</German>
+		<Italian>Milestone reached together: %s1.</Italian>
+		<Spanish>Milestone reached together: %s1.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_MILESTONE_0</Tag>
+		<English>%d1 colonies in total (200 gold for each player)</English>
+		<French>%d1 colonies in total (200 gold for each player)</French>
+		<German>%d1 Kolonien zusammen (200 Gold für jeden)</German>
+		<Italian>%d1 colonies in total (200 gold for each player)</Italian>
+		<Spanish>%d1 colonies in total (200 gold for each player)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_MILESTONE_1</Tag>
+		<English>first school (a colonist in Europe for each player)</English>
+		<French>first school (a colonist in Europe for each player)</French>
+		<German>erste Schule (für jeden ein Kolonist in Europa)</German>
+		<Italian>first school (a colonist in Europe for each player)</Italian>
+		<Spanish>first school (a colonist in Europe for each player)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_MILESTONE_2</Tag>
+		<English>%d1 goods sold in Europe (300 gold for each player)</English>
+		<French>%d1 goods sold in Europe (300 gold for each player)</French>
+		<German>%d1 Waren in Europa verkauft (300 Gold für jeden)</German>
+		<Italian>%d1 goods sold in Europe (300 gold for each player)</Italian>
+		<Spanish>%d1 goods sold in Europe (300 gold for each player)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_MILESTONE_3</Tag>
+		<English>%d1 different goods sold in Europe (50 tools for each capital)</English>
+		<French>%d1 different goods sold in Europe (50 tools for each capital)</French>
+		<German>%d1 verschiedene Waren in Europa verkauft (50 Eisenwaren für jede Hauptstadt)</German>
+		<Italian>%d1 different goods sold in Europe (50 tools for each capital)</Italian>
+		<Spanish>%d1 different goods sold in Europe (50 tools for each capital)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_MILESTONE_4</Tag>
+		<English>%d1 liberty bells in total (tax 3 points lower)</English>
+		<French>%d1 liberty bells in total (tax 3 points lower)</French>
+		<German>%d1 Freiheitsglocken zusammen (Steuer 3 Punkte niedriger)</German>
+		<Italian>%d1 liberty bells in total (tax 3 points lower)</Italian>
+		<Spanish>%d1 liberty bells in total (tax 3 points lower)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_MILESTONE_5</Tag>
+		<English>%d1 citizens in total (a colonist in Europe for each player)</English>
+		<French>%d1 citizens in total (a colonist in Europe for each player)</French>
+		<German>%d1 Einwohner zusammen (für jeden ein Kolonist in Europa)</German>
+		<Italian>%d1 citizens in total (a colonist in Europe for each player)</Italian>
+		<Spanish>%d1 citizens in total (a colonist in Europe for each player)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_MILESTONE_6</Tag>
+		<English>first university (a statesman in Europe for each player)</English>
+		<French>first university (a statesman in Europe for each player)</French>
+		<German>erste Universität (für jeden ein Staatsmann in Europa)</German>
+		<Italian>first university (a statesman in Europe for each player)</Italian>
+		<Spanish>first university (a statesman in Europe for each player)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DYN_ORDER</Tag>
+		<English>Crown order: %d1/%d2 %s3, %d4 turns</English>
+		<French>Crown order: %d1/%d2 %s3, %d4 turns</French>
+		<German>Kronauftrag: %d1/%d2 %s3, noch %d4 Runden</German>
+		<Italian>Crown order: %d1/%d2 %s3, %d4 turns</Italian>
+		<Spanish>Crown order: %d1/%d2 %s3, %d4 turns</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DYN_ORDER_HELP</Tag>
+		<English>All players together deliver %d1 %s2 to Europe; %d3 are there already. Every sale in Europe counts; purchases of this good are subtracted.[NEWLINE]Reward: %s4.[NEWLINE]Less than half in %d5 turns: tax 2 points higher for everyone.</English>
+		<French>All players together deliver %d1 %s2 to Europe; %d3 are there already. Every sale in Europe counts; purchases of this good are subtracted.[NEWLINE]Reward: %s4.[NEWLINE]Less than half in %d5 turns: tax 2 points higher for everyone.</French>
+		<German>Alle Spieler liefern zusammen %d1 %s2 nach Europa; %d3 sind schon dort. Jeder Verkauf in Europa zählt, Einkäufe dieser Ware werden abgezogen.[NEWLINE]Belohnung: %s4.[NEWLINE]Kommt in %d5 Runden weniger als die Hälfte zusammen, steigt die Steuer für alle um 2 Punkte.</German>
+		<Italian>All players together deliver %d1 %s2 to Europe; %d3 are there already. Every sale in Europe counts; purchases of this good are subtracted.[NEWLINE]Reward: %s4.[NEWLINE]Less than half in %d5 turns: tax 2 points higher for everyone.</Italian>
+		<Spanish>All players together deliver %d1 %s2 to Europe; %d3 are there already. Every sale in Europe counts; purchases of this good are subtracted.[NEWLINE]Reward: %s4.[NEWLINE]Less than half in %d5 turns: tax 2 points higher for everyone.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DYN_SOON</Tag>
+		<English>%s1 in Europe: %s2 in %d3 turns</English>
+		<French>%s1 in Europe: %s2 in %d3 turns</French>
+		<German>%s1 in Europa: %s2 in %d3 Runden</German>
+		<Italian>%s1 in Europe: %s2 in %d3 turns</Italian>
+		<Spanish>%s1 in Europe: %s2 in %d3 turns</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DYN_NOW</Tag>
+		<English>%s1 in Europe: %s2, %d3 turns left</English>
+		<French>%s1 in Europe: %s2, %d3 turns left</French>
+		<German>%s1 in Europa: %s2, noch %d3 Runden</German>
+		<Italian>%s1 in Europe: %s2, %d3 turns left</Italian>
+		<Spanish>%s1 in Europe: %s2, %d3 turns left</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DYN_UP_HELP</Tag>
+		<English>Europe pays more for this good for a limited time. Plan your ships so that they arrive in these turns. A ship at sea needs one or more turns for the crossing.</English>
+		<French>Europe pays more for this good for a limited time. Plan your ships so that they arrive in these turns. A ship at sea needs one or more turns for the crossing.</French>
+		<German>Europa zahlt für diese Ware eine Zeit lang mehr. Plane deine Schiffe so, dass sie in diesen Runden ankommen. Die Überfahrt dauert eine oder mehrere Runden.</German>
+		<Italian>Europe pays more for this good for a limited time. Plan your ships so that they arrive in these turns. A ship at sea needs one or more turns for the crossing.</Italian>
+		<Spanish>Europe pays more for this good for a limited time. Plan your ships so that they arrive in these turns. A ship at sea needs one or more turns for the crossing.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DYN_DOWN_HELP</Tag>
+		<English>Europe pays less for this good for a limited time. Sell another good now, process it further or store it until the price recovers.</English>
+		<French>Europe pays less for this good for a limited time. Sell another good now, process it further or store it until the price recovers.</French>
+		<German>Europa zahlt für diese Ware eine Zeit lang weniger. Verkauf so lange etwas anderes, verarbeite sie weiter oder lagere sie, bis der Preis sich erholt.</German>
+		<Italian>Europe pays less for this good for a limited time. Sell another good now, process it further or store it until the price recovers.</Italian>
+		<Spanish>Europe pays less for this good for a limited time. Sell another good now, process it further or store it until the price recovers.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DYN_SILVER</Tag>
+		<English>Silver near %s1: %d2 of %d3 left</English>
+		<French>Silver near %s1: %d2 of %d3 left</French>
+		<German>Silber bei %s1: noch %d2 von %d3</German>
+		<Italian>Silver near %s1: %d2 of %d3 left</Italian>
+		<Spanish>Silver near %s1: %d2 of %d3 left</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DYN_SILVER_HELP</Tag>
+		<English>A silver deposit is finite. While more than two thirds are left, the colony gets half as much silver on top each turn. When it is empty, the square gives no more silver; then give the miner another job.[NEWLINE]Click: show the square.</English>
+		<French>A silver deposit is finite. While more than two thirds are left, the colony gets half as much silver on top each turn. When it is empty, the square gives no more silver; then give the miner another job.[NEWLINE]Click: show the square.</French>
+		<German>Ein Silbervorkommen ist endlich. Solange mehr als zwei Drittel übrig sind, bekommt die Kolonie jede Runde die Hälfte obendrauf. Ist es leer, gibt das Feld kein Silber mehr; gib dem Bergmann dann eine andere Arbeit.[NEWLINE]Klick: zeigt das Feld.</German>
+		<Italian>A silver deposit is finite. While more than two thirds are left, the colony gets half as much silver on top each turn. When it is empty, the square gives no more silver; then give the miner another job.[NEWLINE]Click: show the square.</Italian>
+		<Spanish>A silver deposit is finite. While more than two thirds are left, the colony gets half as much silver on top each turn. When it is empty, the square gives no more silver; then give the miner another job.[NEWLINE]Click: show the square.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DYN_MILESTONE</Tag>
+		<English>Next goal (%d1/%d2): %s3</English>
+		<French>Next goal (%d1/%d2): %s3</French>
+		<German>Nächstes Ziel (%d1/%d2): %s3</German>
+		<Italian>Next goal (%d1/%d2): %s3</Italian>
+		<Spanish>Next goal (%d1/%d2): %s3</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DYN_MILESTONE_HELP</Tag>
+		<English>Goals that all players reach together; everyone gets the reward in brackets:</English>
+		<French>Goals that all players reach together; everyone gets the reward in brackets:</French>
+		<German>Ziele, die alle Spieler gemeinsam erreichen; die Belohnung in Klammern bekommt jeder:</German>
+		<Italian>Goals that all players reach together; everyone gets the reward in brackets:</Italian>
+		<Spanish>Goals that all players reach together; everyone gets the reward in brackets:</Spanish>
+	</TEXT>
+</Civ4GameText>

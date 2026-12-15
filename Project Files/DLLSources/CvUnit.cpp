@@ -2863,6 +2863,11 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 			}
 			//End TAC Whaling, ray
 			getGroup()->setAutomateType(NO_AUTOMATE);
+			// Casual 0.23: ships in or on the way to Europe are stopped in the Europe screen (display only)
+			if (!isOnMapInternal() && getOwnerINLINE() == GC.getGameINLINE().getActivePlayer())
+			{
+				gDLL->getInterfaceIFace()->setDirty(EuropeScreen_DIRTY_BIT, true);
+			}
 			break;
 
 		case COMMAND_DELETE:
@@ -11033,7 +11038,9 @@ void CvUnit::jumpTo(Coordinates toCoord, bool bGroup, bool bUpdate, bool bShow, 
 			// Update city caches if required when entering a city
 			if (iSlaveWorkerProductionBonus != 0)
 			{
-				pNewCity->updateSlaveWorkerProductionBonus(iSlaveWorkerProductionBonus);
+				// Casual 0.23: the unit is on the plot already (addUnit above), so it must not be passed as an extra.
+				// It counted twice until the next turn, but only once after loading the game.
+				pNewCity->updateSlaveWorkerProductionBonus();
 			}
 		}
 
@@ -13878,6 +13885,7 @@ void CvUnit::setPromotions(PromotionTypes ePromotion)
 	UnitCombatTypes eUnitCombat = getUnitCombatType();
 
 	int iOldVisibilityRange = m_iVisibilityRange;
+	const int iOldSlaveWorkerProductionBonus = getSlaveWorkerProductionBonus();	// Casual 0.23
 
 	// Only update promotions if the unit can have some or there are already promotions applied
 	// most calls will likely be from
@@ -13952,6 +13960,17 @@ void CvUnit::setPromotions(PromotionTypes ePromotion)
 	{
 		plot()->changeAdjacentSight(getTeam(), iOldVisibilityRange, false, this);
 		plot()->changeAdjacentSight(getTeam(), visibilityRange(), true, this);
+	}
+
+	// Casual 0.23: the city cached this bonus and noticed a promotion only at its next turn, or when somebody opened a
+	// city text (on that machine only)
+	if (iOldSlaveWorkerProductionBonus != getSlaveWorkerProductionBonus() && plot() != NULL)
+	{
+		CvCity* const pCity = plot()->getPlotCity();
+		if (pCity != NULL && pCity->getOwnerINLINE() == getOwnerINLINE())
+		{
+			pCity->updateSlaveWorkerProductionBonus();
+		}
 	}
 }
 
@@ -14907,7 +14926,8 @@ void CvUnit::setUnitTravelState(UnitTravelStates eState, bool bShowEuropeScreen)
 		}
 
 		//popup europe screen
-		if (bShowEuropeScreen)
+		// Casual 0.23: not for ships that sell and sail back on their own (route to Europe)
+		if (bShowEuropeScreen && !(eState == UNIT_TRAVEL_STATE_IN_EUROPE && getGroup() != NULL && getGroup()->hasCasualEuropeRoute()))
 		{
 			if (getUnitTravelState() == UNIT_TRAVEL_STATE_IN_EUROPE)
 			{

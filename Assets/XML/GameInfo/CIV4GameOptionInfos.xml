@@ -219,5 +219,47 @@
 			<bDefault>1</bDefault>
 			<bVisible>1</bVisible>
 		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_KNOWN_COAST</Type>
+			<Description>TXT_KEY_GAMEOPTION_KNOWN_COAST</Description>
+			<Help>TXT_KEY_GAMEOPTION_KNOWN_COAST_HELP</Help>
+			<bDefault>0</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_CROWN_ORDERS</Type>
+			<Description>TXT_KEY_GAMEOPTION_CROWN_ORDERS</Description>
+			<Help>TXT_KEY_GAMEOPTION_CROWN_ORDERS_HELP</Help>
+			<bDefault>1</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_MARKET_CYCLES</Type>
+			<Description>TXT_KEY_GAMEOPTION_MARKET_CYCLES</Description>
+			<Help>TXT_KEY_GAMEOPTION_MARKET_CYCLES_HELP</Help>
+			<bDefault>1</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_SILVER_RUSH</Type>
+			<Description>TXT_KEY_GAMEOPTION_SILVER_RUSH</Description>
+			<Help>TXT_KEY_GAMEOPTION_SILVER_RUSH_HELP</Help>
+			<bDefault>1</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_MILESTONES</Type>
+			<Description>TXT_KEY_GAMEOPTION_MILESTONES</Description>
+			<Help>TXT_KEY_GAMEOPTION_MILESTONES_HELP</Help>
+			<bDefault>1</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
+		<GameOptionInfo>
+			<Type>GAMEOPTION_SIMPLE_ECONOMY</Type>
+			<Description>TXT_KEY_GAMEOPTION_SIMPLE_ECONOMY</Description>
+			<Help>TXT_KEY_GAMEOPTION_SIMPLE_ECONOMY_HELP</Help>
+			<bDefault>0</bDefault>
+			<bVisible>1</bVisible>
+		</GameOptionInfo>
 	</GameOptionInfos>
 </Civ4GameOptionInfos>

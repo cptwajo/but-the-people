@@ -868,11 +868,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_TRANSPORT</Tag>
-		<English>Transport: wagons and ships with the button '%s1' (Alt+Shift+C) carry the goods. Fully automated ships never sail to Europe: for a trip to Europe take one ship off automation, or use two ships.</English>
-		<French>Transport: wagons and ships with the button '%s1' (Alt+Shift+C) carry the goods. Fully automated ships never sail to Europe: for a trip to Europe take one ship off automation, or use two ships.</French>
-		<German>Transport: Wagen und Schiffe mit dem Knopf „%s1“ (Alt+Shift+C) fahren die Waren. Voll automatisierte Schiffe fahren nie nach Europa: Für eine Europafahrt ein Schiff aus der Automatik nehmen oder zwei Schiffe nutzen.</German>
-		<Italian>Transport: wagons and ships with the button '%s1' (Alt+Shift+C) carry the goods. Fully automated ships never sail to Europe: for a trip to Europe take one ship off automation, or use two ships.</Italian>
-		<Spanish>Transport: wagons and ships with the button '%s1' (Alt+Shift+C) carry the goods. Fully automated ships never sail to Europe: for a trip to Europe take one ship off automation, or use two ships.</Spanish>
+		<English>Transport: wagons and ships with the button '%s1' (Alt+Shift+C) carry the goods. Fully automated ships never sail to Europe. For regular sales give one ship the route to Europe (key R): it loads, sells and comes back by itself.</English>
+		<French>Transport: wagons and ships with the button '%s1' (Alt+Shift+C) carry the goods. Fully automated ships never sail to Europe. For regular sales give one ship the route to Europe (key R): it loads, sells and comes back by itself.</French>
+		<German>Transport: Wagen und Schiffe mit dem Knopf „%s1“ (Alt+Shift+C) fahren die Waren. Voll automatisierte Schiffe fahren nie nach Europa. Für regelmäßige Verkäufe gib einem Schiff die Route nach Europa (Taste R): Es lädt, verkauft und kommt von selbst zurück.</German>
+		<Italian>Transport: wagons and ships with the button '%s1' (Alt+Shift+C) carry the goods. Fully automated ships never sail to Europe. For regular sales give one ship the route to Europe (key R): it loads, sells and comes back by itself.</Italian>
+		<Spanish>Transport: wagons and ships with the button '%s1' (Alt+Shift+C) carry the goods. Fully automated ships never sail to Europe. For regular sales give one ship the route to Europe (key R): it loads, sells and comes back by itself.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DASH_BUILD_NO</Tag>
@@ -1292,11 +1292,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DECIDE_SHIP_HELP</Tag>
-		<English>Selects the ship and centres the map on it. Load the goods in the colony screen, then sail to Europe yourself - trips to Europe are never automatic.</English>
-		<French>Selects the ship and centres the map on it. Load the goods in the colony screen, then sail to Europe yourself - trips to Europe are never automatic.</French>
-		<German>Wählt das Schiff und zeigt es auf der Karte. Waren im Kolonie-Bildschirm laden, dann selbst nach Europa segeln - Fahrten nach Europa laufen nie automatisch.</German>
-		<Italian>Selects the ship and centres the map on it. Load the goods in the colony screen, then sail to Europe yourself - trips to Europe are never automatic.</Italian>
-		<Spanish>Selects the ship and centres the map on it. Load the goods in the colony screen, then sail to Europe yourself - trips to Europe are never automatic.</Spanish>
+		<English>Selects the ship and centres the map on it. Load the goods in the colony screen, then sail to Europe yourself. Or give the ship the route to Europe with the key R, then it loads, sells and returns by itself.</English>
+		<French>Selects the ship and centres the map on it. Load the goods in the colony screen, then sail to Europe yourself. Or give the ship the route to Europe with the key R, then it loads, sells and returns by itself.</French>
+		<German>Wählt das Schiff und zeigt es auf der Karte. Waren im Kolonie-Bildschirm laden, dann selbst nach Europa segeln. Oder gib dem Schiff mit der Taste R die Route nach Europa, dann lädt und verkauft es von selbst und kommt zurück.</German>
+		<Italian>Selects the ship and centres the map on it. Load the goods in the colony screen, then sail to Europe yourself. Or give the ship the route to Europe with the key R, then it loads, sells and returns by itself.</Italian>
+		<Spanish>Selects the ship and centres the map on it. Load the goods in the colony screen, then sail to Europe yourself. Or give the ship the route to Europe with the key R, then it loads, sells and returns by itself.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_REBELS</Tag>

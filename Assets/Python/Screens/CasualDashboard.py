@@ -329,7 +329,8 @@ def notCasualText(player):
 # 0.17: game options of the casual setup sheet (docs/casual/MEHRSPIELER.md) and their wanted state
 CASUAL_GAME_OPTIONS = [("GAMEOPTION_FAIR_START", True), ("GAMEOPTION_REVEAL_MAP", True), ("GAMEOPTION_NATIVES_INLAND", True),
 	("GAMEOPTION_REDUCED_REF", True), ("GAMEOPTION_NO_WILD_LAND_ANIMALS", True), ("GAMEOPTION_NO_WILD_SEA_ANIMALS", True),
-	("GAMEOPTION_NO_EVENTS", False)]
+	("GAMEOPTION_NO_EVENTS", False), ("GAMEOPTION_CROWN_ORDERS", True), ("GAMEOPTION_MARKET_CYCLES", True),
+	("GAMEOPTION_SILVER_RUSH", True), ("GAMEOPTION_MILESTONES", True)]
 
 
 def collectLateHints(player, team, items):
@@ -1542,6 +1543,8 @@ DECIDE_CARGO_SKIP = ["YIELD_FOOD", "YIELD_HORSES", "YIELD_LUMBER", "YIELD_STONE"
 DECIDE_CHAIN_MAX = 6		# a workshop processes about this much per turn
 
 g_bCitiesExpanded = True
+DASH_DYN = 31019		# 0.23: line about crown order, market, silver, milestones; data2 indexes g_dynamics
+g_dynamics = []		# (markup colour, line, tooltip, plot index or -1) of the last draw
 g_iCardOpen = None	# None: open the first card that needs attention; -1: all closed; else the city id
 g_iCardShown = -1	# city whose card the last draw showed open
 g_modules = {}		# city id -> [citizens, build list, pick up surplus, supply] chosen before confirming (memory only)
@@ -1660,7 +1663,11 @@ def chainOutput(iYield):
 				chain[iIn] = iOut
 		g_chainOut = chain
 	if g_chainOut.has_key(iYield):
-		return g_chainOut[iYield]
+		iOut = g_chainOut[iYield]
+		# 0.23: "simple economy": the good has a price but nobody can make it
+		if gc.getYieldInfo(iOut).getBuyPriceLow() > 0 and hasattr(gc.getGame(), "getCasualYieldValue") and casualYieldValue(iOut) <= 0:
+			return -1
+		return iOut
 	return -1
 
 
@@ -2933,6 +2940,108 @@ def collectDecisions(iPlayer):
 	return lines
 
 
+# 0.23: keys of CyGame.getCasualDynamics, see CasualDynamics.h (ValueKeys)
+DYN_MARKET_YIELD, DYN_MARKET_PERCENT, DYN_MARKET_START, DYN_MARKET_END = 0, 1, 2, 3
+DYN_ORDER_YIELD, DYN_ORDER_TARGET, DYN_ORDER_DELIVERED, DYN_ORDER_END, DYN_ORDER_REWARD, DYN_ORDER_AMOUNT, DYN_ORDER_UNIT = 10, 11, 12, 13, 14, 15, 16
+DYN_SILVER_COUNT, DYN_SILVER_PLOT, DYN_SILVER_LEFT, DYN_SILVER_TOTAL, DYN_SILVER_RUSH = 20, 21, 22, 23, 24
+DYN_MILESTONE_COUNT, DYN_MILESTONE_TURN, DYN_MILESTONE_PROGRESS, DYN_MILESTONE_TARGET = 30, 31, 32, 33
+
+
+def dynamicsOption(szOption):
+	iOption = gc.getInfoTypeForString(szOption)
+	return iOption >= 0 and gc.getGame().isOption(iOption)
+
+
+def orderRewardText(player):
+	game = gc.getGame()
+	iReward = game.getCasualDynamics(DYN_ORDER_REWARD, 0)
+	iAmount = game.getCasualDynamics(DYN_ORDER_AMOUNT, 0)
+	if iReward == 1:
+		iUnit = gc.getCivilizationInfo(player.getCivilizationType()).getCivilizationUnits(game.getCasualDynamics(DYN_ORDER_UNIT, 0))
+		if iUnit >= 0:
+			return text("TXT_KEY_CASUAL_ORDER_REWARD_EXPERT", (gc.getUnitInfo(iUnit).getDescription(),))
+	if iReward == 2:
+		return text("TXT_KEY_CASUAL_ORDER_REWARD_TAX", (iAmount,))
+	return text("TXT_KEY_CASUAL_ORDER_REWARD_GOLD", (iAmount,))
+
+
+def collectDynamics(iPlayer):
+	"""0.23: lines about the crown order, the market, the own silver and the next shared goal, most important first."""
+	game = gc.getGame()
+	lines = []
+	if not hasattr(game, "getCasualDynamics"):
+		return lines
+	player = gc.getPlayer(iPlayer)
+	iTurn = game.getGameTurn()
+	get = game.getCasualDynamics
+
+	iYield = get(DYN_ORDER_YIELD, 0)
+	if iYield >= 0 and not player.isInRevolution():
+		iTarget = get(DYN_ORDER_TARGET, 0)
+		iDone = get(DYN_ORDER_DELIVERED, 0)
+		iLeft = max(0, get(DYN_ORDER_END, 0) - iTurn)
+		szName = gc.getYieldInfo(iYield).getDescription()
+		szColor = u"<color=255,220,120>"
+		if iDone >= iTarget:
+			szColor = u"<color=120,230,120>"
+		elif iLeft <= 4:
+			szColor = u"<color=255,170,40>"
+		lines.append((szColor, text("TXT_KEY_CASUAL_DYN_ORDER", (iDone, iTarget, szName, iLeft)),
+			text("TXT_KEY_CASUAL_DYN_ORDER_HELP", (iTarget, szName, iDone, orderRewardText(player), iLeft)), -1))
+
+	iYield = get(DYN_MARKET_YIELD, 0)
+	if iYield >= 0 and player.canTradeWithEurope():
+		iChange = get(DYN_MARKET_PERCENT, 0) - 100
+		szName = gc.getYieldInfo(iYield).getDescription()
+		if iChange > 0:
+			(szColor, szChange, szHelp) = (u"<color=120,230,120>", u"+%d%%" % iChange, "TXT_KEY_CASUAL_DYN_UP_HELP")
+		else:
+			(szColor, szChange, szHelp) = (u"<color=255,170,40>", u"%d%%" % iChange, "TXT_KEY_CASUAL_DYN_DOWN_HELP")
+		iStart = get(DYN_MARKET_START, 0)
+		if iTurn < iStart:
+			szLine = text("TXT_KEY_CASUAL_DYN_SOON", (szName, szChange, iStart - iTurn))
+		else:
+			szLine = text("TXT_KEY_CASUAL_DYN_NOW", (szName, szChange, get(DYN_MARKET_END, 0) - iTurn))
+		lines.append((szColor, szLine, szLine + u"\n" + text(szHelp, ()), -1))
+
+	for i in range(get(DYN_SILVER_COUNT, 0)):
+		iPlot = get(DYN_SILVER_PLOT, i)
+		plot = gc.getMap().plotByIndex(iPlot)
+		if plot is None or plot.isNone() or plot.getOwner() != iPlayer:
+			continue
+		city = plot.getWorkingCity()
+		if city is None or city.isNone():
+			continue
+		iLeft = get(DYN_SILVER_LEFT, i)
+		iTotal = get(DYN_SILVER_TOTAL, i)
+		szColor = u"<color=200,200,200>"
+		if get(DYN_SILVER_RUSH, i) == 1:
+			szColor = u"<color=120,230,120>"
+		elif iLeft * 4 <= iTotal:
+			szColor = u"<color=255,170,40>"
+		lines.append((szColor, text("TXT_KEY_CASUAL_DYN_SILVER", (city.getName(), iLeft, iTotal)), text("TXT_KEY_CASUAL_DYN_SILVER_HELP", ()), iPlot))
+
+	if dynamicsOption("GAMEOPTION_MILESTONES"):
+		szNext = u""
+		iBest = -1
+		szHelp = text("TXT_KEY_CASUAL_DYN_MILESTONE_HELP", ())
+		for i in range(get(DYN_MILESTONE_COUNT, 0)):
+			iTarget = max(1, get(DYN_MILESTONE_TARGET, i))
+			szGoal = text("TXT_KEY_CASUAL_MILESTONE_%d" % i, (iTarget,))
+			if get(DYN_MILESTONE_TURN, i) >= 0:
+				szHelp += u"\n<color=120,230,120>[x]</color> <color=150,150,150>" + szGoal + u"</color>"
+				continue
+			iProgress = min(iTarget, get(DYN_MILESTONE_PROGRESS, i))
+			szHelp += u"\n[  ] %d/%d: %s" % (iProgress, iTarget, szGoal)
+			# the goal closest to its target is the next one
+			if iProgress * 100 / iTarget > iBest:
+				iBest = iProgress * 100 / iTarget
+				szNext = text("TXT_KEY_CASUAL_DYN_MILESTONE", (iProgress, iTarget, szGoal))
+		if iBest >= 0:
+			lines.append((u"<color=200,200,200>", szNext, szHelp, -1))
+	return lines
+
+
 def buildText():
 	"""'Build <n>' of the DLL (CyGame.getCasualBuild), 'Build ?' for a DLL without it."""
 	szBuild = u"?"
@@ -3127,6 +3236,18 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 	g_iCardShown = -1
 	del g_cardActions[:]
 	iFree = (iBottom - iTop - 2 * iPad) / iLine - (iTitleLines + iGuideLines + iKpiLines + iIndepLines) - 1 - iNoteLines
+	# 0.23: crown order, market, silver, next goal; with little room the last lines go first
+	del g_dynamics[:]
+	try:
+		g_dynamics.extend(collectDynamics(iPlayer))
+	except:
+		CvUtil.pyPrint("Casual dynamics lines failed")
+		del g_dynamics[:]
+	if guide is not None and bBeginner:
+		del g_dynamics[2:]
+	while len(g_dynamics) > max(0, min(6, iFree - 3)):
+		del g_dynamics[-1]
+	iFree -= len(g_dynamics)
 	iCityHead = 0
 	if len(plans) > 0:
 		iCityHead = 1
@@ -3156,7 +3277,7 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 			CvUtil.pyPrint("Casual plan rows failed")
 			planRows = []
 	iPlanLines = iCityHead + len(planRows) + iDecLines
-	iFixedLines = iTitleLines + iGuideLines + iKpiLines + iIndepLines + iPlanLines
+	iFixedLines = iTitleLines + iGuideLines + iKpiLines + iIndepLines + iPlanLines + len(g_dynamics)
 	iMaxItems = max(1, ((iBottom - iTop - 2 * iPad) / iLine - iFixedLines - 1) / iNoteLines)
 	shown = g_items[:iMaxItems]
 	iLines = iFixedLines + max(1, iNoteLines * len(shown)) + 1	# + gap before the comparison
@@ -3223,6 +3344,12 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 					szLine = u"<color=200,200,200>[  ]</color> <color=210,210,210>" + szLabel + "</color>"
 				addText(screen, PREFIX + "Check" + str(i), szFont + szLine + "</font>", CvUtil.FONT_LEFT_JUSTIFY, iTx + 8, iCy, DASH_GUIDE, i)
 				iCy += iLine
+
+	# crown order, market, silver, next goal (0.23)
+	for i in range(len(g_dynamics)):
+		(szColor, szLine) = g_dynamics[i][:2]
+		addText(screen, PREFIX + "Dyn" + str(i), u"<font=2>" + szColor + cut(szLine, max(24, (iRx - iTx - 4) / 7)) + u"</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_DYN, i)
+		iCy += iLine
 
 	# independence: consequences of the declaration, defence checklist with "show me" per gap
 	if indep is not None:
@@ -3368,6 +3495,12 @@ def handleClick(iData1, iData2):
 		if 0 <= iData2 < len(g_indepActions) and g_indepActions[iData2][1] >= 0:
 			lookAtCity(g_indepActions[iData2][1])
 		return False
+	if iData1 == DASH_DYN:
+		if 0 <= iData2 < len(g_dynamics) and g_dynamics[iData2][3] >= 0:
+			plot = gc.getMap().plotByIndex(g_dynamics[iData2][3])
+			if plot is not None and not plot.isNone():
+				CyCamera().JustLookAtPlot(plot)
+		return False
 	if iData1 == DASH_CITIES_TOGGLE:
 		g_bCitiesExpanded = not g_bCitiesExpanded
 		return True
@@ -3468,7 +3601,7 @@ def handleClick(iData1, iData2):
 
 
 def isDashWidget(iData1):
-	return iData1 in (DASH_TOGGLE, DASH_CLEAR, DASH_DISMISS, DASH_ITEM, DASH_KPI, DASH_GUIDE, DASH_GUIDE_HIDE, DASH_ROUTE, DASH_BUILD, DASH_BG, DASH_KPI_TOGGLE, DASH_GUIDE_SHOW, DASH_CHECK_TOGGLE, DASH_CARD, DASH_DECIDE, DASH_CITIES_TOGGLE, DASH_INDEP, DASH_INDEP_TOGGLE, DASH_DECIDE_SHIP)
+	return iData1 in (DASH_TOGGLE, DASH_CLEAR, DASH_DISMISS, DASH_ITEM, DASH_KPI, DASH_GUIDE, DASH_GUIDE_HIDE, DASH_ROUTE, DASH_BUILD, DASH_BG, DASH_KPI_TOGGLE, DASH_GUIDE_SHOW, DASH_CHECK_TOGGLE, DASH_CARD, DASH_DECIDE, DASH_CITIES_TOGGLE, DASH_INDEP, DASH_INDEP_TOGGLE, DASH_DECIDE_SHIP, DASH_DYN)
 
 
 def getHelp(iData1, iData2):
@@ -3494,6 +3627,8 @@ def getHelp(iData1, iData2):
 		return text("TXT_KEY_CASUAL_INDEP_TITLE_HELP", ())
 	if iData1 == DASH_INDEP and 0 <= iData2 < len(g_indepActions):
 		return g_indepActions[iData2][0]
+	if iData1 == DASH_DYN and 0 <= iData2 < len(g_dynamics):
+		return g_dynamics[iData2][2]
 	if iData1 == DASH_KPI and iData2 == 1:
 		return text("TXT_KEY_CASUAL_KPI_HELP", ())
 	if iData1 == DASH_CARD and 0 <= iData2 < len(g_cardActions):

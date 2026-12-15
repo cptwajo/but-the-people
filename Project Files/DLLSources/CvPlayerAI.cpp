@@ -249,6 +249,7 @@ void CvPlayerAI::AI_doTurnPre()
 	FAssertMsg(getCivilizationType() != NO_CIVILIZATION, "getCivilizationType() is not expected to be equal with NO_CIVILIZATION");
 
 	AI_invalidateCloseBordersAttitudeCache();
+	AI_fillBorderAttitudeCaches();	// Casual 0.23
 
 	AI_doCounter();
 
@@ -755,6 +756,17 @@ int CvPlayerAI::AI_movementPriority(CvSelectionGroup* pGroup)
 	return 16;
 }
 
+// Casual 0.23: the shared path finder keeps its search tree between calls. A machine that kept running may still hold a
+// tree from an earlier turn, a freshly loaded one starts empty, and then an automated unit could pick another way.
+// So every decision of an AI controlled group starts with an empty tree.
+static void casualResetPathFinder(CvSelectionGroup* pGroup)
+{
+	if (pGroup != NULL && pGroup->AI_isControlled() && (pGroup->isForceUpdate() || pGroup->AI_isGroupAttack() || pGroup->readyToMove(true)))
+	{
+		CvSelectionGroup::path_finder.Reset();
+	}
+}
+
 void CvPlayerAI::AI_unitUpdate()
 {
 	PROFILE_FUNC();
@@ -896,6 +908,7 @@ void CvPlayerAI::AI_unitUpdate()
 				pLoopSelectionGroup = getSelectionGroup(pCurrUnitNode->m_data);
 				pCurrUnitNode = nextGroupCycleNode(pCurrUnitNode);
 
+				casualResetPathFinder(pLoopSelectionGroup);	// Casual 0.23
 				if (pLoopSelectionGroup == NULL || pLoopSelectionGroup->AI_update())
 				{
 					break; // pointers could become invalid...
@@ -953,6 +966,7 @@ void CvPlayerAI::AI_unitUpdate()
 							if (!pUnit->getGroup()->isBusy() && !pUnit->getGroup()->isCargoBusy())
 							{
 								FAssert(!isTempUnit(pUnit));
+								casualResetPathFinder(pUnit->getGroup());	// Casual 0.23
 								pUnit->AI_update();
 							}
 							else
@@ -1046,6 +1060,7 @@ void CvPlayerAI::AI_groupUpdate()
 
 		if (NULL != pLoopSelectionGroup)  // group might have been killed by a previous group update
 		{
+			casualResetPathFinder(pLoopSelectionGroup);	// Casual 0.23
 			if (pLoopSelectionGroup->AI_update())
 			{
 				break; // pointers could become invalid...
@@ -10217,10 +10232,56 @@ void CvPlayerAI::AI_createNatives()
 	}
 }
 
+// Casual 0.23: is the plot too close to a village the map script asks for?
+static bool casualIsNearVillageReserved(const std::vector<int>& aiVillageAllowed, const CvPlot* pPlot)
+{
+	const int iReservedDistance = 3;
+	for (int iDX = -iReservedDistance; iDX <= iReservedDistance; ++iDX)
+	{
+		for (int iDY = -iReservedDistance; iDY <= iReservedDistance; ++iDY)
+		{
+			const CvPlot* const pLoopPlot = plotXY(pPlot->getX_INLINE(), pPlot->getY_INLINE(), iDX, iDY);
+			if (pLoopPlot != NULL)
+			{
+				const int iPlot = GC.getMap().plotNumINLINE(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+				if (iPlot < (int)aiVillageAllowed.size() && aiVillageAllowed[iPlot] == 2)
+				{
+					return true;
+				}
+			}
+		}
+	}
+	return false;
+}
+
+// Casual 0.23: found the villages the map script asks for on this tribe's land, in plot order, no randomness
+void CvPlayerAI::casualFoundNearVillages(const std::vector<int>& aiVillageAllowed)
+{
+	for (int iI = 0; iI < (int)aiVillageAllowed.size(); ++iI)
+	{
+		if (aiVillageAllowed[iI] != 2)
+		{
+			continue;
+		}
+		CvPlot* const pLoopPlot = GC.getMap().plotByIndexINLINE(iI);
+		if (pLoopPlot->getOwnerINLINE() != getID() || !canFound(pLoopPlot->coord(), false))
+		{
+			continue;
+		}
+		found(pLoopPlot->coord());
+		CvCity* const pCity = pLoopPlot->getPlotCity();
+		if (pCity != NULL)
+		{
+			pCity->setCulture(getID(), 1, true);
+		}
+	}
+}
+
 void CvPlayerAI::AI_createNativeCities()
 {
 	// Colonization Casual: a map script may name the plots where villages are allowed
 	// (getNativeVillagePlots returns 1 or 0 per plot); without the function every plot is allowed
+	// Casual 0.23: 2 = a village stands here for sure, founded first by the tribe that owns the land
 	std::vector<int> aiVillageAllowed;
 	{
 		CyArgsList argsList;
@@ -10232,6 +10293,10 @@ void CvPlayerAI::AI_createNativeCities()
 		}
 	}
 	s_bNativeVillagesByMap = !aiVillageAllowed.empty();
+
+	// Casual 0.23: the villages the map script asks for (the near village of every strip) come second, so that the tribe's
+	// capital with its many braves stands further inland; the first village keeps away from their plots
+	bool bNearVillagesFounded = false;
 
 	// Colonization Casual: natives inland - if no inland plot is left in this nation's land, fall back to the normal rules
 	for (int iPass = 0; iPass < 2; ++iPass)
@@ -10255,6 +10320,10 @@ void CvPlayerAI::AI_createNativeCities()
 				continue;
 			}
 			CvPlot* pLoopPlot = GC.getMap().plotByIndexINLINE(iI);
+			if (!bNearVillagesFounded && casualIsNearVillageReserved(aiVillageAllowed, pLoopPlot))
+			{
+				continue;
+			}
 			int iValue = AI_foundValueNative(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE(), false);
 			if (iValue > iBestValue)
 			{
@@ -10282,7 +10351,16 @@ void CvPlayerAI::AI_createNativeCities()
 			break;
 		}
 		pCity->setCulture(getID(), 1, true);
+		if (!bNearVillagesFounded)
+		{
+			bNearVillagesFounded = true;
+			casualFoundNearVillages(aiVillageAllowed);
+		}
 	}
+	}
+	if (!bNearVillagesFounded)
+	{
+		casualFoundNearVillages(aiVillageAllowed);
 	}
 	s_bNativesInlandRelaxed = false;
 	s_bNativeVillagesByMap = false;
@@ -15636,6 +15714,24 @@ void CvPlayerAI::AI_invalidateCloseBordersAttitudeCache()
 {
 	m_em_iCloseBordersAttitudeCache.setAll(MAX_INT);
 	m_em_iStolenPlotsAttitudeCache.setAll(MAX_INT);
+}
+
+// Casual 0.23: both caches are saved and used by game rules, but were filled on first use, also by mouse-over texts
+// on one machine only. Filled here at once, at the same moment on every machine.
+void CvPlayerAI::AI_fillBorderAttitudeCaches()
+{
+	if (!isAlive())
+	{
+		return;
+	}
+	for (PlayerTypes ePlayer = FIRST_PLAYER; ePlayer < NUM_PLAYER_TYPES; ++ePlayer)
+	{
+		if (ePlayer != getID() && GET_PLAYER(ePlayer).isAlive())
+		{
+			AI_getCloseBordersAttitude(ePlayer);
+			AI_getStolenPlotsAttitude(ePlayer);
+		}
+	}
 }
 
 

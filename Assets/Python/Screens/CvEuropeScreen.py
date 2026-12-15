@@ -90,6 +90,7 @@ class CvEuropeScreen:
 		self.EMIGRANT_SHIP = 37 # Colonization Casual: emigrant ship
 		self.SELL_ALL_EXEC = 38 # Colonization Casual: confirm selling at a high tax rate
 		self.REPEAT_CARGO = 39 # Colonization Casual: buy the last cargo again
+		self.STOP_AUTOMATION = 40 # Casual 0.23: take the order from a ship that sails to Europe on its own
 		self.SELL_ALL_CONFIRM_TAX = 30 # Colonization Casual: ask before selling from this tax rate on
 		self.SectorNames = dict([(0, 'NFrigid'), (1, 'NTemperate'), (2, 'NTropic'), (3, 'STropic'), (4, 'STemperate'), (5, 'SFrigid')])		
 		# R&R, vetiarvind, Navigation Sectors - END
@@ -404,6 +405,9 @@ class CvEuropeScreen:
 				elif (unit.getUnitTravelState() == UnitTravelStates.UNIT_TRAVEL_STATE_FROM_EUROPE):
 					if not unit.getID() in self.OutboundUnitsList:
 						self.OutboundUnitsList.append(unit.getID())
+					# Casual 0.23: an automated ship leaves without a click on this screen
+					if unit.getID() in self.EuropeUnitsList:
+						self.EuropeUnitsList.remove(unit.getID())
 				elif (unit.getUnitTravelState() == UnitTravelStates.UNIT_TRAVEL_STATE_TO_EUROPE):
 					InboundUnitsList.append(unit)
 				
@@ -411,6 +415,10 @@ class CvEuropeScreen:
 					iSeaUnitCount += 1
 	
 			(unit, iter) = player.nextUnit(iter)
+
+		# Casual 0.23: the turn can change while the screen is open, drop ships that are gone or elsewhere by now
+		self.EuropeUnitsList = [iUnit for iUnit in self.EuropeUnitsList if not player.getUnit(iUnit).isNone() and player.getUnit(iUnit).getUnitTravelState() == UnitTravelStates.UNIT_TRAVEL_STATE_IN_EUROPE]
+		self.OutboundUnitsList = [iUnit for iUnit in self.OutboundUnitsList if not player.getUnit(iUnit).isNone() and player.getUnit(iUnit).getUnitTravelState() == UnitTravelStates.UNIT_TRAVEL_STATE_FROM_EUROPE]
 
 		InboundUnitsList.sort(lambda y, x: cmp(player.getUnit(x.getID()).getUnitTravelTimer(), player.getUnit(y.getID()).getUnitTravelTimer()))
 		
@@ -466,6 +474,9 @@ class CvEuropeScreen:
 				screen.setImageButtonAt(self.getNextWidgetName(), "LoadingList", gc.getCommandInfo(CommandTypes.COMMAND_LOAD_CARGO).getButton(), iX + self.INPORT_SHIP_W * 15 / 16 - self.CARGO_ICON_SIZE * 5 / 4, self.INPORT_SHIP_H * 9 / 20 - self.CARGO_ICON_SIZE * 5 / 4, self.CARGO_ICON_SIZE * 5 / 4, self.CARGO_ICON_SIZE * 5 / 4, WidgetTypes.WIDGET_GENERAL, self.REPEAT_CARGO, unit.getID())
 			
 			screen.setImageButtonAt(self.getNextWidgetName(), "LoadingList", ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_SAIL").getPath(), iX + self.INPORT_SHIP_W / 8, self.INPORT_SHIP_H * 9 / 20, self.CARGO_ICON_SIZE * 5 / 4, self.CARGO_ICON_SIZE * 5 / 4, WidgetTypes.WIDGET_GENERAL, self.SAIL_TO_NEW_WORLD, unit.getID())
+			# Casual 0.23: stop the automatic trips of this ship, sits above the sail button
+			if unit.isAutomated():
+				screen.setImageButtonAt(self.getNextWidgetName(), "LoadingList", gc.getCommandInfo(CommandTypes.COMMAND_STOP_AUTOMATION).getButton(), iX + self.INPORT_SHIP_W / 8, self.INPORT_SHIP_H * 9 / 20 - self.CARGO_ICON_SIZE * 5 / 4, self.CARGO_ICON_SIZE, self.CARGO_ICON_SIZE, WidgetTypes.WIDGET_GENERAL, self.STOP_AUTOMATION, unit.getID())
 
 			iTotalCargoWidth = unit.cargoSpace() * self.CARGO_SPACING
 			if iTotalCargoWidth > self.INPORT_SHIP_W :
@@ -498,6 +509,9 @@ class CvEuropeScreen:
 							self.InboundCargoDictionary[loopUnit.getTransportUnit().getID()][loopUnit.getUnitType()] = iCargoStored + 1
 
 			screen.addDDSGFCAt(self.getNextWidgetName(), "InBoundList", self.getMirrorShipIcon(unit), iX, 0, self.INBOUND_SHIP_W, self.INBOUND_SHIP_H, WidgetTypes.WIDGET_GENERAL, self.TRAVEL_INFO, unit.getID(), False)
+			# Casual 0.23: stop the automatic trips of this ship
+			if unit.isAutomated():
+				screen.setImageButtonAt(self.getNextWidgetName(), "InBoundList", gc.getCommandInfo(CommandTypes.COMMAND_STOP_AUTOMATION).getButton(), iX, 0, self.CARGO_ICON_SIZE * 3 / 4, self.CARGO_ICON_SIZE * 3 / 4, WidgetTypes.WIDGET_GENERAL, self.STOP_AUTOMATION, unit.getID())
 			iX += self.XResolution / len(InboundUnitsList) * 2 / 5
 	
 		#outbound
@@ -542,6 +556,9 @@ class CvEuropeScreen:
 			else:
 				screen.addDDSGFCAt(self.getNextWidgetName(), szOutboundIcon, ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_SAIL").getPath(), iW / 2, iH / 3, self.CARGO_ICON_SIZE * 3 / 4, self.CARGO_ICON_SIZE * 3 / 4, WidgetTypes.WIDGET_GENERAL, -1, -1, False)
 				screen.setImageButtonAt(self.getNextWidgetName(), "OutBoundListOverlay", "", iX, iY, iW, iH * 7 / 12, WidgetTypes.WIDGET_GENERAL, self.RECALL, unit.getID())
+			# Casual 0.23: stop the automatic trips of this ship
+			if unit.isAutomated():
+				screen.setImageButtonAt(self.getNextWidgetName(), "OutBoundListOverlay", gc.getCommandInfo(CommandTypes.COMMAND_STOP_AUTOMATION).getButton(), iX, iY, self.CARGO_ICON_SIZE * 3 / 4, self.CARGO_ICON_SIZE * 3 / 4, WidgetTypes.WIDGET_GENERAL, self.STOP_AUTOMATION, unit.getID())
 			
 			if self.OutboundUnitsList.index(iUnit) % 2 == 0:
 				iY += self.OUTBOUND_SHIP_H / 4
@@ -812,6 +829,12 @@ class CvEuropeScreen:
 				elif (inputClass.getData1() == self.REPEAT_CARGO) :
 					self.repeatCargo(inputClass.getData2())
 
+				elif (inputClass.getData1() == self.STOP_AUTOMATION) :
+					transport = player.getUnit(inputClass.getData2())
+					if not transport.isNone() and transport.isAutomated():
+						CyMessageControl().sendDoCommand(transport.getID(), CommandTypes.COMMAND_STOP_AUTOMATION, -1, -1, False)
+						self.setSound(UNIT_SOUND_ORDER)
+
 				elif (inputClass.getData1() == self.LOAD_ALL) :
 					#player = gc.getPlayer(gc.getGame().getActivePlayer())# R&R, vetiarvind, navigation sectors 
 					transport = player.getUnit(inputClass.getData2())
@@ -824,8 +847,12 @@ class CvEuropeScreen:
 				elif (inputClass.getData1() == self.RECALL) :
 					transport = player.getUnit(inputClass.getData2())
 					if (not transport.isNone()) and transport.getUnitTravelState() != UnitTravelStates.UNIT_TRAVEL_STATE_IN_EUROPE:
+						# Casual 0.23: a recalled ship is under the command of the player again, otherwise it would sell and leave at once
+						if transport.isAutomated():
+							CyMessageControl().sendDoCommand(transport.getID(), CommandTypes.COMMAND_STOP_AUTOMATION, -1, -1, False)
 						CyMessageControl().sendApplyEvent(CvUtil.EventDoEuropeScreen, EventContextTypes.EVENTCONTEXT_ALL, (RECALL_TO_EUROPE, transport.getID(), -1, -1, -1, -1, -1, -1, -1))
-						self.OutboundUnitsList.remove(transport.getID())
+						if transport.getID() in self.OutboundUnitsList:	# Casual 0.23: second click before the redraw
+							self.OutboundUnitsList.remove(transport.getID())
 						screen.setSoundId(CyAudioGame().Play2DSound("AS2D_REVOLTSTART"))
 
 				elif (inputClass.getData1() == self.TRADE_LOG) :
@@ -960,6 +987,8 @@ class CvEuropeScreen:
 				return localText.getText("TXT_KEY_SELL_ALL", ()) + u"\n" + localText.getText("TXT_KEY_CASUAL_SELL_ALL_ESTIMATE", (iGross - iTax, iTax, player.getTaxRate()))
 			elif iData1 == self.REPEAT_CARGO:
 				return self.getRepeatCargoHelp(iData2)
+			elif iData1 == self.STOP_AUTOMATION:
+				return localText.getText("TXT_KEY_CASUAL_AUTO_EUROPE_STOP", (player.getUnit(iData2).getName(), ))
 			elif iData1 == self.LOAD_ALL:
 				return localText.getText("TXT_KEY_LOAD_ALL_EUROPE", ())
 			elif iData1 == self.BUY_UNIT_BUTTON_ID:

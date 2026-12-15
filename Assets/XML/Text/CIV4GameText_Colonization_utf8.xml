@@ -79,11 +79,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_CUSTOM_HOUSE_REC</Tag>
-		<English>Goods spoil in your port. The Custom House sells the surplus every turn by itself - ships never sail on their own.</English>
-		<French>Goods spoil in your port. The Custom House sells the surplus every turn by itself - ships never sail on their own.</French>
-		<German>In deinem Hafen verderben Waren. Das Zollhaus verkauft den Überschuss jede Runde von selbst - Schiffe segeln nie von allein.</German>
-		<Italian>Goods spoil in your port. The Custom House sells the surplus every turn by itself - ships never sail on their own.</Italian>
-		<Spanish>Goods spoil in your port. The Custom House sells the surplus every turn by itself - ships never sail on their own.</Spanish>
+		<English>Goods spoil in your port. The Custom House sells the surplus every turn by itself. Or give a ship the route to Europe (key R).</English>
+		<French>Goods spoil in your port. The Custom House sells the surplus every turn by itself. Or give a ship the route to Europe (key R).</French>
+		<German>In deinem Hafen verderben Waren. Das Zollhaus verkauft den Überschuss jede Runde von selbst. Oder gib einem Schiff die Route nach Europa (Taste R).</German>
+		<Italian>Goods spoil in your port. The Custom House sells the surplus every turn by itself. Or give a ship the route to Europe (key R).</Italian>
+		<Spanish>Goods spoil in your port. The Custom House sells the surplus every turn by itself. Or give a ship the route to Europe (key R).</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PROFESSION_ROYAL_HELP</Tag>

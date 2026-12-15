@@ -53,7 +53,7 @@ Was danach noch offen war, hat Claude in der Nacht selbst entschieden; diese Pun
 **Maßnahmen:**
 1. Die Casual-Änderungen der DLL auf alles prüfen, was Zustände nur auf einem Rechner ändert (Bildschirm, aktiver Spieler) oder nicht gespeichert wird. Gefundenes beheben.
 2. Die Spielfunktionen, die in der Partie liefen (automatische Pioniere, Einwanderung), auf ungespeicherte Zwischenspeicher prüfen.
-3. Nach dem Laden eines Spielstands alle bekannten Zwischenspeicher auf allen Rechnern gleich neu aufbauen.
+3. Nach dem Laden eines Spielstands alle bekannten Zwischenspeicher auf allen Rechnern gleich neu aufbauen. *Stand 0.23:* Wegsuche, Haltung der Ureinwohner, Ranglisten der Kolonien und Kulturwerte werden jetzt auf allen Rechnern gleich beim Rundenwechsel erneuert. Noch nicht: die Regeln nach einem Wechsel zwischen Mensch und KI.
 4. Anleitung `MEHRSPIELER.md`: Bei der roten Meldung sofort speichern, alle laden den Stand neu (nicht nur einer). Für die Fehlersuche `RandLog = 1` in der INI.
 
 **Erfolg:** In der Testpartie zu 0.9 gibt es in zwei Stunden keine Meldung; wenn doch, liefern die Zufallsprotokolle die Stelle.
@@ -102,7 +102,7 @@ wajos Hauptstadt hatte 13 Einwohner: Unruhe ist sehr wahrscheinlich.
 **Maßnahmen:**
 1. **Mindestens 2 Fische** im Stadtradius (2 Felder) des Hauptstadt-Platzes, auf Küstenfeldern, damit ein Fischer sie ohne Boot bearbeiten kann. Für die zwei anderen Plätze mindestens 1 Fisch.
 2. **Kleinere Streifen:** Kolonistenland 10 bis 14 Felder breit, Land der Ureinwohner 8 bis 12. Neue Größen (Höhe, Kolonisten, Ureinwohner): Klein (16, 10, 8), Mittel (20, 12, 10), Groß (24, 14, 12). „Riesig“ entfällt. **(Claude)**
-3. **Erstes Dorf nah:** Das nächste Dorf liegt höchstens 6 Felder von einem der drei Plätze entfernt.
+3. **Erstes Dorf nah:** Das nächste Dorf liegt höchstens 6 Felder von einem der drei Plätze entfernt. *Gebaut in 0.23: genau 6 Felder in jedem Streifen.*
 4. Standard ist „Mittel“, die Fairness (alle Streifen gleich) bleibt.
 5. Prüfen: Testlauf mit 200 Karten wie bisher (alle Streifen gleich), dazu Zählung der Fische und der Entfernung zum ersten Dorf.
 

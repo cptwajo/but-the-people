@@ -82,6 +82,8 @@ Der Gastgeber geht das Blatt vor dem Start Zeile für Zeile durch; die Schwierig
 | Ureinwohner im Landesinneren | an |
 | Kleineres Königliches Expeditionskorps | an |
 | Keine Wilden Tiere an Land / im Wasser | an |
+| Kronaufträge, Marktschwankungen, Silberrausch, Gemeinsame Meilensteine (neu in 0.23) | an; jede einzeln abschaltbar. Wer am ersten Abend nichts Neues will, schaltet alle vier aus |
+| Bekannte Küste, Einfache Wirtschaft (neu in 0.23) | aus |
 | Siegbedingungen | nur **Unabhängigkeit**; die Haken bei **Vorherrschaft**, **Industrialisierung** (prüft das Lagebild seit 0.18) und **Punktesieg nach Rundenlimit** (Zeitsieg) entfernen, falls sie von einer früheren Partie noch gesetzt sind. Der Zeitsieg beendet die Partie hart am Rundenlimit |
 | Keine Zufallsereignisse | **aus** (Ereignisse bleiben an: das Casual-Design nutzt sie, etwa die Wagenhilfe zur zweiten Kolonie und die Aufträge der Krone; die Stimmungsfenster der ersten Runden sind seit 0.14 abgeschaltet) |
 | Simultanrunden (Mehrspieler-Optionen) | vom Gastgeber **ankreuzen**, nicht voreingestellt |
