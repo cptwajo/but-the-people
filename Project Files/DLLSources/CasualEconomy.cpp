@@ -25,6 +25,12 @@ namespace
 	const int PORT_SEA_FOOD_MIN = 2;			// ... with nature food >= 2 (fish, reef, ...)
 	const int ROLE_BUILDINGS_MAX = 16;
 
+	// Casual: combination goods (Entwurf 5.2 leaves the size of the bonus open)
+	const int COMBINATION_BONUS_PERCENT = 25;	// the goods of a site that complete a combination count +25 %
+	const int COMBINATION_MIN_SHARE_PERCENT = 20;	// a good is "in the plan" if it is a member's main good or >= 20 % of its profit
+	const int COMBINATION_MAX_INPUTS = 3;
+	const int COMBINATION_SOURCE_DEPTH = 3;		// tools <- ore, cloth <- cotton, ...
+
 	// ---------------------------------------------------------------------------------
 	// value table
 
@@ -164,6 +170,108 @@ namespace
 			}
 		}
 		s_aiYieldValue[YIELD_FOOD] = (iCount > 0) ? iSum / iCount / FOOD_DIVISOR : 100;
+	}
+
+	// ---------------------------------------------------------------------------------
+	// Casual: combination goods (Entwurf 5.2), read from the professions: a building profession
+	// with two or more inputs whose product has a value, e.g. silversmith: silver + tools -> silverware
+
+	struct CasualCombination
+	{
+		ProfessionTypes eProfession;
+		YieldTypes eOutput;
+		int iNumInputs;
+		// per input: the goods that cover it, the input itself and what it is made of (tools: tools, ore)
+		std::vector<YieldTypes> aaeSources[COMBINATION_MAX_INPUTS];
+	};
+	bool s_bCombinationsInit = false;
+	std::vector<CasualCombination> s_aCombinations;
+
+	void casualAddSources(YieldTypes eYield, int iDepth, std::vector<YieldTypes>& aeSources)
+	{
+		if (std::find(aeSources.begin(), aeSources.end(), eYield) != aeSources.end())
+		{
+			return;
+		}
+		aeSources.push_back(eYield);
+		if (iDepth >= COMBINATION_SOURCE_DEPTH)
+		{
+			return;
+		}
+		// single-input processing (ore -> tools, cotton -> cloth, fur -> coats, lumber -> furniture)
+		for (int iProf = 0; iProf < GC.getNumProfessionInfos(); ++iProf)
+		{
+			const CvProfessionInfo& kProf = GC.getProfessionInfo((ProfessionTypes)iProf);
+			if (kProf.isWorkPlot() || kProf.getNumYieldsConsumed() != 1 || kProf.getNumYieldsProduced() <= 0 || kProf.getYieldsProduced(0) != eYield)
+			{
+				continue;
+			}
+			const YieldTypes eInput = (YieldTypes)kProf.getYieldsConsumed(0);
+			if (eInput > NO_YIELD && eInput < NUM_YIELD_TYPES && eInput != YIELD_FOOD)
+			{
+				casualAddSources(eInput, iDepth + 1, aeSources);
+			}
+		}
+	}
+
+	void casualInitCombinations()
+	{
+		if (s_bCombinationsInit)
+		{
+			return;
+		}
+		s_bCombinationsInit = true;
+		casualInitValues();
+		for (int iProf = 0; iProf < GC.getNumProfessionInfos(); ++iProf)
+		{
+			const CvProfessionInfo& kProf = GC.getProfessionInfo((ProfessionTypes)iProf);
+			if (kProf.isWorkPlot() || kProf.getNumYieldsConsumed() < 2 || kProf.getNumYieldsProduced() <= 0)
+			{
+				continue;
+			}
+			const YieldTypes eOutput = (YieldTypes)kProf.getYieldsProduced(0);
+			if (eOutput <= NO_YIELD || eOutput >= NUM_YIELD_TYPES || s_aiYieldValue[eOutput] <= 0)
+			{
+				continue;
+			}
+			CasualCombination kComb;
+			kComb.eProfession = (ProfessionTypes)iProf;
+			kComb.eOutput = eOutput;
+			kComb.iNumInputs = 0;
+			bool bValid = true;
+			for (int i = 0; i < kProf.getNumYieldsConsumed(); ++i)
+			{
+				const YieldTypes eInput = (YieldTypes)kProf.getYieldsConsumed(i);
+				if (eInput <= NO_YIELD || eInput >= NUM_YIELD_TYPES || kComb.iNumInputs >= COMBINATION_MAX_INPUTS)
+				{
+					bValid = false;
+					break;
+				}
+				if (eInput == YIELD_FOOD)
+				{
+					// every colony has food
+					continue;
+				}
+				casualAddSources(eInput, 0, kComb.aaeSources[kComb.iNumInputs]);
+				++kComb.iNumInputs;
+			}
+			if (bValid && kComb.iNumInputs >= 2)
+			{
+				s_aCombinations.push_back(kComb);
+			}
+		}
+	}
+
+	bool casualInputCovered(const std::vector<YieldTypes>& aeSources, const bool* abYields)
+	{
+		for (uint i = 0; i < aeSources.size(); ++i)
+		{
+			if (abYields[aeSources[i]])
+			{
+				return true;
+			}
+		}
+		return false;
 	}
 
 	// ---------------------------------------------------------------------------------
@@ -854,6 +962,25 @@ namespace CasualEconomy
 		return bSite ? kInfo.iValue : 0;
 	}
 
+	CasualRoleTypes suggestRoleInfo(const CvCity* pCity, SiteInfo& kInfo)
+	{
+		if (pCity == NULL)
+		{
+			// clears kInfo
+			evaluateSite(NULL, NO_PLAYER, 0, 0, kInfo);
+			return NO_CASUAL_ROLE;
+		}
+		const PlayerTypes eOwner = pCity->getOwnerINLINE();
+		const bool bCapital = (GET_PLAYER(eOwner).getPrimaryCity() == pCity);
+		evaluateSite(pCity->plot(), eOwner, targetPop(bCapital), 0, kInfo);
+		CasualRoleTypes eRole = kInfo.eRole;
+		if (bCapital && pCity->plot()->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+		{
+			eRole = CASUAL_ROLE_PORT;
+		}
+		return eRole;
+	}
+
 	CasualRoleTypes suggestRole(const CvCity* pCity, YieldTypes* peMainYield)
 	{
 		if (peMainYield != NULL)
@@ -864,20 +991,117 @@ namespace CasualEconomy
 		{
 			return NO_CASUAL_ROLE;
 		}
-		const PlayerTypes eOwner = pCity->getOwnerINLINE();
-		const bool bCapital = (GET_PLAYER(eOwner).getPrimaryCity() == pCity);
 		SiteInfo kInfo;
-		evaluateSite(pCity->plot(), eOwner, targetPop(bCapital), 0, kInfo);
-		CasualRoleTypes eRole = kInfo.eRole;
-		if (bCapital && pCity->plot()->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
-		{
-			eRole = CASUAL_ROLE_PORT;
-		}
+		const CasualRoleTypes eRole = suggestRoleInfo(pCity, kInfo);
 		if (peMainYield != NULL)
 		{
 			*peMainYield = kInfo.eMainYield;
 		}
 		return eRole;
+	}
+
+	void addPlanYields(const SiteInfo& kInfo, bool* abPlanYields)
+	{
+		if (abPlanYields == NULL)
+		{
+			return;
+		}
+		for (int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)
+		{
+			if (iYield == YIELD_FOOD || kInfo.aiYieldValue[iYield] <= 0)
+			{
+				continue;
+			}
+			if (iYield == kInfo.eMainYield || kInfo.aiYieldValue[iYield] * 100 >= kInfo.iProfit * COMBINATION_MIN_SHARE_PERCENT)
+			{
+				abPlanYields[iYield] = true;
+			}
+		}
+	}
+
+	int combinationBonus(PlayerTypes ePlayer, const bool* abPlanYields, const SiteInfo& kInfo, YieldTypes* peCombination)
+	{
+		if (peCombination != NULL)
+		{
+			*peCombination = NO_YIELD;
+		}
+		if (ePlayer <= NO_PLAYER || ePlayer >= MAX_PLAYERS || abPlanYields == NULL)
+		{
+			return 0;
+		}
+		casualInitCombinations();
+		if (s_aCombinations.empty())
+		{
+			return 0;
+		}
+		bool abSite[NUM_YIELD_TYPES];
+		bool abBoth[NUM_YIELD_TYPES];
+		bool abCounted[NUM_YIELD_TYPES];
+		for (int i = 0; i < NUM_YIELD_TYPES; ++i)
+		{
+			abSite[i] = false;
+			abCounted[i] = false;
+		}
+		addPlanYields(kInfo, abSite);
+		for (int i = 0; i < NUM_YIELD_TYPES; ++i)
+		{
+			abBoth[i] = abPlanYields[i] || abSite[i];
+		}
+
+		const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+		int iBonus = 0;
+		int iBestOne = 0;
+		for (uint iComb = 0; iComb < s_aCombinations.size(); ++iComb)
+		{
+			const CasualCombination& kComb = s_aCombinations[iComb];
+			if (!kPlayer.CivEffect().canUseProfession(kComb.eProfession))
+			{
+				continue;
+			}
+			// only a site that completes the combination: the plan alone lacks an input, plan and site have all
+			bool bPlanHasAll = true;
+			bool bWithSiteAll = true;
+			for (int i = 0; i < kComb.iNumInputs; ++i)
+			{
+				if (!casualInputCovered(kComb.aaeSources[i], abPlanYields))
+				{
+					bPlanHasAll = false;
+				}
+				if (!casualInputCovered(kComb.aaeSources[i], abBoth))
+				{
+					bWithSiteAll = false;
+				}
+			}
+			if (bPlanHasAll || !bWithSiteAll)
+			{
+				continue;
+			}
+			// the site's goods that cover a missing input count +COMBINATION_BONUS_PERCENT, each good once
+			int iThis = 0;
+			for (int i = 0; i < kComb.iNumInputs; ++i)
+			{
+				if (casualInputCovered(kComb.aaeSources[i], abPlanYields))
+				{
+					continue;
+				}
+				for (uint j = 0; j < kComb.aaeSources[i].size(); ++j)
+				{
+					const YieldTypes eSource = kComb.aaeSources[i][j];
+					if (abSite[eSource] && !abCounted[eSource])
+					{
+						abCounted[eSource] = true;
+						iThis += kInfo.aiYieldValue[eSource] * COMBINATION_BONUS_PERCENT / 100;
+					}
+				}
+			}
+			iBonus += iThis;
+			if (peCombination != NULL && (*peCombination == NO_YIELD || iThis > iBestOne))
+			{
+				*peCombination = kComb.eOutput;
+				iBestOne = iThis;
+			}
+		}
+		return iBonus;
 	}
 
 	EmphasizeTypes roleEmphasize(CasualRoleTypes eRole)

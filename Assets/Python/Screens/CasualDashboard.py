@@ -746,7 +746,15 @@ MOD_SUPPLY = 3
 MODULE_KEYS = ["TXT_KEY_CASUAL_CARD_MOD_CITIZENS", "TXT_KEY_CASUAL_CARD_MOD_BUILD", "TXT_KEY_CASUAL_CARD_MOD_EXPORT", "TXT_KEY_CASUAL_CARD_MOD_SUPPLY"]
 MODULE_DEFAULT = [True, True, True, False]
 PLAN_KEEP = 50			# a colony keeps its own need + 50 before wagons take the surplus (ENTWURF 6.4)
-PLAN_FILL = 90			# imports fill up to 90 of the target 100 (ENTWURF 5.7)
+# supply runs on the game's feeder service (ENTWURF 6.4, 5.7): import stops once the stock reaches
+# PLAN_IMPORT_LEVEL and starts again at 3/4 of it (66 * 3 / 4 = 49, so below 50); every delivery fills up to
+# PLAN_IMPORT_LIMIT. A stock between 66 and 100 counts as full, so 90 is full too.
+PLAN_IMPORT_LEVEL = 66
+PLAN_IMPORT_LIMIT = 100
+PLAN_LINK_MAX = 12		# automated wagons do not serve role routes longer than this (CvSelectionGroupAI)
+LINK_NONE = 0
+LINK_OK = 1
+LINK_FAR = 2
 PLAN_CAPITAL_TOOLS = 100	# the capital keeps this many tools for its own build list when it hands tools on
 PLAN_STORAGE_PCT = 80		# a good above this share of the storage asks for a new proposal
 PLAN_MIN_FOREST = 5		# forest fields every colony keeps (ENTWURF 6.5)
@@ -935,8 +943,9 @@ def wagonOffer(player, city, capital):
 	return None
 
 
-def linkedToCapital(iPlayer, city, capital):
-	"""True when both colonies lie on the coast or a road runs from the colony to the capital (cached per turn)."""
+def linkState(iPlayer, city, capital):
+	"""LINK_OK when both colonies lie on the coast or a road runs from the colony to the capital,
+	LINK_FAR when only land lies between them and they are too far apart for wagons, else LINK_NONE (cached per turn)."""
 	global g_linkTurn
 	iTurn = gc.getGame().getGameTurn()
 	if iTurn != g_linkTurn:
@@ -945,26 +954,26 @@ def linkedToCapital(iPlayer, city, capital):
 	iCity = city.getID()
 	if g_linkCache.has_key(iCity):
 		return g_linkCache[iCity]
-	bLinked = searchLink(iPlayer, city, capital)
-	g_linkCache[iCity] = bLinked
-	return bLinked
+	iLink = searchLink(iPlayer, city, capital)
+	g_linkCache[iCity] = iLink
+	return iLink
 
 
 def searchLink(iPlayer, city, capital):
 	if city.getID() == capital.getID():
-		return True
+		return LINK_OK
 	iMinWater = 0
 	try:
 		iMinWater = gc.getMIN_WATER_SIZE_FOR_OCEAN()
 	except:
 		pass
 	if city.isCoastal(iMinWater) and capital.isCoastal(iMinWater):
-		return True
-	# automated wagons do not serve role routes longer than 12 squares (CvSelectionGroupAI)
-	if stepDistance(city.getX(), city.getY(), capital.getX(), capital.getY()) > 12:
-		return False
+		return LINK_OK
+	# automated wagons do not serve role routes longer than 12 squares (CvSelectionGroupAI): a road does not help
+	if stepDistance(city.getX(), city.getY(), capital.getX(), capital.getY()) > PLAN_LINK_MAX:
+		return LINK_FAR
 	if city.plot().getArea() != capital.plot().getArea():
-		return False
+		return LINK_NONE
 	# breadth-first search along roads (own colonies count as road), bounded
 	target = (capital.getX(), capital.getY())
 	start = (city.getX(), city.getY())
@@ -985,23 +994,104 @@ def searchLink(iPlayer, city, capital):
 				if visited.has_key(key):
 					continue
 				if key == target:
-					return True
+					return LINK_OK
 				visited[key] = 1
 				if plot.isWater():
 					continue
 				if plot.getRouteType() < 0 and not (plot.isCity() and plot.getOwner() == iPlayer):
 					continue
 				queue.append(key)
+	return LINK_NONE
+
+
+def citizenState(city):
+	"""(a citizen is free for the automatic placement, a citizen is locked by hand); None when this game version cannot tell.
+	The game has no switch for 'automatic citizens': a free (unlocked) citizen is placed by the game, a locked one stays."""
+	if not hasattr(city, "getPopulationUnitByIndex"):
+		return None
+	bFree = False
+	bLocked = False
+	for i in range(city.getPopulation()):
+		unit = city.getPopulationUnitByIndex(i)
+		if not unit or unit.isNone():
+			continue
+		if not hasattr(unit, "isColonistLocked"):
+			return None
+		if unit.isColonistLocked():
+			bLocked = True
+		else:
+			bFree = True
+	return (bFree, bLocked)
+
+
+def hubYield(iYield, noHub):
+	return iYield not in noHub and gc.getYieldInfo(iYield).isCargo()
+
+
+def otherExporter(player, iCity, iYield):
+	"""True when another own colony exports the good (the capital receives it through the hub)."""
+	(other, iter) = player.firstCity(False)
+	while other:
+		if not other.isNone() and other.getID() != iCity and other.isExport(iYield):
+			return True
+		(other, iter) = player.nextCity(iter, False)
 	return False
 
 
-def planModules(city, iConfirmed):
+def supplyGoods(player, city, capital):
+	"""Goods the supply module looks after: inputs of the colony's role workshops, tools for a satellite's build list.
+	Only these imports are ever switched off by the plan; imports of other goods belong to the player."""
+	bSatellite = capital is not None and capital.getID() != city.getID()
+	noHub = typeList(PLAN_NO_HUB)
+	goods = []
+	for iYield in roleInputs(city, roleBuildings(player, city)):
+		if hubYield(iYield, noHub) and iYield not in goods:
+			# the capital receives such a good from a satellite that exports it: that import belongs to the hub
+			if not bSatellite and otherExporter(player, city.getID(), iYield):
+				continue
+			goods.append(iYield)
+	iTools = int(YieldTypes.YIELD_TOOLS)
+	if bSatellite and iTools >= 0 and iTools not in goods:
+		goods.append(iTools)
+	return goods
+
+
+def isPlanExport(city, iYield):
+	"""Export flag set by 'pick up surplus': the plan always sets it together with a keep level of at least PLAN_KEEP.
+	(The 'set up' button of the notes keeps ROUTE_KEEP, a hand-set export usually 0.)"""
+	return city.isExport(iYield) and city.getMaintainLevel(iYield) >= PLAN_KEEP
+
+
+def planModules(player, city, capital, iConfirmed):
+	"""Ticks of the four modules: the player's choice of this session, else what the colony does now
+	(so confirming without touching a box never switches something off by surprise)."""
 	iCity = city.getID()
 	if g_modules.has_key(iCity):
 		return g_modules[iCity]
 	mods = list(MODULE_DEFAULT)
+	bSatellite = capital is not None and capital.getID() != iCity
+	try:
+		for iYield in supplyGoods(player, city, capital):
+			if city.isImport(iYield):
+				mods[MOD_SUPPLY] = True
+				break
+	except:
+		pass
 	if iConfirmed >= 0:
 		mods[MOD_BUILD] = city.isProductionAutomated()
+		state = citizenState(city)
+		if state is not None and (state[0] or state[1]):
+			mods[MOD_CITIZENS] = state[0]
+		if bSatellite:
+			noHub = typeList(PLAN_NO_HUB)
+			bExport = False
+			for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+				if hubYield(iYield, noHub) and isPlanExport(city, iYield):
+					bExport = True
+					break
+			# nothing exported yet can also mean no surplus yet: then the default stays
+			if bExport:
+				mods[MOD_EXPORT] = True
 	return mods
 
 
@@ -1044,7 +1134,7 @@ def cityPlan(player, iPlayer, city, capital, iWagons, iSatellites, iShips):
 	plan["role"] = iRole
 	if iRole == iDllRole:
 		plan["main"] = cityInt(city, "getCasualMainYield", -1)
-	plan["modules"] = planModules(city, iConfirmed)
+	plan["modules"] = planModules(player, city, capital, iConfirmed)
 
 	# prerequisites, each with the way to get it
 	missing = plan["missing"]
@@ -1056,7 +1146,11 @@ def cityPlan(player, iPlayer, city, capital, iWagons, iSatellites, iShips):
 				missing.append(text("TXT_KEY_CASUAL_CARD_NEED_WAGON_NOWHERE", (iWagons, iNeed)))
 			else:
 				missing.append(text("TXT_KEY_CASUAL_CARD_NEED_WAGON", (iWagons, iNeed, offer[0], offer[1], offer[2], offer[3])))
-		if not linkedToCapital(iPlayer, city, capital):
+		iLink = linkState(iPlayer, city, capital)
+		if iLink == LINK_FAR:
+			iDist = stepDistance(city.getX(), city.getY(), capital.getX(), capital.getY())
+			missing.append(text("TXT_KEY_CASUAL_CARD_NEED_LINK_FAR", (capital.getName(), iDist, PLAN_LINK_MAX)))
+		elif iLink != LINK_OK:
 			missing.append(text("TXT_KEY_CASUAL_CARD_NEED_LINK", (capital.getName(),)))
 	if plan["capital"] and iShips <= 0:
 		missing.append(text("TXT_KEY_CASUAL_CARD_NEED_SHIP", ()))
@@ -1126,17 +1220,59 @@ def collectPlans(iPlayer):
 	return plans
 
 
-def addTask(tasks, sent, iCity, eTask, iYield, iValue):
-	"""Queue a game command once per click (several colonies may ask the capital for the same good)."""
-	key = (iCity, int(eTask), iYield)
+def addTask(tasks, sent, command):
+	"""Queue a game command (iCity, task, data1, data2, option, alt, shift, ctrl) once per click
+	(several colonies may ask the capital for the same good). None is ignored."""
+	if command is None:
+		return
+	key = (command[0], int(command[1]), command[2], command[3], command[4], command[5], command[6], command[7])
 	if sent.has_key(key):
 		return
 	sent[key] = 1
-	tasks.append((iCity, eTask, iYield, iValue, False))
+	tasks.append(command)
+
+
+def simpleTask(iCity, eTask, iData1, iData2):
+	return (iCity, eTask, iData1, iData2, False, False, False, False)
+
+
+def importTask(city, iYield, bOn):
+	"""Command that switches the plan's import of one good on or off; None when nothing changes.
+	On: import + feeder service (TASK_YIELD_TRADEROUTE): wagons come while the stock is below 50 and fill up to 100
+	(more when the build list needs more of it). Off: only the import goes; export flag, keep level and the
+	player's own import limit stay. The game offers no getter for 'auto export', which TASK_YIELD_TRADEROUTE also sets:
+	it is sent as off, so only goods the plan imports are ever sent this way."""
+	iCity = city.getID()
+	bKnown = hasattr(city, "isImportFeeder") and hasattr(city, "getImportsLimit")
+	bExport = city.isExport(iYield)
+	if bOn:
+		iLimit = PLAN_IMPORT_LIMIT
+		if hasattr(city, "getAutoMaintainThreshold"):
+			# the feeder threshold also holds what the build queue needs (tools for a building): deliver that much
+			iThreshold = city.getAutoMaintainThreshold(iYield)
+			if iThreshold > city.getMaintainLevel(iYield):
+				iLimit = max(iLimit, iThreshold)
+		if bKnown and city.isImport(iYield) and city.isImportFeeder(iYield) and city.getMaintainLevel(iYield) == PLAN_IMPORT_LEVEL and city.getImportsLimit(iYield) == iLimit:
+			return None
+		# data2 packs two 16-bit values (NetworkDataTradeRouteInts): import limit low, keep level high
+		# option = import, alt = export, shift = feeder service, ctrl = auto export
+		return (iCity, TaskTypes.TASK_YIELD_TRADEROUTE, iYield, iLimit + PLAN_IMPORT_LEVEL * 65536, True, bExport, True, False)
+	if not city.isImport(iYield):
+		return None
+	if not bKnown or not city.isImportFeeder(iYield):
+		return simpleTask(iCity, TaskTypes.TASK_YIELD_IMPORT, iYield, 0)
+	# feeder service on: import and feeder go off together; the plan's own level and limit are cleared
+	iLevel = city.getMaintainLevel(iYield)
+	iLimit = city.getImportsLimit(iYield)
+	if iLevel == PLAN_IMPORT_LEVEL:
+		iLevel = 0
+		iLimit = 0
+	return (iCity, TaskTypes.TASK_YIELD_TRADEROUTE, iYield, iLimit + iLevel * 65536, False, bExport, False, False)
 
 
 def tradeTasks(player, city, capital, plan, sent):
-	"""Import/export/level changes of the hub model (ENTWURF 6.4 and 5.7); only what differs from now."""
+	"""Import/export/level changes of the hub model (ENTWURF 6.4 and 5.7); only what differs from now.
+	An unticked module switches off what it looks after, and nothing else."""
 	tasks = []
 	mods = plan["modules"]
 	iCity = city.getID()
@@ -1165,16 +1301,17 @@ def tradeTasks(player, city, capital, plan, sent):
 		if mods[MOD_BUILD] and bSatellite and iTools >= 0 and not city.isExport(iTools):
 			needs.append(iTools)
 		for iYield in needs:
-			if not city.isImport(iYield):
-				addTask(tasks, sent, iCity, TaskTypes.TASK_YIELD_IMPORT, iYield, 1)
-			if city.getMaintainLevel(iYield) < PLAN_FILL:
-				addTask(tasks, sent, iCity, TaskTypes.TASK_YIELD_LEVEL, iYield, PLAN_FILL)
+			addTask(tasks, sent, importTask(city, iYield, True))
 		# tools come from the capital (bought in Europe); it keeps enough for its own build list
 		if iTools >= 0 and iTools in needs and bSatellite and not capital.isImport(iTools):
 			if not capital.isExport(iTools):
-				addTask(tasks, sent, capital.getID(), TaskTypes.TASK_YIELD_EXPORT, iTools, 1)
+				addTask(tasks, sent, simpleTask(capital.getID(), TaskTypes.TASK_YIELD_EXPORT, iTools, 1))
 			if capital.getMaintainLevel(iTools) < PLAN_CAPITAL_TOOLS:
-				addTask(tasks, sent, capital.getID(), TaskTypes.TASK_YIELD_LEVEL, iTools, PLAN_CAPITAL_TOOLS)
+				addTask(tasks, sent, simpleTask(capital.getID(), TaskTypes.TASK_YIELD_LEVEL, iTools, PLAN_CAPITAL_TOOLS))
+	else:
+		# supply off: the imports of the goods it looks after go; the capital's tools export stays (other colonies may use it)
+		for iYield in supplyGoods(player, city, capital):
+			addTask(tasks, sent, importTask(city, iYield, False))
 
 	# pick up surplus: the colony exports what lies above its own need + 50, the capital imports it
 	if mods[MOD_EXPORT] and bSatellite:
@@ -1188,11 +1325,16 @@ def tradeTasks(player, city, capital, plan, sent):
 			if netList[iYield] <= 0 and city.getYieldStored(iYield) <= iKeep:
 				continue
 			if not city.isExport(iYield):
-				addTask(tasks, sent, iCity, TaskTypes.TASK_YIELD_EXPORT, iYield, 1)
+				addTask(tasks, sent, simpleTask(iCity, TaskTypes.TASK_YIELD_EXPORT, iYield, 1))
 			if city.getMaintainLevel(iYield) != iKeep:
-				addTask(tasks, sent, iCity, TaskTypes.TASK_YIELD_LEVEL, iYield, iKeep)
+				addTask(tasks, sent, simpleTask(iCity, TaskTypes.TASK_YIELD_LEVEL, iYield, iKeep))
 			if not capital.isImport(iYield):
-				addTask(tasks, sent, capital.getID(), TaskTypes.TASK_YIELD_IMPORT, iYield, 1)
+				addTask(tasks, sent, simpleTask(capital.getID(), TaskTypes.TASK_YIELD_IMPORT, iYield, 1))
+	elif bSatellite:
+		# pick up off: the exports it set go (keep level >= 50); the capital's imports stay (other colonies may deliver)
+		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+			if hubYield(iYield, noHub) and isPlanExport(city, iYield):
+				addTask(tasks, sent, simpleTask(iCity, TaskTypes.TASK_YIELD_EXPORT, iYield, 0))
 	return tasks
 
 
@@ -1204,9 +1346,12 @@ def confirmPlan(plan, sent):
 	if emph is None:
 		return False
 	iPlayer = gc.getGame().getActivePlayer()
+	if iPlayer < 0:
+		return False
 	player = gc.getPlayer(iPlayer)
+	# the colony may have been lost since the card was drawn: only own colonies get commands
 	city = player.getCity(plan["id"])
-	if city is None or city.isNone():
+	if city is None or city.isNone() or city.getOwner() != iPlayer:
 		return False
 	capital = validCapital(player)
 	iCity = city.getID()
@@ -1218,20 +1363,28 @@ def confirmPlan(plan, sent):
 	# the three other role switches off first, then the role on
 	for k in range(NUM_ROLES):
 		if k != iRole and city.AI_isEmphasize(emph[k]):
-			commands.append((iCity, TaskTypes.TASK_SET_EMPHASIZE, emph[k], 0, False))
+			commands.append((iCity, TaskTypes.TASK_SET_EMPHASIZE, emph[k], 0, False, False, False, False))
 	if not city.AI_isEmphasize(emph[iRole]):
-		commands.append((iCity, TaskTypes.TASK_SET_EMPHASIZE, emph[iRole], 0, True))
+		commands.append((iCity, TaskTypes.TASK_SET_EMPHASIZE, emph[iRole], 0, True, False, False, False))
+	# citizens: on frees every citizen for the automatic placement, off locks every citizen in his current job
+	# (TASK_SET_ALL_CITIZENS_AUTOMATED, data1 1/0); sent only when it changes something
+	state = citizenState(city)
 	if mods[MOD_CITIZENS]:
-		commands.append((iCity, TaskTypes.TASK_SET_ALL_CITIZENS_AUTOMATED, 1, 0, False))
+		if state is None or state[1]:
+			commands.append(simpleTask(iCity, TaskTypes.TASK_SET_ALL_CITIZENS_AUTOMATED, 1, 0))
+	elif state is None or state[0]:
+		commands.append(simpleTask(iCity, TaskTypes.TASK_SET_ALL_CITIZENS_AUTOMATED, 0, 0))
 	# build list on or off; never with the modifiers that clear the build queue
 	bBuild = mods[MOD_BUILD]
 	if bBuild != city.isProductionAutomated():
-		commands.append((iCity, TaskTypes.TASK_SET_AUTOMATED_PRODUCTION, 0, 0, bBuild))
+		commands.append((iCity, TaskTypes.TASK_SET_AUTOMATED_PRODUCTION, 0, 0, bBuild, False, False, False))
 	commands.extend(tradeTasks(player, city, capital, plan, sent))
 
-	for (iTarget, eTask, iData1, iData2, bOption) in commands:
-		CyMessageControl().sendDoTask(iTarget, eTask, iData1, iData2, bOption, False, False, False)
+	for (iTarget, eTask, iData1, iData2, bOption, bAlt, bShift, bCtrl) in commands:
+		CyMessageControl().sendDoTask(iTarget, eTask, iData1, iData2, bOption, bAlt, bShift, bCtrl)
 	g_sentTurn[iCity] = gc.getGame().getGameTurn()
+	# the card keeps showing what was sent (this computer only)
+	g_modules[iCity] = list(mods)
 	return True
 
 
@@ -1243,8 +1396,11 @@ def findPlan(iCity):
 
 
 def lookAtCity(iCity):
-	city = gc.getPlayer(gc.getGame().getActivePlayer()).getCity(iCity)
-	if city is not None and not city.isNone():
+	iPlayer = gc.getGame().getActivePlayer()
+	if iPlayer < 0 or iCity < 0:
+		return
+	city = gc.getPlayer(iPlayer).getCity(iCity)
+	if city is not None and not city.isNone() and city.getOwner() == iPlayer:
 		CyCamera().JustLookAtPlot(city.plot())
 
 
@@ -1919,10 +2075,16 @@ def handleClick(iData1, iData2):
 		return True
 	if iData1 == DASH_ROUTE and 0 <= iData2 < len(g_items) and g_routes.has_key(g_items[iData2][1]):
 		(iSupplier, iCapital, yields) = g_routes[g_items[iData2][1]]
-		player = gc.getPlayer(gc.getGame().getActivePlayer())
+		iPlayer = gc.getGame().getActivePlayer()
+		if iPlayer < 0:
+			return True
+		player = gc.getPlayer(iPlayer)
 		supplier = player.getCity(iSupplier)
 		capital = player.getCity(iCapital)
+		# either colony may have been lost since the note was drawn: only own colonies get commands
 		if supplier is None or supplier.isNone() or capital is None or capital.isNone():
+			return True
+		if supplier.getOwner() != iPlayer or capital.getOwner() != iPlayer:
 			return True
 		for iYield in yields:
 			# game commands go through the network, so all players apply them in the same turn slice
@@ -1935,6 +2097,13 @@ def handleClick(iData1, iData2):
 		return True
 	if iData1 == DASH_BUILD and 0 <= iData2 < len(g_items) and g_builds.has_key(g_items[iData2][1]):
 		(iCity, iBuilding) = g_builds[g_items[iData2][1]]
+		# the colony may have been lost since the note was drawn: only own colonies get commands
+		iPlayer = gc.getGame().getActivePlayer()
+		if iPlayer < 0:
+			return True
+		city = gc.getPlayer(iPlayer).getCity(iCity)
+		if city is None or city.isNone() or city.getOwner() != iPlayer or not city.canConstruct(iBuilding, False, False, False):
+			return True
 		# appended to the build queue, the current order stays
 		CyMessageControl().sendPushOrder(iCity, OrderTypes.ORDER_CONSTRUCT, iBuilding, False, True, False)
 		return True
@@ -1951,9 +2120,7 @@ def handleClick(iData1, iData2):
 	if iData1 == DASH_ITEM and 0 <= iData2 < len(g_items):
 		iCity = g_items[iData2][4]
 		if iCity >= 0:
-			city = gc.getPlayer(gc.getGame().getActivePlayer()).getCity(iCity)
-			if not city.isNone():
-				CyCamera().JustLookAtPlot(city.plot())
+			lookAtCity(iCity)
 		return False
 	return False
 

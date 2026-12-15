@@ -121,6 +121,7 @@ Hinweise:
 | 09:00 | Marinehafen | bleibt gesperrt | Werft baut alle Schiffe, 20 Liegeplätze reichen für Casual | Claude |
 | 10:16 | Silber | zählt mit Rohpreis | roh mehr wert als Silberwaren laut Preistabelle | Agent/Claude |
 | 10:40 | Build-Prüfung | gc.getInfoTypeForString mit festem Text ist im Build verboten; YieldTypes.YIELD_TOOLS benutzt | python_enum_check.pl bricht sonst den Bau ab | Claude |
+| 11:26 | Kombinationsbonus | 25 % | Entwurf 5.2 lässt die Zahl offen; maßvoll gewählt | Agent/Claude |
 
 ## Verlauf
 
@@ -190,3 +191,4 @@ Hinweise:
 | 10:16 | 0.11 gebaut (Aufgaben 1–3 aus UMSETZUNG-1.0.md) | Drei Opus-Agenten parallel. DLL gebaut. Prüfskripte fehlerfrei, Python nur per Durchsicht auf 2.4 geprüft. Nicht umgesetzt: Aufschlag für Kombinationswaren, eigene Streifen-Regel. Nichts im Spiel getestet. | siehe CHANGELOG 0.11 |
 | 10:40 | 0.12 gebaut (Aufgaben 4–8 aus UMSETZUNG-1.0.md) | Drei Opus-Agenten parallel, dazu unabhängige Prüfung von 0.11 (kein Sync-/Absturzfund, drei Kleinigkeiten). DLL-Bau samt Python-Prüfung fehlerfrei. Abweichungen: Nahrungsüberschuss +2 nicht umgesetzt (nur ≥ 0); Transportregeln nur bei Vollautomatik; Ein-/Ausfuhr kennt keine Einfuhrschwelle 50, gesetzt wird der Sollbestand 90. Nichts im Spiel getestet. | siehe CHANGELOG 0.12 |
 | 10:51 | Prüfung 0.12 | Unabhängiger Agent: kein Sync-, Absturz- oder Hängerfund; KI, Ureinwohner, König unverändert. Drei Logikfunde behoben, DLL neu gebaut. | CvCityAI.cpp, CasualDashboard.py |
+| 11:26 | Fehlende Entwurfspunkte eingebaut | Vier Opus-Agenten: Nahrung +2, Kombinationswaren, Streifen-Regel, Transport auf Handrouten, Plan-Karten-Lücken. DLL-Bau fehlerfrei. Nichts im Spiel getestet. | siehe CHANGELOG 0.12 |

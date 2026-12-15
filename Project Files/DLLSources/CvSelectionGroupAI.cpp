@@ -963,8 +963,11 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 	const bool bIgnoreDanger = getIgnoreDangerStatus();
 	// R&R mod, vetiarvind, max yield import limit - end
 
-	// Casual: the casual transport rules only concern fully automated transports of human players
-	const bool bCasualRules = isHuman() && (getAutomateType() == AUTOMATE_TRANSPORT_FULL);
+	// Casual: the casual transport rules only concern automated transports of human players
+	// (full automation and routes assigned by hand); each rule still checks casualRouteHasRole
+	const bool bCasualRules = isHuman() && ((getAutomateType() == AUTOMATE_TRANSPORT_FULL) || (getAutomateType() == AUTOMATE_TRANSPORT_ROUTES));
+	// Casual: set when the 12-plot rule removed at least one route of this group
+	bool bCasualFarRouteFiltered = false;
 
 	// Erik: We need to determine if we're dealing with a coastal transport
 	bool bCoastalTransport = false;
@@ -1018,7 +1021,10 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 
 			// Casual: wagons do not serve role routes longer than 12 plots
 			if (bCasualRules && (getDomainType() == DOMAIN_LAND) && casualRouteHasRole(pRoute) && casualRouteTooFarForLand(pRoute))
+			{
+				bCasualFarRouteFiltered = true;
 				continue;
+			}
 
 			CvCity* pSourceCity = ::getCity(pRoute->getSourceCity());
 			CvArea* pSourceWaterArea = pSourceCity->waterArea();
@@ -1043,9 +1049,33 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 	}
 	else //human or non-automate-full case: just uses the unit's routes but the same logic as above..can be refactored as a function
 	{
+		// Casual: wagons skip role routes longer than 12 plots here too, but only if at least one
+		// of the hand-assigned routes remains; if all of them are too far, the player's order wins
+		bool bCasualSkipFarRoutes = false;
+		if (bCasualRules && (getDomainType() == DOMAIN_LAND))
+		{
+			for (it = m_aTradeRoutes.begin(); it != m_aTradeRoutes.end(); ++it)
+			{
+				const CvTradeRoute* pCasualRoute = kOwner.getTradeRoute(*it);
+				if (pCasualRoute != NULL && !(casualRouteHasRole(pCasualRoute) && casualRouteTooFarForLand(pCasualRoute)))
+				{
+					bCasualSkipFarRoutes = true;
+					break;
+				}
+			}
+		}
+
 		for (it = m_aTradeRoutes.begin(); it != m_aTradeRoutes.end(); ++it)
 		{
 			CvTradeRoute* pRoute = kOwner.getTradeRoute(*it);
+
+			// Casual: wagons do not serve role routes longer than 12 plots (unless all assigned routes are)
+			if (bCasualSkipFarRoutes && pRoute != NULL && casualRouteHasRole(pRoute) && casualRouteTooFarForLand(pRoute))
+			{
+				bCasualFarRouteFiltered = true;
+				continue;
+			}
+
 			CvCity* pSourceCity = ::getCity(pRoute->getSourceCity());
 			if (pSourceCity != NULL)
 			{
@@ -1443,6 +1473,43 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 	{
 		// Transport group is full and can't find any destination
 		CvCity* pCity = kOwner.AI_findBestPort();
+
+		// Casual: a wagon whose role route was dropped by the 12-plot rule must not stay loaded forever.
+		// If it stands in an own city and the port is missing, is this city or cannot be reached,
+		// it unloads everything here and waits for the next turn.
+		if (bCasualRules && bCasualFarRouteFiltered && (getDomainType() == DOMAIN_LAND)
+			&& (pPlotCity != NULL) && (pPlotCity->getOwnerINLINE() == getOwnerINLINE()))
+		{
+			bool bCasualPortReachable = false;
+			if (pCity != NULL && !atPlot(pCity->plot()))
+			{
+				int iCasualTurns = 0;
+				bCasualPortReachable = generatePath(plot(), pCity->plot(), (bIgnoreDanger ? MOVE_IGNORE_DANGER : MOVE_NO_ENEMY_TERRITORY), true, &iCasualTurns);
+			}
+			if (!bCasualPortReachable)
+			{
+				std::vector<CvUnit*> casualUnits;
+				CLLNode<IDInfo>* pCasualNode = plot()->headUnitNode();
+				while (pCasualNode != NULL)
+				{
+					CvUnit* pCargoUnit = plot()->getUnitNodeLoop(pCasualNode);
+					if (pCargoUnit != NULL && pCargoUnit->getYield() != NO_YIELD && pCargoUnit->isCargo())
+					{
+						CvUnit* pCargoTransport = pCargoUnit->getTransportUnit();
+						if (pCargoTransport != NULL && pCargoTransport->getGroup() == this && pCargoUnit->canUnload())
+						{
+							casualUnits.push_back(pCargoUnit);
+						}
+					}
+				}
+				for (uint iCasual = 0; iCasual < casualUnits.size(); ++iCasual)
+				{
+					unloadToCity(pPlotCity, casualUnits[iCasual], UnloadMode::Force);
+				}
+				return false;
+			}
+		}
+
 		if (pCity != NULL && !atPlot(pCity->plot()))
 		{
 			// check that the city is reachable

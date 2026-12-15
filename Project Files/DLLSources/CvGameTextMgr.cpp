@@ -3267,6 +3267,13 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 				szString.append(NEWLINE);
 				szString.append(gDLL->getText("TXT_KEY_CASUAL_PLAN_MAIN_GOOD", szChain.GetCString()));
 			}
+			// Casual: combination good (Entwurf 5.2) this site completes together with the rest of the plan
+			const YieldTypes eCombination = (YieldTypes)kGame.getCasualSiteCombination(eActive, iSite);
+			if (eCombination > NO_YIELD && eCombination < NUM_YIELD_TYPES)
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_CASUAL_PLAN_COMBINATION", GC.getYieldInfo(eCombination).getDescription()));
+			}
 			szString.append(NEWLINE);
 			szString.append(gDLL->getText("TXT_KEY_CASUAL_PLAN_PROFIT", kGame.getCasualSiteTargetPop(eActive, iSite), kGame.getCasualSiteValue(eActive, iSite)));
 			szString.append(NEWLINE);

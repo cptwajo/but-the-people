@@ -492,11 +492,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_MOD_CITIZENS_HELP</Tag>
-		<English>Place citizens: the game puts the colonists on fields and in buildings itself - food first, experts in their trade, the role's goods preferred. Click to switch on or off; it counts once you click 'Confirm plan'.</English>
-		<French>Place citizens: the game puts the colonists on fields and in buildings itself - food first, experts in their trade, the role's goods preferred. Click to switch on or off; it counts once you click 'Confirm plan'.</French>
-		<German>Bürger verteilen: Das Spiel setzt die Kolonisten selbst auf Felder und in Gebäude - Nahrung zuerst, Experten in ihren Beruf, Waren der Rolle bevorzugt. Klick schaltet ein oder aus; es gilt, sobald du 'Plan bestätigen' klickst.</German>
-		<Italian>Place citizens: the game puts the colonists on fields and in buildings itself - food first, experts in their trade, the role's goods preferred. Click to switch on or off; it counts once you click 'Confirm plan'.</Italian>
-		<Spanish>Place citizens: the game puts the colonists on fields and in buildings itself - food first, experts in their trade, the role's goods preferred. Click to switch on or off; it counts once you click 'Confirm plan'.</Spanish>
+		<English>Place citizens: the game puts the colonists on fields and in buildings itself - food first, experts in their trade, the role's goods preferred. Unticked, every colonist stays locked in his current job until you move him. Click to switch on or off; it counts once you click 'Confirm plan'.</English>
+		<French>Place citizens: the game puts the colonists on fields and in buildings itself - food first, experts in their trade, the role's goods preferred. Unticked, every colonist stays locked in his current job until you move him. Click to switch on or off; it counts once you click 'Confirm plan'.</French>
+		<German>Bürger verteilen: Das Spiel setzt die Kolonisten selbst auf Felder und in Gebäude - Nahrung zuerst, Experten in ihren Beruf, Waren der Rolle bevorzugt. Ohne Haken bleibt jeder Kolonist fest an seiner jetzigen Arbeit, bis du ihn versetzt. Klick schaltet ein oder aus; es gilt, sobald du 'Plan bestätigen' klickst.</German>
+		<Italian>Place citizens: the game puts the colonists on fields and in buildings itself - food first, experts in their trade, the role's goods preferred. Unticked, every colonist stays locked in his current job until you move him. Click to switch on or off; it counts once you click 'Confirm plan'.</Italian>
+		<Spanish>Place citizens: the game puts the colonists on fields and in buildings itself - food first, experts in their trade, the role's goods preferred. Unticked, every colonist stays locked in his current job until you move him. Click to switch on or off; it counts once you click 'Confirm plan'.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_MOD_BUILD_HELP</Tag>
@@ -508,19 +508,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_MOD_EXPORT_HELP</Tag>
-		<English>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships on full automation then carry them. Click to switch on or off; it counts once you click 'Confirm plan'.</English>
-		<French>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships on full automation then carry them. Click to switch on or off; it counts once you click 'Confirm plan'.</French>
-		<German>Überschuss abholen: Waren über dem Eigenbedarf + 50 werden zur Ausfuhr markiert, die Hauptstadt führt sie ein. Wagen und Schiffe mit Vollautomatik fahren sie dann. Klick schaltet ein oder aus; es gilt, sobald du 'Plan bestätigen' klickst.</German>
-		<Italian>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships on full automation then carry them. Click to switch on or off; it counts once you click 'Confirm plan'.</Italian>
-		<Spanish>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships on full automation then carry them. Click to switch on or off; it counts once you click 'Confirm plan'.</Spanish>
+		<English>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships on full automation then carry them. Unticked, the exports the plan set here are removed; your own settings stay. Click to switch on or off; it counts once you click 'Confirm plan'.</English>
+		<French>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships on full automation then carry them. Unticked, the exports the plan set here are removed; your own settings stay. Click to switch on or off; it counts once you click 'Confirm plan'.</French>
+		<German>Überschuss abholen: Waren über dem Eigenbedarf + 50 werden zur Ausfuhr markiert, die Hauptstadt führt sie ein. Wagen und Schiffe mit Vollautomatik fahren sie dann. Ohne Haken fallen die Ausfuhren weg, die der Plan hier gesetzt hat; deine eigenen bleiben. Klick schaltet ein oder aus; es gilt, sobald du 'Plan bestätigen' klickst.</German>
+		<Italian>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships on full automation then carry them. Unticked, the exports the plan set here are removed; your own settings stay. Click to switch on or off; it counts once you click 'Confirm plan'.</Italian>
+		<Spanish>Pick up surplus: goods above the colony's own need + 50 are marked for export, the capital imports them. Wagons and ships on full automation then carry them. Unticked, the exports the plan set here are removed; your own settings stay. Click to switch on or off; it counts once you click 'Confirm plan'.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_MOD_SUPPLY_HELP</Tag>
-		<English>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list, up to 90. Click to switch on or off; it counts once you click 'Confirm plan'.</English>
-		<French>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list, up to 90. Click to switch on or off; it counts once you click 'Confirm plan'.</French>
-		<German>Nachschub: Die Stadt führt ein, was ihre Werkstätten verbrauchen (zum Beispiel Erz für die Schmiede), und Werkzeug für ihre Bauliste, bis 90. Klick schaltet ein oder aus; es gilt, sobald du 'Plan bestätigen' klickst.</German>
-		<Italian>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list, up to 90. Click to switch on or off; it counts once you click 'Confirm plan'.</Italian>
-		<Spanish>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list, up to 90. Click to switch on or off; it counts once you click 'Confirm plan'.</Spanish>
+		<English>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list. Wagons come when the stock falls below 50 and fill it up to 100; from 66 on it counts as full. Unticked, the imports of these goods are removed; imports of other goods stay. Click to switch on or off; it counts once you click 'Confirm plan'.</English>
+		<French>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list. Wagons come when the stock falls below 50 and fill it up to 100; from 66 on it counts as full. Unticked, the imports of these goods are removed; imports of other goods stay. Click to switch on or off; it counts once you click 'Confirm plan'.</French>
+		<German>Nachschub: Die Stadt führt ein, was ihre Werkstätten verbrauchen (zum Beispiel Erz für die Schmiede), und Werkzeug für ihre Bauliste. Wagen kommen, wenn der Vorrat unter 50 fällt, und füllen bis 100 auf; ab 66 gilt er als voll. Ohne Haken fällt die Einfuhr dieser Waren weg; Einfuhren anderer Waren bleiben. Klick schaltet ein oder aus; es gilt, sobald du 'Plan bestätigen' klickst.</German>
+		<Italian>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list. Wagons come when the stock falls below 50 and fill it up to 100; from 66 on it counts as full. Unticked, the imports of these goods are removed; imports of other goods stay. Click to switch on or off; it counts once you click 'Confirm plan'.</Italian>
+		<Spanish>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list. Wagons come when the stock falls below 50 and fill it up to 100; from 66 on it counts as full. Unticked, the imports of these goods are removed; imports of other goods stay. Click to switch on or off; it counts once you click 'Confirm plan'.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_MISSING</Tag>
@@ -553,6 +553,14 @@
 		<German>Straße oder Küste bis %s1 - einen Pionier eine Straße bauen lassen</German>
 		<Italian>a road or coast link to %s1 - let a pioneer build a road</Italian>
 		<Spanish>a road or coast link to %s1 - let a pioneer build a road</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_NEED_LINK_FAR</Tag>
+		<English>a shorter way to %s1: it is %d2 squares away, wagons do not serve routes longer than %d3 - found colonies closer, use a coastal site with a ship, or carry goods by hand</English>
+		<French>a shorter way to %s1: it is %d2 squares away, wagons do not serve routes longer than %d3 - found colonies closer, use a coastal site with a ship, or carry goods by hand</French>
+		<German>ein kürzerer Weg nach %s1: %d2 Felder entfernt, Wagen fahren keine Strecken über %d3 - Städte näher gründen, einen Küstenplatz mit Schiff nutzen oder Waren von Hand tragen</German>
+		<Italian>a shorter way to %s1: it is %d2 squares away, wagons do not serve routes longer than %d3 - found colonies closer, use a coastal site with a ship, or carry goods by hand</Italian>
+		<Spanish>a shorter way to %s1: it is %d2 squares away, wagons do not serve routes longer than %d3 - found colonies closer, use a coastal site with a ship, or carry goods by hand</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_NEED_SHIP</Tag>
@@ -636,11 +644,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_CONFIRM_HELP</Tag>
-		<English>Confirm plan: sets the role of this colony and switches on the ticked parts. All players see the same. Changes only what differs from now; you can change anything by hand later.</English>
-		<French>Confirm plan: sets the role of this colony and switches on the ticked parts. All players see the same. Changes only what differs from now; you can change anything by hand later.</French>
-		<German>Plan bestätigen: setzt die Rolle dieser Stadt und schaltet die angehakten Teile ein. Alle Spieler sehen dasselbe. Geändert wird nur, was abweicht; von Hand kannst du später alles ändern.</German>
-		<Italian>Confirm plan: sets the role of this colony and switches on the ticked parts. All players see the same. Changes only what differs from now; you can change anything by hand later.</Italian>
-		<Spanish>Confirm plan: sets the role of this colony and switches on the ticked parts. All players see the same. Changes only what differs from now; you can change anything by hand later.</Spanish>
+		<English>Confirm plan: sets the role of this colony, switches on the ticked parts and switches off the unticked ones. All players see the same. Changes only what differs from now; you can change anything by hand later.</English>
+		<French>Confirm plan: sets the role of this colony, switches on the ticked parts and switches off the unticked ones. All players see the same. Changes only what differs from now; you can change anything by hand later.</French>
+		<German>Plan bestätigen: setzt die Rolle dieser Stadt, schaltet die angehakten Teile ein und die nicht angehakten aus. Alle Spieler sehen dasselbe. Geändert wird nur, was abweicht; von Hand kannst du später alles ändern.</German>
+		<Italian>Confirm plan: sets the role of this colony, switches on the ticked parts and switches off the unticked ones. All players see the same. Changes only what differs from now; you can change anything by hand later.</Italian>
+		<Spanish>Confirm plan: sets the role of this colony, switches on the ticked parts and switches off the unticked ones. All players see the same. Changes only what differs from now; you can change anything by hand later.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_CHANGE</Tag>

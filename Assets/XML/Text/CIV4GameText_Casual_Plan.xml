@@ -113,4 +113,12 @@
 		<Italian>Forest plots: %d1 (keep at least %d2)</Italian>
 		<Spanish>Forest plots: %d1 (keep at least %d2)</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_PLAN_COMBINATION</Tag>
+		<English>Completes a combination good with the rest of the plan: %s1</English>
+		<French>Completes a combination good with the rest of the plan: %s1</French>
+		<German>Ergänzt eine Kombinationsware mit dem übrigen Plan: %s1</German>
+		<Italian>Completes a combination good with the rest of the plan: %s1</Italian>
+		<Spanish>Completes a combination good with the rest of the plan: %s1</Spanish>
+	</TEXT>
 </Civ4GameText>

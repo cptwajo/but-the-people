@@ -320,6 +320,7 @@ protected:
 	int AI_casualInputCoverPercent(ProfessionTypes eProfession, const CvUnit& kUnit, const CvUnit* pDisplaceUnit, int iInputPerYield) const;
 	int AI_casualBasicNeedBonus(ProfessionTypes eProfession, const CvUnit& kUnit, const CvUnit* pDisplaceUnit) const;
 	void AI_casualFoodFollowUp();
+	bool AI_casualIsFoodSurplusProtected(const CvUnit& kUnit) const; // Casual: +2 step must not move this citizen
 	bool AI_casualChooseProduction();
 	bool AI_casualToolsReady(int iToolsNeeded) const;
 	bool AI_casualReforestTarget(const CvPlot* pPlot) const;

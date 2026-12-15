@@ -56,6 +56,13 @@ namespace CasualEconomy
 		int aiYieldValue[NUM_YIELD_TYPES];
 	};
 	bool evaluateSite(const CvPlot* pCenter, PlayerTypes ePlayer, int iTargetPop, int iFlags, SiteInfo& kInfo);
+	CasualRoleTypes suggestRoleInfo(const CvCity* pCity, SiteInfo& kInfo);	// suggestRole with the full evaluation of the city
+
+	// Casual: combination goods (Entwurf 5.2): goods made from two inputs, e.g. silverware = silver + tools.
+	// abPlanYields: NUM_YIELD_TYPES flags, the goods the plan already brings (raw or processed).
+	void addPlanYields(const SiteInfo& kInfo, bool* abPlanYields);
+	// bonus (gold x100) for a site that completes a combination good of the plan; NO_YIELD / 0 if none
+	int combinationBonus(PlayerTypes ePlayer, const bool* abPlanYields, const SiteInfo& kInfo, YieldTypes* peCombination);
 
 	// plot value cache for one display computation (settlement plan); game logic never turns it on
 	void beginPlotCache(PlayerTypes ePlayer);

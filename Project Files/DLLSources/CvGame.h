@@ -67,6 +67,7 @@ public:
 	bool isCasualSiteCapital(PlayerTypes ePlayer, int iIndex) const;
 	int getCasualSiteForest(PlayerTypes ePlayer, int iIndex) const;
 	int getCasualSiteTargetPop(PlayerTypes ePlayer, int iIndex) const;
+	int getCasualSiteCombination(PlayerTypes ePlayer, int iIndex) const;	// Casual: YieldTypes of the combination good the site completes, NO_YIELD if none
 	int getCasualSiteYields(const CvPlot* pPlot, PlayerTypes ePlayer, YieldTypes eYield) const;
 
 	void updateCitySight(bool bIncrement);

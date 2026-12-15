@@ -46,6 +46,7 @@ namespace
 	const int CASUAL_BASIC_NEED_BONUS = 10000;		// first carpenter / first statesman (about 1.5 times a good plot worker)
 	const int CASUAL_STATESMAN_MIN_POP = 6;
 	const int CASUAL_GENERAL_BUILDINGS_MIN_POP = 8;	// medical office, tavern, well from size 8
+	const int CASUAL_FOOD_SURPLUS_TARGET = 2;		// Casual: food surplus aimed for below the target size (rule 1)
 
 	// Casual: pioneers (Entwurf 6.5)
 	const int CASUAL_CLEAR_GAIN_PERCENT = 150;		// clear a normal forest plot only if its value rises by half
@@ -7020,16 +7021,24 @@ int CvCityAI::AI_casualBasicNeedBonus(ProfessionTypes eProfession, const CvUnit&
 
 // Casual: rule 1, food follow-up. While the food is negative, the citizen with the lowest value
 // moves to the best free food plot. At most one move per citizen; locked citizens are never touched.
+// Casual: below the target size (capital 16, others 10) the follow-up continues up to a surplus of +2.
+// That second step never moves the only carpenter/statesman of rule 5 nor the only lumberjack feeding
+// a carpenter. Moved citizens produce food and are skipped afterwards, so no move is undone.
 void CvCityAI::AI_casualFoodFollowUp()
 {
 	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(getCivilizationType());
 	const int iMaxRounds = getPopulation();
+	// Casual: Entwurf 6.2 rule 1, +2 until the target size, above it only >= 0
+	const int iTargetFood = (getPopulation() < CasualEconomy::targetPop(isCapital())) ? CASUAL_FOOD_SURPLUS_TARGET : 0;
 	for (int iRound = 0; iRound < iMaxRounds; ++iRound)
 	{
-		if (foodDifference() >= 0)
+		const int iFoodDifference = foodDifference();
+		if (iFoodDifference >= iTargetFood)
 		{
 			return;
 		}
+		// Casual: negative food overrides everything; the +2 step must not break other rules
+		const bool bSurplusStep = (iFoodDifference >= 0);
 
 		CvUnit* pBestUnit = NULL;
 		int iBestUnitValue = MAX_INT;
@@ -7044,6 +7053,10 @@ void CvCityAI::AI_casualFoodFollowUp()
 				continue;
 			}
 			if (casualProfessionProduces(GC.getProfessionInfo(pLoopUnit->getProfession()), YIELD_FOOD))
+			{
+				continue;
+			}
+			if (bSurplusStep && AI_casualIsFoodSurplusProtected(*pLoopUnit))
 			{
 				continue;
 			}
@@ -7130,6 +7143,51 @@ void CvCityAI::AI_casualFoodFollowUp()
 			return;
 		}
 	}
+}
+
+// Casual: the +2 food step (rule 1) must not break rule 5: it keeps the only carpenter, the only
+// statesman and the only lumberjack while a carpenter works. Read-only, no randomness.
+bool CvCityAI::AI_casualIsFoodSurplusProtected(const CvUnit& kUnit) const
+{
+	const ProfessionTypes eProfession = kUnit.getProfession();
+	if (eProfession == NO_PROFESSION)
+	{
+		return false;
+	}
+	// only carpenter / only statesman (rule 5 gives them the basic need bonus)
+	if (AI_casualBasicNeedBonus(eProfession, kUnit, NULL) > 0)
+	{
+		return true;
+	}
+	if (!isProduction() || !casualProfessionProduces(GC.getProfessionInfo(eProfession), YIELD_LUMBER))
+	{
+		return false;
+	}
+	// only lumber producer while a carpenter works
+	bool bCarpenter = false;
+	for (uint iUnit = 0; iUnit < m_aPopulationUnits.size(); ++iUnit)
+	{
+		const CvUnit* pLoopUnit = m_aPopulationUnits[iUnit];
+		if (pLoopUnit == NULL || pLoopUnit == &kUnit)
+		{
+			continue;
+		}
+		const ProfessionTypes eLoopProfession = pLoopUnit->getProfession();
+		if (eLoopProfession == NO_PROFESSION)
+		{
+			continue;
+		}
+		const CvProfessionInfo& kLoopProfession = GC.getProfessionInfo(eLoopProfession);
+		if (casualProfessionProduces(kLoopProfession, YIELD_LUMBER))
+		{
+			return false;
+		}
+		if (!kLoopProfession.isWorkPlot() && casualProfessionProduces(kLoopProfession, YIELD_HAMMERS))
+		{
+			bCarpenter = true;
+		}
+	}
+	return bCarpenter;
 }
 
 bool CvCityAI::AI_casualToolsReady(int iToolsNeeded) const
