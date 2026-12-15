@@ -251,10 +251,14 @@ Für 10 und 11 und für die Preiskopplungen der DLL (Rohware zieht Preis der Fer
 
 ### G8. Befehle
 
+**Erledigt in 0.10:** In der Befehlsleiste stehen nur noch „Gehe zu“ und „Straße bauen bis“. „Gehe zu (alle dieses Typs)“, „Gehe zu (alle)“, „Landstraße bauen bis“ und „Pflasterstraße bauen bis“ sind ausgeblendet, die Tastenkürzel gehen weiter. Pionier-Aufträge ohne Nutzen (Steinbruch, Lehmgrube, Saline, Weinberg, Sammelstelle, Pflanzerlager, Wüste bewässern, 9× Aufforsten) sind gesperrt.
+
 - „Gehe zu“: heute mehrere Varianten (Weg über Straße, über Landstraße, gefährliche und direkte Wege). Künftig ein Befehl „Gehe zu“; die Varianten verschwinden aus der Befehlsleiste.
 - Segelziele Europa, Afrika und Port Royal bleiben (Entscheidung vom 14.12.).
 
 ### G9. Namen Deutsch und Englisch
+
+**Erledigt in 0.10:** Tabelle in `NAMEN.md`, 25 Namen korrigiert (`casual-tools/names_apply.py`). „Truppentransporter“ heißt jetzt „Conestoga-Wagen“, weil „Planwagen“ schon vergeben ist.
 
 Nach dem Umbau werden alle verbleibenden Namen von Waren, Berufen, Einheiten, Gebäuden und Schiffen in einer Tabelle Deutsch/Englisch geprüft (`docs/casual/NAMEN.md`). Bereits gefundene Fehler:
 
@@ -278,6 +282,14 @@ Nach dem Umbau werden alle verbleibenden Namen von Waren, Berufen, Einheiten, Ge
 „Zimmermeister“ für „Master Carpenter“ ist richtiges Deutsch; falls ein anderer Name gemeint war, bitte melden.
 
 ---
+
+## J. Noch komplexer als das Grundspiel
+
+Übersicht und Vorschläge in `KOMPLEXITAET.md` (Stadtwerte Gesundheit/Zufriedenheit/Verbrechen, 4. und 5. Ausbaustufen, Flucht und Aufstand, sechs Landtransporte, Nachfrage-Ereignisse). Wartet auf wajos Entscheidung.
+
+## J. Noch komplexer als das Grundspiel
+
+Übersicht und Vorschläge in `KOMPLEXITAET.md` (Stadtwerte Gesundheit/Zufriedenheit/Verbrechen, 4. und 5. Ausbaustufen, Flucht und Aufstand, sechs Landtransporte, Nachfrage-Ereignisse). Wartet auf wajos Entscheidung.
 
 ## H. Was bleibt wie es ist
 

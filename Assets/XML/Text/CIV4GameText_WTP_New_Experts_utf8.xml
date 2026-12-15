@@ -658,14 +658,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_LEATHER_TAYLOR</Tag>
-		<English>Master Leatherworker:Master Leatherworkers</English>
+		<English>Master Upholsterer:Master Upholsterers</English>
 		<French>
 			<Text>Maître maroquinier:Maîtres maroquiniers</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Meister-Lederschneider:Meister-Lederschneider</Text>
+			<Text>Polsterermeister:Polsterermeister</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>

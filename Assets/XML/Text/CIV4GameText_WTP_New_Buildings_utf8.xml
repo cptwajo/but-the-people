@@ -105,10 +105,10 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LEATHER_PADDER_HOUSE</Tag>
-		<English>Leatherworker's House</English>
+		<English>Upholsterer's House</English>
 		<French>Maison du maroquinier</French>
 		<German>
-			<Text>Haus des Lederschneiders</Text>
+			<Text>Haus des Polsterers</Text>
 			<Gender>Neuter</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -116,10 +116,10 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LEATHER_PADDER_SHOP</Tag>
-		<English>Leatherworker's Shop</English>
+		<English>Upholstery</English>
 		<French>Atelier du Maroquinier</French>
 		<German>
-			<Text>Lederwarenladen</Text>
+			<Text>Polsterei</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -127,10 +127,10 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_LEATHER_PADDER_FACTORY</Tag>
-		<English>Leather Coat Factory</English>
+		<English>Upholstery Works</English>
 		<French>Usine de maroquinerie</French>
 		<German>
-			<Text>Lederwarenfabrik</Text>
+			<Text>Polstermanufaktur</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</German>

@@ -599,7 +599,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_PROFESSION_PADDED_FURNITURE_MAKER_DOWNS</Tag>
 		<English>
-			<Text>Upholsterer (Down):Upholsterers (Down)</Text>
+			<Text>Upholsterer (Furniture):Upholsterers (Furniture)</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</English>
@@ -609,7 +609,7 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Polsterer (Möbel, Daunen):Polsterer (Möbel, Daunen)</Text>
+			<Text>Polsterer (Möbel):Polsterer (Möbel)</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>
@@ -954,7 +954,7 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Schneider (Festtagskleider):Schneider (Festtagskleider)</Text>
+			<Text>Schneider (Festliche Kleidung):Schneider (Festliche Kleidung)</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>
@@ -1043,7 +1043,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_PROFESSION_LEATHER_PADDER_COATS_DOWNS</Tag>
 		<English>
-			<Text>Coat Maker (Lined Leather, Downs):Coat Maker (Lined Leather, Downs)</Text>
+			<Text>Upholsterer (Coats):Upholsterers (Coats)</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</English>
@@ -1053,7 +1053,7 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Polsterer (Ledermäntel, Daunen):Polsterer (Ledermäntel, Daunen)</Text>
+			<Text>Polsterer (Mäntel):Polsterer (Mäntel)</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>
@@ -1252,7 +1252,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_PROFESSION_BAKER_BARLEY</Tag>
 		<English>
-			<Text>Baker (Barley): Bakers (Barley)</Text>
+			<Text>Baker:Bakers</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</English>
@@ -1262,7 +1262,7 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Bäcker (Gerste):Bäcker (Gerste)</Text>
+			<Text>Bäcker:Bäcker</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>

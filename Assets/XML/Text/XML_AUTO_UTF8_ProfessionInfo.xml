@@ -740,7 +740,7 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Siedler:Siedler</Text>
+			<Text>Kolonist:Kolonisten</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>
@@ -1237,7 +1237,7 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Pelzhändler:Pelzhändler</Text>
+			<Text>Kürschner:Kürschner</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>
@@ -1419,7 +1419,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_PROFESSION_GOLD_MINER</Tag>
 		<English>
-			<Text>Miner (Gold):Miners (Gold)</Text>
+			<Text>Miner (Silver):Miners (Silver)</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</English>
@@ -1429,7 +1429,7 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Schürfer (Gold):Schürfer (Gold)</Text>
+			<Text>Schürfer (Silber):Schürfer (Silber)</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>
@@ -2159,7 +2159,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_PROFESSION_RANCHER</Tag>
 		<English>
-			<Text>Rancher:Ranchers</Text>
+			<Text>Horse Breeder:Horse Breeders</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</English>
@@ -2169,7 +2169,7 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Züchter (Pferde):Züchter (Pferde)</Text>
+			<Text>Pferdezüchter:Pferdezüchter</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>

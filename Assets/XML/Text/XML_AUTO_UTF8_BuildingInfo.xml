@@ -499,13 +499,13 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_CIGAR_FACTORY</Tag>
-		<English>Cigar and Tea Factory</English>
+		<English>Cigar Factory</English>
 		<French>
 			<Text>Usine de cigares:Usines de cigares</Text>
 			<Gender>Female</Gender>
 			<Plural>0:1</Plural>
 		</French>
-		<German>Zigarren- und Teefabrik</German>
+		<German>Zigarrenfabrik</German>
 		<Italian>
 			<Text>Fabbrica di sigari</Text>
 			<Gender>Female</Gender>
@@ -1409,14 +1409,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_HORSE_MARKET</Tag>
-		<English>Grand Horse and Cattle Market</English>
+		<English>Grand Horse Market</English>
 		<French>
 			<Text>Grande halle aux bestiaux</Text>
 			<Gender>Female</Gender>
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Großer Viehmarkt</Text>
+			<Text>Großer Pferdemarkt</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -1673,7 +1673,7 @@
 			<Plural>0</Plural>
 		</French>
 		<German>
-			<Text>Kathedrale des Erzbishofs</Text>
+			<Text>Kathedrale des Erzbischofs</Text>
 			<Gender>Male</Gender>
 			<Plural>0</Plural>
 		</German>
@@ -2488,13 +2488,13 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TOBACCONIST_HOUSE</Tag>
-		<English>Tobacco and Yerba House</English>
+		<English>Tobacconist's House</English>
 		<French>
 			<Text>Maison du cigarier:Maisons de cigarier</Text>
 			<Gender>Female</Gender>
 			<Plural>0:1</Plural>
 		</French>
-		<German>Tabak- und Teehaus</German>
+		<German>Haus des Tabakhändlers</German>
 		<Italian>
 			<Text>Casa del tabaccaio</Text>
 			<Gender>Female</Gender>
@@ -2525,13 +2525,13 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILDING_TOBACCONIST_SHOP</Tag>
-		<English>Tobacco and Yerba Shop</English>
+		<English>Tobacconist's Shop</English>
 		<French>
 			<Text>Boutique de tabac:Boutiques de tabac</Text>
 			<Gender>Female</Gender>
 			<Plural>0:1</Plural>
 		</French>
-		<German>Tabak- und Teeladen</German>
+		<German>Tabakladen</German>
 		<Italian>
 			<Text>Negozio del tabaccaio</Text>
 			<Gender>Male</Gender>

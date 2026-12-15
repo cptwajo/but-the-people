@@ -115,7 +115,7 @@
 			<bShiftDownAlt>0</bShiftDownAlt>
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
-			<bVisible>1</bVisible>
+			<bVisible>0</bVisible>
 			<bGotoPlot>1</bGotoPlot>
 			<bHighlightPlot>0</bHighlightPlot>
 			<bSelectType>1</bSelectType>
@@ -138,7 +138,7 @@
 			<bShiftDownAlt>0</bShiftDownAlt>
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
-			<bVisible>1</bVisible>
+			<bVisible>0</bVisible>
 			<bGotoPlot>1</bGotoPlot>
 			<bHighlightPlot>0</bHighlightPlot>
 			<bSelectType>0</bSelectType>
@@ -208,7 +208,7 @@
 			<bShiftDownAlt>0</bShiftDownAlt>
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
-			<bVisible>1</bVisible>
+			<bVisible>0</bVisible>
 			<bGotoPlot>1</bGotoPlot>
 			<bHighlightPlot>0</bHighlightPlot>
 			<bSelectType>0</bSelectType>
@@ -231,7 +231,7 @@
 			<bShiftDownAlt>0</bShiftDownAlt>
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
-			<bVisible>1</bVisible>
+			<bVisible>0</bVisible>
 			<bGotoPlot>1</bGotoPlot>
 			<bHighlightPlot>0</bHighlightPlot>
 			<bSelectType>0</bSelectType>

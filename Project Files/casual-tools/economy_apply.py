@@ -337,6 +337,12 @@ def units():
 	log.append('units: %d changed' % n)
 
 # ---------------------------------------------------------------- 7. CivEffect: forbid professions, buildings, units, goods
+# pioneer orders that make nothing any more (their goods are gone) or only add depth
+REMOVED_BUILDS = """QUARRY CLAY_PIT SALINA VINEYARD COLLECTORS_POST COLLECTORS_POST2 DESERT_IRRIGATION
+REFORESTATION_GRASS REFORESTATION_WETLAND REFORESTATION_PLAINS REFORESTATION_SHRUBLAND
+REFORESTATION_PLAINS_FERTILE REFORESTATION_MARSH REFORESTATION_SAVANNAH REFORESTATION_TUNDRA
+REFORESTATION_TAIGA""".split()
+
 def civeffect():
 	rel = 'CivEffects/CIV4CivEffectsInfos.xml'
 	s = load(rel)
@@ -350,7 +356,9 @@ def civeffect():
 	bonus = '\t\t\t\t<AllowBuildingClass>%s\t\t\t\t\t<eBuildingClass>BUILDINGCLASS_BONUS</eBuildingClass>%s\t\t\t\t\t<iAllow>-50</iAllow>%s\t\t\t\t</AllowBuildingClass>%s' % (nl, nl, nl, nl)
 	bld = group('AllowBuildingClasses', 'AllowBuildingClass', 'eBuildingClass', 'BUILDINGCLASS_', REMOVED_BUILDING_CLASSES)
 	bld = bld.replace('<AllowBuildingClasses>' + nl, '<AllowBuildingClasses>' + nl + bonus, 1)
-	tg = ('\t\t<TagGroupAllow>' + nl + bld
+	tg = ('\t\t<TagGroupAllow>' + nl
+		+ group('AllowBuilds', 'AllowBuild', 'eBuild', 'BUILD_', REMOVED_BUILDS)
+		+ bld
 		+ group('AllowProfessions', 'AllowProfession', 'eProfession', 'PROFESSION_', REMOVED_PROFESSIONS)
 		+ group('AllowUnitClasses', 'AllowUnitClass', 'eUnitClass', 'UNITCLASS_', REMOVED_EXPERTS)
 		+ group('AllowYields', 'AllowYield', 'eYield', 'YIELD_', REMOVED)
@@ -358,6 +366,7 @@ def civeffect():
 	nb = re.sub(r'[ \t]*<TagGroupAllow>.*?</TagGroupAllow>[ \t]*\r?\n', lambda x: tg, b, count=1, flags=re.S)
 	s = s[:m.start()] + nb + s[m.end():]
 	save(rel, s)
+	log.append('CivEffect DEFAULT_ALL: forbids %d pioneer orders' % len(REMOVED_BUILDS))
 	log.append('CivEffect DEFAULT_ALL: forbids %d building classes, %d professions, %d unit classes, %d goods'
 		% (len(REMOVED_BUILDING_CLASSES), len(REMOVED_PROFESSIONS), len(REMOVED_EXPERTS), len(REMOVED)))
 

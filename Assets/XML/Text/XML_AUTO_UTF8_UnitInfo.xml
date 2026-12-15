@@ -576,7 +576,7 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Lateinersegelkaravelle:Lateinersegelkaravellen</Text>
+			<Text>Karavelle:Karavellen</Text>
 			<Gender>Female</Gender>
 			<Plural>0:1</Plural>
 		</German>
@@ -775,7 +775,7 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Truppentransporter:Truppentransporter</Text>
+			<Text>Conestoga-Wagen:Conestoga-Wagen</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>
@@ -1854,7 +1854,7 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Ausgebildeter Arzt:Ausgebildete Ärzte</Text>
+			<Text>Angesehener Arzt:Angesehene Ärzte</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>
@@ -2352,14 +2352,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_FUR_TRADER</Tag>
-		<English>Master Fur Trader:Master Fur Traders</English>
+		<English>Master Furrier:Master Furriers</English>
 		<French>
 			<Text>Maître fourreur:Maîtres fourreurs</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Meister-Pelzhändler:Meister-Pelzhändler</Text>
+			<Text>Kürschnermeister:Kürschnermeister</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>
@@ -3701,7 +3701,7 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Westindienfahrer:Westindienfahrer</Text>
+			<Text>Handelsschiff:Handelsschiffe</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>
@@ -3912,7 +3912,7 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Indianer:Indianer</Text>
+			<Text>Ureinwohner:Ureinwohner</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>
@@ -4625,14 +4625,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_RANCHER</Tag>
-		<English>Expert Rancher:Expert Ranchers</English>
+		<English>Expert Horse Breeder:Expert Horse Breeders</English>
 		<French>
 			<Text>Expert éleveur:Experts éleveurs</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Erfahrener Züchter:Erfahrene Züchter</Text>
+			<Text>Erfahrener Pferdezüchter:Erfahrene Pferdezüchter</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>
@@ -5608,7 +5608,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_SPICE_TRADER</Tag>
 		<English>
-			<Text>Master Spice Trader:Master Spice Traders</Text>
+			<Text>Master Silversmith:Master Silversmiths</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</English>
@@ -5618,7 +5618,7 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Meister-Gewürzhändler:Meister-Gewürzhändler</Text>
+			<Text>Silberschmiedemeister:Silberschmiedemeister</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>
