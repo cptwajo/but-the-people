@@ -6226,9 +6226,12 @@ void CvCity::alterUnitWorkingBuilding(BuildingTypes eBuilding, int iUnitId, bool
 								const int iUnproducedAmount = (getYieldStored((YieldTypes)professionInfo.getYieldsConsumed(0)) +
 									getYieldRate((YieldTypes)professionInfo.getYieldsConsumed(0))) - getProfessionInput(eLoopProfession, pUnit);
 								// R&R, ray , MYCP partially based on code of Aymerick - END
-								if (iUnproducedAmount < 0)
+								// Casual: iProfessionOutput is 0 for buildings without workers (and input / output can be 0): skip, never divide by 0
+								const int iProfessionOutput = getProfessionOutput(eLoopProfession, pUnit);
+								const int iInputPerOutput = (iProfessionOutput != 0) ? getProfessionInput(eLoopProfession, pUnit) / iProfessionOutput : 0;
+								if (iUnproducedAmount < 0 && iInputPerOutput != 0)
 								{
-									iLoopYieldAmount += (iUnproducedAmount / (getProfessionInput(eLoopProfession, pUnit) / getProfessionOutput(eLoopProfession, pUnit)));
+									iLoopYieldAmount += (iUnproducedAmount / iInputPerOutput);
 									//Androrc Multiple Professions per Building 1.3 Start
 									if (iLoopYieldAmount < 0)
 									{

@@ -15,7 +15,7 @@ $ErrorActionPreference = "Stop"
 $ue = [char]0x00FC
 $dash = [char]0x2013
 
-$ModDir = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path.TrimEnd('\')
+$ModDir = (Resolve-Path $PSScriptRoot).Path.TrimEnd([char]92)
 $TextExt = @(".xml", ".py", ".txt", ".ini", ".bat", ".colonizationwbsave")
 $Latin1 = [System.Text.Encoding]::GetEncoding(28591)
 $Utf8 = New-Object System.Text.UTF8Encoding($false)
@@ -37,7 +37,7 @@ foreach ($sSub in @("Assets\XML", "Assets\Python", "PrivateMaps")) {
 		Write-Host "WARNUNG: Ordner $sSub fehlt." -ForegroundColor Red
 		continue
 	}
-	foreach ($f in (Get-ChildItem -LiteralPath $sDir -Recurse -Force -File)) {
+	foreach ($f in (Get-ChildItem -LiteralPath $sDir -Recurse -File)) {
 		if ($f.Extension -ieq ".pyc") { continue }
 		if ($f.FullName -match '\\__pycache__\\') { continue }
 		if ($f.Name -ieq ".gitattributes" -or $f.Name -ieq ".gitignore" -or $f.Name -ieq ".editorconfig") { continue }

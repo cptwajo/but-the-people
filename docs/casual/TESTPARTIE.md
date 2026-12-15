@@ -8,7 +8,7 @@ Kurzanleitung für eine Testpartie, allein oder zu mehreren. Ziel: sehen, ob die
 2. Einzelspieler oder Mehrspieler → **Spiel individuell anpassen**.
 3. Empfohlene Einstellungen:
    - **Spielgeschwindigkeit:** Casual M (etwa 160 Runden, ein langer Abend). Für einen kürzeren Abend Casual S (etwa 110 Runden), für zwei Abende Casual L (etwa 240). Ein Rundenlimit gibt es nicht.
-   - **Spieloptionen:** Kleineres Königliches Expeditionskorps an (halbiert auch die Startarmee). Wer weniger Text will: Keine Ereignisse.
+   - **Spieloptionen:** Kleineres Königliches Expeditionskorps an (halbiert auch die Startarmee). Wer weniger Text will: Keine Zufallsereignisse.
    - **Karte:** klein oder Standard, 2–4 Kolonialmächte.
 4. Im Mehrspieler: alle mit derselben festen Version `casual-v<Version>` aus den Releases, Anleitung für Mitspieler: `INSTALLATION.md`, Details: `MEHRSPIELER.md`.
 

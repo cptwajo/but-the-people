@@ -25,7 +25,7 @@ Feste Versionen bleiben erhalten. Daneben gibt es den Snapshot `casual-snapshot`
 
 ## Vor dem Spiel: Prüfsumme vergleichen
 
-Jeder doppelklickt `Casual-Pruefsumme.bat` im Mod-Ordner (`Mods\ButThePeople\`). Das Fenster zeigt groß „Prüfsumme dieser Installation: XXXXXXXX – muss bei allen vier Rechnern gleich sein“. Die acht Zeichen müssen bei allen vier gleich sein, sonst die Version neu entpacken (Abschnitt 1).
+Jeder doppelklickt `Casual-Pruefsumme.bat` im Mod-Ordner (`Mods\ButThePeople\`); daneben liegt `Casual-Pruefsumme.ps1`, die die Rechnung macht (beide gehören zusammen in den Mod-Ordner). Das Fenster zeigt groß „Prüfsumme dieser Installation: XXXXXXXX – muss bei allen vier Rechnern gleich sein“. Die acht Zeichen müssen bei allen vier gleich sein, sonst die Version neu entpacken (Abschnitt 1).
 
 - In die Summe gehen `Assets\CvGameCoreDLL.dll`, `Assets\XML`, `Assets\Python` (ohne `*.pyc`) und `PrivateMaps`. Zeilenenden zählen nicht: Git legt Textdateien je nach Rechner mit CRLF oder LF ab, darum rechnet das Skript bei `*.xml`, `*.py`, `*.txt`, `*.ini` (und `*.bat`, `*.ColonizationWBSave`) mit LF.
 - Das Skript liest nur, es ändert nichts und geht nicht ins Netz. Gibt es `Project Files`, zeigt es zusätzlich die DLL-Build-Nummer aus `CasualVersion.h`.
@@ -83,7 +83,7 @@ Der Gastgeber geht das Blatt vor dem Start Zeile für Zeile durch; die Schwierig
 | Kleineres Königliches Expeditionskorps | an |
 | Keine Wilden Tiere an Land / im Wasser | an |
 | Siegbedingungen | nur **Unabhängigkeit**; den Haken bei **Vorherrschaft** entfernen, falls er von einer früheren Partie noch gesetzt ist |
-| Keine Ereignisse | **aus** (Ereignisse bleiben an: das Casual-Design nutzt sie, etwa die Wagenhilfe zur zweiten Kolonie und die Aufträge der Krone; die Stimmungsfenster der ersten Runden sind seit 0.14 abgeschaltet) |
+| Keine Zufallsereignisse | **aus** (Ereignisse bleiben an: das Casual-Design nutzt sie, etwa die Wagenhilfe zur zweiten Kolonie und die Aufträge der Krone; die Stimmungsfenster der ersten Runden sind seit 0.14 abgeschaltet) |
 | Simultanrunden (Mehrspieler-Optionen) | vom Gastgeber **ankreuzen**, nicht voreingestellt |
 | KI übernehmen (Mehrspieler-Optionen) | an |
 | Version | „Build …“ oben im Lagebild ist auf allen vier Rechnern gleich |
@@ -107,7 +107,7 @@ Das Lagebild zeigt ab 30 % Rebellen im Team den Abschnitt „Unabhängigkeit“ 
 
 1. **Schiffe heimholen.** Alles, was in Europa oder Afrika ist oder dorthin segelt, geht bei der Erklärung verloren.
 2. **Lager leeren oder verkaufen.** Danach gibt es keinen Europahandel mehr; Überlauf verdirbt, statt verkauft zu werden.
-3. **Soldaten aufstellen.** Jeder Spieler hat seinen eigenen König, der mit etwa 17 Landeinheiten (kleineres Expeditionskorps) bei seinen Kolonien landet. Je Kolonie mindestens 2 Soldaten oder einen je 3 Einwohner; ein Soldat ist ein Kolonist mit 50 Schusswaffen, mit 50 Pferden mehr ein Dragoner. Die macht jeder selbst; Kolonien auf Automatik bauen Palisade, Fort und Artillerie und stellen nach der Erklärung Schusswaffen und Pferde her.
+3. **Soldaten aufstellen.** Jeder Spieler hat seinen eigenen König, der mit etwa 17 Landeinheiten (kleineres Expeditionskorps) bei seinen Kolonien landet. Je Kolonie mindestens 2 Soldaten oder einen je 3 Einwohner; ein Soldat ist ein Kolonist mit 50 Schusswaffen, mit 50 Pferden mehr ein Dragoner. Soldaten stellen die Spieler selbst auf. Kolonien auf Automatik bauen Befestigungen (Palisade, Fort) und Artillerie erst nach der Erklärung oder wenn ein Feind höchstens 5 Felder an Land oder ein beladenes feindliches Schiff höchstens 6 Felder auf See entfernt ist; nach der Erklärung stellen sie auch Schusswaffen und Pferde her.
 4. **Absprechen, wer wem hilft.** Gewonnen ist erst, wenn die Landeinheiten aller vier Könige in Amerika geschlagen sind. Es gibt kein Zeitlimit; ein Team aus Menschen bekommt keine Hilfe von außen.
 
 ## 4. Was im Mehrspieler anders ist

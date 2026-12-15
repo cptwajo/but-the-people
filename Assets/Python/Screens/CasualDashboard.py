@@ -62,6 +62,10 @@ GUIDE_TURNS = 20	# the checklist starts unfolded during these turns
 # DASH_BOTTOM_PCT so a normal plot tooltip does not cover it. The lowest sections give way first
 # (decisions, plan cards, notes), then the checklist folds (only while the player has not folded it himself).
 DASH_BOTTOM_PCT = 55
+# 0.16: while the player has fewer than 2 colonies or fewer than GUIDE_BEGINNER_TICKS ticks, the panel may reach
+# DASH_BOTTOM_PCT_START and the checklist never folds by itself (plan cards, decisions and notes give way instead)
+DASH_BOTTOM_PCT_START = 70
+GUIDE_BEGINNER_TICKS = 6
 GUIDE_WAREHOUSES = ["BUILDING_WAREHOUSE", "BUILDING_WAREHOUSE_EXPANSION", "BUILDING_WAREHOUSE_EXPANSION_2", "BUILDING_CUSTOM_HOUSE", "BUILDING_CUSTOM_OFFICE"]
 GUIDE_FOOD_EXPERTS = ["UNITCLASS_FARMER", "UNITCLASS_FISHERMAN"]
 GUIDE_WAGONS = ["UNITCLASS_OXCART", "UNITCLASS_WAGON_TRAIN", "UNITCLASS_TREK"]
@@ -2576,6 +2580,7 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		g_counts[item[0]] += 1
 
 	iLine = max(20, iYRes / 55)
+	iBottomFree = iBottom
 	iBottom = max(iTop + 10 * iLine, min(iBottom, iYRes * DASH_BOTTOM_PCT / 100))
 	if g_bKpiExpanded:
 		iWidth = max(380, min(640, iYRes * 44 / 100))
@@ -2604,6 +2609,13 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		return
 
 	guide = collectGuide(iPlayer)
+	# beginner: more room, and the checklist stays open unless the player folds it himself
+	bBeginner = False
+	if guide is not None:
+		iTicks = len(GUIDE_STEPS) - guide.count(False)
+		if gc.getPlayer(iPlayer).getNumCities() < 2 or iTicks < GUIDE_BEGINNER_TICKS:
+			bBeginner = True
+			iBottom = max(iTop + 10 * iLine, min(iBottomFree, iYRes * DASH_BOTTOM_PCT_START / 100))
 	kpis = []
 	if g_bKpiExpanded:
 		kpis = collectKpis(iPlayer)
@@ -2618,6 +2630,8 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		doLines = wrapText(text(guideKey(g_szGuideNext, "_DO"), ()), iWrapBig)
 		whyLines = wrapText(text("TXT_KEY_CASUAL_LAGE_WHY", (text(guideKey(g_szGuideNext, "_WHY"), ()),)), iWrapSmall)
 		bChecklist = isChecklistExpanded()
+		if bBeginner and g_iCheckExpanded < 0:
+			bChecklist = True
 		iGuideLines = 1 + len(doLines) + len(whyLines) + 1	# header, step, why, checklist header
 		if bChecklist:
 			iGuideLines += len(GUIDE_STEPS)
@@ -2634,7 +2648,7 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 	if not bBuildInTitle:
 		iTitleLines = 2
 	# not enough room for the open checklist plus one note: fold it (the player's own choice wins)
-	if guide is not None and bChecklist and g_iCheckExpanded < 0:
+	if guide is not None and bChecklist and g_iCheckExpanded < 0 and not bBeginner:
 		if (iBottom - iTop - 2 * iPad) / iLine < iTitleLines + iGuideLines + iKpiLines + 1 + iNoteLines:
 			bChecklist = False
 			iGuideLines -= len(GUIDE_STEPS)

@@ -13,7 +13,7 @@ Colonization Casual baut auf **But the People (BTP)** auf, einer schlanken Fassu
 | Märkte | Europa, ein Preis für alle | jeder König eigene Preise, schwach gekoppelt; dazu Afrika und Port Royal (`Umschalt`+`F2`, `Strg`+`F2`) und ein Binnenmarkt |
 | Kolonien | Nahrung, Glocken, Kreuze | dazu Gesundheit (Küste und Hügel helfen), Zufriedenheit (Unruhen oder Feste), Kriminalität und Ordnung |
 | Experten | durch Schule, Ureinwohner, Europa | dazu Lernen durch Arbeit: nach einigen Runden im Beruf; ein Lehrer beschleunigt das |
-| Ereignisse | wenige | über tausend; abschaltbar mit der Spieloption **Keine Ereignisse** |
+| Ereignisse | wenige | über tausend; abschaltbar mit der Spieloption **Keine Zufallsereignisse** |
 
 ## Was Casual dazugibt
 

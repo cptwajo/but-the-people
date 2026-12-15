@@ -127,6 +127,7 @@ Hinweise:
 | 13:11 | Sperren im DLL erzwingen | canConstruct/canTrain prüfen CivEffect | sonst sind gestrichene Gebäude baubar | gilt für alle Spieler |
 | 15:10 | Keine automatische Garnison | Soldaten stellen die Spieler selbst auf | Bürger während der Zuteilung aus der Stadt zu nehmen ist riskant | Lagebild zeigt Verteidigungs-Checkliste |
 | 15:39 | Spannungs-Vorschläge nicht umgesetzt | Piraten, Europa-Kriege, Nachfrage-Ereignisse bleiben aus | widerspricht der bisherigen Linie | Sklavenhandel: Frage an den Nutzer |
+| 16:54 | Warenleiste nicht im laufenden Bildschirm neu aufbauen | nur beim Laden eines Spiels | gleichnamige Widgets lassen sich nicht sicher löschen | gestrichene Ware im Lager erscheint erst nach dem Laden |
 
 ## Verlauf
 
@@ -202,3 +203,4 @@ Hinweise:
 | 13:11 | Runde 2: Prüfungen aller Gebäude, Waren, Optionen, zweite Partie; erster Start im Spiel | Sechs Opus-Prüfungen und vier Korrektur-Agenten. Erster echter Spielstart fand einen Ladefehler (Elementreihenfolge bei zwei Pflanzern, seit 0.10), behoben. Danach Hauptmenü, Spielstart auf der Streifenkarte, Koloniegründung, Kolonie-Bildschirm und alle 16 Schaltflächen der Leiste ohne Python-Fehler. Hilfetexte noch in Arbeit. | siehe CHANGELOG 0.13 |
 | 15:10 | Prüfrunden A und B | Runde A (Inselkarte, alle Ketten und Gebäude) und Runde B (große Karte bis Kriegsende) mit Opus; Funde behoben, DLL Build 1230. Wichtigster Fund: verstecktes 40-Runden-Limit nach der Unabhängigkeitserklärung. Automatische Garnison bewusst nicht gebaut (Risiko). | siehe CHANGELOG 0.14 |
 | 15:39 | Prüfrunden C und D | Runde C (alle Bildschirme im Code) und Runde D (Texte, halb entfernte Mechaniken) mit Opus; Funde behoben, DLL Build 1240. Kontrollstart im Spiel scheiterte am Renderer des Rechners (Invalid 3D device type), nicht an der Mod. | siehe CHANGELOG 0.15 |
+| 16:54 | Prüfrunden E und F | Runde E (Mehrspieler) ohne bestätigte OOS-Quelle; Runde F (Schlussprüfung des Diffs) ohne Absturz- oder Ladefehler. Funde behoben, Prüfsummen-Werkzeug im Mod-Ordner, Build 1260. | siehe CHANGELOG 0.16 |

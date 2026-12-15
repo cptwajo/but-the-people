@@ -602,6 +602,11 @@ def ensureSilver():
 	eSilver = bonusType(SILVER_BONUS)
 	if eSilver < 0:
 		return
+	# Casual 0.16: silver anywhere in band 0 counts (not only on hills and peaks)
+	for y in range(G["band"]):
+		for x in range(G["W"]):
+			if mmap.plot(x, y).getBonusType() == eSilver:
+				return
 	aColonist = []
 	aOther = []
 	iNativeEnd = WEST_SEA + G["native"]
@@ -610,8 +615,6 @@ def ensureSilver():
 			pPlot = mmap.plot(x, y)
 			if pPlot.isWater() or not (pPlot.isHills() or pPlot.isPeak()):
 				continue
-			if pPlot.getBonusType() == eSilver:
-				return
 			if pPlot.getBonusType() != BonusTypes.NO_BONUS or isSiteArea(x, y, 1):
 				continue
 			if not pPlot.canHaveBonus(eSilver, True):

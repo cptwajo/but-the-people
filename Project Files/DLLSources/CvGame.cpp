@@ -1566,6 +1566,8 @@ namespace
 	bool s_bCasualStripeMap = false;
 	std::vector<int> s_aiCasualStripeStarts;		// plot index per colonial player
 	std::vector<PlayerTypes> s_aeCasualStripePlayers;
+	// Casual: other maps only - the nearest-start rule left this player without a capital site: ignore it for him
+	bool s_abCasualStripeIgnore[MAX_PLAYERS];
 
 	void casualResetSitePlan()
 	{
@@ -1585,6 +1587,10 @@ namespace
 		s_bCasualStripeMap = false;
 		s_aiCasualStripeStarts.clear();
 		s_aeCasualStripePlayers.clear();
+		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
+		{
+			s_abCasualStripeIgnore[iPlayer] = false;
+		}
 	}
 
 	// Casual: stripe map (Entwurf 5.5 "eigener Streifen"). The script copies one band of rows per colonial
@@ -1595,6 +1601,8 @@ namespace
 	// which always falls into the strait. Uses only saved data (start plots, map script name).
 	// Casual: the start plots are collected on every map: elsewhere the same rule splits the land of
 	// teammates whose regions overlap, but only until the player has founded a city (casualInOwnStripe).
+	// Casual: on other maps only the start plots of human players count (computer players must not cut
+	// a human's land), and a human left without any capital site ignores the rule (casualPlanForPlayer).
 	void casualInitStripes()
 	{
 		s_aiCasualStripeStarts.clear();
@@ -1602,8 +1610,13 @@ namespace
 		s_bCasualStripeMap = (GC.getInitCore().getMapScriptName().find(CASUAL_STRIPE_MAP_SCRIPT) != CvWString::npos);
 		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
 		{
+			s_abCasualStripeIgnore[iPlayer] = false;
 			const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
 			if (!kPlayer.isEverAlive() || kPlayer.isNative() || kPlayer.getParent() == NO_PLAYER)
+			{
+				continue;
+			}
+			if (!s_bCasualStripeMap && !kPlayer.isHuman())
 			{
 				continue;
 			}
@@ -1628,7 +1641,7 @@ namespace
 	// afterwards his region is the land around his own capital
 	bool casualInOwnStripe(const CvPlot* pPlot, PlayerTypes ePlayer)
 	{
-		if (!s_bCasualStripeMap && GET_PLAYER(ePlayer).getNumCities() > 0)
+		if (!s_bCasualStripeMap && (GET_PLAYER(ePlayer).getNumCities() > 0 || s_abCasualStripeIgnore[ePlayer]))
 		{
 			return true;
 		}
@@ -2168,6 +2181,13 @@ namespace
 			int iValue = 0;
 			int iRelax = 0;
 			int iPlot = casualPickCapital(ePlayer, pCenter, aiClaimed, kInfo, iValue, iRelax);
+			if (iPlot == -1 && !s_bCasualStripeMap && !s_abCasualStripeIgnore[ePlayer])
+			{
+				// Casual: other maps - the nearest-start rule left no capital site: search without it
+				// (until the next rebuild of the plan; also for his further and good sites)
+				s_abCasualStripeIgnore[ePlayer] = true;
+				iPlot = casualPickCapital(ePlayer, pCenter, aiClaimed, kInfo, iValue, iRelax);
+			}
 			// Casual: a capital site once shown stays while it is valid, unless the new best one is clearly
 			// better: it has sea food where the shown one has none, or is worth >= 20 % more
 			const int iShown = s_aiCasualShownCapital[ePlayer];

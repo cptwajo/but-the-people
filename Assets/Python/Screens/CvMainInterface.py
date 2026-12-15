@@ -294,9 +294,20 @@ iGlobeLayerOptionHeight = 24
 g_pSelectedUnit = 0
 
 # Colonization Casual: guarded dashboard wrappers (an error is logged, never raised)
+# Each distinct error is logged once only; the dashboard is redrawn very often.
+g_casualDashErrors = {}
 def casualDashLogError(szWhat):
-	CvUtil.pyPrint("Casual dashboard failed: " + szWhat)
+	import sys
 	import traceback
+	szKey = szWhat
+	try:
+		szKey = szWhat + ": " + "".join(traceback.format_exception_only(sys.exc_info()[0], sys.exc_info()[1]))
+	except:
+		pass
+	if g_casualDashErrors.has_key(szKey):
+		return
+	g_casualDashErrors[szKey] = True
+	CvUtil.pyPrint("Casual dashboard failed: " + szWhat + " (further identical errors are not logged)")
 	traceback.print_exc()
 
 def casualDashIsWidget(iData1):
@@ -769,32 +780,22 @@ class CvMainInterface:
 		else:
 			self.appendtoHideState(screen, Name, Type, Level)
 
-	# Colonization Casual: rebuild the goods bar when its set of goods changed since it was laid out
+	# Colonization Casual: notice when the set of goods of the goods bar changed since it was laid out
 	# (a removed good in stock: old savegame, hotseat switch to another player). Called when a colony screen opens.
+	# The bar is NOT rebuilt in place: it consists of panels and draw controls that share a name, attached to
+	# "ResourceTable", and deleting/re-adding them by name left duplicate boxes. It stays as laid out (all its
+	# widgets exist, so the per-turn update stays consistent); interfaceScreen lays it out from scratch with the
+	# current goods the next time the main interface is created (loading a game).
 	def casualCheckTableYields( self, screen ):
 		try:
-			aNew = self.casualTableYields()
-			if aNew == self.TableYields:
+			if getattr(self, "bCasualTableDirty", False):
 				return
-			dNew = {}
-			for iYield in aNew:
-				dNew[iYield] = True
-			lHide = MasterHideList[HIDE_TYPE_CITY][HIDE_LEVEL_NORMAL]
-			for iYield in self.TableYields:
-				if not dNew.has_key(iYield):
-					for szPrefix in ("BonusPane", "BonusPanePos", "BonusPaneNeg", "YieldIcon", "YieldStoredlabel", "YieldNetlabel"):
-						szName = szPrefix + str(iYield)
-						while szName in lHide:
-							lHide.remove(szName)
-						screen.deleteWidget(szName)
-			self.TableYields = aNew
-			self.casualLayoutResourceTable(screen)
-			self.SetHideLists(screen)
-			self.updateMiscButtons()
+			aNew = self.casualTableYields()
+			if aNew != self.TableYields:
+				self.bCasualTableDirty = True
+				CvUtil.pyPrint("Casual goods bar: set of goods changed, the bar is laid out anew when a game is loaded")
 		except:
-			CvUtil.pyPrint("Casual goods bar rebuild failed")
-			import traceback
-			traceback.print_exc()
+			CvUtil.pyPrint("Casual goods bar check failed")
 
 	# Will Initialize the majority of Background panels and Widgets
 	def interfaceScreen ( self ):
@@ -802,6 +803,7 @@ class CvMainInterface:
 			return
 
 		self.TableYields = self.casualTableYields()
+		self.bCasualTableDirty = False
 	# GLOBAL NUM VARIABLES SET
 		global g_NumEmphasizeInfos
 		global g_NumHurryInfos
@@ -1465,9 +1467,7 @@ class CvMainInterface:
 		try:
 			CasualDashboard.draw(screen, bVisible, xResolution, yResolution, iTop, iBottom)
 		except:
-			CvUtil.pyPrint("Casual dashboard failed")
-			import traceback
-			traceback.print_exc()
+			casualDashLogError("draw")
 
 	# Will update the end Turn Button
 	def updateEndTurnButton( self ):

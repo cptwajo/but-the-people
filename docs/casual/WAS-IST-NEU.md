@@ -17,7 +17,7 @@ Im Spiel steht eine Kurzfassung in der Zivilopädie unter **Konzepte → Casual:
 | Märkte | Europa, ein Preis für alle | jeder König eigene Preise; dazu Afrika, Port Royal und ein Binnenmarkt |
 | Kolonien | Nahrung, Glocken, Kreuze | dazu Gesundheit, Zufriedenheit, Kriminalität und Ordnung |
 | Experten | Schule, Ureinwohner, Europa | dazu Lernen durch Arbeit nach einigen Runden im Beruf |
-| Ereignisse | wenige | über tausend; abschaltbar mit der Spieloption **Keine Ereignisse** |
+| Ereignisse | wenige | über tausend; abschaltbar mit der Spieloption **Keine Zufallsereignisse** |
 | Karten | Kartenskripte des Originals | eigenes Skript **FaireWeatherTweakEx** mit vielen Einstellungen (Größe, Inseln, Landmasse, Flüsse) |
 
 ## 2. Was Casual dazugibt
