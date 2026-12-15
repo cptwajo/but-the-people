@@ -29466,7 +29466,12 @@
 			<UnitClassDefenseMods/>
 			<UnitCombatMods/>
 			<DomainMods/>
-			<YieldModifiers/>
+			<YieldModifiers>
+				<YieldModifier>
+					<YieldType>YIELD_LUXURY_GOODS</YieldType>
+					<iYieldMod>100</iYieldMod>
+				</YieldModifier>
+			</YieldModifiers>
 			<YieldDemands>
 				<YieldDemand>
 					<YieldType>YIELD_CIGARS</YieldType>

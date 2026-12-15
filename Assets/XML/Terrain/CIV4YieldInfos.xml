@@ -34,19 +34,19 @@
 					</PriceTable>
 					<PriceTable>
 						<location>TRADE_LOCATION_AFRICA</location>
-						<iBuyLow>5</iBuyLow>
-						<iBuyHigh>6</iBuyHigh>
-						<iBuyLowInit>5</iBuyLowInit>
-						<iBuyHighInit>6</iBuyHighInit>
+						<iBuyLow>2</iBuyLow>
+						<iBuyHigh>3</iBuyHigh>
+						<iBuyLowInit>2</iBuyLowInit>
+						<iBuyHighInit>3</iBuyHighInit>
 						<iSellPriceDifference>1</iSellPriceDifference>
 						<iVolumeAttrition>2</iVolumeAttrition>
 					</PriceTable>
 					<PriceTable>
 						<location>TRADE_LOCATION_PORT_ROYAL</location>
-						<iBuyLow>5</iBuyLow>
-						<iBuyHigh>6</iBuyHigh>
-						<iBuyLowInit>5</iBuyLowInit>
-						<iBuyHighInit>6</iBuyHighInit>
+						<iBuyLow>2</iBuyLow>
+						<iBuyHigh>3</iBuyHigh>
+						<iBuyLowInit>2</iBuyLowInit>
+						<iBuyHighInit>3</iBuyHighInit>
 						<iSellPriceDifference>1</iSellPriceDifference>
 						<iVolumeAttrition>2</iVolumeAttrition>
 					</PriceTable>
@@ -99,19 +99,19 @@
 					</PriceTable>
 					<PriceTable>
 						<location>TRADE_LOCATION_AFRICA</location>
-						<iBuyLow>4</iBuyLow>
-						<iBuyHigh>5</iBuyHigh>
-						<iBuyLowInit>4</iBuyLowInit>
-						<iBuyHighInit>5</iBuyHighInit>
+						<iBuyLow>2</iBuyLow>
+						<iBuyHigh>3</iBuyHigh>
+						<iBuyLowInit>2</iBuyLowInit>
+						<iBuyHighInit>3</iBuyHighInit>
 						<iSellPriceDifference>1</iSellPriceDifference>
 						<iVolumeAttrition>2</iVolumeAttrition>
 					</PriceTable>
 					<PriceTable>
 						<location>TRADE_LOCATION_PORT_ROYAL</location>
-						<iBuyLow>4</iBuyLow>
-						<iBuyHigh>5</iBuyHigh>
-						<iBuyLowInit>4</iBuyLowInit>
-						<iBuyHighInit>5</iBuyHighInit>
+						<iBuyLow>2</iBuyLow>
+						<iBuyHigh>3</iBuyHigh>
+						<iBuyLowInit>2</iBuyLowInit>
+						<iBuyHighInit>3</iBuyHighInit>
 						<iSellPriceDifference>1</iSellPriceDifference>
 						<iVolumeAttrition>2</iVolumeAttrition>
 					</PriceTable>
@@ -2541,27 +2541,27 @@
 					<PriceTable>
 						<location>TRADE_LOCATION_EUROPE</location>
 						<iBuyLow>8</iBuyLow>
-						<iBuyHigh>30</iBuyHigh>
-						<iBuyLowInit>29</iBuyLowInit>
-						<iBuyHighInit>30</iBuyHighInit>
+						<iBuyHigh>21</iBuyHigh>
+						<iBuyLowInit>19</iBuyLowInit>
+						<iBuyHighInit>21</iBuyHighInit>
 						<iSellPriceDifference>5</iSellPriceDifference>
 						<iVolumeAttrition>-10</iVolumeAttrition>
 					</PriceTable>
 					<PriceTable>
 						<location>TRADE_LOCATION_AFRICA</location>
-						<iBuyLow>28</iBuyLow>
-						<iBuyHigh>29</iBuyHigh>
-						<iBuyLowInit>28</iBuyLowInit>
-						<iBuyHighInit>29</iBuyHighInit>
+						<iBuyLow>19</iBuyLow>
+						<iBuyHigh>20</iBuyHigh>
+						<iBuyLowInit>19</iBuyLowInit>
+						<iBuyHighInit>20</iBuyHighInit>
 						<iSellPriceDifference>5</iSellPriceDifference>
 						<iVolumeAttrition>-10</iVolumeAttrition>
 					</PriceTable>
 					<PriceTable>
 						<location>TRADE_LOCATION_PORT_ROYAL</location>
-						<iBuyLow>28</iBuyLow>
-						<iBuyHigh>29</iBuyHigh>
-						<iBuyLowInit>28</iBuyLowInit>
-						<iBuyHighInit>29</iBuyHighInit>
+						<iBuyLow>19</iBuyLow>
+						<iBuyHigh>20</iBuyHigh>
+						<iBuyLowInit>19</iBuyLowInit>
+						<iBuyHighInit>20</iBuyHighInit>
 						<iSellPriceDifference>5</iSellPriceDifference>
 						<iVolumeAttrition>-10</iVolumeAttrition>
 					</PriceTable>
@@ -3959,7 +3959,7 @@
 				<iPriceChangeThreshold>10000</iPriceChangeThreshold>
 				<iPriceCorrectionPercent>1</iPriceCorrectionPercent>
 				<NativePrice>
-					<iNativeBuyPrice>9</iNativeBuyPrice>
+					<iNativeBuyPrice>18</iNativeBuyPrice>
 					<iNativeSellPrice>-1</iNativeSellPrice>
 					<iNativeConsumptionPercent>40</iNativeConsumptionPercent>
 					<iNativeHappy>0</iNativeHappy>

@@ -45,6 +45,8 @@ Bei Problemen: Windows-Firewall für `Colonization.exe` erlauben (privates Netz)
 
 Der Gastgeber geht das Blatt vor dem Start Zeile für Zeile durch; die Schwierigkeit stellt jeder Spieler selbst ein.
 
+**Achtung: Der Einrichtungsbildschirm merkt sich die Auswahl der letzten Partie**, nicht die Voreinstellungen der Mod. In einer echten Partie war so noch der alte Haken bei **„Vorherrschaft“** gesetzt. Jede Zeile prüfen, auch wenn sie schon richtig aussieht, und überzählige Haken (Vorherrschaft, Zeitsieg) **selbst entfernen**.
+
 | Einstellung | Wert |
 | --- | --- |
 | Karte | **Casual_Faire_Streifen** |
@@ -60,7 +62,8 @@ Der Gastgeber geht das Blatt vor dem Start Zeile für Zeile durch; die Schwierig
 | Ureinwohner im Landesinneren | an |
 | Kleineres Königliches Expeditionskorps | an |
 | Keine Wilden Tiere an Land / im Wasser | an |
-| Siegbedingungen | nur **Unabhängigkeit** |
+| Siegbedingungen | nur **Unabhängigkeit**; den Haken bei **Vorherrschaft** entfernen, falls er von einer früheren Partie noch gesetzt ist |
+| Keine Ereignisse | **aus** (Ereignisse bleiben an: das Casual-Design nutzt sie, etwa die Wagenhilfe zur zweiten Kolonie und die Aufträge der Krone; die Stimmungsfenster der ersten Runden sind seit 0.14 abgeschaltet) |
 | Simultanrunden (Mehrspieler-Optionen) | vom Gastgeber **ankreuzen**, nicht voreingestellt |
 | KI übernehmen (Mehrspieler-Optionen) | an |
 | Version | „Build …“ oben im Lagebild ist auf allen vier Rechnern gleich |

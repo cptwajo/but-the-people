@@ -236,8 +236,18 @@ def bonuses():
 			b = re.sub(r'(<iConstAppearance>)-?\d+(</iConstAppearance>)', r'\g<1>0\g<2>', b)
 		return b
 	s, n = map_entries(s, 'BonusInfo', fn)
+	# silver: the bonus on hills and peaks is its only steady source (a river adds nothing to a plot without silver)
+	def place(b, t):
+		for tag, v in BONUS_PLACEMENT.get(t, {}).items():
+			b = re.sub(r'(<%s>)-?\d+(</%s>)' % (tag, tag), r'\g<1>%d\g<2>' % v, b, count=1)
+		return b
+	s, c = map_entries(s, 'BonusInfo', place)
 	save(rel, s)
 	log.append('bonuses not placed any more: %d (%s)' % (len(off), ' '.join(x[6:] for x in off)))
+	log.append('bonus placement: %s' % ' '.join(sorted(BONUS_PLACEMENT)))
+
+# silver deposits (BONUS_GOLD gives silver): one per 10 suitable land plots instead of 20, about twice as many
+BONUS_PLACEMENT = {'BONUS_GOLD': {'iTilesPer': 10}}
 
 # ---------------------------------------------------------------- 4. professions
 def professions():
@@ -321,6 +331,9 @@ def set_or_insert(b, tag, value, after):
 	assert m, (tag, after)
 	return b[:m.end()] + '%s<%s>%d</%s>%s' % (m.group(1), tag, value, tag, m.group(2)) + b[m.end():]
 
+# master craftsmen whose bonus was on a removed good: the master silversmith (spice trader) lost spices +100 %
+EXPERT_MODIFIERS = {'UNIT_SPICE_TRADER': [('LUXURY_GOODS', 100)]}
+
 def units():
 	rel = 'Units/CIV4UnitInfos.xml'
 	s = load(rel)
@@ -355,6 +368,10 @@ def units():
 				b = re.sub(r'(<iImmigrationWeight>)\d+(</iImmigrationWeight>)', r'\g<1>0\g<2>', b)
 			# Port Royal no longer sells field experts: Africa is the place for them
 			b = re.sub(r'(<iPortRoyalCost>)-?\d+(</iPortRoyalCost>)', r'\g<1>-1\g<2>', b)
+		if t in EXPERT_MODIFIERS:
+			ind = re.search(r'([ \t]*)<YieldModifiers', b).group(1)
+			b = re.sub(r'<YieldModifiers>.*?</YieldModifiers>|<YieldModifiers/>',
+				lambda m: yield_modifiers_xml(ind, nl_of(b), EXPERT_MODIFIERS[t], 'iYieldMod'), b, count=1, flags=re.S)
 		return b
 	s, n = map_entries(s, 'UnitInfo', fn)
 	save(rel, s)
@@ -453,6 +470,35 @@ def event_params():
 	save(rel, s)
 	log.append('event parameters set (no removed goods): %d' % n)
 
+# ---------------------------------------------------------------- 9b. popups of the first turns that block the turn and change nothing
+# Events stay on: the design uses them (EVENT_SECONDCOLONY_1 gives the wagon, crown quests, PLAN.md "Lebendig").
+# Off: the Pacific quest (turn 1, nobody can reach it on the strip map) and the two mood pieces of the first
+# turns, which are achievements (ACHIEVE_ATLANTIC "Ein Traum von Ruhm und Glorie", ACHIEVE_LANDFALL "Eine Neue Welt").
+# Achievement popups open in single player games only (CvPlayer::gainAchievement); the oath of the first colony
+# (EVENTTRIGGER_FIRSTCOLONY) stays, it is a real choice (crosses, bells or food in the town hall).
+FLAVOUR_TRIGGERS = ['EVENTTRIGGER_PACIFIC']
+ACHIEVES_OFF = ['ACHIEVE_ATLANTIC', 'ACHIEVE_LANDFALL']
+
+def flavour_off():
+	rel = 'Events/CIV4EventTriggerInfos.xml'
+	s = load(rel)
+	def fn(b, t):
+		if t in FLAVOUR_TRIGGERS:
+			b = re.sub(r'(<iWeight>)-?\d+(</iWeight>)', r'\g<1>0\g<2>', b, count=1)
+			b = re.sub(r'(<iPercentGamesActive>)-?\d+(</iPercentGamesActive>)', r'\g<1>0\g<2>', b, count=1)
+		return b
+	s, n = map_entries(s, 'EventTriggerInfo', fn)
+	save(rel, s)
+	rel = 'Events/CIV4AchieveInfos.xml'
+	s = load(rel)
+	def fa(b, t):
+		if t in ACHIEVES_OFF:
+			b = re.sub(r'(<bActive>)\d(</bActive>)', r'\g<1>0\g<2>', b, count=1)
+		return b
+	s, m = map_entries(s, 'AchieveInfo', fa)
+	save(rel, s)
+	log.append('flavour popups off: %d triggers, %d achievements' % (len(FLAVOUR_TRIGGERS), len(ACHIEVES_OFF)))
+
 def disabled_list(dead_events):
 	units = re.findall(r'<Type>(UNIT_\w+)</Type>\s*<Class>UNITCLASS_(\w+)</Class>', load('Units/CIV4UnitInfos.xml'))
 	dead_units = [t for t, c in units if c in REMOVED or c in REMOVED_EXPERTS or c in REMOVED_SHIPS]
@@ -462,13 +508,19 @@ def disabled_list(dead_events):
 	log.append('economy_disabled.txt: %d entries' % (len(out) - 1))
 
 # ---------------------------------------------------------------- 10. new names (PLAN-1.0.md G1, G9)
+# 0.14: where silver comes from, and what trade goods are for. names() only adds missing texts; names_apply.py
+# writes these two into the existing entries (FIX), so both places use the same wording.
+SILVER_PEDIA = ('Silver comes from silver deposits on hills and mountains. A colonist mines it there as a silver miner, an expert prospector mines much more. A river alone gives no silver. You can also buy silver from the natives or in Europe. Europe pays well for it, and a silversmith turns it into silverware with tools.',
+	'Silber kommt aus Silbervorkommen auf Hügeln und Bergen. Dort schürft es ein Kolonist im Beruf Schürfer (Silber), ein Erfahrener Schürfer deutlich mehr. Ein Fluss allein bringt kein Silber. Silber kann man auch bei den Ureinwohnern oder in Europa kaufen. Europa zahlt gut dafür, und ein Silberschmied macht daraus mit Werkzeug Silberwaren.')
+TRADE_GOODS_PEDIA = ('Trade goods come from Europe only; no colony makes them. Buy them in Europe for trade with native villages: the natives pay a little more than Europe asks, most in a village that wants them, less once a village has plenty.',
+	'Handelswaren gibt es nur in Europa, keine Kolonie stellt sie her. Man kauft sie in Europa für den Handel mit den Dörfern der Ureinwohner: Die Ureinwohner zahlen etwas mehr, als Europa verlangt, am meisten in einem Dorf, das sie sich wünscht, weniger, wenn ein Dorf schon viele hat.')
 TEXTS = [
 	('TXT_KEY_CASUAL_YIELD_SILVER', 'Silver', 'Silber'),
-	('TXT_KEY_CASUAL_YIELD_SILVER_PEDIA', 'Silver is mined in the mountains and hills of the New World. Europe pays well for it, and a silversmith turns it into silverware with tools.',
-		'Silber wird in Bergen und Hügeln der Neuen Welt geschürft. Europa zahlt gut dafür, und ein Silberschmied macht daraus mit Werkzeug Silberwaren.'),
+	('TXT_KEY_CASUAL_YIELD_SILVER_PEDIA', SILVER_PEDIA[0],
+		SILVER_PEDIA[1]),
 	('TXT_KEY_CASUAL_YIELD_TRADE_GOODS', 'Trade Goods', 'Handelswaren'),
-	('TXT_KEY_CASUAL_YIELD_TRADE_GOODS_PEDIA', 'Trade goods come from Europe only. The natives like them, so they are the classic cargo for trade with native villages.',
-		'Handelswaren gibt es nur in Europa. Die Ureinwohner schätzen sie, daher sind sie die klassische Ladung für den Handel mit ihren Dörfern.'),
+	('TXT_KEY_CASUAL_YIELD_TRADE_GOODS_PEDIA', TRADE_GOODS_PEDIA[0],
+		TRADE_GOODS_PEDIA[1]),
 	('TXT_KEY_CASUAL_YIELD_SILVERWARE', 'Silverware', 'Silberwaren'),
 	('TXT_KEY_CASUAL_YIELD_SILVERWARE_PEDIA', 'A silversmith makes silverware from silver and tools. It is worth more in Europe than the silver alone.',
 		'Ein Silberschmied fertigt Silberwaren aus Silber und Werkzeug. In Europa sind sie mehr wert als das Silber allein.'),
@@ -596,9 +648,15 @@ PRICE_GAPS = {
 	'PADDED_FURNITURE':     {'EUROPE': (19, 39, 37, 39), 'AFRICA': (18, 38, 36, 38), 'PORT_ROYAL': (18, 39, 37, 39)},
 	'PADDED_LEATHER_COATS': {'EUROPE': (19, 39, 37, 39), 'AFRICA': (17, 37, 35, 37), 'PORT_ROYAL': (17, 37, 35, 37)},
 	'MUSKETS':              {'EUROPE': (6, 13, 12, 13)},
+	# 0.14: festive clothes were +195 % over cloth (29.5 against 10); now about +100 % like the other second steps
+	'FESTIVE_CLOTHES':      {'EUROPE': (8, 21, 19, 21), 'AFRICA': (19, 20, 19, 20), 'PORT_ROYAL': (19, 20, 19, 20)},
+	# 0.14: Africa and Port Royal paid more for food (5-6) and lumber (4-5) than for cash crops (3-4)
+	'FOOD':                 {'AFRICA': (2, 3, 2, 3), 'PORT_ROYAL': (2, 3, 2, 3)},
+	'LUMBER':               {'AFRICA': (2, 3, 2, 3), 'PORT_ROYAL': (2, 3, 2, 3)},
 }
 # natives sold silver for 20 when Europe paid 39.5: keep about half of the Europe price
-NATIVE_PRICE_GAPS = {'GOLD': {'iNativeSellPrice': 6}}
+# trade goods (no producer, Europe sells them for about 15): natives paid 9 (11 when wanted), a sure loss; now 18
+NATIVE_PRICE_GAPS = {'GOLD': {'iNativeSellPrice': 6}, 'HOUSEHOLD_GOODS': {'iNativeBuyPrice': 18}}
 
 def price_gaps():
 	rel = 'Terrain/CIV4YieldInfos.xml'
@@ -761,7 +819,18 @@ def father_bonuses():
 	save(rel, s)
 	log.append('founding fathers: %d traits changed (new bonus or locked steps)' % n)
 
+# ---------------------------------------------------------------- 17. element order as the schema wants it (schemacheck.py)
+# CIV4CivEffectsInfosSchema.xml: TagGroupGrowth = iLearningByDoingModifier, then iNumUnitsOnDockChange
+# (upstream Juan de Pareja had them the other way round)
+def schema_order():
+	rel = 'CivEffects/CIV4CivEffectsInfos.xml'
+	s = load(rel)
+	s, n = re.subn(r'([ \t]*<iNumUnitsOnDockChange>[^<]*</iNumUnitsOnDockChange>\r?\n)([ \t]*<iLearningByDoingModifier>[^<]*</iLearningByDoingModifier>\r?\n)', r'\2\1', s)
+	save(rel, s)
+	log.append('schema order fixed: %d' % n)
+
 trait_remap()
+schema_order()
 goods()
 price_gaps()
 for rel, tag in [('Terrain/CIV4TerrainInfos.xml', 'TerrainInfo'), ('Terrain/CIV4FeatureInfos.xml', 'FeatureInfo'),
@@ -781,6 +850,7 @@ start_ships()
 gifts()
 disabled_list(events())
 event_params()
+flavour_off()
 slim()
 names()
 building_slots()

@@ -2,6 +2,30 @@
 <!-- Casual 1.0: situation panel (Lagebild) - next step and checklist of the first turns -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_SECOND_SHIP_WHY</Tag>
+		<English>A colony on another island is served by ship: it carries the goods to the port, no wagon is needed.</English>
+		<French>A colony on another island is served by ship: it carries the goods to the port, no wagon is needed.</French>
+		<German>Eine Kolonie auf einer anderen Insel versorgt das Schiff: Es bringt die Waren zum Hafen, ein Wagen ist nicht nötig.</German>
+		<Italian>A colony on another island is served by ship: it carries the goods to the port, no wagon is needed.</Italian>
+		<Spanish>A colony on another island is served by ship: it carries the goods to the port, no wagon is needed.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_SECOND_SHIP_DO</Tag>
+		<English>No free grey square on your land: load a colonist on the ship, sail to the grey square that &quot;show me&quot; points at and press B there.</English>
+		<French>No free grey square on your land: load a colonist on the ship, sail to the grey square that &quot;show me&quot; points at and press B there.</French>
+		<German>Auf deinem Land ist kein graues Feld frei: Lade einen Kolonisten aufs Schiff, segle zum grauen Feld, das „zeig mir wo“ anspringt, und drück dort B.</German>
+		<Italian>No free grey square on your land: load a colonist on the ship, sail to the grey square that &quot;show me&quot; points at and press B there.</Italian>
+		<Spanish>No free grey square on your land: load a colonist on the ship, sail to the grey square that &quot;show me&quot; points at and press B there.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_WAGON_SHIP</Tag>
+		<English>Ship route instead of a wagon (colonies on other islands)</English>
+		<French>Ship route instead of a wagon (colonies on other islands)</French>
+		<German>Schiffsroute statt Wagen (Kolonien auf anderen Inseln)</German>
+		<Italian>Ship route instead of a wagon (colonies on other islands)</Italian>
+		<Spanish>Ship route instead of a wagon (colonies on other islands)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_FOUND</Tag>
 		<English>Found your capital on the green square</English>
 		<French>Found your capital on the green square</French>

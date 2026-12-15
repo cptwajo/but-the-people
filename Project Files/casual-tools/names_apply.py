@@ -754,6 +754,20 @@ SUB.setdefault('TXT_KEY_CONCEPT_NEW_STORAGE_PEDIA', []).append(
 	('DE', r"Wenn Sie ein [COLOR_HIGHLIGHT_TEXT]Zollhaus[COLOR_REVERT] oder ein [COLOR_HIGHLIGHT_TEXT]Zentrales Zollamt[COLOR_REVERT] besitzen, werden die Waren für 80 % bzw. 90 % des", r"Wenn Sie ein [COLOR_HIGHLIGHT_TEXT]Zollhaus[COLOR_REVERT] besitzen, werden die Waren für 80 % des"))
 
 
+# 0.14: where silver comes from (same wording as SILVER_PEDIA / TRADE_GOODS_PEDIA in economy_apply.py);
+# the silver deposit (BONUS_GOLD gives silver since 0.10) carries the name of its good
+FIX['TXT_KEY_CASUAL_YIELD_SILVER_PEDIA'] = (
+	'Silver comes from silver deposits on hills and mountains. A colonist mines it there as a silver miner, an expert prospector mines much more. A river alone gives no silver. You can also buy silver from the natives or in Europe. Europe pays well for it, and a silversmith turns it into silverware with tools.',
+	'Silber kommt aus Silbervorkommen auf Hügeln und Bergen. Dort schürft es ein Kolonist im Beruf Schürfer (Silber), ein Erfahrener Schürfer deutlich mehr. Ein Fluss allein bringt kein Silber. Silber kann man auch bei den Ureinwohnern oder in Europa kaufen. Europa zahlt gut dafür, und ein Silberschmied macht daraus mit Werkzeug Silberwaren.')
+FIX['TXT_KEY_CASUAL_YIELD_TRADE_GOODS_PEDIA'] = (
+	'Trade goods come from Europe only; no colony makes them. Buy them in Europe for trade with native villages: the natives pay a little more than Europe asks, most in a village that wants them, less once a village has plenty.',
+	'Handelswaren gibt es nur in Europa, keine Kolonie stellt sie her. Man kauft sie in Europa für den Handel mit den Dörfern der Ureinwohner: Die Ureinwohner zahlen etwas mehr, als Europa verlangt, am meisten in einem Dorf, das sie sich wünscht, weniger, wenn ein Dorf schon viele hat.')
+FIX['TXT_KEY_BONUS_GOLD'] = ('Silver deposits', 'Silbervorkommen')
+SECTION['TXT_KEY_BONUS_GOLD_PEDIA'] = (
+	r"[COLOR_HIGHLIGHT_TEXT]Silver deposits[COLOR_REVERT] occur on [COLOR_HIGHLIGHT_TEXT]hills[COLOR_REVERT] and [COLOR_HIGHLIGHT_TEXT]mountain[COLOR_REVERT] plots and are the only place where colonists mine [LINK=YIELD_GOLD]silver[\LINK]: 2 silver for a [LINK=PROFESSION_GOLD_MINER]silver miner[\LINK], 3 more for an [LINK=UNIT_PROSPECTOR]expert prospector[\LINK]. ",
+	r"[COLOR_HIGHLIGHT_TEXT]Silbervorkommen[COLOR_REVERT] gibt es auf [COLOR_HIGHLIGHT_TEXT]Hügeln[COLOR_REVERT] und [COLOR_HIGHLIGHT_TEXT]Bergen[COLOR_REVERT]. Nur dort schürfen Kolonisten [LINK=YIELD_GOLD]Silber[\LINK]: 2 Silber im Beruf [LINK=PROFESSION_GOLD_MINER]Schürfer (Silber)[\LINK], 3 mehr für einen [LINK=UNIT_PROSPECTOR]Erfahrenen Schürfer[\LINK].")
+
+
 LANGS = {'EN': 'English', 'DE': 'German'}
 SEC_RE = re.compile(r'(\[BOLD\](?:Strategy|Strategie) ?:\[\\BOLD\](?:\[NEWLINE\]|\[PARAGRAPH:1\])?)(.*?)'
 	r'(?=(?:\[NEWLINE\]|\[PARAGRAPH:\d\])*\[BOLD\](?:Background|Hintergrund) ?:|$)', re.S)

@@ -58,6 +58,7 @@ RING_TERRAIN = ["TERRAIN_PLAINS_FERTILE", "TERRAIN_PLAINS_FERTILE", "TERRAIN_GRA
 POOR_TERRAIN = ["TERRAIN_MARSH", "TERRAIN_WETLAND", "TERRAIN_ROCK_STEPPES", "TERRAIN_SHRUBLAND"]
 SEA_FOOD = ["BONUS_FISH", "BONUS_CRAB", "BONUS_SHRIMP"]	# in this order of preference
 LAND_FOOD = ["BONUS_WHEAT", "BONUS_CORN", "BONUS_POTATO", "BONUS_BEANS"]	# no cattle: it gives no food since 0.10
+SILVER_BONUS = "BONUS_GOLD"	# the silver deposit (its yield is silver since 0.10); ensureSilver() puts one in every band
 # Casual: forest plots (lumber 3 or more) within radius 2 of every prepared site, the hill included
 SITE_MIN_FOREST = 5
 LUMBER_FEATURES = ["FEATURE_FOREST", "FEATURE_FOREST_EVERGREEN", "FEATURE_DENSE_FOREST", "FEATURE_JUNGLE",
@@ -590,7 +591,44 @@ def addBonuses():
 	CyMapGenerator().addBonuses()
 	g_bDefault = False
 	feedSites()
+	ensureSilver()
 	forEachCopy(copyBonus)
+
+def ensureSilver():
+	"""Casual 0.14: every band has at least one silver deposit, the only steady source of silver.
+	Only band 0 is changed (map dice), forEachCopy(copyBonus) puts it at the same spot in every band.
+	Preferred: a hill or peak in the colonist land outside the first ring of the prepared sites."""
+	mmap = gc.getMap()
+	eSilver = bonusType(SILVER_BONUS)
+	if eSilver < 0:
+		return
+	aColonist = []
+	aOther = []
+	iNativeEnd = WEST_SEA + G["native"]
+	for y in range(G["band"]):
+		for x in range(G["W"]):
+			pPlot = mmap.plot(x, y)
+			if pPlot.isWater() or not (pPlot.isHills() or pPlot.isPeak()):
+				continue
+			if pPlot.getBonusType() == eSilver:
+				return
+			if pPlot.getBonusType() != BonusTypes.NO_BONUS or isSiteArea(x, y, 1):
+				continue
+			if not pPlot.canHaveBonus(eSilver, True):
+				continue
+			if x >= iNativeEnd:
+				aColonist.append((x, y))
+			else:
+				aOther.append((x, y))
+	aPlots = aColonist
+	if len(aPlots) == 0:
+		aPlots = aOther
+	if len(aPlots) == 0:
+		print "Casual fair strips: no plot for a silver deposit"
+		return
+	(x, y) = aPlots[rand(len(aPlots))]
+	mmap.plot(x, y).setBonusType(eSilver)
+	print "Casual fair strips: silver deposit added at %d,%d in every band" % (x, y)
 
 def addGoodies():
 	global g_bDefault

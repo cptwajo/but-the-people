@@ -23,9 +23,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_YIELD_SILVER_PEDIA</Tag>
-		<English>Silver is mined in the mountains and hills of the New World. Europe pays well for it, and a silversmith turns it into silverware with tools.</English>
+		<English>Silver comes from silver deposits on hills and mountains. A colonist mines it there as a silver miner, an expert prospector mines much more. A river alone gives no silver. You can also buy silver from the natives or in Europe. Europe pays well for it, and a silversmith turns it into silverware with tools.</English>
 		<French>Silver is mined in the mountains and hills of the New World. Europe pays well for it, and a silversmith turns it into silverware with tools.</French>
-		<German>Silber wird in Bergen und Hügeln der Neuen Welt geschürft. Europa zahlt gut dafür, und ein Silberschmied macht daraus mit Werkzeug Silberwaren.</German>
+		<German>Silber kommt aus Silbervorkommen auf Hügeln und Bergen. Dort schürft es ein Kolonist im Beruf Schürfer (Silber), ein Erfahrener Schürfer deutlich mehr. Ein Fluss allein bringt kein Silber. Silber kann man auch bei den Ureinwohnern oder in Europa kaufen. Europa zahlt gut dafür, und ein Silberschmied macht daraus mit Werkzeug Silberwaren.</German>
 		<Italian>Silver is mined in the mountains and hills of the New World. Europe pays well for it, and a silversmith turns it into silverware with tools.</Italian>
 		<Spanish>Silver is mined in the mountains and hills of the New World. Europe pays well for it, and a silversmith turns it into silverware with tools.</Spanish>
 	</TEXT>
@@ -39,9 +39,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_YIELD_TRADE_GOODS_PEDIA</Tag>
-		<English>Trade goods come from Europe only. The natives like them, so they are the classic cargo for trade with native villages.</English>
+		<English>Trade goods come from Europe only; no colony makes them. Buy them in Europe for trade with native villages: the natives pay a little more than Europe asks, most in a village that wants them, less once a village has plenty.</English>
 		<French>Trade goods come from Europe only. The natives like them, so they are the classic cargo for trade with native villages.</French>
-		<German>Handelswaren gibt es nur in Europa. Die Ureinwohner schätzen sie, daher sind sie die klassische Ladung für den Handel mit ihren Dörfern.</German>
+		<German>Handelswaren gibt es nur in Europa, keine Kolonie stellt sie her. Man kauft sie in Europa für den Handel mit den Dörfern der Ureinwohner: Die Ureinwohner zahlen etwas mehr, als Europa verlangt, am meisten in einem Dorf, das sie sich wünscht, weniger, wenn ein Dorf schon viele hat.</German>
 		<Italian>Trade goods come from Europe only. The natives like them, so they are the classic cargo for trade with native villages.</Italian>
 		<Spanish>Trade goods come from Europe only. The natives like them, so they are the classic cargo for trade with native villages.</Spanish>
 	</TEXT>

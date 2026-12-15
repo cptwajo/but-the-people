@@ -806,8 +806,8 @@
 	<CivEffectInfo>
 		<Type>CIV_EFFECT_TRAIT_JUAN_DE_PAREJA</Type>
 		<TagGroupGrowth>
-			<iNumUnitsOnDockChange>1</iNumUnitsOnDockChange>
 			<iLearningByDoingModifier>10</iLearningByDoingModifier>
+			<iNumUnitsOnDockChange>1</iNumUnitsOnDockChange>
 		</TagGroupGrowth>
 	</CivEffectInfo>
 </Civ4CivEffectInfos>

@@ -56,7 +56,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_ATLANTIC</Type>
 		<Description>TXT_KEY_ACHIEVE_ATLANTIC</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>1</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_ATLANTIC_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_ATLANTIC_TEXT</BodyTextKey>
@@ -82,7 +82,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_LANDFALL</Type>
 		<Description>TXT_KEY_ACHIEVE_LANDFALL</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>1</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_LANDFALL_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_LANDFALL_TEXT</BodyTextKey>

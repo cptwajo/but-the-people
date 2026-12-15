@@ -46,7 +46,7 @@ Im Spiel steht eine Kurzfassung in der Zivilopädie unter **Konzepte → Casual:
 
 ### Lagebild (Feld links oben)
 
-- **Bedienung:** `[-]` klappt es auf eine Zeile zu (die zählt weiter die Hinweise), `[+]` wieder auf. **„Hintergrund“** wechselt zwischen Pergament, durchscheinend und ohne.
+- **Bedienung:** `[-]` klappt es auf eine Zeile zu (die zählt weiter die Hinweise), `[+]` wieder auf. **„Hintergrund“** wechselt zwischen Pergament (Voreinstellung seit 0.14), durchscheinend und ohne.
 - **Nächster Schritt und Checkliste (neu in 0.11):** oben steht genau ein nächster Schritt mit Knopf **„zeig mir wo“**; darunter eine Checkliste mit 12 Punkten für die ersten 20 Runden, die sich selbst abhakt und je Punkt erklärt, warum. Mit ✕ abschaltbar.
 - **Hinweise** nach Dringlichkeit (Kritisch, Warnung, Info), mit ✕ einzeln ausblendbar:
   - Hunger, Wachstum, volles Lager, fehlende Rohstoffe, gehortete Waffen (lassen die Königsarmee wachsen), Einheiten ohne Befehl, Kolonisten am Kai in Europa, Feinde neben einer Kolonie.
@@ -67,6 +67,14 @@ Im Spiel steht eine Kurzfassung in der Zivilopädie unter **Konzepte → Casual:
 - Alle Casual-Hilfen sind reine Anzeige oder schicken normale Spielbefehle übers Netz; sie verursachen kein „Out of Sync“.
 - Jeder sieht nur seine eigenen Markierungen und nur Land, das er selbst gesehen hat.
 - Fertiges Paket für alle Mitspieler: siehe `INSTALLATION.md`.
+
+### Neu in 0.14
+
+- **Silberschmiedemeister** stellt wieder doppelt so viele Silberwaren her (sein Bonus hing an den gestrichenen Gewürzen). Die übrigen Meister waren in Ordnung; Polsterermeister füttert Mäntel, Polstermöbel macht der Schreinermeister.
+- **Silber:** Silbervorkommen (früher „Goldvorkommen“ genannt) auf Hügeln und Bergen gibt es etwa doppelt so oft; die Streifenkarte legt in jeden Streifen mindestens eines, an derselben Stelle. Ein Fluss allein bringt kein Silber. Silber kann man auch bei den Ureinwohnern oder in Europa kaufen.
+- **Preise:** Festliche Kleidung bringt in Europa 19–21 statt 29–30 (etwa doppelt so viel wie Stoff, wie bei den anderen zweiten Stufen). Afrika und Port Royal zahlen für Nahrung und Holz nur noch 2–3 statt 5–6 bzw. 4–5, Pflanzungen lohnen dort mehr als Fischüberschuss. Ureinwohner zahlen für Handelswaren bis zu 18 statt 9 (weniger, wenn ein Dorf schon viele hat); der Handel mit Waren aus Europa ist kein sicheres Verlustgeschäft mehr.
+- **Weniger Fenster zum Start:** Die Stimmungsfenster „Ein Traum von Ruhm und Glorie“ und „Eine Neue Welt“ (Errungenschaften, nur Einzelspieler) und der Auftrag „Pazifik“ sind aus. Ereignisse bleiben an; der Schwur zur ersten Kolonie bleibt, er ist eine echte Wahl.
+- **Lagebild:** Hintergrund jetzt voreingestellt; das Feld endet bei gut der halben Bildschirmhöhe, damit die Feldinfo unten links es nicht verdeckt (erst fallen Hinweise weg, dann klappt die Checkliste zu). Kolonien auf anderen Inseln: „Wagen bauen“ wird zu „Schiffsroute statt Wagen“ und abgehakt; gibt es auf dem eigenen Land kein graues Feld, sagt „Zweite Kolonie“, dass der Kolonist per Schiff hinfährt.
 
 ## 3. Was gleich bleibt
 

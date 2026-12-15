@@ -200,3 +200,21 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Streifenkarte | Casual_Faire_Streifen.py | – | Warnung bei zusätzlicher KI-Kolonialmacht, robuste Stammverteilung |
 | Build-Nummer | CasualVersion.h | 1200 | 1210 |
 | Hilfetexte | Assets/XML/Text (21 Dateien, über names_apply.py) | 244 Texte nennen gestrichene Waren, Gebäude, Einheiten; Klassennamen veraltet; fehlende deutsche Texte | auf aktuelle Ketten umgeschrieben, Namen angeglichen, Deutsch ergänzt |
+
+### Version 0.14
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Silberschmiedemeister | CIV4UnitInfos.xml (über economy_apply.py, EXPERT_MODIFIERS) | UNIT_SPICE_TRADER ohne YieldModifiers (Gewürz-Bonus mit der Ware gestrichen) | Silberwaren +100 % wie die anderen Meister; übrige Experten geprüft, Polsterermeister (Mäntel) und Schreinermeister (Möbel, Polstermöbel) stimmen mit Beruf und Gebäude überein |
+| Silbervorkommen | CIV4BonusInfos.xml (über economy_apply.py, BONUS_PLACEMENT) | BONUS_GOLD iTilesPer 20 | 10 (etwa doppelt so viele auf Hügeln und Bergen) |
+| Silber je Streifen | Casual_Faire_Streifen.py (ensureSilver) | Silber nur, wenn der Würfel eins in Streifen 0 legt | mindestens ein Silbervorkommen je Streifen, gleiche Stelle in allen Streifen (Kartenwürfel) |
+| Silber-Texte | names_apply.py, economy_apply.py (TEXTS) | Silber „in Bergen und Hügeln“, Vorkommen hieß „Goldvorkommen“ | Silber aus Silbervorkommen auf Hügeln/Bergen, Kauf bei Ureinwohnern und in Europa; Bonus heißt „Silbervorkommen“ |
+| Festliche Kleidung | CIV4YieldInfos.xml (über economy_apply.py, PRICE_GAPS) | Europa 8/30/29/30, Afrika und Port Royal 28/29/28/29 (+195 % auf Stoff) | Europa 8/21/19/21, Afrika und Port Royal 19/20/19/20 (+100 %, +95 %, +129 %) |
+| Nahrung Afrika/Port Royal | CIV4YieldInfos.xml (über economy_apply.py, PRICE_GAPS) | 5/6/5/6 | 2/3/2/3 |
+| Holz Afrika/Port Royal | CIV4YieldInfos.xml (über economy_apply.py, PRICE_GAPS) | 4/5/4/5 | 2/3/2/3 |
+| Handelswaren bei Ureinwohnern | CIV4YieldInfos.xml (über economy_apply.py, NATIVE_PRICE_GAPS) | iNativeBuyPrice 9 (Europa verkauft für etwa 15) | 18; Hilfetext: nur aus Europa, für den Dorfhandel |
+| Startfenster | CIV4EventTriggerInfos.xml, CIV4AchieveInfos.xml (über economy_apply.py, flavour_off) | Auftrag Pazifik (EVENTTRIGGER_PACIFIC 100 %/-1), ACHIEVE_ATLANTIC und ACHIEVE_LANDFALL aktiv | Auftrag aus (0/0), beide Errungenschaften bActive 0; GAMEOPTION_NO_EVENTS bleibt aus, Schwur der ersten Kolonie bleibt |
+| Schema-Reihenfolge | CIV4CivEffectsInfos.xml (über economy_apply.py, schema_order) | CIV_EFFECT_TRAIT_JUAN_DE_PAREJA: iNumUnitsOnDockChange vor iLearningByDoingModifier | Reihenfolge laut Schema; neues Prüfwerkzeug schemacheck.py |
+| Lagebild Hintergrund und Höhe | CasualDashboard.py | Hintergrund „durchscheinend“; Höhe bis zum Rand der unteren Leiste | Hintergrund „Pergament“; Feld endet bei 55 % der Bildschirmhöhe, Checkliste klappt zu, wenn kein Platz |
+| Lagebild Inseln | CasualDashboard.py, CIV4GameText_Casual_Lagebild.xml | „Wagen bauen“ und „zweite Kolonie auf grauem Feld“ auch ohne Landweg | Wagen-Schritt abgehakt als „Schiffsroute statt Wagen“ (getCasualSameAreaCities < 2); zweite Kolonie: Kolonist per Schiff zum grauen Feld |
+| Mehrspieler-Blatt | MEHRSPIELER.md | – | Hinweis: Einrichtung merkt sich die letzte Partie (Vorherrschaft abhaken); Zeile „Keine Ereignisse: aus“ |

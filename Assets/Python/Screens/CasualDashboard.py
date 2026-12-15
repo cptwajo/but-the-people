@@ -43,7 +43,7 @@ PREFIX = "CasualDash"
 
 g_bExpanded = True
 g_bKpiExpanded = False	# comparison and independence fold away; then the panel is narrow and shows only notes
-g_iBackground = 1	# index into BACKGROUNDS
+g_iBackground = 0	# index into BACKGROUNDS; solid by default (0.14: glass was hard to read on the map)
 BACKGROUNDS = [PanelStyles.PANEL_STYLE_MAIN, PanelStyles.PANEL_STYLE_HUD_HELP, PanelStyles.PANEL_STYLE_EMPTY]	# solid, see-through, none
 BACKGROUND_KEYS = ["TXT_KEY_CASUAL_DASH_BG_SOLID", "TXT_KEY_CASUAL_DASH_BG_GLASS", "TXT_KEY_CASUAL_DASH_BG_NONE"]
 g_dismissed = {}	# note key -> 1
@@ -58,10 +58,15 @@ g_builds = {}		# note key -> (city id, building) for the "build" button
 # Texts: TXT_KEY_CASUAL_LAGE_<step> (checklist line), _DO (next step, says where to click), _WHY (one sentence)
 GUIDE_STEPS = ["FOUND", "FOODWOOD", "CARPENTER", "SCOUT", "TRAIN", "SELL", "BUY", "SECOND", "PIONEER", "WAREHOUSE", "CONFIRM", "WAGON"]
 GUIDE_TURNS = 20	# the checklist starts unfolded during these turns
+# 0.14: the plot help (bottom left) grows upward from about 68 % of the screen height; the panel ends above
+# DASH_BOTTOM_PCT so a normal plot tooltip does not cover it. The lowest sections give way first
+# (decisions, plan cards, notes), then the checklist folds (only while the player has not folded it himself).
+DASH_BOTTOM_PCT = 55
 GUIDE_WAREHOUSES = ["BUILDING_WAREHOUSE", "BUILDING_WAREHOUSE_EXPANSION", "BUILDING_WAREHOUSE_EXPANSION_2", "BUILDING_CUSTOM_HOUSE", "BUILDING_CUSTOM_OFFICE"]
 GUIDE_FOOD_EXPERTS = ["UNITCLASS_FARMER", "UNITCLASS_FISHERMAN"]
 GUIDE_WAGONS = ["UNITCLASS_OXCART", "UNITCLASS_WAGON_TRAIN", "UNITCLASS_TREK"]
 g_iCheckExpanded = -1	# -1: unfolded during the first GUIDE_TURNS turns, then folded; 0/1: the player's choice
+g_bCheckShown = True	# the checklist was drawn open last time (it also folds when there is no room)
 g_szGuideNext = None	# step shown as "next step" by the last draw
 g_guideMemory = {}	# (player, start plot, civilization) -> {"turn", "done": step -> 1, "base": unit class -> count at the start or None}
 g_guideText = {}	# (step, "" / "_DO" / "_WHY") -> text key that replaces the usual one in this draw
@@ -612,6 +617,16 @@ def guideState(iPlayer):
 		elif mem["done"].has_key(szStep):
 			done[szStep] = True
 
+	# islands (0.14): no second colony on the capital's landmass - a wagon cannot reach the port, the ship collects
+	# the goods. Not kept in the memory: a later colony on the same land brings the wagon step back.
+	if not done["WAGON"] and iCities >= 2 and islandColonies(iPlayer):
+		done["WAGON"] = True
+		g_guideText[("WAGON", "")] = "TXT_KEY_CASUAL_LAGE_WAGON_SHIP"
+	# second colony (0.14): no free grey square on the capital's landmass - the settler goes by ship
+	if not done["SECOND"] and iCities >= 1 and secondSiteBySea(iPlayer):
+		g_guideText[("SECOND", "_DO")] = "TXT_KEY_CASUAL_LAGE_SECOND_SHIP_DO"
+		g_guideText[("SECOND", "_WHY")] = "TXT_KEY_CASUAL_LAGE_SECOND_SHIP_WHY"
+
 	# scout: with Fair Start he may still wait in Europe - then the step is to fetch him
 	if not done["SCOUT"] and findMapUnit(player, "SCOUT") is None:
 		if scoutWaiting(player):
@@ -624,6 +639,39 @@ def guideState(iPlayer):
 		g_guideText[("FOUND", "_DO")] = "TXT_KEY_CASUAL_LAGE_FOUND_SAIL_DO"
 		g_guideText[("FOUND", "_WHY")] = "TXT_KEY_CASUAL_LAGE_FOUND_SAIL_WHY"
 	return done
+
+
+def islandColonies(iPlayer):
+	"""True when fewer than two own colonies share the capital's landmass (needs CyGame.getCasualSameAreaCities;
+	an older DLL: False, the wagon step stays as it is)."""
+	game = gc.getGame()
+	if not hasattr(game, "getCasualSameAreaCities"):
+		return False
+	try:
+		return game.getCasualSameAreaCities(iPlayer) < 2
+	except:
+		return False
+
+
+def secondSiteBySea(iPlayer):
+	"""True when the settlement plan still has a free square, but none on the capital's landmass."""
+	game = gc.getGame()
+	capital = validCapital(gc.getPlayer(iPlayer))
+	if capital is None or not hasattr(game, "getCasualSiteCount") or not hasattr(game, "getCasualSitePlot"):
+		return False
+	iArea = capital.plot().getArea()
+	bAny = False
+	try:
+		for i in range(game.getCasualSiteCount(iPlayer)):
+			plot = game.getCasualSitePlot(iPlayer, i)
+			if plot is None or plot.isNone() or plot.isCity():
+				continue
+			if plot.getArea() == iArea:
+				return False
+			bAny = True
+	except:
+		return False
+	return bAny
 
 
 LAND_SIGHT_RANGE = 12	# older DLL: land counts as seen when a revealed land plot lies this close to the ship
@@ -2142,7 +2190,7 @@ def addText(screen, szName, szText, iJustify, iX, iY, iData1, iData2):
 
 def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 	"""Redraw the panel. iTop/iBottom: free vertical band on the left map edge (event panels use the right edge)."""
-	global g_items, g_counts, g_szGuideNext, g_plans, g_decisions, g_iCardShown
+	global g_items, g_counts, g_szGuideNext, g_plans, g_decisions, g_iCardShown, g_bCheckShown
 	clear(screen)
 	iPlayer = gc.getGame().getActivePlayer()
 	if not bVisible or iPlayer < 0 or gc.getPlayer(iPlayer).getParent() == PlayerTypes.NO_PLAYER:
@@ -2163,6 +2211,7 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 		g_counts[item[0]] += 1
 
 	iLine = max(20, iYRes / 55)
+	iBottom = max(iTop + 10 * iLine, min(iBottom, iYRes * DASH_BOTTOM_PCT / 100))
 	if g_bKpiExpanded:
 		iWidth = max(380, min(640, iYRes * 44 / 100))
 	else:
@@ -2219,6 +2268,13 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 	iTitleLines = 1
 	if not bBuildInTitle:
 		iTitleLines = 2
+	# not enough room for the open checklist plus one note: fold it (the player's own choice wins)
+	if guide is not None and bChecklist and g_iCheckExpanded < 0:
+		if (iBottom - iTop - 2 * iPad) / iLine < iTitleLines + iGuideLines + iKpiLines + 1 + iNoteLines:
+			bChecklist = False
+			iGuideLines -= len(GUIDE_STEPS)
+	if guide is not None:
+		g_bCheckShown = bChecklist
 
 	# plan cards and decisions (new DLL); a failure here must never cost the notes
 	plans = []
@@ -2464,7 +2520,7 @@ def handleClick(iData1, iData2):
 			CvUtil.pyPrint("Casual guide: show failed")
 		return False
 	if iData1 == DASH_CHECK_TOGGLE:
-		if isChecklistExpanded():
+		if g_bCheckShown:
 			g_iCheckExpanded = 0
 		else:
 			g_iCheckExpanded = 1
