@@ -45,7 +45,7 @@ namespace
 	const int CASUAL_INPUT_COVERED_PERCENT = 90;	// 90 % rule: an input covered to 90 % counts as fully covered
 	const int CASUAL_STATESMAN_MIN_POP = 4;			// Casual: one statesman from size 4 (was 6) ...
 	const int CASUAL_STATESMAN_POP_STEP = 6;		// ... plus one per 6 population ...
-	const int CASUAL_STATESMAN_REBEL_TARGET = 50;	// ... while the city's own rebel percentage is below 50 %
+	const int CASUAL_STATESMAN_REBEL_TARGET = 60;	// ... while the city's own rebel percentage is below 60 % (Casual 0.17: was 50, the team then stalled below the 50 % needed to declare)
 	const int CASUAL_LUMBER_MIN_STOCK = 30;			// Casual: below this stock and without lumber production a lumberjack is placed (rule 5)
 	const int CASUAL_WAGON_MIN_POP = 3;				// Casual: no wagon from cities below size 3
 	const int CASUAL_TOOLS_RESERVE = 20;			// Casual: tools kept for the next pioneer/settler ...
@@ -7845,7 +7845,7 @@ ProfessionTypes CvCityAI::AI_casualNextBasicNeed() const
 		if (eStatesman != NO_PROFESSION)
 		{
 			// Casual: one statesman from size 4, plus one per 6 population while the city's own rebel
-			// percentage is below 50 % (a full town hall stops the move: AI_casualPickCitizen finds nobody)
+			// percentage is below 60 % (a full town hall stops the move: AI_casualPickCitizen finds nobody)
 			int iWanted = 1;
 			if (getRebelPercent() < CASUAL_STATESMAN_REBEL_TARGET)
 			{

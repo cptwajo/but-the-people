@@ -64,7 +64,8 @@ GUIDE_TURNS = 20	# the checklist starts unfolded during these turns
 DASH_BOTTOM_PCT = 55
 # 0.16: while the player has fewer than 2 colonies or fewer than GUIDE_BEGINNER_TICKS ticks, the panel may reach
 # DASH_BOTTOM_PCT_START and the checklist never folds by itself (plan cards, decisions and notes give way instead)
-DASH_BOTTOM_PCT_START = 70
+# 0.17: 60 instead of 70 - at 70 the plot help over a planned site (it grows upward from about 68 %) covered the panel
+DASH_BOTTOM_PCT_START = 60
 GUIDE_BEGINNER_TICKS = 6
 GUIDE_WAREHOUSES = ["BUILDING_WAREHOUSE", "BUILDING_WAREHOUSE_EXPANSION", "BUILDING_WAREHOUSE_EXPANSION_2", "BUILDING_CUSTOM_HOUSE", "BUILDING_CUSTOM_OFFICE"]
 GUIDE_FOOD_EXPERTS = ["UNITCLASS_FARMER", "UNITCLASS_FISHERMAN"]
@@ -93,6 +94,9 @@ def collectItems(iPlayer):
 		szNotCasual = notCasualText(player)
 		if len(szNotCasual) > 0:
 			items.append((SEV_INFO, "notcasual", szNotCasual, "TXT_KEY_CASUAL_HINT_NOT_CASUAL_REC", -1))
+		szOptions = notCasualOptionsText()
+		if len(szOptions) > 0:
+			items.append((SEV_INFO, "notcasualopt", szOptions, "TXT_KEY_CASUAL_HINT_OPTIONS_REC", -1))
 
 	iDocks = waitingOnDocks(player)
 	if iDocks > 0:
@@ -252,6 +256,9 @@ def collectItems(iPlayer):
 	if player.getNumCities() > 0 and iBells <= 0 and not player.isInRevolution() and gc.getGame().getElapsedGameTurns() >= ADVICE_BELLS_TURN:
 		items.append((SEV_INFO, "bells", text("TXT_KEY_CASUAL_HINT_BELLS", ()), "TXT_KEY_CASUAL_HINT_BELLS_REC", -1))
 
+	# 0.17: mid and late game - rebels stuck below 50 %, boycotted goods, slow growth, no ship to Europe
+	collectLateHints(player, team, items)
+
 	# advisor: a native village nearby teaches a profession for free (only while a free colonist could go there)
 	teacher = None
 	if hasFreeColonistOnMap(player):
@@ -263,6 +270,12 @@ def collectItems(iPlayer):
 
 
 ADVICE_DEFENCE_TURN = 25	# early colonies are rarely attacked; afterwards natives and rivals look for empty colonies
+ADVICE_REBELS_FROM = 30		# 0.17: team rebels from which the "more bells" hint is shown (up to the 50 % to declare)
+ADVICE_REBELS_TO = 50
+ADVICE_STATESMAN = "UNITCLASS_STATESMAN"	# the expert sold in Europe for bells
+ADVICE_BOYCOTT_FACTOR = 6	# price of lifting a boycott, as CvEuropeScreen.getBoycottPrice
+ADVICE_GROWTH_TURN = 30		# 0.17: from this turn on ...
+ADVICE_GROWTH_TURNS = 25	# ... a note when no colony grows within this many turns
 ADVICE_BELLS_TURN = 15
 ADVICE_TEACH_RANGE = 10
 NOT_CASUAL_TURNS = 5		# the "not Casual difficulty/speed" note is shown during these first turns
@@ -285,6 +298,127 @@ def notCasualText(player):
 		return text("TXT_KEY_CASUAL_HINT_NOT_CASUAL", (kHandicap.getDescription(), kSpeed.getDescription()))
 	except:
 		return u""
+
+
+# 0.17: game options of the casual setup sheet (docs/casual/MEHRSPIELER.md) and their wanted state
+CASUAL_GAME_OPTIONS = [("GAMEOPTION_FAIR_START", True), ("GAMEOPTION_REVEAL_MAP", True), ("GAMEOPTION_NATIVES_INLAND", True),
+	("GAMEOPTION_REDUCED_REF", True), ("GAMEOPTION_NO_WILD_LAND_ANIMALS", True), ("GAMEOPTION_NO_WILD_SEA_ANIMALS", True),
+	("GAMEOPTION_NO_EVENTS", False)]
+
+
+def collectLateHints(player, team, items):
+	"""0.17: hints of the mid and late game (read only; each can be dismissed like the others)."""
+	if player.getNumCities() <= 0 or player.isInRevolution():
+		return
+	iParent = player.getParent()
+	if iParent == PlayerTypes.NO_PLAYER:
+		return
+	europe = gc.getPlayer(iParent)
+	civ = gc.getCivilizationInfo(player.getCivilizationType())
+
+	# rebels between 30 and 49 %: what raises them, with today's price of an expert statesman in Europe
+	iRebels = team.getRebelPercent()
+	if iRebels >= ADVICE_REBELS_FROM and iRebels < ADVICE_REBELS_TO:
+		iPrice = -1
+		szUnit = u""
+		iClass = gc.getInfoTypeForString(ADVICE_STATESMAN)
+		if iClass >= 0:
+			iUnit = civ.getCivilizationUnits(iClass)
+			if iUnit >= 0:
+				szUnit = gc.getUnitInfo(iUnit).getDescription()
+				if player.canTradeWithEurope():
+					iPrice = player.getEuropeUnitBuyPrice(iUnit)
+		if iPrice > 0:
+			szLine = text("TXT_KEY_CASUAL_HINT_REBELS", (iRebels, szUnit, iPrice))
+		else:
+			szLine = text("TXT_KEY_CASUAL_HINT_REBELS_NOPRICE", (iRebels,))
+		items.append((SEV_INFO, "rebels", szLine, "TXT_KEY_CASUAL_HINT_REBELS_REC", -1))
+
+	# boycotted goods: the Lagebild leaves them out of every Europe value, so say it once per good
+	if player.canTradeWithEurope():
+		iStorage = gc.getGameSpeedInfo(gc.getGame().getGameSpeedType()).getStoragePercent()
+		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+			if not gc.getYieldInfo(iYield).isCargo() or europe.getYieldBuyPrice(iYield) <= 0:
+				continue
+			if player.isYieldEuropeTradable(iYield):
+				continue
+			iLift = ADVICE_BOYCOTT_FACTOR * iStorage * player.getYieldSellPrice(iYield)
+			iLift += iLift * player.getTaxRate() / 100
+			items.append((SEV_INFO, "boycott" + str(iYield), text("TXT_KEY_CASUAL_HINT_BOYCOTT", (gc.getYieldInfo(iYield).getDescription(), iLift)), "TXT_KEY_CASUAL_HINT_BOYCOTT_REC", -1))
+
+	# growth: the food box is a flat 100 on the casual speeds, so +2 food is one colonist in 50 turns
+	if gc.getGame().getElapsedGameTurns() >= ADVICE_GROWTH_TURN:
+		iSoonest = -1
+		(city, iter) = player.firstCity(False)
+		while city:
+			if not city.isNone():
+				iDiff = city.foodDifference()
+				if iDiff > 0:
+					iTurns = max(0, city.growthThreshold() - city.getFood()) / iDiff + 1
+					if iSoonest < 0 or iTurns < iSoonest:
+						iSoonest = iTurns
+			(city, iter) = player.nextCity(iter, False)
+		if iSoonest < 0 or iSoonest > ADVICE_GROWTH_TURNS:
+			items.append((SEV_INFO, "slowgrowth", text("TXT_KEY_CASUAL_HINT_SLOW_GROWTH", (ADVICE_GROWTH_TURNS,)), "TXT_KEY_CASUAL_HINT_SLOW_GROWTH_REC", -1))
+
+	# no ship that can sail to Europe and not enough gold for the cheapest one
+	if player.canTradeWithEurope() and not hasOceanShip(player):
+		iCheapest = -1
+		for iUnit in range(gc.getNumUnitInfos()):
+			info = gc.getUnitInfo(iUnit)
+			if info.getDomainType() != DomainTypes.DOMAIN_SEA or info.getCargoSpace() <= 0 or info.getEuropeCost() <= 0:
+				continue
+			iPrice = player.getEuropeUnitBuyPrice(iUnit)
+			if iPrice > 0 and (iCheapest < 0 or iPrice < iCheapest):
+				iCheapest = iPrice
+		if iCheapest > 0 and player.getGold() < iCheapest:
+			items.append((SEV_WARNING, "noship", text("TXT_KEY_CASUAL_HINT_NO_SHIP", (player.getGold(), iCheapest)), "TXT_KEY_CASUAL_HINT_NO_SHIP_REC", -1))
+
+
+def hasOceanShip(player):
+	"""True when the player has a ship that can carry goods to Europe (also one in Europe or under way)."""
+	oceans = typeList(["TERRAIN_OCEAN"])
+	(unit, iter) = player.firstUnit()
+	while unit:
+		if not unit.isNone() and unit.getDomainType() == DomainTypes.DOMAIN_SEA and unit.cargoSpace() > 0:
+			info = gc.getUnitInfo(unit.getUnitType())
+			bOcean = not info.isGatherBoat()
+			for iTerrain in oceans:
+				if info.getTerrainImpassable(iTerrain):
+					bOcean = False
+			if bOcean:
+				return True
+		(unit, iter) = player.nextUnit(iter)
+	return False
+
+
+# 0.17: victory conditions of the casual setup sheet: the time victory ends the game at the turn limit,
+# domination ends it early; only independence is wanted
+CASUAL_VICTORIES = [("VICTORY_TIME", False), ("VICTORY_DOMINATION", False), ("VICTORY_REVOLUTION", True)]
+
+
+def notCasualOptionsText():
+	"""The note when a game option differs from the casual setup sheet (read only); "" otherwise or when unknown."""
+	names = []
+	try:
+		game = gc.getGame()
+		for (szType, bWanted) in CASUAL_GAME_OPTIONS:
+			iOption = gc.getInfoTypeForString(szType)
+			if iOption < 0:
+				continue
+			if bool(game.isOption(iOption)) != bWanted:
+				names.append(gc.getGameOptionInfo(iOption).getDescription())
+		for (szType, bWanted) in CASUAL_VICTORIES:
+			iVictory = gc.getInfoTypeForString(szType)
+			if iVictory < 0:
+				continue
+			if bool(game.isVictoryValid(iVictory)) != bWanted:
+				names.append(gc.getVictoryInfo(iVictory).getDescription())
+	except:
+		return u""
+	if len(names) == 0:
+		return u""
+	return text("TXT_KEY_CASUAL_HINT_OPTIONS", (u", ".join(names),))
 
 
 def reducedRef():
@@ -664,6 +798,10 @@ def guideState(iPlayer):
 	if not done["FOUND"] and player.getNumCities() <= 0 and not landSighted(iPlayer):
 		g_guideText[("FOUND", "_DO")] = "TXT_KEY_CASUAL_LAGE_FOUND_SAIL_DO"
 		g_guideText[("FOUND", "_WHY")] = "TXT_KEY_CASUAL_LAGE_FOUND_SAIL_WHY"
+	# 0.17: landing from the ship uses up all moves (CvPlot::movementCost) and founding needs moves left
+	# (CvSelectionGroup::continueMission), so a colonist who just landed on the green square founds next turn
+	elif not done["FOUND"] and player.getNumCities() <= 0 and settlerWaitsOnSite(iPlayer):
+		g_guideText[("FOUND", "_DO")] = "TXT_KEY_CASUAL_LAGE_FOUND_WAIT_DO"
 	return done
 
 
@@ -807,6 +945,23 @@ def findMapUnit(player, szKind):
 	return None
 
 
+def settlerWaitsOnSite(iPlayer):
+	"""True when an own colonist that could found stands on the green square but has no moves left this turn."""
+	plot = casualSitePlot(iPlayer, True)
+	if plot is None or plot.isNone():
+		return False
+	try:
+		for i in range(plot.getNumUnits()):
+			unit = plot.getUnit(i)
+			if unit is None or unit.isNone() or unit.getOwner() != iPlayer or unit.isCargo():
+				continue
+			if unit.canFound(plot, False) and not unit.canMove():
+				return True
+	except:
+		return False
+	return False
+
+
 def teachVillagePlot(player):
 	"""Plot of the visited, teaching native village nearest to a colony (or any such village)."""
 	eTeam = player.getTeam()
@@ -910,7 +1065,9 @@ def armyStrength(player):
 	iParent = player.getParent()
 	if iParent != PlayerTypes.NO_PLAYER and not player.isInRevolution():
 		for i in range(player.getNumRevolutionEuropeUnits()):
-			if gc.getUnitInfo(player.getRevolutionEuropeUnit(i)).getDomainType() == DomainTypes.DOMAIN_LAND:
+			info = gc.getUnitInfo(player.getRevolutionEuropeUnit(i))
+			# 0.17: the great general does not fight
+			if info.getDomainType() == DomainTypes.DOMAIN_LAND and not info.isOnlyDefensive():
 				iRoyal += 1
 	if iParent != PlayerTypes.NO_PLAYER:
 		parent = gc.getPlayer(iParent)
@@ -956,9 +1113,18 @@ DASH_INDEP_TOGGLE = 31017	# fold the independence section
 DASH_DECIDE_SHIP = 31018	# "select ship" of a decision line; data2 indexes g_decisions
 INDEP_DEFENCE_PCT = 30		# team rebels from which the defence checklist is shown
 INDEP_DECLARE_PCT = 40		# team rebels from which the consequences of the declaration are shown
-INDEP_MUSKETS = 50		# muskets that arm one soldier
-INDEP_HORSES = 50		# horses that make a soldier a dragoon
-INDEP_REF_LAND = 17		# land units of one king with the smaller royal army, when the game cannot tell
+INDEP_MUSKETS = 50		# muskets that arm one soldier, only when the game cannot tell (0.17: else getYieldEquipmentAmount)
+INDEP_HORSES = 50		# horses that make a soldier a dragoon, only when the game cannot tell
+INDEP_SOLDIER = "PROFESSION_COLONIAL_MILITIA"	# profession of a soldier
+INDEP_DRAGOON = "PROFESSION_DRAGOON"		# profession of a dragoon
+INDEP_REF_LAND = 12		# land units of one king with the smaller royal army, when the game cannot tell (0.17: 30 %)
+# 0.17: armed units recommended per royal land unit, in percent (odds of militia/veteran soldiers, dragoons and
+# artillery against royal line infantry and artillery with bombardment, see CHANGELOG 0.17); from
+# INDEP_ARMY_REBELS_HIGH team rebels on the rebel bonus (+1 % strength per point above 50) makes one per unit enough
+INDEP_ARMY_PCT_LOW = 125
+INDEP_ARMY_PCT_HIGH = 100
+INDEP_ARMY_REBELS_HIGH = 65
+INDEP_ARTILLERY_WANTED = 2	# artillery recommended in the colony where the king lands
 INDEP_COLONY_LINES = 3		# colonies listed with a gap; the rest is one line
 INDEP_FORTS = ["BUILDING_STOCKADE", "BUILDING_FORT", "BUILDING_FORTRESS"]	# fort levels 1..3
 INDEP_ARTILLERY = ["UNITCLASS_LIGHT_ARTILLERY", "UNITCLASS_HEAVY_ARTILLERY", "UNITCLASS_MORTAR"]
@@ -1000,6 +1166,36 @@ def teamKings(player):
 	return max(1, iKings)
 
 
+def equipAmount(player, szProfession, iYield, iDefault):
+	"""Goods one unit of the profession carries on this game speed (CvPlayer::getYieldEquipmentAmount, 0.17);
+	iDefault when the game cannot tell."""
+	iProfession = gc.getInfoTypeForString(szProfession)
+	if iProfession < 0:
+		return iDefault
+	try:
+		iAmount = player.getYieldEquipmentAmount(iProfession, int(iYield))
+	except:
+		return iDefault
+	if iAmount < 0:
+		return iDefault
+	return iAmount
+
+
+def soldierEquipment(player):
+	"""(guns per soldier, horses that make him a dragoon) on this game speed."""
+	iMuskets = equipAmount(player, INDEP_SOLDIER, YieldTypes.YIELD_MUSKETS, INDEP_MUSKETS)
+	iHorses = equipAmount(player, INDEP_DRAGOON, YieldTypes.YIELD_HORSES, INDEP_HORSES) - equipAmount(player, INDEP_SOLDIER, YieldTypes.YIELD_HORSES, 0)
+	return (max(1, iMuskets), max(1, iHorses))
+
+
+def armyWanted(iRoyal, iTeamRebels):
+	"""Armed land units recommended against iRoyal royal land units (0.17)."""
+	iPercent = INDEP_ARMY_PCT_LOW
+	if iTeamRebels >= INDEP_ARMY_REBELS_HIGH:
+		iPercent = INDEP_ARMY_PCT_HIGH
+	return (iRoyal * iPercent + 99) / 100
+
+
 def teamAllHuman(player):
 	"""True when the team has more than one player and all of them are human (co-op)."""
 	iHumans = 0
@@ -1030,7 +1226,8 @@ def collectIndependence(iPlayer, iWrap):
 	orange = u"<color=255,170,40>"
 	yellow = u"<color=255,220,120>"
 	white = u"<color=230,230,230>"
-	szAuto = text("TXT_KEY_CASUAL_INDEP_AUTO", (INDEP_MUSKETS,))
+	(iPerSoldier, iPerDragoon) = soldierEquipment(player)
+	szAuto = text("TXT_KEY_CASUAL_INDEP_AUTO", (iPerSoldier,))
 
 	# what the declaration costs - before the player clicks
 	if not bWar and iTeamRebels >= INDEP_DECLARE_PCT:
@@ -1084,15 +1281,26 @@ def collectIndependence(iPlayer, iWrap):
 	if iGapCity < 0:
 		iGapCity = iCapital
 
-	rows.append((yellow, text("TXT_KEY_CASUAL_INDEP_DEF_HEAD", ()), False, text("TXT_KEY_CASUAL_INDEP_DEF_HELP", (INDEP_MUSKETS,)) + u"\n" + szAuto, -1))
-	iMusketNeed = iMissing * INDEP_MUSKETS
-	szLine = text("TXT_KEY_CASUAL_INDEP_MUSKETS", (iMuskets, iMusketNeed, INDEP_MUSKETS))
+	rows.append((yellow, text("TXT_KEY_CASUAL_INDEP_DEF_HEAD", ()), False, text("TXT_KEY_CASUAL_INDEP_DEF_HELP", (iPerSoldier, iPerDragoon)) + u"\n" + szAuto, -1))
+	# 0.17: armed units against the royal army actually present (own king), the factor from the odds table
+	(iRoyalNow, iOwnNow) = armyStrength(player)
+	if iRoyalNow <= 0 and not bWar:
+		iRoyalNow = INDEP_REF_LAND
+	iArmyWanted = armyWanted(iRoyalNow, iTeamRebels)
+	szLine = text("TXT_KEY_CASUAL_INDEP_ARMY", (iOwnNow, iArmyWanted, iRoyalNow))
+	szArmyHelp = szLine + u"\n" + text("TXT_KEY_CASUAL_INDEP_ARMY_HELP", (INDEP_ARMY_REBELS_HIGH, INDEP_ARTILLERY_WANTED))
+	if iOwnNow < iArmyWanted:
+		rows.append((orange, szLine, True, szArmyHelp + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()), iGapCity))
+	else:
+		rows.append((grey, szLine, False, szArmyHelp, -1))
+	iMusketNeed = iMissing * iPerSoldier
+	szLine = text("TXT_KEY_CASUAL_INDEP_MUSKETS", (iMuskets, iMusketNeed, iPerSoldier))
 	if iMuskets < iMusketNeed:
 		rows.append((orange, szLine, True, szLine + u"\n" + szAuto + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()), iGapCity))
 	else:
 		rows.append((grey, szLine, False, szLine + u"\n" + szAuto, -1))
-	szLine = text("TXT_KEY_CASUAL_INDEP_HORSES", (iHorses, INDEP_HORSES))
-	if iHorses < INDEP_HORSES:
+	szLine = text("TXT_KEY_CASUAL_INDEP_HORSES", (iHorses, iPerDragoon))
+	if iHorses < iPerDragoon:
 		rows.append((orange, szLine, True, szLine + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()), iCapital))
 	else:
 		rows.append((grey, szLine, False, szLine, -1))
@@ -1102,8 +1310,11 @@ def collectIndependence(iPlayer, iWrap):
 	if iArtillery <= 0:
 		szLine = text("TXT_KEY_CASUAL_INDEP_ARTILLERY_NONE", ())
 		rows.append((orange, szLine, True, szLine + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()), iCapital))
+	elif iArtillery < INDEP_ARTILLERY_WANTED:
+		szLine = text("TXT_KEY_CASUAL_INDEP_ARTILLERY", (iArtillery, INDEP_ARTILLERY_WANTED))
+		rows.append((orange, szLine, True, szLine + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ()), iCapital))
 	else:
-		szLine = text("TXT_KEY_CASUAL_INDEP_ARTILLERY", (iArtillery,))
+		szLine = text("TXT_KEY_CASUAL_INDEP_ARTILLERY", (iArtillery, INDEP_ARTILLERY_WANTED))
 		rows.append((grey, szLine, False, szLine, -1))
 	for (iGap, iNegFort, iCity, szName, iArmed, iNeed, szFort) in gaps[:INDEP_COLONY_LINES]:
 		if len(szFort) == 0:

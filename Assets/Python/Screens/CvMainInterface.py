@@ -1999,12 +1999,14 @@ class CvMainInterface:
 				screen.setTableText("EmphasizeTable", 0, iRow, self.setFontSize(localText.getText("TXT_KEY_EMPHASIZE", ()), 1), "", WidgetTypes.WIDGET_EMPHASIZE, -1, -1, CvUtil.FONT_LEFT_JUSTIFY)
 				for iYield in EMPHASIZEYIELDS:
 					iEmphasize = pHeadSelectedCity.AI_getEmphasizeYieldCount(iYield)
+					# Casual 0.17: the good's name too (%s2), the icon alone was hard to read
+					szYieldName = gc.getYieldInfo(iYield).getDescription()
 					if iEmphasize == 0:
-						szText = localText.getText("TXT_KEY_EMPHASIS_NEUTRAL", (gc.getYieldInfo(iYield).getChar(), ))
+						szText = localText.getText("TXT_KEY_EMPHASIS_NEUTRAL", (gc.getYieldInfo(iYield).getChar(), szYieldName))
 					elif iEmphasize > 0:
-						szText = localText.getText("TXT_KEY_EMPHASIZED", (gc.getYieldInfo(iYield).getChar(), ))
+						szText = localText.getText("TXT_KEY_EMPHASIZED", (gc.getYieldInfo(iYield).getChar(), szYieldName))
 					else:
-						szText = localText.getText("TXT_KEY_DEEMPHASIZED", (gc.getYieldInfo(iYield).getChar(), ))
+						szText = localText.getText("TXT_KEY_DEEMPHASIZED", (gc.getYieldInfo(iYield).getChar(), szYieldName))
 					iRow += 1
 					screen.setTableText("EmphasizeTable", 0, iRow, u"<font=3>%s</font>" % szText, "", WidgetTypes.WIDGET_EMPHASIZE, iYield, -1, CvUtil.FONT_LEFT_JUSTIFY )
 				screen.show("EmphasizeTable")

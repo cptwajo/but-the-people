@@ -449,9 +449,10 @@
 		<DefineName>MIN_FOUND_VALUE_FOR_NATIVES</DefineName>
 		<iDefineIntVal>26</iDefineIntVal>
 	</Define>
+	<!-- Casual 0.17: 30 (was 50). The option "Reduced Royal Expeditionary Force" keeps 30 % of each royal unit type (rounded up): about 12 land units per king instead of 15 -->
 	<Define>
 		<DefineName>REDUCED_REF_PERCENT</DefineName>
-		<iDefineIntVal>50</iDefineIntVal>
+		<iDefineIntVal>30</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>ENABLE_REDUCED_REF_FOR_AI</DefineName>

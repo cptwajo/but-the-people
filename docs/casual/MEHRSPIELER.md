@@ -59,7 +59,7 @@ Bei Problemen: Windows-Firewall für `Colonization.exe` erlauben (privates Netz)
 - Für faire Bedingungen: Karte **Casual_Faire_Streifen**; zu viert mit 4 Stämmen Größe **Klein** (Plätze 1–8 offen, Platz 9 geschlossen), mit 8 Stämmen Größe **Groß** und 12 Plätze offen; Streifengröße **Mittel** (mit 8 Stämmen auch Groß; siehe `KARTE-FAIRE-STREIFEN.md`).
 - **Simultanrunden sind nicht voreingestellt:** Der Gastgeber muss sie unter den Mehrspieler-Optionen **selbst ankreuzen**. Dann ziehen alle gleichzeitig; wer fertig ist, beendet die Runde, und die Runde endet, wenn alle fertig sind.
 - Für Koop: alle vier Menschen in **dasselbe Team** stellen (Spalte „Team“ im Einrichtungsbildschirm), siehe nächster Abschnitt.
-- Der Zeitsieg ist standardmäßig aus. Dann gibt es kein Rundenlimit: Die Partie läuft auch nach der letzten geplanten Runde der Spielgeschwindigkeit weiter, bis jemand die Unabhängigkeit gewinnt.
+- Der Zeitsieg („Punktesieg nach Rundenlimit“) ist standardmäßig aus. Dann gibt es kein Rundenlimit: Die Partie läuft auch nach der letzten geplanten Runde der Spielgeschwindigkeit weiter, bis jemand die Unabhängigkeit gewinnt. Ist er angekreuzt, endet die Partie am Rundenlimit hart, auch mitten im Unabhängigkeitskrieg. Das Lagebild nennt in den ersten Runden abweichende Optionen und Siegbedingungen („Optionen nicht wie empfohlen: …“).
 
 ### Einstellungen für die LAN (4 Spieler, Koop)
 
@@ -82,7 +82,7 @@ Der Gastgeber geht das Blatt vor dem Start Zeile für Zeile durch; die Schwierig
 | Ureinwohner im Landesinneren | an |
 | Kleineres Königliches Expeditionskorps | an |
 | Keine Wilden Tiere an Land / im Wasser | an |
-| Siegbedingungen | nur **Unabhängigkeit**; den Haken bei **Vorherrschaft** entfernen, falls er von einer früheren Partie noch gesetzt ist |
+| Siegbedingungen | nur **Unabhängigkeit**; die Haken bei **Vorherrschaft** und **Punktesieg nach Rundenlimit** (Zeitsieg) entfernen, falls sie von einer früheren Partie noch gesetzt sind. Der Zeitsieg beendet die Partie hart am Rundenlimit |
 | Keine Zufallsereignisse | **aus** (Ereignisse bleiben an: das Casual-Design nutzt sie, etwa die Wagenhilfe zur zweiten Kolonie und die Aufträge der Krone; die Stimmungsfenster der ersten Runden sind seit 0.14 abgeschaltet) |
 | Simultanrunden (Mehrspieler-Optionen) | vom Gastgeber **ankreuzen**, nicht voreingestellt |
 | KI übernehmen (Mehrspieler-Optionen) | an |
@@ -107,8 +107,9 @@ Das Lagebild zeigt ab 30 % Rebellen im Team den Abschnitt „Unabhängigkeit“ 
 
 1. **Schiffe heimholen.** Alles, was in Europa oder Afrika ist oder dorthin segelt, geht bei der Erklärung verloren.
 2. **Lager leeren oder verkaufen.** Danach gibt es keinen Europahandel mehr; Überlauf verdirbt, statt verkauft zu werden.
-3. **Soldaten aufstellen.** Jeder Spieler hat seinen eigenen König, der mit etwa 17 Landeinheiten (kleineres Expeditionskorps) bei seinen Kolonien landet. Je Kolonie mindestens 2 Soldaten oder einen je 3 Einwohner; ein Soldat ist ein Kolonist mit 50 Schusswaffen, mit 50 Pferden mehr ein Dragoner. Soldaten stellen die Spieler selbst auf. Kolonien auf Automatik bauen Befestigungen (Palisade, Fort) und Artillerie erst nach der Erklärung oder wenn ein Feind höchstens 5 Felder an Land oder ein beladenes feindliches Schiff höchstens 6 Felder auf See entfernt ist; nach der Erklärung stellen sie auch Schusswaffen und Pferde her.
-4. **Absprechen, wer wem hilft.** Gewonnen ist erst, wenn die Landeinheiten aller vier Könige in Amerika geschlagen sind. Es gibt kein Zeitlimit; ein Team aus Menschen bekommt keine Hilfe von außen.
+3. **Soldaten aufstellen.** Jeder Spieler hat seinen eigenen König, der mit etwa 12 Landeinheiten (kleineres Expeditionskorps, seit 0.17 30 % der vollen Armee) bei seinen Kolonien landet. Je Kolonie mindestens 2 Soldaten oder einen je 3 Einwohner; ein Soldat ist ein Kolonist mit Schusswaffen, mit Pferden dazu ein Dragoner – wie viele, hängt vom Spieltempo ab, das Lagebild zeigt die Zahl. Insgesamt empfiehlt das Lagebild etwa 1,25 Bewaffnete je königlicher Landeinheit (ab 65 % Rebellen eine je Einheit): „Bewaffnete: X von Y (Königsheer: Z Landeinheiten)“. Die meisten gehören in die Küstenkolonie, in der der König landet, mit Fort oder Festung und 2 Artillerie; etwa ein Drittel als Dragoner für Gegenangriffe. Soldaten stellen die Spieler selbst auf. Kolonien auf Automatik bauen Befestigungen (Palisade, Fort) und Artillerie erst nach der Erklärung oder wenn ein Feind höchstens 5 Felder an Land oder ein beladenes feindliches Schiff höchstens 6 Felder auf See entfernt ist; nach der Erklärung stellen sie auch Schusswaffen und Pferde her.
+4. **Boykott beachten.** Wer eine Steuererhöhung des Königs ablehnt, bekommt einen Boykott auf eine Ware: Sie lässt sich weder in Europa noch in Afrika verkaufen. Das Lagebild zeigt dann „X ist in Europa boykottiert (Aufheben: N Gold)“. Weiter verkaufen geht über ein Zollhaus (zum niedrigsten Preis), per Wagenzug an Ureinwohner oder mit einem Freibeuter in Port Royal; aufheben im Europa-Bildschirm durch Klick auf die boykottierte Ware.
+5. **Absprechen, wer wem hilft.** Gewonnen ist erst, wenn die Landeinheiten aller vier Könige in Amerika geschlagen sind. Es gibt kein Zeitlimit; ein Team aus Menschen bekommt keine Hilfe von außen.
 
 ## 4. Was im Mehrspieler anders ist
 

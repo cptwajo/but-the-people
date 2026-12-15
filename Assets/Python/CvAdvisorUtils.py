@@ -46,6 +46,10 @@ def cityScreenFeats(iPlayer, iCityId):
 	player = gc.getPlayer(iPlayer)
 	if player.isOption(PlayerOptionTypes.PLAYEROPTION_TUTORIAL) and player.shouldDisplayFeatPopup(FeatTypes.FEAT_CITY_SCREEN):
 		CyMessageControl().sendPlayerAction(iPlayer, PlayerActionTypes.PLAYER_ACTION_FEAT, FeatTypes.FEAT_CITY_SCREEN, 1, -1);
+		# Casual 0.17: no tutorial popup on the first colony screen. It opened in the small popup area of the
+		# colony screen without a usable OK button and blocked the import/export popups behind it; the Lagebild
+		# explains the colony instead. The feat above is still sent, so the "seen" state is the same as before.
+		return
 		popupInfo = CyPopupInfo()
 		popupInfo.setButtonPopupType(ButtonPopupTypes.BUTTONPOPUP_FEAT)
 		popupInfo.setData1(FeatTypes.FEAT_CITY_SCREEN)

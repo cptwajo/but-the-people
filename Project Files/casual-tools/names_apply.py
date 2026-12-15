@@ -192,6 +192,14 @@ for t in ('FURNITURE_MAKERS_HOUSE', 'FURNITURY', 'FURNITURE_FACTORY'):
 		r"Colonial cabinetmakers turned the timber of the New World into chairs, tables, chests and cupboards. Walnut, cherry and maple from the endless forests were close at hand, and as the towns grew wealthier, their workshops grew into manufactories that also sold to Europe.",
 		r"Koloniale Möbelschreiner machten aus dem Holz der Neuen Welt Stühle, Tische, Truhen und Schränke. Nussbaum, Kirsche und Ahorn aus den endlosen Wäldern lagen vor der Tür, und mit dem Wohlstand der Städte wuchsen ihre Werkstätten zu Manufakturen, die auch nach Europa lieferten.")
 FIX['TXT_KEY_UNIT_FURNITURE_PEDIA'] = FIX['TXT_KEY_BUILDING_FURNITURE_FACTORY_PEDIA']
+# 0.17: governor list "Emphasize" in the colony screen: the good's name next to its icon (CvMainInterface passes it as %s2)
+FIX['TXT_KEY_EMPHASIS_NEUTRAL'] = ('%F1_symbol %s2: neutral', '%F1_symbol %s2: neutral')
+FIX['TXT_KEY_EMPHASIZED'] = ('%F1_symbol %s2: emphasized', '%F1_symbol %s2: bevorzugt')
+FIX['TXT_KEY_DEEMPHASIZED'] = ('%F1_symbol %s2: avoided', '%F1_symbol %s2: gemieden')
+# 0.17: REDUCED_REF_PERCENT 50 -> 30 (GlobalDefinesAlt.xml)
+FIX['TXT_KEY_GAMEOPTION_REDUCED_REF_HELP'] = (
+	'The Royal Expeditionary Corps is reduced for the player: the king starts with 30 percent of his army (rounded up per unit type, about 12 land units) and reinforces it more slowly.',
+	'Das Königliche Expeditionskorps wird für den Spieler verkleinert: Der König startet mit 30 Prozent seiner Armee (je Einheitentyp aufgerundet, etwa 12 Landeinheiten) und verstärkt sie langsamer.')
 FIX['TXT_KEY_BUILDING_HORSE_MARKET_PEDIA'] = (
 	r"A developed colonial economy is necessary for independence, along with self-administration and control over legislation. The [COLOR_BUILDING_TEXT]Grand Horse Market[COLOR_REVERT], which centralizes the trade in horses, is a milestone on that path. A colony should not overlook such potential.",
 	r"Für die Unabhängigkeit braucht es neben Selbstverwaltung und eigener Gesetzgebung auch eine entwickelte Kolonialwirtschaft. Der [COLOR_BUILDING_TEXT]Große Pferdemarkt[COLOR_REVERT], der den Pferdehandel bündelt, ist ein Meilenstein auf diesem Weg. Eine Kolonie sollte dieses Potenzial nicht übersehen.")

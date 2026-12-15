@@ -4530,27 +4530,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EMPHASIZED</Tag>
-		<English>%F1_symbol emphasized</English>
+		<English>%F1_symbol %s2: emphasized</English>
 		<French>%F1_symbol privilégié(e)</French>
-		<German>%F1_symbol Schwerpunkt gesetzt</German>
+		<German>%F1_symbol %s2: bevorzugt</German>
 		<Italian>%F1_symbol accentuato</Italian>
 		<Spanish>%F1_symbol [NUM1:favorecido:favorecida:favorecidos:favorecidas]</Spanish>
 		<Russian>%F1_symbol активирован</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_DEEMPHASIZED</Tag>
-		<English>%F1_symbol deemphasized</English>
+		<English>%F1_symbol %s2: avoided</English>
 		<French>%F1_symbol minimisé(e)</French>
-		<German>%F1_symbol Schwerpunkt aufgehoben</German>
+		<German>%F1_symbol %s2: gemieden</German>
 		<Italian>%F1_symbol de-accentuato</Italian>
 		<Spanish>%F1_symbol [NUM1:desfavorecido:desfavorecida:desfavorecidos:desfavorecidas]</Spanish>
 		<Russian>%F1_symbol деактивирован</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EMPHASIS_NEUTRAL</Tag>
-		<English>%F1_symbol Neutral</English>
+		<English>%F1_symbol %s2: neutral</English>
 		<French>%F1_symbol neutre</French>
-		<German>%F1_symbol Neutral</German>
+		<German>%F1_symbol %s2: neutral</German>
 		<Italian>%F1_symbol neutrale</Italian>
 		<Spanish>%F1_symbol [NUM1:neutral:neutral:neutrales:neutrales]</Spanish>
 		<Russian>%F1_symbol нейтрально</Russian>

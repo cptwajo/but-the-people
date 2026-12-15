@@ -35,11 +35,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_FOUND_DO</Tag>
-		<English>Click your colonist, right-click the green square to walk there, then press B (Build Settlement).</English>
-		<French>Click your colonist, right-click the green square to walk there, then press B (Build Settlement).</French>
-		<German>Klick deinen Kolonisten an, mach einen Rechtsklick auf das grüne Feld, damit er hingeht, dann drück B (Siedlung gründen).</German>
-		<Italian>Click your colonist, right-click the green square to walk there, then press B (Build Settlement).</Italian>
-		<Spanish>Click your colonist, right-click the green square to walk there, then press B (Build Settlement).</Spanish>
+		<English>Click your colonist, right-click the green square to walk there, then press B (Build Settlement). After landing this works only next turn.</English>
+		<French>Click your colonist, right-click the green square to walk there, then press B (Build Settlement). After landing this works only next turn.</French>
+		<German>Klick deinen Kolonisten an, mach einen Rechtsklick auf das grüne Feld, damit er hingeht, dann drück B (Siedlung gründen). Nach dem Landen geht das erst in der nächsten Runde.</German>
+		<Italian>Click your colonist, right-click the green square to walk there, then press B (Build Settlement). After landing this works only next turn.</Italian>
+		<Spanish>Click your colonist, right-click the green square to walk there, then press B (Build Settlement). After landing this works only next turn.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_FOUND_WAIT_DO</Tag>
+		<English>Your colonist stands on the right square. End the turn (Enter), then press B.</English>
+		<French>Your colonist stands on the right square. End the turn (Enter), then press B.</French>
+		<German>Dein Kolonist steht richtig. Beende die Runde (Enter), dann drück B.</German>
+		<Italian>Your colonist stands on the right square. End the turn (Enter), then press B.</Italian>
+		<Spanish>Your colonist stands on the right square. End the turn (Enter), then press B.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_FOUND_WHY</Tag>
@@ -923,6 +931,22 @@
 		<Spanish>Not Casual: %s1 / %s2</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_OPTIONS</Tag>
+		<English>Options not as recommended: %s1</English>
+		<French>Options not as recommended: %s1</French>
+		<German>Optionen nicht wie empfohlen: %s1</German>
+		<Italian>Options not as recommended: %s1</Italian>
+		<Spanish>Options not as recommended: %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_OPTIONS_REC</Tag>
+		<English>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination ends it early). For that balance start a new game with them; otherwise just keep it in mind.</English>
+		<French>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination ends it early). For that balance start a new game with them; otherwise just keep it in mind.</French>
+		<German>Laut Casual-Einstellungsblatt (MEHRSPIELER.md) an: Fairer Start, Aufgedeckte Karte, Ureinwohner im Landesinneren, Kleineres Königliches Expeditionskorps, Keine Wilden Tiere an Land / im Wasser; aus: Keine Zufallsereignisse; Sieg: nur Unabhängigkeit (der Zeitsieg beendet das Spiel am Rundenlimit, Vorherrschaft beendet es vorzeitig). Für diese Balance starte ein neues Spiel damit; sonst behalte es einfach im Hinterkopf.</German>
+		<Italian>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination ends it early). For that balance start a new game with them; otherwise just keep it in mind.</Italian>
+		<Spanish>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination ends it early). For that balance start a new game with them; otherwise just keep it in mind.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_NOT_CASUAL_REC</Tag>
 		<English>Start gold, free experts and the king's army differ from Casual. The advice of this panel is made for the Casual difficulty and a Casual speed. For that balance start a new game with them; otherwise just keep it in mind.</English>
 		<French>Start gold, free experts and the king's army differ from Casual. The advice of this panel is made for the Casual difficulty and a Casual speed. For that balance start a new game with them; otherwise just keep it in mind.</French>
@@ -932,11 +956,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_ARMS_REC_KEEP</Tag>
-		<English>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: 50 guns arm one soldier, 50 horses make him a dragoon.</English>
-		<French>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: 50 guns arm one soldier, 50 horses make him a dragoon.</French>
-		<German>Mit der kleineren Königsarmee wächst sie durch gelagerte Waffen nicht. Behalte sie für den Unabhängigkeitskrieg: 50 Schusswaffen rüsten einen Soldaten aus, 50 Pferde machen ihn zum Dragoner.</German>
-		<Italian>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: 50 guns arm one soldier, 50 horses make him a dragoon.</Italian>
-		<Spanish>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: 50 guns arm one soldier, 50 horses make him a dragoon.</Spanish>
+		<English>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: the independence section shows how many guns arm a soldier and how many horses make a dragoon on this game speed.</English>
+		<French>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: the independence section shows how many guns arm a soldier and how many horses make a dragoon on this game speed.</French>
+		<German>Mit der kleineren Königsarmee wächst sie durch gelagerte Waffen nicht. Behalte sie für den Unabhängigkeitskrieg: Wie viele Schusswaffen einen Soldaten ausrüsten und wie viele Pferde ihn zum Dragoner machen, zeigt der Abschnitt Unabhängigkeit für dieses Spieltempo.</German>
+		<Italian>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: the independence section shows how many guns arm a soldier and how many horses make a dragoon on this game speed.</Italian>
+		<Spanish>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: the independence section shows how many guns arm a soldier and how many horses make a dragoon on this game speed.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_KPI_ARMY</Tag>
@@ -1060,11 +1084,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_DEF_HELP</Tag>
-		<English>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 guns; with 50 horses more he is a dragoon. Click a line with [show me] to see the colony.</English>
-		<French>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 guns; with 50 horses more he is a dragoon. Click a line with [show me] to see the colony.</French>
-		<German>Jede Kolonie braucht mindestens 2 Soldaten oder einen je 3 Kolonisten. Ein Soldat ist ein Kolonist mit %d1 Schusswaffen; mit 50 Pferden mehr wird er Dragoner. Klick auf eine Zeile mit [zeig mir wo] zeigt die Kolonie.</German>
-		<Italian>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 guns; with 50 horses more he is a dragoon. Click a line with [show me] to see the colony.</Italian>
-		<Spanish>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 guns; with 50 horses more he is a dragoon. Click a line with [show me] to see the colony.</Spanish>
+		<English>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 guns; with %d2 horses more he is a dragoon (amounts of this game speed). Click a line with [show me] to see the colony.</English>
+		<French>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 guns; with %d2 horses more he is a dragoon (amounts of this game speed). Click a line with [show me] to see the colony.</French>
+		<German>Jede Kolonie braucht mindestens 2 Soldaten oder einen je 3 Kolonisten. Ein Soldat ist ein Kolonist mit %d1 Schusswaffen; mit %d2 Pferden mehr wird er Dragoner (Mengen dieses Spieltempos). Klick auf eine Zeile mit [zeig mir wo] zeigt die Kolonie.</German>
+		<Italian>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 guns; with %d2 horses more he is a dragoon (amounts of this game speed). Click a line with [show me] to see the colony.</Italian>
+		<Spanish>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 guns; with %d2 horses more he is a dragoon (amounts of this game speed). Click a line with [show me] to see the colony.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_AUTO</Tag>
@@ -1092,11 +1116,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_ARTILLERY</Tag>
-		<English>Artillery: %d1</English>
-		<French>Artillery: %d1</French>
-		<German>Artillerie: %d1</German>
-		<Italian>Artillery: %d1</Italian>
-		<Spanish>Artillery: %d1</Spanish>
+		<English>Artillery: %d1 of %d2</English>
+		<French>Artillery: %d1 of %d2</French>
+		<German>Artillerie: %d1 von %d2</German>
+		<Italian>Artillery: %d1 of %d2</Italian>
+		<Spanish>Artillery: %d1 of %d2</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_ARTILLERY_NONE</Tag>
@@ -1169,5 +1193,93 @@
 		<German>Wählt das Schiff und zeigt es auf der Karte. Waren im Kolonie-Bildschirm laden, dann selbst nach Europa segeln - Fahrten nach Europa laufen nie automatisch.</German>
 		<Italian>Selects the ship and centres the map on it. Load the goods in the colony screen, then sail to Europe yourself - trips to Europe are never automatic.</Italian>
 		<Spanish>Selects the ship and centres the map on it. Load the goods in the colony screen, then sail to Europe yourself - trips to Europe are never automatic.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_REBELS</Tag>
+		<English>Team rebels %d1%% of 50%%: more bells needed (%s2 in Europe: %d3 gold)</English>
+		<French>Team rebels %d1%% of 50%%: more bells needed (%s2 in Europe: %d3 gold)</French>
+		<German>Rebellen im Team %d1%% von 50%%: mehr Glocken nötig (%s2 in Europa: %d3 Gold)</German>
+		<Italian>Team rebels %d1%% of 50%%: more bells needed (%s2 in Europe: %d3 gold)</Italian>
+		<Spanish>Team rebels %d1%% of 50%%: more bells needed (%s2 in Europe: %d3 gold)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_REBELS_NOPRICE</Tag>
+		<English>Team rebels %d1%% of 50%%: more bells needed</English>
+		<French>Team rebels %d1%% of 50%%: more bells needed</French>
+		<German>Rebellen im Team %d1%% von 50%%: mehr Glocken nötig</German>
+		<Italian>Team rebels %d1%% of 50%%: more bells needed</Italian>
+		<Spanish>Team rebels %d1%% of 50%%: more bells needed</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_REBELS_REC</Tag>
+		<English>Bells raise the rebels: a statesman in the town hall of every colony from size 4 (colonies on automatic add more up to 60%% rebels, as long as the hall has room), printing press and newspaper, the next town hall level for more statesman slots, and an expert statesman bought in Europe (he makes twice as much). Small colonies count as much as big ones per colonist.</English>
+		<French>Bells raise the rebels: a statesman in the town hall of every colony from size 4 (colonies on automatic add more up to 60%% rebels, as long as the hall has room), printing press and newspaper, the next town hall level for more statesman slots, and an expert statesman bought in Europe (he makes twice as much). Small colonies count as much as big ones per colonist.</French>
+		<German>Glocken heben den Rebellenanteil: ein Staatsmann ins Rathaus jeder Kolonie ab Größe 4 (Kolonien auf Automatik setzen bis 60%% Rebellen weitere, solange das Rathaus Platz hat), Druckerpresse und Zeitung, die nächste Rathaus-Stufe für mehr Staatsmann-Plätze und ein erfahrener Staatsmann aus Europa (er macht doppelt so viel). Kleine Kolonien zählen je Kolonist genauso wie große.</German>
+		<Italian>Bells raise the rebels: a statesman in the town hall of every colony from size 4 (colonies on automatic add more up to 60%% rebels, as long as the hall has room), printing press and newspaper, the next town hall level for more statesman slots, and an expert statesman bought in Europe (he makes twice as much). Small colonies count as much as big ones per colonist.</Italian>
+		<Spanish>Bells raise the rebels: a statesman in the town hall of every colony from size 4 (colonies on automatic add more up to 60%% rebels, as long as the hall has room), printing press and newspaper, the next town hall level for more statesman slots, and an expert statesman bought in Europe (he makes twice as much). Small colonies count as much as big ones per colonist.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_BOYCOTT</Tag>
+		<English>%s1 is boycotted in Europe (lifting it: %d2 gold)</English>
+		<French>%s1 is boycotted in Europe (lifting it: %d2 gold)</French>
+		<German>%s1 ist in Europa boykottiert (Aufheben: %d2 Gold)</German>
+		<Italian>%s1 is boycotted in Europe (lifting it: %d2 gold)</Italian>
+		<Spanish>%s1 is boycotted in Europe (lifting it: %d2 gold)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_BOYCOTT_REC</Tag>
+		<English>Refusing a tax raise makes the king boycott a good: it cannot be sold in Europe or Africa any more, and the panel leaves it out of every Europe value. Still possible: a custom house in the colony sells it (at the lowest price, minus tax), a wagon train sells it to a native village, a privateer takes it to Port Royal - or lift the boycott in the Europe screen (click the boycotted good) for the gold shown.</English>
+		<French>Refusing a tax raise makes the king boycott a good: it cannot be sold in Europe or Africa any more, and the panel leaves it out of every Europe value. Still possible: a custom house in the colony sells it (at the lowest price, minus tax), a wagon train sells it to a native village, a privateer takes it to Port Royal - or lift the boycott in the Europe screen (click the boycotted good) for the gold shown.</French>
+		<German>Wer eine Steuererhöhung ablehnt, bekommt einen Boykott: Die Ware lässt sich weder in Europa noch in Afrika verkaufen, und das Lagebild lässt sie bei allen Europa-Werten weg. Weiter möglich: Ein Zollhaus in der Kolonie verkauft sie (zum niedrigsten Preis, abzüglich Steuer), ein Wagenzug verkauft sie an ein Ureinwohnerdorf, ein Freibeuter bringt sie nach Port Royal - oder du hebst den Boykott im Europa-Bildschirm auf (auf die boykottierte Ware klicken), für das angezeigte Gold.</German>
+		<Italian>Refusing a tax raise makes the king boycott a good: it cannot be sold in Europe or Africa any more, and the panel leaves it out of every Europe value. Still possible: a custom house in the colony sells it (at the lowest price, minus tax), a wagon train sells it to a native village, a privateer takes it to Port Royal - or lift the boycott in the Europe screen (click the boycotted good) for the gold shown.</Italian>
+		<Spanish>Refusing a tax raise makes the king boycott a good: it cannot be sold in Europe or Africa any more, and the panel leaves it out of every Europe value. Still possible: a custom house in the colony sells it (at the lowest price, minus tax), a wagon train sells it to a native village, a privateer takes it to Port Royal - or lift the boycott in the Europe screen (click the boycotted good) for the gold shown.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_SLOW_GROWTH</Tag>
+		<English>No colony grows within %d1 turns by itself</English>
+		<French>No colony grows within %d1 turns by itself</French>
+		<German>Keine Kolonie wächst in den nächsten %d1 Runden von selbst</German>
+		<Italian>No colony grows within %d1 turns by itself</Italian>
+		<Spanish>No colony grows within %d1 turns by itself</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_SLOW_GROWTH_REC</Tag>
+		<English>A new colonist needs 100 food on the Casual speeds; with the usual +2 surplus that is 50 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</English>
+		<French>A new colonist needs 100 food on the Casual speeds; with the usual +2 surplus that is 50 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</French>
+		<German>Ein neuer Kolonist braucht auf den Casual-Tempi 100 Nahrung; mit den üblichen +2 Überschuss sind das 50 Runden. Kolonien wachsen vor allem durch neue Leute: Einwanderer für Kreuze (Kirche, Prediger), in Europa gekaufte Kolonisten, Ureinwohner, die sich anschließen, und ausgebildete Experten. Ein Fischer oder Bauer auf einem guten Feld beschleunigt nur eine Kolonie.</German>
+		<Italian>A new colonist needs 100 food on the Casual speeds; with the usual +2 surplus that is 50 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</Italian>
+		<Spanish>A new colonist needs 100 food on the Casual speeds; with the usual +2 surplus that is 50 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_NO_SHIP</Tag>
+		<English>No ship to Europe and %d1 gold (cheapest ship: %d2)</English>
+		<French>No ship to Europe and %d1 gold (cheapest ship: %d2)</French>
+		<German>Kein Schiff nach Europa und %d1 Gold (billigstes Schiff: %d2)</German>
+		<Italian>No ship to Europe and %d1 gold (cheapest ship: %d2)</Italian>
+		<Spanish>No ship to Europe and %d1 gold (cheapest ship: %d2)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_NO_SHIP_REC</Tag>
+		<English>Without a ship there is no Europe trade and no new colonists from the docks. Ways out: a teammate gives you gold in the diplomacy screen (click your name in his player list, offer gold); a wagon train sells goods to a native village; a coastal colony with a drydock builds a caravel itself (hammers and tools). Coastal ships cannot cross the ocean.</English>
+		<French>Without a ship there is no Europe trade and no new colonists from the docks. Ways out: a teammate gives you gold in the diplomacy screen (click your name in his player list, offer gold); a wagon train sells goods to a native village; a coastal colony with a drydock builds a caravel itself (hammers and tools). Coastal ships cannot cross the ocean.</French>
+		<German>Ohne Schiff gibt es keinen Europahandel und keine neuen Kolonisten von den Docks. Auswege: Ein Mitspieler schenkt dir Gold im Diplomatie-Fenster (er klickt deinen Namen in der Spielerliste an und bietet Gold an); ein Wagenzug verkauft Waren an ein Ureinwohnerdorf; eine Küstenkolonie mit Trockendock baut selbst eine Karavelle (Hämmer und Werkzeug). Küstenschiffe kommen nicht über das offene Meer.</German>
+		<Italian>Without a ship there is no Europe trade and no new colonists from the docks. Ways out: a teammate gives you gold in the diplomacy screen (click your name in his player list, offer gold); a wagon train sells goods to a native village; a coastal colony with a drydock builds a caravel itself (hammers and tools). Coastal ships cannot cross the ocean.</Italian>
+		<Spanish>Without a ship there is no Europe trade and no new colonists from the docks. Ways out: a teammate gives you gold in the diplomacy screen (click your name in his player list, offer gold); a wagon train sells goods to a native village; a coastal colony with a drydock builds a caravel itself (hammers and tools). Coastal ships cannot cross the ocean.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_ARMY</Tag>
+		<English>Armed: %d1 of %d2 (royal army: %d3 land units)</English>
+		<French>Armed: %d1 of %d2 (royal army: %d3 land units)</French>
+		<German>Bewaffnete: %d1 von %d2 (Königsheer: %d3 Landeinheiten)</German>
+		<Italian>Armed: %d1 of %d2 (royal army: %d3 land units)</Italian>
+		<Spanish>Armed: %d1 of %d2 (royal army: %d3 land units)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_INDEP_ARMY_HELP</Tag>
+		<English>Recommended: soldiers, dragoons and artillery about 1.25 per royal land unit, from %d1%% team rebels on one each (every point above 50%% gives your units +1%% strength against the king). Most of them in the coastal colony where the king lands, with fort or fortress and %d2 artillery; about a third as dragoons to strike damaged attackers. Royal artillery can bombard the fort down to nothing - then the defenders have no fort bonus.</English>
+		<French>Recommended: soldiers, dragoons and artillery about 1.25 per royal land unit, from %d1%% team rebels on one each (every point above 50%% gives your units +1%% strength against the king). Most of them in the coastal colony where the king lands, with fort or fortress and %d2 artillery; about a third as dragoons to strike damaged attackers. Royal artillery can bombard the fort down to nothing - then the defenders have no fort bonus.</French>
+		<German>Empfohlen: Soldaten, Dragoner und Artillerie etwa 1,25 je königlicher Landeinheit, ab %d1%% Rebellen im Team eine je Einheit (jeder Punkt über 50%% gibt deinen Einheiten +1%% Stärke gegen den König). Die meisten in die Küstenkolonie, in der der König landet, mit Fort oder Festung und %d2 Artillerie; etwa ein Drittel als Dragoner, die beschädigte Angreifer schlagen. Königliche Artillerie kann die Befestigung zusammenschießen - dann fehlt den Verteidigern der Fort-Bonus.</German>
+		<Italian>Recommended: soldiers, dragoons and artillery about 1.25 per royal land unit, from %d1%% team rebels on one each (every point above 50%% gives your units +1%% strength against the king). Most of them in the coastal colony where the king lands, with fort or fortress and %d2 artillery; about a third as dragoons to strike damaged attackers. Royal artillery can bombard the fort down to nothing - then the defenders have no fort bonus.</Italian>
+		<Spanish>Recommended: soldiers, dragoons and artillery about 1.25 per royal land unit, from %d1%% team rebels on one each (every point above 50%% gives your units +1%% strength against the king). Most of them in the coastal colony where the king lands, with fort or fortress and %d2 artillery; about a third as dragoons to strike damaged attackers. Royal artillery can bombard the fort down to nothing - then the defenders have no fort bonus.</Spanish>
 	</TEXT>
 </Civ4GameText>
