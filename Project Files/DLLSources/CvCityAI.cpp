@@ -7134,12 +7134,12 @@ void CvCityAI::AI_casualFoodFollowUp()
 
 bool CvCityAI::AI_casualToolsReady(int iToolsNeeded) const
 {
-	if (iToolsNeeded <= 0 || isImport(YIELD_TOOLS))
+	if (iToolsNeeded <= 0 || isImport(YIELD_TOOLS) || getYieldStored(YIELD_TOOLS) >= iToolsNeeded)
 	{
 		return true;
 	}
-	// 90 % rule (Entwurf 5.7)
-	return getYieldStored(YIELD_TOOLS) * 100 >= iToolsNeeded * 90;
+	// 90 % rule (Entwurf 5.7): the rest must be able to arrive, i.e. the city makes tools itself
+	return getYieldStored(YIELD_TOOLS) * 100 >= iToolsNeeded * 90 && getRawYieldProduced(YIELD_TOOLS) > 0;
 }
 
 // Casual: build list of a human city with a confirmed role (Entwurf 6.3). Buildings only, plus a wagon
@@ -7217,6 +7217,13 @@ bool CvCityAI::AI_casualChooseProduction()
 		{
 			continue;
 		}
+		// Casual: hammers are done but the tools never came (import without delivery): do not
+		// pick the same building forever, go on with the next one
+		if (getBuildingProduction(eBuilding) >= getYieldProductionNeeded(eBuilding, YIELD_HAMMERS)
+			&& getYieldStored(YIELD_TOOLS) < getYieldProductionNeeded(eBuilding, YIELD_TOOLS))
+		{
+			continue;
+		}
 		pushOrder(ORDER_CONSTRUCT, eBuilding, -1, false, false, false);
 		return true;
 	}
@@ -7284,6 +7291,14 @@ int CvCityAI::AI_casualPendingForestClears(const CvPlot* pExcludePlot) const
 			continue;
 		}
 		const FeatureTypes eFeature = pLoopPlot->getFeatureType();
+		// Casual: a clear already chosen for another plot in this pass counts too, so that several
+		// pioneers cannot take the forest below the minimum together
+		const BuildTypes ePlanned = m_em_eBestBuild.get(eLoopCityPlot);
+		if (ePlanned != NO_BUILD && eFeature != NO_FEATURE && GC.getBuildInfo(ePlanned).isFeatureRemove(eFeature))
+		{
+			++iCount;
+			continue;
+		}
 		CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
 		while (pUnitNode != NULL)
 		{

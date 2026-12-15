@@ -960,6 +960,9 @@ def searchLink(iPlayer, city, capital):
 		pass
 	if city.isCoastal(iMinWater) and capital.isCoastal(iMinWater):
 		return True
+	# automated wagons do not serve role routes longer than 12 squares (CvSelectionGroupAI)
+	if stepDistance(city.getX(), city.getY(), capital.getX(), capital.getY()) > 12:
+		return False
 	if city.plot().getArea() != capital.plot().getArea():
 		return False
 	# breadth-first search along roads (own colonies count as road), bounded
