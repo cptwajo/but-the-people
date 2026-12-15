@@ -15,7 +15,20 @@ import CvScreenEnums
 import CvScreensInterface
 # Achievements END
 import CvEventInterface
-import CasualDashboard
+# Colonization Casual: the dashboard must never break the main interface
+try:
+	import CasualDashboard
+except:
+	CasualDashboard = None
+	import traceback
+	traceback.print_exc()
+# Colonization Casual: hidden professions/buildings of the casual economy (isCasualHidden)
+try:
+	import CvPediaScreen
+except:
+	CvPediaScreen = None
+	import traceback
+	traceback.print_exc()
 import time
 import math
 
@@ -279,6 +292,48 @@ iGlobeLayerOptionsY_Minimal = 38 # distance from bottom edge
 iGlobeLayerOptionHeight = 24
 
 g_pSelectedUnit = 0
+
+# Colonization Casual: guarded dashboard wrappers (an error is logged, never raised)
+def casualDashLogError(szWhat):
+	CvUtil.pyPrint("Casual dashboard failed: " + szWhat)
+	import traceback
+	traceback.print_exc()
+
+def casualDashIsWidget(iData1):
+	if CasualDashboard is None:
+		return False
+	try:
+		return CasualDashboard.isDashWidget(iData1)
+	except:
+		casualDashLogError("isDashWidget")
+	return False
+
+def casualDashHandleClick(iData1, iData2):
+	if CasualDashboard is None:
+		return False
+	try:
+		return CasualDashboard.handleClick(iData1, iData2)
+	except:
+		casualDashLogError("handleClick")
+	return False
+
+def casualIsHidden(szKind, iIndex):
+	' Colonization Casual: True if the casual economy took this profession/building out of the game '
+	if CvPediaScreen is None:
+		return False
+	try:
+		return CvPediaScreen.isCasualHidden(szKind, iIndex)
+	except:
+		return False
+
+def casualDashGetHelp(iData1, iData2):
+	if CasualDashboard is None:
+		return u""
+	try:
+		return CasualDashboard.getHelp(iData1, iData2)
+	except:
+		casualDashLogError("getHelp")
+	return u""
 
 class CvMainInterface:
 	"Main Interface Screen"
@@ -587,6 +642,159 @@ class CvMainInterface:
 				if gc.getYieldInfo(iYield).isCargo():
 					aList.append(iYield)
 		return aList
+
+	# Colonization Casual: the goods bar of the city screen (moved out of interfaceScreen, so it can be rebuilt)
+	def casualLayoutResourceTable( self, screen ):
+		screen.addScrollPanel("ResourceTable", u"", 0, yResolution - BOTTOM_CENTER_HUD_HEIGHT, xResolution, BOTTOM_CENTER_HUD_HEIGHT, PanelStyles.PANEL_STYLE_STANDARD, False, WidgetTypes.WIDGET_GENERAL, -1, -1 )
+		screen.hide("ResourceTable")
+
+		self.RESOURCE_LABELS = ["", ""]
+		self.RESOURCE_LABELS[0] = localText.getText("TXT_KEY_SCREEN_STORED", ())
+		self.RESOURCE_LABELS[1] = localText.getText("TXT_KEY_SCREEN_NET", ())
+
+		global RESOURCE_TABLE_COLUMN_WIDTH
+		RESOURCE_TABLE_COLUMN_WIDTH = int((xResolution) / len(self.TableYields))
+		global RESOURCE_TABLE_MARGIN
+		RESOURCE_TABLE_MARGIN = int((xResolution - RESOURCE_TABLE_COLUMN_WIDTH * len(self.TableYields)) / 2)
+		ArtPath = ""
+		xDelta = 0
+		ixDelta = 0
+		iDelta = 0
+		iK1 = 1
+		iK2 = 1
+		iK3 = 1
+		iMax = (xResolution * 2) / (yResolution * 33)
+		iNum = len(self.TableYields)
+		iY = yResolution - BOTTOM_CENTER_HUD_HEIGHT / iK1
+		if iNum > iMax:
+			if iNum % 3 == 1:
+				iNum += 2
+			if iNum % 3 == 2:
+				iNum += 1
+			iNum /= 3
+			RESOURCE_TABLE_COLUMN_WIDTH = (xResolution - STACK_BAR_HEIGHT) / iNum
+			iK2 = 3
+			iK3 = 7
+			if len(self.TableYields) % 3 == 1:
+				ixDelta = RESOURCE_TABLE_COLUMN_WIDTH / 2
+		self.iIconWidth = RESOURCE_TABLE_COLUMN_WIDTH
+		if iK2 == 3:
+			iMax = yResolution / 20
+			if RESOURCE_TABLE_COLUMN_WIDTH > iMax:
+				self.iIconWidth = iMax
+		for iPos in range(len(self.TableYields)):
+			iYield = self.TableYields[iPos]	# Casual: iPos = place on the bar, iYield = widget name and data
+			szName = "BonusPane" + str(iYield)
+
+			# WTP ray
+			if iPos >= 2 * iNum:
+				xDelta = ixDelta
+				iDelta = iNum * 2
+				iK1 = 3
+				iY = yResolution - BOTTOM_CENTER_HUD_HEIGHT / 3
+
+			elif iPos >= iNum:
+				xDelta = ixDelta
+				iDelta = iNum
+				iK1 = 2
+				iY = yResolution - (2 * BOTTOM_CENTER_HUD_HEIGHT / 3)
+			# Casual: index of the last good in this row of the bar
+			iRowLast = min(iDelta + iNum, len(self.TableYields)) - 1
+			#screen.attachPanelAt("ResourceTable", szName, u"", u"", True, True, PanelStyles.PANEL_STYLE_STANDARD, STACK_BAR_HEIGHT + (iYield * RESOURCE_TABLE_COLUMN_WIDTH), yResolution - BOTTOM_CENTER_HUD_HEIGHT, RESOURCE_TABLE_COLUMN_WIDTH, BOTTOM_CENTER_HUD_HEIGHT - STACK_BAR_HEIGHT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
+			iX = STACK_BAR_HEIGHT + ((iPos - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + xDelta
+			# WTP, ray adjustment, 3 rows
+			screen.attachPanelAt("ResourceTable", szName, u"", u"", True, True, PanelStyles.PANEL_STYLE_STANDARD, iX, iY, RESOURCE_TABLE_COLUMN_WIDTH, (BOTTOM_CENTER_HUD_HEIGHT - STACK_BAR_HEIGHT) / iK2, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
+
+			if (iPos - iDelta) == 0:
+				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_START").getPath()
+			elif iPos == iRowLast: # Casual: real last column of this row (25/26 goods leave the last row short)
+				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_END").getPath()
+			else:
+				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_MID").getPath()
+			iX = STACK_BAR_HEIGHT + ((iPos - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + xDelta
+			screen.addDrawControl(szName, ArtPath, iX, iY, RESOURCE_TABLE_COLUMN_WIDTH, (BOTTOM_CENTER_HUD_HEIGHT - (STACK_BAR_HEIGHT * 3 / 2)) * iK2 / iK3 + 2, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1)
+			self.casualAppendHideOnce(screen, szName, HIDE_TYPE_CITY, HIDE_LEVEL_NORMAL)
+
+			szName = "BonusPanePos" + str(iYield)
+			iX = STACK_BAR_HEIGHT + ((iPos - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + xDelta
+			screen.attachPanelAt("ResourceTable", szName, u"", u"", True, True, PanelStyles.PANEL_STYLE_STANDARD, iX, iY, RESOURCE_TABLE_COLUMN_WIDTH, (BOTTOM_CENTER_HUD_HEIGHT - STACK_BAR_HEIGHT) / iK2, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
+
+			if (iPos - iDelta) == 0:
+				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_POS_START").getPath()
+			elif iPos == iRowLast:
+				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_POS_END").getPath()
+			else:
+				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_POS_MID").getPath()
+
+			iX = STACK_BAR_HEIGHT + ((iPos - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + xDelta
+			screen.addDrawControl(szName, ArtPath, iX, iY, RESOURCE_TABLE_COLUMN_WIDTH, (BOTTOM_CENTER_HUD_HEIGHT - (STACK_BAR_HEIGHT * 3 / 2)) * iK2 / iK3 + 2, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
+			self.casualAppendHideOnce(screen, szName, HIDE_TYPE_CITY, HIDE_LEVEL_NORMAL)
+
+			szName = "BonusPaneNeg" + str(iYield)
+			iX = STACK_BAR_HEIGHT + ((iPos - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + xDelta
+			screen.attachPanelAt("ResourceTable", szName, u"", u"", True, True, PanelStyles.PANEL_STYLE_STANDARD, iX, iY, RESOURCE_TABLE_COLUMN_WIDTH, (BOTTOM_CENTER_HUD_HEIGHT - STACK_BAR_HEIGHT) / iK2, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
+
+			if (iPos - iDelta) == 0:
+				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_NEG_START").getPath()
+			elif iPos == iRowLast:
+				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_NEG_END").getPath()
+			else:
+				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_NEG_MID").getPath()
+
+			iX = STACK_BAR_HEIGHT + ((iPos - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + xDelta
+			screen.addDrawControl(szName, ArtPath, iX, iY, RESOURCE_TABLE_COLUMN_WIDTH, (BOTTOM_CENTER_HUD_HEIGHT - (STACK_BAR_HEIGHT * 3 / 2)) * iK2 / iK3 + 2, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
+			self.casualAppendHideOnce(screen, szName, HIDE_TYPE_CITY, HIDE_LEVEL_NORMAL)
+			iX = STACK_BAR_HEIGHT + ((iPos - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + (RESOURCE_TABLE_COLUMN_WIDTH / 2) + xDelta
+
+			iZ = yResolution - (STACK_BAR_HEIGHT * 3) / iK1
+			screen.setLabel("YieldStoredlabel" + str(iYield), "ResourceTable", "", CvUtil.FONT_CENTER_JUSTIFY, iX, iZ, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
+			iZ = yResolution - (STACK_BAR_HEIGHT * 2) / iK1
+			screen.setLabel("YieldNetlabel" + str(iYield), "ResourceTable", "", CvUtil.FONT_CENTER_JUSTIFY, iX, iZ, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
+
+			iX = STACK_BAR_HEIGHT + ((iPos - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + (RESOURCE_TABLE_COLUMN_WIDTH - self.iIconWidth) / 2 + xDelta
+
+			screen.addDragableButton("YieldIcon" + str(iYield), gc.getYieldInfo(iYield).getIcon(), "", iX, iY, self.iIconWidth, self.iIconWidth, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iYield, -1, ButtonStyles.BUTTON_STYLE_IMAGE )
+			self.casualAppendHideOnce(screen, "YieldIcon" + str(iYield), HIDE_TYPE_CITY, HIDE_LEVEL_NORMAL)
+
+		screen.addScrollPanel("CityReciveCargo", u"", 0, yResolution - BOTTOM_CENTER_HUD_HEIGHT, xResolution, BOTTOM_CENTER_HUD_HEIGHT, PanelStyles.PANEL_STYLE_MAIN, False, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
+		self.casualAppendHideOnce(screen, "CityReciveCargo", HIDE_TYPE_CITY, HIDE_LEVEL_NORMAL)
+
+		for iYield in self.TableYields:
+			screen.moveToFront("YieldIcon" + str(iYield))
+
+	# Colonization Casual: like appendtoHideState, but a name is only listed once (the goods bar can be rebuilt)
+	def casualAppendHideOnce( self, screen, Name, Type, Level ):
+		if Name in MasterHideList[Type][Level]:
+			screen.hide(Name)
+		else:
+			self.appendtoHideState(screen, Name, Type, Level)
+
+	# Colonization Casual: rebuild the goods bar when its set of goods changed since it was laid out
+	# (a removed good in stock: old savegame, hotseat switch to another player). Called when a colony screen opens.
+	def casualCheckTableYields( self, screen ):
+		try:
+			aNew = self.casualTableYields()
+			if aNew == self.TableYields:
+				return
+			dNew = {}
+			for iYield in aNew:
+				dNew[iYield] = True
+			lHide = MasterHideList[HIDE_TYPE_CITY][HIDE_LEVEL_NORMAL]
+			for iYield in self.TableYields:
+				if not dNew.has_key(iYield):
+					for szPrefix in ("BonusPane", "BonusPanePos", "BonusPaneNeg", "YieldIcon", "YieldStoredlabel", "YieldNetlabel"):
+						szName = szPrefix + str(iYield)
+						while szName in lHide:
+							lHide.remove(szName)
+						screen.deleteWidget(szName)
+			self.TableYields = aNew
+			self.casualLayoutResourceTable(screen)
+			self.SetHideLists(screen)
+			self.updateMiscButtons()
+		except:
+			CvUtil.pyPrint("Casual goods bar rebuild failed")
+			import traceback
+			traceback.print_exc()
 
 	# Will Initialize the majority of Background panels and Widgets
 	def interfaceScreen ( self ):
@@ -907,122 +1115,7 @@ class CvMainInterface:
 		self.appendtoHideState(screen, "LockCitizens", HIDE_TYPE_CITY, HIDE_LEVEL_HIDE)
 
 	# RESOURCE TABLE
-		screen.addScrollPanel("ResourceTable", u"", 0, yResolution - BOTTOM_CENTER_HUD_HEIGHT, xResolution, BOTTOM_CENTER_HUD_HEIGHT, PanelStyles.PANEL_STYLE_STANDARD, False, WidgetTypes.WIDGET_GENERAL, -1, -1 )
-		screen.hide("ResourceTable")
-
-		self.RESOURCE_LABELS = ["", ""]
-		self.RESOURCE_LABELS[0] = localText.getText("TXT_KEY_SCREEN_STORED", ())
-		self.RESOURCE_LABELS[1] = localText.getText("TXT_KEY_SCREEN_NET", ())
-
-		global RESOURCE_TABLE_COLUMN_WIDTH
-		RESOURCE_TABLE_COLUMN_WIDTH = int((xResolution) / len(self.TableYields))
-		global RESOURCE_TABLE_MARGIN
-		RESOURCE_TABLE_MARGIN = int((xResolution - RESOURCE_TABLE_COLUMN_WIDTH * len(self.TableYields)) / 2)
-		ArtPath = ""
-		xDelta = 0
-		ixDelta = 0
-		iDelta = 0
-		iK1 = 1
-		iK2 = 1
-		iK3 = 1
-		iMax = (xResolution * 2) / (yResolution * 33)
-		iNum = len(self.TableYields)
-		iY = yResolution - BOTTOM_CENTER_HUD_HEIGHT / iK1
-		if iNum > iMax:
-			if iNum % 3 == 1:
-				iNum += 2
-			if iNum % 3 == 2:
-				iNum += 1
-			iNum /= 3
-			RESOURCE_TABLE_COLUMN_WIDTH = (xResolution - STACK_BAR_HEIGHT) / iNum
-			iK2 = 3
-			iK3 = 7
-			if len(self.TableYields) % 3 == 1:
-				ixDelta = RESOURCE_TABLE_COLUMN_WIDTH / 2
-		self.iIconWidth = RESOURCE_TABLE_COLUMN_WIDTH
-		if iK2 == 3:
-			iMax = yResolution / 20
-			if RESOURCE_TABLE_COLUMN_WIDTH > iMax:
-				self.iIconWidth = iMax
-		for iPos in range(len(self.TableYields)):
-			iYield = self.TableYields[iPos]	# Casual: iPos = place on the bar, iYield = widget name and data
-			szName = "BonusPane" + str(iYield)
-
-			# WTP ray
-			if iPos >= 2 * iNum:
-				xDelta = ixDelta
-				iDelta = iNum * 2
-				iK1 = 3
-				iY = yResolution - BOTTOM_CENTER_HUD_HEIGHT / 3
-
-			elif iPos >= iNum:
-				xDelta = ixDelta
-				iDelta = iNum
-				iK1 = 2
-				iY = yResolution - (2 * BOTTOM_CENTER_HUD_HEIGHT / 3)
-			#screen.attachPanelAt("ResourceTable", szName, u"", u"", True, True, PanelStyles.PANEL_STYLE_STANDARD, STACK_BAR_HEIGHT + (iYield * RESOURCE_TABLE_COLUMN_WIDTH), yResolution - BOTTOM_CENTER_HUD_HEIGHT, RESOURCE_TABLE_COLUMN_WIDTH, BOTTOM_CENTER_HUD_HEIGHT - STACK_BAR_HEIGHT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-			iX = STACK_BAR_HEIGHT + ((iPos - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + xDelta
-			# WTP, ray adjustment, 3 rows
-			screen.attachPanelAt("ResourceTable", szName, u"", u"", True, True, PanelStyles.PANEL_STYLE_STANDARD, iX, iY, RESOURCE_TABLE_COLUMN_WIDTH, (BOTTOM_CENTER_HUD_HEIGHT - STACK_BAR_HEIGHT) / iK2, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-
-			if (iPos - iDelta) == 0:
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_START").getPath()
-			elif (iPos - iDelta) == (len(self.TableYields) / 3 - 1): # WTP, ray, adjustments
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_END").getPath()
-			elif (iPos - iDelta) == ((len(self.TableYields) / 3) * 2 - 1): # WTP, ray, adjustments
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_END").getPath()
-			else:
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_MID").getPath()
-			iX = STACK_BAR_HEIGHT + ((iPos - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + xDelta
-			screen.addDrawControl(szName, ArtPath, iX, iY, RESOURCE_TABLE_COLUMN_WIDTH, (BOTTOM_CENTER_HUD_HEIGHT - (STACK_BAR_HEIGHT * 3 / 2)) * iK2 / iK3 + 2, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1)
-			self.appendtoHideState(screen, szName, HIDE_TYPE_CITY, HIDE_LEVEL_NORMAL)
-
-			szName = "BonusPanePos" + str(iYield)
-			iX = STACK_BAR_HEIGHT + ((iPos - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + xDelta
-			screen.attachPanelAt("ResourceTable", szName, u"", u"", True, True, PanelStyles.PANEL_STYLE_STANDARD, iX, iY, RESOURCE_TABLE_COLUMN_WIDTH, (BOTTOM_CENTER_HUD_HEIGHT - STACK_BAR_HEIGHT) / iK2, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-
-			if (iPos - iDelta) == 0:
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_POS_START").getPath()
-			elif (iPos - iDelta) == (len(self.TableYields) - 1):
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_POS_END").getPath()
-			else:
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_POS_MID").getPath()
-
-			iX = STACK_BAR_HEIGHT + ((iPos - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + xDelta
-			screen.addDrawControl(szName, ArtPath, iX, iY, RESOURCE_TABLE_COLUMN_WIDTH, (BOTTOM_CENTER_HUD_HEIGHT - (STACK_BAR_HEIGHT * 3 / 2)) * iK2 / iK3 + 2, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-			self.appendtoHideState(screen, szName, HIDE_TYPE_CITY, HIDE_LEVEL_NORMAL)
-
-			szName = "BonusPaneNeg" + str(iYield)
-			iX = STACK_BAR_HEIGHT + ((iPos - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + xDelta
-			screen.attachPanelAt("ResourceTable", szName, u"", u"", True, True, PanelStyles.PANEL_STYLE_STANDARD, iX, iY, RESOURCE_TABLE_COLUMN_WIDTH, (BOTTOM_CENTER_HUD_HEIGHT - STACK_BAR_HEIGHT) / iK2, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-
-			if (iPos - iDelta) == 0:
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_NEG_START").getPath()
-			elif (iPos - iDelta) == (len(self.TableYields) - 1):
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_NEG_END").getPath()
-			else:
-				ArtPath = ArtFileMgr.getInterfaceArtInfo("INTERFACE_BOX_NEG_MID").getPath()
-
-			iX = STACK_BAR_HEIGHT + ((iPos - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + xDelta
-			screen.addDrawControl(szName, ArtPath, iX, iY, RESOURCE_TABLE_COLUMN_WIDTH, (BOTTOM_CENTER_HUD_HEIGHT - (STACK_BAR_HEIGHT * 3 / 2)) * iK2 / iK3 + 2, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-			self.appendtoHideState(screen, szName, HIDE_TYPE_CITY, HIDE_LEVEL_NORMAL)
-			iX = STACK_BAR_HEIGHT + ((iPos - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + (RESOURCE_TABLE_COLUMN_WIDTH / 2) + xDelta
-
-			iZ = yResolution - (STACK_BAR_HEIGHT * 3) / iK1
-			screen.setLabel("YieldStoredlabel" + str(iYield), "ResourceTable", "", CvUtil.FONT_CENTER_JUSTIFY, iX, iZ, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-			iZ = yResolution - (STACK_BAR_HEIGHT * 2) / iK1
-			screen.setLabel("YieldNetlabel" + str(iYield), "ResourceTable", "", CvUtil.FONT_CENTER_JUSTIFY, iX, iZ, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-
-			iX = STACK_BAR_HEIGHT + ((iPos - iDelta) * RESOURCE_TABLE_COLUMN_WIDTH) + (RESOURCE_TABLE_COLUMN_WIDTH - self.iIconWidth) / 2 + xDelta
-
-			screen.addDragableButton("YieldIcon" + str(iYield), gc.getYieldInfo(iYield).getIcon(), "", iX, iY, self.iIconWidth, self.iIconWidth, WidgetTypes.WIDGET_MOVE_CARGO_TO_TRANSPORT, iYield, -1, ButtonStyles.BUTTON_STYLE_IMAGE )
-			self.appendtoHideState(screen, "YieldIcon" + str(iYield), HIDE_TYPE_CITY, HIDE_LEVEL_NORMAL)
-
-		screen.addScrollPanel("CityReciveCargo", u"", 0, yResolution - BOTTOM_CENTER_HUD_HEIGHT, xResolution, BOTTOM_CENTER_HUD_HEIGHT, PanelStyles.PANEL_STYLE_MAIN, False, WidgetTypes.WIDGET_RECEIVE_MOVE_CARGO_TO_CITY, -1, -1 )
-		self.appendtoHideState(screen, "CityReciveCargo", HIDE_TYPE_CITY, HIDE_LEVEL_NORMAL)
-
-		for iYield in self.TableYields:
-			screen.moveToFront("YieldIcon" + str(iYield))
+		self.casualLayoutResourceTable(screen)
 
 	# MAP YIELD EMPHASIZE
 		BOX_WIDTH = xResolution / len(EMPHASIZEYIELDS)
@@ -1367,6 +1460,8 @@ class CvMainInterface:
 		bVisible = CyInterface().getShowInterface() == InterfaceVisibility.INTERFACE_SHOW and not CyInterface().isCityScreenUp() and not CyEngine().isGlobeviewUp()
 		iTop = TOP_CENTER_HUD_HEIGHT + 60
 		iBottom = yResolution - UPPER_SADDLE_HEIGHT - 200
+		if CasualDashboard is None:
+			return
 		try:
 			CasualDashboard.draw(screen, bVisible, xResolution, yResolution, iTop, iBottom)
 		except:
@@ -2239,7 +2334,7 @@ class CvMainInterface:
 							for iArrayProfession in range(gc.getNumProfessionInfos()):
 								if (gc.getProfessionInfo(iArrayProfession).getSpecialBuilding() == iSpecialBuildingType):
 									if (not gc.getProfessionInfo(iArrayProfession).isWorkPlot() and gc.getProfessionInfo(iArrayProfession).isCitizen()):
-										if gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).isValidProfession(iArrayProfession):
+										if gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).isValidProfession(iArrayProfession) and not casualIsHidden("profession", iArrayProfession):
 											if (bFirstYield == True):
 												iYield = gc.getProfessionInfo(iArrayProfession).getYieldsProduced(0) #MultipleYieldsProduced Start
 												iProfession = iArrayProfession
@@ -2298,7 +2393,7 @@ class CvMainInterface:
 								for iArrayProfession in range(gc.getNumProfessionInfos()):
 									if (gc.getProfessionInfo(iArrayProfession).getSpecialBuilding() == iSpecialBuildingType):
 										if (not gc.getProfessionInfo(iArrayProfession).isWorkPlot() and gc.getProfessionInfo(iArrayProfession).isCitizen()):
-											if gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).isValidProfession(iArrayProfession):
+											if gc.getCivilizationInfo(pHeadSelectedCity.getCivilizationType()).isValidProfession(iArrayProfession) and not casualIsHidden("profession", iArrayProfession):
 												iAmountYield = gc.getProfessionInfo(iArrayProfession).getYieldsProduced(0) #MultipleYieldsProduced Start
 												ProducedYield = pHeadSelectedCity.getBaseRawYieldProduced(iAmountYield)
 												UnproducedYield = ProducedYield - pHeadSelectedCity.calculateActualYieldProduced(iAmountYield)
@@ -2565,6 +2660,10 @@ class CvMainInterface:
 						screen.hide( szString + "Health")
 						screen.hide( szString + "Icon")
 
+				# Colonization Casual: once per opening of a colony screen, rebuild the goods bar if its goods changed
+				if not getattr(self, "bCasualCityScreenUp", False):
+					self.bCasualCityScreenUp = True
+					self.casualCheckTableYields(screen)
 				screen.show("ResourceTable")
 				#for iYield in range(YieldTypes.NUM_YIELD_TYPES):
 				#	screen.show("YieldIcon" + str(iYield))
@@ -2884,9 +2983,10 @@ class CvMainInterface:
 					iUnproducedYield = pHeadSelectedCity.calculateActualYieldProduced(iYield) - pHeadSelectedCity.getBaseRawYieldProduced(iYield)
 					if iUnproducedYield < 0:
 						for iProfession in range(gc.getNumProfessionInfos()):
-							if gc.getProfessionInfo(iProfession).getYieldsProduced(0) == iYield: #MultipleYieldsProduced Start
+							if gc.getProfessionInfo(iProfession).getYieldsProduced(0) == iYield and not casualIsHidden("profession", iProfession): #MultipleYieldsProduced Start
 								iNeedYield = gc.getProfessionInfo(iProfession).getYieldsConsumed(0) #MultipleYieldsProduced Start
-								aiProducedYields[iNeedYield] += iUnproducedYield
+								if iNeedYield >= 0:	# Colonization Casual: no input good (-1) would count on the last yield
+									aiProducedYields[iNeedYield] += iUnproducedYield
 					iProducedYield = netYields[iYield]
 					aiProducedYields[iYield] += iProducedYield
 
@@ -2921,6 +3021,7 @@ class CvMainInterface:
 			screen.hide("GoldText")
 
 		else: # CITY SCREEN IS DOWN
+			self.bCasualCityScreenUp = False	# Colonization Casual: see casualCheckTableYields
 			self.MINIMAP_SIDE_MARGIN = MINIMAP_HEIGHT * 13 / 100
 			screen.placeMinimap(self.MINIMAP_SIDE_MARGIN, MINIMAP_HEIGHT - self.MINIMAP_SIDE_MARGIN, yResolution - MINIMAP_HEIGHT + self.MINIMAP_SIDE_MARGIN * 2, yResolution)
 			screen.setHelpTextArea( HELPTEXT_AREA_MAX_WIDTH, FontTypes.SMALL_FONT, HELTTEXT_AREA_X_MARGIN, yResolution - SADDLE_HEIGHT+HELPTEXT_AREA_Y_MARGIN, -0.1, False, "", True, False, CvUtil.FONT_LEFT_JUSTIFY, HELPTEXT_AREA_MIN_WIDTH )
@@ -3705,8 +3806,8 @@ class CvMainInterface:
 			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and inputClass.getData1() == ACHIEVE_ADVISOR_SCREEN_MI):
 				CvScreensInterface.showAchieveAdvisorScreen()
 
-			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and CasualDashboard.isDashWidget(inputClass.getData1())):
-				if CasualDashboard.handleClick(inputClass.getData1(), inputClass.getData2()):
+			elif (inputClass.getButtonType() == WidgetTypes.WIDGET_GENERAL and casualDashIsWidget(inputClass.getData1())):
+				if casualDashHandleClick(inputClass.getData1(), inputClass.getData2()):
 					self.updateCasualDashboard()
 				return 1
 
@@ -3721,8 +3822,8 @@ class CvMainInterface:
 		iScreen, eWidgetType, iData1, iData2, bOption = argsList
 
 		if eWidgetType == WidgetTypes.WIDGET_GENERAL:
-			if CasualDashboard.isDashWidget(iData1):
-				return CasualDashboard.getHelp(iData1, iData2)
+			if casualDashIsWidget(iData1):
+				return casualDashGetHelp(iData1, iData2)
 			if iData1 == BUILDING_MANAGMENT_TOGGLE:
 				return localText.getText("TXT_KEY_INTERFACE_BUILD_TOGGLE", ());
 			elif iData1 == MAP_MANAGMENT_TOGGLE:

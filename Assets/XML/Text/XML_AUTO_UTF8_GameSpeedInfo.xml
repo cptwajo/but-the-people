@@ -2,11 +2,11 @@
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_CASUAL_LONG_HELP</Tag>
-		<English>Colonization Casual, long: about 240 turns, 16 months per turn, 4–6 hours with four players. Everything at 75 percent. No time limit.</English>
-		<French>Colonization Casual, long: about 240 turns, 16 months per turn, 4–6 hours with four players. Everything at 75 percent. No time limit.</French>
-		<German>Colonization Casual, lang: etwa 240 Züge, 16 Monate pro Zug, 4–6 Stunden zu viert. Alles 75 Prozent. Kein Zeitlimit.</German>
-		<Italian>Colonization Casual, long: about 240 turns, 16 months per turn, 4–6 hours with four players. Everything at 75 percent. No time limit.</Italian>
-		<Spanish>Colonization Casual, long: about 240 turns, 16 months per turn, 4–6 hours with four players. Everything at 75 percent. No time limit.</Spanish>
+		<English>Colonization Casual, long: about 240 turns, 16 months per turn - for two evenings (4–6 hours with four players). Everything at 75 percent. No turn limit: the game goes on until independence is won.</English>
+		<French>Colonization Casual, long: about 240 turns, 16 months per turn - for two evenings (4–6 hours with four players). Everything at 75 percent. No turn limit: the game goes on until independence is won.</French>
+		<German>Colonization Casual, lang: etwa 240 Runden, 16 Monate pro Runde - für zwei Abende (4–6 Stunden zu viert). Alles 75 Prozent. Kein Rundenlimit: Die Partie läuft, bis die Unabhängigkeit gewonnen ist.</German>
+		<Italian>Colonization Casual, long: about 240 turns, 16 months per turn - for two evenings (4–6 hours with four players). Everything at 75 percent. No turn limit: the game goes on until independence is won.</Italian>
+		<Spanish>Colonization Casual, long: about 240 turns, 16 months per turn - for two evenings (4–6 hours with four players). Everything at 75 percent. No turn limit: the game goes on until independence is won.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_CASUAL_LONG</Tag>
@@ -18,11 +18,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_CASUAL_SHORT_HELP</Tag>
-		<English>Colonization Casual, short: about 110 turns, 3 years per turn, 2–3 hours with four players. Training, buildings and founding fathers at 35 percent, growth at 50 percent. No time limit.</English>
-		<French>Colonization Casual, short: about 110 turns, 3 years per turn, 2–3 hours with four players. Training, buildings and founding fathers at 35 percent, growth at 50 percent. No time limit.</French>
-		<German>Colonization Casual, kurz: etwa 110 Züge, 3 Jahre pro Zug, 2–3 Stunden zu viert. Ausbildung, Gebäude und Gründerväter 35 Prozent, Wachstum 50 Prozent. Kein Zeitlimit.</German>
-		<Italian>Colonization Casual, short: about 110 turns, 3 years per turn, 2–3 hours with four players. Training, buildings and founding fathers at 35 percent, growth at 50 percent. No time limit.</Italian>
-		<Spanish>Colonization Casual, short: about 110 turns, 3 years per turn, 2–3 hours with four players. Training, buildings and founding fathers at 35 percent, growth at 50 percent. No time limit.</Spanish>
+		<English>Colonization Casual, short: about 110 turns, 3 years per turn - for one evening (2–3 hours with four players). Training, buildings and founding fathers at 35 percent, growth at 50 percent. No turn limit: the game goes on until independence is won.</English>
+		<French>Colonization Casual, short: about 110 turns, 3 years per turn - for one evening (2–3 hours with four players). Training, buildings and founding fathers at 35 percent, growth at 50 percent. No turn limit: the game goes on until independence is won.</French>
+		<German>Colonization Casual, kurz: etwa 110 Runden, 3 Jahre pro Runde - für einen Abend (2–3 Stunden zu viert). Ausbildung, Gebäude und Gründerväter 35 Prozent, Wachstum 50 Prozent. Kein Rundenlimit: Die Partie läuft, bis die Unabhängigkeit gewonnen ist.</German>
+		<Italian>Colonization Casual, short: about 110 turns, 3 years per turn - for one evening (2–3 hours with four players). Training, buildings and founding fathers at 35 percent, growth at 50 percent. No turn limit: the game goes on until independence is won.</Italian>
+		<Spanish>Colonization Casual, short: about 110 turns, 3 years per turn - for one evening (2–3 hours with four players). Training, buildings and founding fathers at 35 percent, growth at 50 percent. No turn limit: the game goes on until independence is won.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_CASUAL_SHORT</Tag>
@@ -42,11 +42,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_CASUAL_HELP</Tag>
-		<English>(2 years/turn) - Short game for an evening: about 160 turns (declaring independence adds at least 40 turns for the war; there is no time limit). Growth, training, construction and Founding Fathers need only half as much as on Normal; units in Europe cost half as much.</English>
-		<French>(2 years/turn) - Short game for an evening: about 160 turns (declaring independence adds at least 40 turns for the war; there is no time limit). Growth, training, construction and Founding Fathers need only half as much as on Normal; units in Europe cost half as much.</French>
-		<German>(2 Jahre/Zug) - Kurze Partie für einen Spieleabend: etwa 160 Züge (die Unabhängigkeitserklärung verlängert um mindestens 40 Züge für den Krieg; es gibt kein Zeitlimit). Wachstum, Ausbildung, Bau und Gründerväter brauchen nur die Hälfte von Normal; Einheiten in Europa kosten die Hälfte.</German>
-		<Italian>(2 years/turn) - Short game for an evening: about 160 turns (declaring independence adds at least 40 turns for the war; there is no time limit). Growth, training, construction and Founding Fathers need only half as much as on Normal; units in Europe cost half as much.</Italian>
-		<Spanish>(2 years/turn) - Short game for an evening: about 160 turns (declaring independence adds at least 40 turns for the war; there is no time limit). Growth, training, construction and Founding Fathers need only half as much as on Normal; units in Europe cost half as much.</Spanish>
+		<English>Colonization Casual, medium: about 160 turns, 2 years per turn - for a long evening (3–4 hours with four players). Growth, training, buildings and founding fathers at 50 percent; units in Europe cost half. No turn limit: the game goes on until independence is won.</English>
+		<French>Colonization Casual, medium: about 160 turns, 2 years per turn - for a long evening (3–4 hours with four players). Growth, training, buildings and founding fathers at 50 percent; units in Europe cost half. No turn limit: the game goes on until independence is won.</French>
+		<German>Colonization Casual, mittel: etwa 160 Runden, 2 Jahre pro Runde - für einen langen Abend (3–4 Stunden zu viert). Wachstum, Ausbildung, Gebäude und Gründerväter 50 Prozent; Einheiten in Europa kosten die Hälfte. Kein Rundenlimit: Die Partie läuft, bis die Unabhängigkeit gewonnen ist.</German>
+		<Italian>Colonization Casual, medium: about 160 turns, 2 years per turn - for a long evening (3–4 hours with four players). Growth, training, buildings and founding fathers at 50 percent; units in Europe cost half. No turn limit: the game goes on until independence is won.</Italian>
+		<Spanish>Colonization Casual, medium: about 160 turns, 2 years per turn - for a long evening (3–4 hours with four players). Growth, training, buildings and founding fathers at 50 percent; units in Europe cost half. No turn limit: the game goes on until independence is won.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_TAC_QUICK</Tag>

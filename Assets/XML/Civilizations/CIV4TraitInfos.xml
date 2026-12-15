@@ -392,14 +392,6 @@
 			<BuildingYieldChanges/>
 			<UnitMoveChanges>
 				<UnitMoveChange>
-					<UnitClass>UNIT_SMALL_COASTAL_SHIP</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
-					<UnitClass>UNIT_BIG_COASTAL_SHIP</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
 					<UnitClass>UNITCLASS_CARAVEL</UnitClass>
 					<iChange>1</iChange>
 				</UnitMoveChange>
@@ -416,31 +408,11 @@
 					<iChange>1</iChange>
 				</UnitMoveChange>
 				<UnitMoveChange>
-					<UnitClass>UNITCLASS_FLUYT</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
-					<UnitClass>UNITCLASS_CARRACK</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
-					<UnitClass>UNITCLASS_SCHOONER</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
 					<UnitClass>UNITCLASS_CARAVELA_REDONDA</UnitClass>
 					<iChange>1</iChange>
 				</UnitMoveChange>
 				<UnitMoveChange>
-					<UnitClass>UNITCLASS_BRIGANTINE</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
 					<UnitClass>UNITCLASS_SLAVE_BARQUE</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
-					<UnitClass>UNITCLASS_WEST_INDIAMAN</UnitClass>
 					<iChange>1</iChange>
 				</UnitMoveChange>
 				<UnitMoveChange>
@@ -460,18 +432,6 @@
 					<iChange>1</iChange>
 				</UnitMoveChange>
 				<UnitMoveChange>
-					<UnitClass>UNITCLASS_SLOOP</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
-					<UnitClass>UNITCLASS_CORVETTE</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
-					<UnitClass>UNITCLASS_NAVAL_BRIG</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
 					<UnitClass>UNITCLASS_FRIGATE</UnitClass>
 					<iChange>1</iChange>
 				</UnitMoveChange>
@@ -480,27 +440,11 @@
 					<iChange>1</iChange>
 				</UnitMoveChange>
 				<UnitMoveChange>
-					<UnitClass>UNITCLASS_SHIP_OF_THE_LINE</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
 					<UnitClass>UNITCLASS_ROYAL_SHIP_OF_THE_LINE</UnitClass>
 					<iChange>1</iChange>
 				</UnitMoveChange>
 				<UnitMoveChange>
-					<UnitClass>UNITCLASS_COLONIAL_MAN_O_WAR</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
 					<UnitClass>UNITCLASS_ROYAL_MAN_O_WAR</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
-					<UnitClass>UNITCLASS_WHALING_BOAT</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
-					<UnitClass>UNITCLASS_FISHING_BOAT</UnitClass>
 					<iChange>1</iChange>
 				</UnitMoveChange>
 			</UnitMoveChanges>
@@ -594,18 +538,6 @@
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_SLOOP</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_CORVETTE</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_NAVAL_BRIG</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_FRIGATE</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
@@ -614,15 +546,7 @@
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_SHIP_OF_THE_LINE</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_ROYAL_SHIP_OF_THE_LINE</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_COLONIAL_MAN_O_WAR</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
@@ -5962,31 +5886,11 @@
 					<iChange>1</iChange>
 				</UnitMoveChange>
 				<UnitMoveChange>
-					<UnitClass>UNITCLASS_FLUYT</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
-					<UnitClass>UNITCLASS_CARRACK</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
-					<UnitClass>UNITCLASS_SCHOONER</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
 					<UnitClass>UNITCLASS_CARAVELA_REDONDA</UnitClass>
 					<iChange>1</iChange>
 				</UnitMoveChange>
 				<UnitMoveChange>
-					<UnitClass>UNITCLASS_BRIGANTINE</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
 					<UnitClass>UNITCLASS_SLAVE_BARQUE</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
-					<UnitClass>UNITCLASS_WEST_INDIAMAN</UnitClass>
 					<iChange>1</iChange>
 				</UnitMoveChange>
 			</UnitMoveChanges>
@@ -7554,18 +7458,6 @@
 			<BuildingRequiredYieldModifiers/>
 			<UnitStrengthModifiers>
 				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_SLOOP</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_CORVETTE</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_NAVAL_BRIG</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_FRIGATE</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
@@ -7574,15 +7466,7 @@
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_SHIP_OF_THE_LINE</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_ROYAL_SHIP_OF_THE_LINE</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_COLONIAL_MAN_O_WAR</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
@@ -9986,27 +9870,11 @@
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_FLUYT</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_CARRACK</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_SCHOONER</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_CARAVELA_REDONDA</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_MERCHANTMAN</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_BRIGANTINE</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
@@ -10019,10 +9887,6 @@
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_ROYAL_TROOP_GALLEON</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_WEST_INDIAMAN</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 			</UnitStrengthModifiers>
@@ -10610,11 +10474,11 @@
 			<BuildingYieldChanges/>
 			<UnitMoveChanges>
 				<UnitMoveChange>
-					<UnitClass>UNITCLASS_SMALL_COASTAL_SHIP</UnitClass>
+					<UnitClass>UNITCLASS_CARAVEL</UnitClass>
 					<iChange>1</iChange>
 				</UnitMoveChange>
 				<UnitMoveChange>
-					<UnitClass>UNITCLASS_BIG_COASTAL_SHIP</UnitClass>
+					<UnitClass>UNITCLASS_MERCHANTMAN</UnitClass>
 					<iChange>1</iChange>
 				</UnitMoveChange>
 			</UnitMoveChanges>
@@ -10896,15 +10760,11 @@
 			<BuildingRequiredYieldModifiers/>
 			<UnitStrengthModifiers>
 				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_SHIP_OF_THE_LINE</UnitClass>
+					<UnitClass>UNITCLASS_FRIGATE</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_ROYAL_SHIP_OF_THE_LINE</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_COLONIAL_MAN_O_WAR</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>

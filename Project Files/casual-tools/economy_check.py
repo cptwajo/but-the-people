@@ -345,6 +345,13 @@ for b in entries(read(os.path.join(xml, 'Civilizations', 'CIV4TraitInfos.xml')),
     if found:
         problems.append(('Civilizations/CIV4TraitInfos.xml', typ(b), 'bonus on locked ' + ','.join(found)))
 
+# 8. unit-class bonuses of any trait (fathers, nations, leaders) on removed or locked units, or on names that are no unit class
+for b in entries(read(os.path.join(xml, 'Civilizations', 'CIV4TraitInfos.xml')), 'TraitInfo'):
+    classes = re.findall(r'<(?:UnitMoveChange|UnitStrengthModifier)>\s*<UnitClass>(\w+)</UnitClass>', b)
+    found = sorted(set(c for c in classes if c in GONE_UNITCLASSES or c in LOCKED_UNITCLASSES or not c.startswith('UNITCLASS_')))
+    if found:
+        problems.append(('Civilizations/CIV4TraitInfos.xml', typ(b), 'unit bonus on removed ' + ','.join(found)))
+
 by_file = {}
 for f, t, what in problems:
     by_file.setdefault(f, []).append((t, what))

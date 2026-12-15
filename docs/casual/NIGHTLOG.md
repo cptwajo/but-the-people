@@ -126,6 +126,7 @@ Hinweise:
 | 11:54 | Fairer Start | jede Nation zweiter Gründer | gleich und großzügig statt wegnehmen | Claude, wajo kann widersprechen |
 | 13:11 | Sperren im DLL erzwingen | canConstruct/canTrain prüfen CivEffect | sonst sind gestrichene Gebäude baubar | gilt für alle Spieler |
 | 15:10 | Keine automatische Garnison | Soldaten stellen die Spieler selbst auf | Bürger während der Zuteilung aus der Stadt zu nehmen ist riskant | Lagebild zeigt Verteidigungs-Checkliste |
+| 15:39 | Spannungs-Vorschläge nicht umgesetzt | Piraten, Europa-Kriege, Nachfrage-Ereignisse bleiben aus | widerspricht der bisherigen Linie | Sklavenhandel: Frage an den Nutzer |
 
 ## Verlauf
 
@@ -200,3 +201,4 @@ Hinweise:
 | 12:06 | Schlussprüfung und Siedlungsgründer-Zeile | Unabhängige Prüfung des Korrektur-Commits: kein Sync-/Absturzfund, ein bestätigter Fehler (Tabellen beim Laden) behoben. Lagebild nennt jetzt, was für die nächste Kolonie fehlt (Wunsch wajo). DLL neu gebaut. | CvGameAI.cpp, CvCityAI.cpp, CasualDashboard.py |
 | 13:11 | Runde 2: Prüfungen aller Gebäude, Waren, Optionen, zweite Partie; erster Start im Spiel | Sechs Opus-Prüfungen und vier Korrektur-Agenten. Erster echter Spielstart fand einen Ladefehler (Elementreihenfolge bei zwei Pflanzern, seit 0.10), behoben. Danach Hauptmenü, Spielstart auf der Streifenkarte, Koloniegründung, Kolonie-Bildschirm und alle 16 Schaltflächen der Leiste ohne Python-Fehler. Hilfetexte noch in Arbeit. | siehe CHANGELOG 0.13 |
 | 15:10 | Prüfrunden A und B | Runde A (Inselkarte, alle Ketten und Gebäude) und Runde B (große Karte bis Kriegsende) mit Opus; Funde behoben, DLL Build 1230. Wichtigster Fund: verstecktes 40-Runden-Limit nach der Unabhängigkeitserklärung. Automatische Garnison bewusst nicht gebaut (Risiko). | siehe CHANGELOG 0.14 |
+| 15:39 | Prüfrunden C und D | Runde C (alle Bildschirme im Code) und Runde D (Texte, halb entfernte Mechaniken) mit Opus; Funde behoben, DLL Build 1240. Kontrollstart im Spiel scheiterte am Renderer des Rechners (Invalid 3D device type), nicht an der Mod. | siehe CHANGELOG 0.15 |

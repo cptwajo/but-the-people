@@ -65,9 +65,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PLAYEROPTION_LEAVE_FORESTS_HELP</Tag>
-		<English>Automated pioneers always keep at least 5 forest plots per colony (9 in a forest city) and replant forest when there are fewer. This option only affects forts.</English>
+		<English>With this option automated pioneers never clear a forest to build a fort there. Without it too, automated pioneers keep every colony's forest minimum (5 forest plots, 9 in a forest city, at most half of its land plots) and replant forest when there are fewer.</English>
 		<French>Les pionniers automatisés n'abattent pas d'arbres.</French>
-		<German>Automatisierte Pioniere erhalten immer mindestens 5 Waldfelder je Kolonie (9 in einer Waldstadt) und forsten auf, wenn es weniger sind. Diese Option betrifft nur Forts.</German>
+		<German>Mit dieser Option roden automatisierte Pioniere keinen Wald, um dort ein Fort zu bauen. Auch ohne die Option halten automatisierte Pioniere in jeder Kolonie den Mindestwald (5 Waldfelder, 9 in einer Waldstadt, höchstens die Hälfte ihrer Landfelder) und forsten auf, wenn es weniger sind.</German>
 		<Italian>I pionieri automatizzati risparmiano le foreste</Italian>
 		<Spanish>Los Pioneros automatizados no talarán los bosques</Spanish>
 		<Russian>Любые - лиственные, сосновые, а также джунгли и т.д.</Russian>

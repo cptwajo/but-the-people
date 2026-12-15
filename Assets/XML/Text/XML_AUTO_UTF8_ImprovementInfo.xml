@@ -365,10 +365,6 @@
 		<German>[BOLD]Strategie :[\BOLD][PARAGRAPH:1][COLOR_HIGHLIGHT_TEXT]Grosse Forts[COLOR_REVERT], die Ausbaustufe der [LINK=IMPROVEMENT_FORT]Forts[\LINK], sind nur aktiv, wenn eine [LINK=CONCEPT_MILITARY_UNITS]Militäreinheit[\LINK] darin stationiert ist. Dafür muss diese Einheit in dem Fort [COLOR_HIGHLIGHT_TEXT]befestigt[COLOR_REVERT] werden.[PARAGRAPH:2]Für weitere Informationen siehe [LINK=CONCEPT_FORTS]Forts[\LINK].[PARAGRAPH:2][BOLD]Hintergrund :[\BOLD][PARAGRAPH:1]Befestigungen sind Konstruktionen mit militärischen Zweck und dienen der Verteidigung gegen Feinde. Defensive Anlagen wurden von der Menschheit schon seit Jahrtausenden genutzt. Der Begriff 'Fort' leitet sich vom Lateinischen Wort 'fortis' ab, welches übersetzt 'stark' bedeutet.</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_IMPROVEMENT_GOODY_HUT</Tag>
-		<English>TXT_KEY_GOODY_BURIAL_GROUNDS</English>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_IMPROVEMENT_GOODY_HUT_PEDIA</Tag>
 		<English>[BOLD]Strategy :[\BOLD][PARAGRAPH:1]In [COLOR_HIGHLIGHT_TEXT]burial grounds[COLOR_REVERT] you can often find treasures, useful information or even units. Beware though: Natives regard them as sacred. Like Europeans they are offended and disgusted by grave robbers. Only [LINK=UNIT_SCOUT]seasoned scouts[\LINK] are furtive enough to evade their ire.[PARAGRAPH:2][BOLD]Background :[\BOLD][PARAGRAPH:1]After funeral rites native dead may be put to rest on raised platforms on a burial ground, often with their possessions to accompany them into the hereafter, thus the attraction to scouts. A cemetery is more commonly where European people are interred.[PARAGRAPH:1]In the colonies settlers rarely buried their wealth so those graves would be looted mainly for medical training, as described by Charles Dickens in "A Tale of Two Cities".</English>
 		<French>[BOLD]Stratégie :[\BOLD][PARAGRAPH:1]Un cimetière est un endroit spécifiquement dédié au repos des personnes décédés. Ces dernières sont généralement enterrées ou incinérées.</French>

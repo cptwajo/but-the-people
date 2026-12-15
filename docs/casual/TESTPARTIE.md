@@ -1,4 +1,4 @@
-# Testpartie Casual (Stand 0.8)
+# Testpartie Casual (Stand 0.15)
 
 Kurzanleitung für eine Testpartie, allein oder zu mehreren. Ziel: sehen, ob die Casual-Hilfen das Spiel leichter machen, ohne zu stören.
 
@@ -7,7 +7,7 @@ Kurzanleitung für eine Testpartie, allein oder zu mehreren. Ziel: sehen, ob die
 1. Spiel starten, Mod **But the People** laden (Branch `casual`, DLL aus dem letzten Build).
 2. Einzelspieler oder Mehrspieler → **Spiel individuell anpassen**.
 3. Empfohlene Einstellungen:
-   - **Spielgeschwindigkeit:** Casual M (etwa 160 Züge). Für einen Abend Casual S (etwa 110 Züge), für ein langes Spiel Casual L (etwa 240).
+   - **Spielgeschwindigkeit:** Casual M (etwa 160 Runden, ein langer Abend). Für einen kürzeren Abend Casual S (etwa 110 Runden), für zwei Abende Casual L (etwa 240). Ein Rundenlimit gibt es nicht.
    - **Spieloptionen:** Kleineres Königliches Expeditionskorps an (halbiert auch die Startarmee). Wer weniger Text will: Keine Ereignisse.
    - **Karte:** klein oder Standard, 2–4 Kolonialmächte.
 4. Im Mehrspieler: alle mit derselben festen Version `casual-v<Version>` aus den Releases, Anleitung für Mitspieler: `INSTALLATION.md`, Details: `MEHRSPIELER.md`.
@@ -23,10 +23,10 @@ Kurzanleitung für eine Testpartie, allein oder zu mehreren. Ziel: sehen, ob die
 
 ### Lagebild (oben links)
 
-- **Erste Schritte** (7 Aufgaben) hakt sich selbst ab.
+- **Erste Schritte** (12 Aufgaben) hakt sich selbst ab.
 - **Hinweise:** kritisch (rot), Warnung (orange), Info. Neu:
   - „X baut nichts; Vorschlag: …“ und „… fertig nächste Runde, danach …?“ mit **bauen**. Achtung: Solange das Spielfenster „Was wollt Ihr errichten?“ offen ist, reagiert das Lagebild nicht. Am besten „bauen“ eine Runde vor Fertigstellung klicken.
-  - „Feinde in der Nähe“: Feinde oder wilde Tiere bis 2 Felder an einer Kolonie.
+  - „Feinde in der Nähe“: feindliche Einheiten oder wilde Tiere bis 2 Felder an einer Kolonie.
   - „Überschuss geht nicht zur Hauptstadt“ mit **einrichten** (setzt Export/Import, danach Wagenzug automatisieren).
 - **Vergleich** der Kolonialmächte, **Königsarmee** gegen eigene Kampfeinheiten.
 - Fragen: Welche Hinweise helfen, welche nerven? Stimmt der Bauvorschlag?

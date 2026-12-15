@@ -29,6 +29,31 @@
 
 #define PASSWORD_DEFAULT (L"*****")
 
+// Colonization Casual: should a city yield popup show a row for eYield?
+// Hides goods the owner can never use (CivEffect lock) unless the colony still stores
+// some or a setting for it is active. Build and read-back of a popup must call this with
+// the same arguments, otherwise unchecked (missing) rows would be read back as "off".
+static bool casualShowYieldInCityPopup(CvCity* pCity, YieldTypes eYield)
+{
+	if (GET_PLAYER(pCity->getOwnerINLINE()).CivEffect().canUseYield(eYield))
+	{
+		return true;
+	}
+	if (pCity->getYieldStored(eYield) > 0)
+	{
+		return true;
+	}
+	if (pCity->isImport(eYield) || pCity->getImportsMaintain(eYield) || pCity->isExport(eYield) || pCity->isAutoExport(eYield))
+	{
+		return true;
+	}
+	if (pCity->isCustomHouseNeverSell(eYield))
+	{
+		return true;
+	}
+	return false;
+}
+
 // static class to allow launch and clicked code for a popup to be put together
 // being a static class rather than just two functions allows adding enums, which can only be used inside the class
 // this in turn allows assigning enums to button IDs without risking name clashes between popup windows
@@ -1180,6 +1205,9 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 							if(!isYieldSupportedInExportPanelForCity(pCity, eYield))
 								continue;
 						}
+						// Colonization Casual: same filter as in launchYieldImportExportPopup
+						if (!casualShowYieldInCityPopup(pCity, eYield))
+							continue;
 
 						// load yield data and store in human readable variable names
 						const bool bImport          = (pPopupReturn->getCheckboxBitfield(eYield)       & 0x01);
@@ -1303,6 +1331,9 @@ void CvDLLButtonPopup::OnOkClicked(CvPopup* pPopup, PopupReturn *pPopupReturn, C
 					if (GC.getYieldInfo((YieldTypes)iYield).isCargo() && !GC.getYieldInfo((YieldTypes)iYield).isIgnoredForStorageCapacity())
 					// if (GC.getYieldInfo((YieldTypes) iYield).isCargo() && (eYield != YIELD_FOOD) && (eYield != YIELD_LUMBER) && (eYield != YIELD_STONE))
 					{
+						// Colonization Casual: same filter as in launchCustomHousePopup
+						if (!casualShowYieldInCityPopup(pCity, eYield))
+							continue;
 						bool bNeverSell = (pPopupReturn->getCheckboxBitfield(iYield) & 0x01);
 						int iLevel = pPopupReturn->getSpinnerWidgetValue(iYield);
 
@@ -3402,6 +3433,9 @@ bool CvDLLButtonPopup::launchYieldImportExportPopup(CvPopup* pPopup, CvPopupInfo
 					continue;
 			}
 			// R&R mod, vetiarvind, max yield import limit - end
+			// Colonization Casual: same filter as in OnOkClicked (BUTTONPOPUP_YIELD_IMPORT_EXPORT)
+			if (!casualShowYieldInCityPopup(pCity, eYield))
+				continue;
 
 			// transport feeder - start - Nightinggale
 
@@ -3529,7 +3563,8 @@ bool CvDLLButtonPopup::launchCustomHousePopup(CvPopup* pPopup, CvPopupInfo &info
 		YieldTypes eYield = (YieldTypes) iYield;
 		CvYieldInfo& kYield = GC.getYieldInfo(eYield);
 		// R&R, ray, finishing Custom House Screen
-		if (kYield.isCargo())
+		// Colonization Casual: same filter as in OnOkClicked (BUTTONPOPUP_CUSTOM_HOUSE)
+		if (kYield.isCargo() && casualShowYieldInCityPopup(pCity, eYield))
 		{
 			// ray, making special storage capacity rules for Yields XML configurable
 			// if (eYield == YIELD_FOOD || eYield == YIELD_LUMBER || eYield == YIELD_STONE)
@@ -3605,6 +3640,11 @@ bool CvDLLButtonPopup::launchDomesticMarketPopup(CvPopup* pPopup, CvPopupInfo &i
 	{
 		YieldTypes eYield = kYieldArray.get(i);
 		const CvYieldInfo& kYield = GC.getYieldInfo(eYield);
+		// Colonization Casual: display only, no read-back
+		if (!casualShowYieldInCityPopup(pCity, eYield))
+		{
+			continue;
+		}
 
 		gDLL->getInterfaceIFace()->popupStartHLayout(pPopup, 0);
 		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, L"", kYield.getButton(), -1, WIDGET_HELP_YIELD, eYield);
@@ -4068,6 +4108,11 @@ bool CvDLLButtonPopup::launchChooseCityPlotYieldPopup(CvPopup* pPopup, CvPopupIn
 	{
 		YieldTypes eYield = (YieldTypes)iYield;
 		int iAmount = pPlot->calculatePotentialCityYield(eYield, pCity);
+		// Colonization Casual: no locked goods (button id is the yield, so no row alignment involved)
+		if (iAmount > 0 && !kPlayer.CivEffect().canUseYield(eYield) && pCity->getPreferredYieldAtCityPlot() != eYield)
+		{
+			continue;
+		}
 		if (iAmount > 0)
 		{
 			CvYieldInfo& kYieldInfo = GC.getYieldInfo(eYield);

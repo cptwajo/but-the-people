@@ -28,12 +28,6 @@
 		<German>[TAB]Unter einer Oase versteht man eine isolierte Gegend mit Wasser und Vegetation, die von sehr trockenem Gebiet oder gar Wüste umschlossen ist. Sie stellen in diesen Gebieten Inseln des Lebens dar.</German>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_FEATURE_FLOOD_PLAINS_PEDIA</Tag>
-		<English>[TAB]A floodplain is a flat or nearly flat land next to a stream or river that stretches from the banks of its channel to the base of the enclosing valley walls and experiences flooding during periods of high discharge. It includes the floodway, which consists of the stream channel and adjacent areas that carry flood flows, and the flood fringe, which are areas covered by the flood, but which do not experience a strong current.</English>
-		<French>[TAB]Une plaine inondable désigne l'espace relativement plat qui entoure un cours d'eau. Il peut être occupé en permanence ou de manière saisonnière, et sera inondé en cas de crue : on parle de lit de la rivière. La limite du lit majeur correspond au niveau de la plus grande crue historique enregistrée.</French>
-		<German>[TAB]A floodplain, or flood plain, is a flat or nearly flat land adjacent to a stream or river that stretches from the banks of its channel to the base of the enclosing valley walls and experiences flooding during periods of high discharge. It includes the floodway, which consists of the stream channel and adjacent areas that carry flood flows, and the flood fringe, which are areas covered by the flood, but which do not experience a strong current.</German>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_PEDIA_QUOTE</Tag>
 		<English>Quote</English>
 		<French>Citation</French>

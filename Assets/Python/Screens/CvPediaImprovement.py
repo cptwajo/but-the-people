@@ -4,6 +4,7 @@ from CvPythonExtensions import *
 import CvUtil
 import ScreenInput
 import CvScreenEnums
+import CvPediaScreen	# Colonization Casual: list filter (isCasualHidden)
 
 # globals
 gc = CyGlobalContext()
@@ -178,7 +179,7 @@ class CvPediaImprovement:
 		iSelected = 0
 		i = 0
 		for iI in range(gc.getNumImprovementInfos()):
-			if (not gc.getImprovementInfo(rowListName[iI][1]).isGraphicalOnly()):
+			if (not gc.getImprovementInfo(rowListName[iI][1]).isGraphicalOnly()) and not CvPediaScreen.isCasualHidden("improvement", rowListName[iI][1]):
 				if bRedraw:
 					screen.appendListBoxString(self.top.LIST_ID, rowListName[iI][0], WidgetTypes.WIDGET_PEDIA_JUMP_TO_IMPROVEMENT, rowListName[iI][1], 0, CvUtil.FONT_LEFT_JUSTIFY)
 				if rowListName[iI][1] == self.iImprovement:

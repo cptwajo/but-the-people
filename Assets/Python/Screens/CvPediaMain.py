@@ -392,6 +392,7 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 		screen = self.getScreen()
 		# Create and place a improvements pane
 		list = self.getSortedList( gc.getNumImprovementInfos(), gc.getImprovementInfo )
+		list = CvPediaScreen.casualFilterList(list, "improvement")	# Casual: improvements whose builds are all locked are not listed
 
 		ButtonSize = 24
 		nColumns = 2

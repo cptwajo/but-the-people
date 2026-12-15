@@ -19,27 +19,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_WAGON_SHIP</Tag>
-		<English>Ship route instead of a wagon (colonies on other islands)</English>
-		<French>Ship route instead of a wagon (colonies on other islands)</French>
-		<German>Schiffsroute statt Wagen (Kolonien auf anderen Inseln)</German>
-		<Italian>Ship route instead of a wagon (colonies on other islands)</Italian>
-		<Spanish>Ship route instead of a wagon (colonies on other islands)</Spanish>
+		<English>Ship route instead of a wagon</English>
+		<French>Ship route instead of a wagon</French>
+		<German>Schiffsroute statt Wagen</German>
+		<Italian>Ship route instead of a wagon</Italian>
+		<Spanish>Ship route instead of a wagon</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_FOUND</Tag>
-		<English>Found your capital on the green square</English>
-		<French>Found your capital on the green square</French>
-		<German>Hauptstadt auf dem grünen Feld gründen</German>
-		<Italian>Found your capital on the green square</Italian>
-		<Spanish>Found your capital on the green square</Spanish>
+		<English>Found capital on green square</English>
+		<French>Found capital on green square</French>
+		<German>Hauptstadt auf grünem Feld gründen</German>
+		<Italian>Found capital on green square</Italian>
+		<Spanish>Found capital on green square</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_FOUND_DO</Tag>
-		<English>Click your colonist, right-click the green square to walk there, then press B (found colony).</English>
-		<French>Click your colonist, right-click the green square to walk there, then press B (found colony).</French>
-		<German>Klick deinen Kolonisten an, mach einen Rechtsklick auf das grüne Feld, damit er hingeht, dann drück B (Kolonie gründen).</German>
-		<Italian>Click your colonist, right-click the green square to walk there, then press B (found colony).</Italian>
-		<Spanish>Click your colonist, right-click the green square to walk there, then press B (found colony).</Spanish>
+		<English>Click your colonist, right-click the green square to walk there, then press B (Build Settlement).</English>
+		<French>Click your colonist, right-click the green square to walk there, then press B (Build Settlement).</French>
+		<German>Klick deinen Kolonisten an, mach einen Rechtsklick auf das grüne Feld, damit er hingeht, dann drück B (Siedlung gründen).</German>
+		<Italian>Click your colonist, right-click the green square to walk there, then press B (Build Settlement).</Italian>
+		<Spanish>Click your colonist, right-click the green square to walk there, then press B (Build Settlement).</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_FOUND_WHY</Tag>
@@ -59,11 +59,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_FOODWOOD_DO</Tag>
-		<English>Double-click your colony. Put one colonist on a field with food and one on a forest field (lumber). Only one colonist in the colony? Walk your soldier (or another unit) into the colony and click 'Join settlement' - then he works there too.</English>
-		<French>Double-click your colony. Put one colonist on a field with food and one on a forest field (lumber). Only one colonist in the colony? Walk your soldier (or another unit) into the colony and click 'Join settlement' - then he works there too.</French>
-		<German>Doppelklick auf deine Kolonie. Setz einen Kolonisten auf ein Feld mit Nahrung und einen auf ein Waldfeld (Holz). Nur ein Kolonist in der Kolonie? Lauf mit deinem Soldaten (oder einer anderen Einheit) in die Kolonie und klick „Anschluss an Siedlung“ - dann arbeitet er dort mit.</German>
-		<Italian>Double-click your colony. Put one colonist on a field with food and one on a forest field (lumber). Only one colonist in the colony? Walk your soldier (or another unit) into the colony and click 'Join settlement' - then he works there too.</Italian>
-		<Spanish>Double-click your colony. Put one colonist on a field with food and one on a forest field (lumber). Only one colonist in the colony? Walk your soldier (or another unit) into the colony and click 'Join settlement' - then he works there too.</Spanish>
+		<English>Double-click your colony. Put one colonist on a field with food and one on a forest field (lumber). Only one colonist in the colony? Walk your second settler into the colony and press B (Join settlement) - then he works there too. The soldier stays in the colony as its guard.</English>
+		<French>Double-click your colony. Put one colonist on a field with food and one on a forest field (lumber). Only one colonist in the colony? Walk your second settler into the colony and press B (Join settlement) - then he works there too. The soldier stays in the colony as its guard.</French>
+		<German>Doppelklick auf deine Kolonie. Setz einen Kolonisten auf ein Feld mit Nahrung und einen auf ein Waldfeld (Holz). Nur ein Kolonist in der Kolonie? Lauf mit dem zweiten Siedlungsgründer in die Kolonie und drück B (Anschluss an Siedlung) - dann arbeitet er dort mit. Der Soldat bleibt als Wache in der Kolonie.</German>
+		<Italian>Double-click your colony. Put one colonist on a field with food and one on a forest field (lumber). Only one colonist in the colony? Walk your second settler into the colony and press B (Join settlement) - then he works there too. The soldier stays in the colony as its guard.</Italian>
+		<Spanish>Double-click your colony. Put one colonist on a field with food and one on a forest field (lumber). Only one colonist in the colony? Walk your second settler into the colony and press B (Join settlement) - then he works there too. The soldier stays in the colony as its guard.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_FOODWOOD_WHY</Tag>
@@ -107,25 +107,25 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_SCOUT_DO</Tag>
-		<English>Click 'show me': it picks your scout (the unit called Scout - not the soldier, who rides a horse too). Then right-click a native village and choose 'Speak with chief'.</English>
-		<French>Click 'show me': it picks your scout (the unit called Scout - not the soldier, who rides a horse too). Then right-click a native village and choose 'Speak with chief'.</French>
-		<German>Klick „zeig mir wo“: Das wählt deinen Späher aus (die Einheit namens Späher - nicht den Soldaten, der auch reitet). Dann Rechtsklick auf ein Dorf der Ureinwohner und „Mit dem Häuptling sprechen“ wählen.</German>
-		<Italian>Click 'show me': it picks your scout (the unit called Scout - not the soldier, who rides a horse too). Then right-click a native village and choose 'Speak with chief'.</Italian>
-		<Spanish>Click 'show me': it picks your scout (the unit called Scout - not the soldier, who rides a horse too). Then right-click a native village and choose 'Speak with chief'.</Spanish>
+		<English>Click 'show me': it picks your scout (the unit called Scout - not the soldier, who rides a horse too). Then right-click a native village and choose 'Ask to speak with the chief'.</English>
+		<French>Click 'show me': it picks your scout (the unit called Scout - not the soldier, who rides a horse too). Then right-click a native village and choose 'Ask to speak with the chief'.</French>
+		<German>Klick „zeig mir wo“: Das wählt deinen Späher aus (die Einheit namens Späher - nicht den Soldaten, der auch reitet). Dann Rechtsklick auf ein Dorf der Ureinwohner und im Fenster „Um ein Gespräch mit dem Häuptling bitten“ wählen.</German>
+		<Italian>Click 'show me': it picks your scout (the unit called Scout - not the soldier, who rides a horse too). Then right-click a native village and choose 'Ask to speak with the chief'.</Italian>
+		<Spanish>Click 'show me': it picks your scout (the unit called Scout - not the soldier, who rides a horse too). Then right-click a native village and choose 'Ask to speak with the chief'.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_SCOUT_WHY</Tag>
-		<English>Chiefs give gold and maps. Only a visited village will teach your colonists.</English>
-		<French>Chiefs give gold and maps. Only a visited village will teach your colonists.</French>
-		<German>Häuptlinge schenken Gold und Karten. Nur ein besuchtes Dorf bildet deine Kolonisten aus.</German>
-		<Italian>Chiefs give gold and maps. Only a visited village will teach your colonists.</Italian>
-		<Spanish>Chiefs give gold and maps. Only a visited village will teach your colonists.</Spanish>
+		<English>Chiefs give gold and maps and show what a village teaches.</English>
+		<French>Chiefs give gold and maps and show what a village teaches.</French>
+		<German>Häuptlinge schenken Gold und Karten und zeigen, was ein Dorf lehrt.</German>
+		<Italian>Chiefs give gold and maps and show what a village teaches.</Italian>
+		<Spanish>Chiefs give gold and maps and show what a village teaches.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_TRAIN</Tag>
 		<English>Let a village train a colonist</English>
 		<French>Let a village train a colonist</French>
-		<German>Kolonisten im Dorf ausbilden lassen</German>
+		<German>Kolonisten im Dorf lernen lassen</German>
 		<Italian>Let a village train a colonist</Italian>
 		<Spanish>Let a village train a colonist</Spanish>
 	</TEXT>
@@ -165,7 +165,7 @@
 		<Tag>TXT_KEY_CASUAL_LAGE_SELL_WHY</Tag>
 		<English>With the gold you buy experts, tools and ships.</English>
 		<French>With the gold you buy experts, tools and ships.</French>
-		<German>Mit dem Gold kaufst du Experten, Werkzeug und Schiffe.</German>
+		<German>Mit dem Gold kaufst du Experten, Eisenwaren und Schiffe.</German>
 		<Italian>With the gold you buy experts, tools and ships.</Italian>
 		<Spanish>With the gold you buy experts, tools and ships.</Spanish>
 	</TEXT>
@@ -197,7 +197,7 @@
 		<Tag>TXT_KEY_CASUAL_LAGE_SECOND</Tag>
 		<English>Second colony on a grey square</English>
 		<French>Second colony on a grey square</French>
-		<German>Zweite Kolonie auf einem grauen Feld</German>
+		<German>Zweite Kolonie auf grauem Feld</German>
 		<Italian>Second colony on a grey square</Italian>
 		<Spanish>Second colony on a grey square</Spanish>
 	</TEXT>
@@ -219,17 +219,17 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_PIONEER</Tag>
-		<English>Pioneer: road and first special field</English>
-		<French>Pioneer: road and first special field</French>
-		<German>Pionier: Straße und erstes Sonderfeld</German>
-		<Italian>Pioneer: road and first special field</Italian>
-		<Spanish>Pioneer: road and first special field</Spanish>
+		<English>Pioneer: road, first special field</English>
+		<French>Pioneer: road, first special field</French>
+		<German>Pionier: Straße, erstes Sonderfeld</German>
+		<Italian>Pioneer: road, first special field</Italian>
+		<Spanish>Pioneer: road, first special field</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_PIONEER_DO</Tag>
 		<English>Click your pioneer (colonist with tools). Use the buttons at the bottom: a road next to the colony, then a farm, plantation or mine - best on a field with a resource symbol.</English>
 		<French>Click your pioneer (colonist with tools). Use the buttons at the bottom: a road next to the colony, then a farm, plantation or mine - best on a field with a resource symbol.</French>
-		<German>Klick deinen Pionier an (Kolonist mit Werkzeug). Nutze die Knöpfe unten: eine Straße neben der Kolonie, dann Farm, Plantage oder Mine - am besten auf einem Feld mit Rohstoff-Symbol.</German>
+		<German>Klick deinen Pionier an (Kolonist mit Eisenwaren). Nutze die Knöpfe unten: eine Straße neben der Kolonie, dann Farm, Plantage oder Mine - am besten auf einem Feld mit Rohstoff-Symbol.</German>
 		<Italian>Click your pioneer (colonist with tools). Use the buttons at the bottom: a road next to the colony, then a farm, plantation or mine - best on a field with a resource symbol.</Italian>
 		<Spanish>Click your pioneer (colonist with tools). Use the buttons at the bottom: a road next to the colony, then a farm, plantation or mine - best on a field with a resource symbol.</Spanish>
 	</TEXT>
@@ -259,11 +259,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_WAREHOUSE_WHY</Tag>
-		<English>Goods above the storage limit are lost. The Storage House holds more.</English>
-		<French>Goods above the storage limit are lost. The Storage House holds more.</French>
-		<German>Waren über der Lagergrenze gehen verloren. Das Lagerhaus fasst mehr.</German>
-		<Italian>Goods above the storage limit are lost. The Storage House holds more.</Italian>
-		<Spanish>Goods above the storage limit are lost. The Storage House holds more.</Spanish>
+		<English>Above the storage limit half the surplus spoils every turn. The Storage House holds more; its expansions sell what spoils.</English>
+		<French>Above the storage limit half the surplus spoils every turn. The Storage House holds more; its expansions sell what spoils.</French>
+		<German>Über der Lagergrenze verdirbt jede Runde die Hälfte des Überschusses. Das Lagerhaus fasst mehr, seine Erweiterungen verkaufen, was verdirbt.</German>
+		<Italian>Above the storage limit half the surplus spoils every turn. The Storage House holds more; its expansions sell what spoils.</Italian>
+		<Spanish>Above the storage limit half the surplus spoils every turn. The Storage House holds more; its expansions sell what spoils.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_CONFIRM</Tag>
@@ -275,11 +275,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_CONFIRM_DO</Tag>
-		<English>Below under 'Colony plans', open the card of your capital and click 'Confirm plan'.</English>
-		<French>Below under 'Colony plans', open the card of your capital and click 'Confirm plan'.</French>
-		<German>Unten bei „Stadtpläne“ die Karte deiner Hauptstadt aufklappen und „Plan bestätigen“ klicken.</German>
-		<Italian>Below under 'Colony plans', open the card of your capital and click 'Confirm plan'.</Italian>
-		<Spanish>Below under 'Colony plans', open the card of your capital and click 'Confirm plan'.</Spanish>
+		<English>Below under 'Plans', open the card of your capital and click 'Confirm plan'.</English>
+		<French>Below under 'Plans', open the card of your capital and click 'Confirm plan'.</French>
+		<German>Unten bei „Pläne“ die Karte deiner Hauptstadt aufklappen und „Plan bestätigen“ klicken.</German>
+		<Italian>Below under 'Plans', open the card of your capital and click 'Confirm plan'.</Italian>
+		<Spanish>Below under 'Plans', open the card of your capital and click 'Confirm plan'.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_CONFIRM_WHY</Tag>
@@ -372,17 +372,17 @@
 	<!-- Casual 0.12: plan cards and decisions -->
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_TITLE</Tag>
-		<English>Colony plans: %d1 running, %d2 to check</English>
-		<French>Colony plans: %d1 running, %d2 to check</French>
-		<German>Stadtpläne: %d1 laufen, %d2 zu prüfen</German>
-		<Italian>Colony plans: %d1 running, %d2 to check</Italian>
-		<Spanish>Colony plans: %d1 running, %d2 to check</Spanish>
+		<English>Plans: %d1 running, %d2 to check</English>
+		<French>Plans: %d1 running, %d2 to check</French>
+		<German>Pläne: %d1 laufen, %d2 zu prüfen</German>
+		<Italian>Plans: %d1 running, %d2 to check</Italian>
+		<Spanish>Plans: %d1 running, %d2 to check</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_TITLE_HELP</Tag>
 		<English>Open or close the plans of your colonies. Each colony gets a role; after 'Confirm plan' the game places the colonists, picks the buildings and moves the goods for you.</English>
 		<French>Open or close the plans of your colonies. Each colony gets a role; after 'Confirm plan' the game places the colonists, picks the buildings and moves the goods for you.</French>
-		<German>Pläne deiner Städte auf- oder zuklappen. Jede Stadt bekommt eine Rolle; nach 'Plan bestätigen' verteilt das Spiel die Bürger, wählt die Bauten und bewegt die Waren für dich.</German>
+		<German>Pläne deiner Kolonien auf- oder zuklappen. Jede Kolonie bekommt eine Rolle; nach 'Plan bestätigen' verteilt das Spiel die Bürger, wählt die Bauten und bewegt die Waren für dich.</German>
 		<Italian>Open or close the plans of your colonies. Each colony gets a role; after 'Confirm plan' the game places the colonists, picks the buildings and moves the goods for you.</Italian>
 		<Spanish>Open or close the plans of your colonies. Each colony gets a role; after 'Confirm plan' the game places the colonists, picks the buildings and moves the goods for you.</Spanish>
 	</TEXT>
@@ -454,7 +454,7 @@
 		<Tag>TXT_KEY_CASUAL_CARD_OLD</Tag>
 		<English>This game version cannot store city roles. Nothing is sent; update the mod on all computers.</English>
 		<French>This game version cannot store city roles. Nothing is sent; update the mod on all computers.</French>
-		<German>Diese Spielversion kann keine Stadtrollen speichern. Es wird nichts gesendet; bitte die Mod auf allen Rechnern aktualisieren.</German>
+		<German>Diese Spielversion kann keine Kolonierollen speichern. Es wird nichts gesendet; bitte die Mod auf allen Rechnern aktualisieren.</German>
 		<Italian>This game version cannot store city roles. Nothing is sent; update the mod on all computers.</Italian>
 		<Spanish>This game version cannot store city roles. Nothing is sent; update the mod on all computers.</Spanish>
 	</TEXT>
@@ -542,7 +542,7 @@
 		<Tag>TXT_KEY_CASUAL_CARD_MOD_SUPPLY_HELP</Tag>
 		<English>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list. Wagons with the button '%s1' come when the stock falls below 50 and fill it up to 100; from 66 on it counts as full. Unticked, the imports of these goods are removed; imports of other goods stay. Click to switch on or off; it counts once you click 'Confirm plan'.</English>
 		<French>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list. Wagons with the button '%s1' come when the stock falls below 50 and fill it up to 100; from 66 on it counts as full. Unticked, the imports of these goods are removed; imports of other goods stay. Click to switch on or off; it counts once you click 'Confirm plan'.</French>
-		<German>Nachschub: Die Stadt führt ein, was ihre Werkstätten verbrauchen (zum Beispiel Erz für die Schmiede), und Werkzeug für ihre Bauliste. Wagen mit dem Knopf „%s1“ kommen, wenn der Vorrat unter 50 fällt, und füllen bis 100 auf; ab 66 gilt er als voll. Ohne Haken fällt die Einfuhr dieser Waren weg; Einfuhren anderer Waren bleiben. Klick schaltet ein oder aus; es gilt, sobald du 'Plan bestätigen' klickst.</German>
+		<German>Nachschub: Die Kolonie führt ein, was ihre Werkstätten verbrauchen (zum Beispiel Erz für die Schmiede), und Eisenwaren für ihre Bauliste. Wagen mit dem Knopf „%s1“ kommen, wenn der Vorrat unter 50 fällt, und füllen bis 100 auf; ab 66 gilt er als voll. Ohne Haken fällt die Einfuhr dieser Waren weg; Einfuhren anderer Waren bleiben. Klick schaltet ein oder aus; es gilt, sobald du 'Plan bestätigen' klickst.</German>
 		<Italian>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list. Wagons with the button '%s1' come when the stock falls below 50 and fill it up to 100; from 66 on it counts as full. Unticked, the imports of these goods are removed; imports of other goods stay. Click to switch on or off; it counts once you click 'Confirm plan'.</Italian>
 		<Spanish>Supply: the colony imports what its workshops use (for example ore for the blacksmith) and tools for its build list. Wagons with the button '%s1' come when the stock falls below 50 and fill it up to 100; from 66 on it counts as full. Unticked, the imports of these goods are removed; imports of other goods stay. Click to switch on or off; it counts once you click 'Confirm plan'.</Spanish>
 	</TEXT>
@@ -558,7 +558,7 @@
 		<Tag>TXT_KEY_CASUAL_CARD_NEED_WAGON</Tag>
 		<English>wagons for transport (%d1 of %d2) - build a %s3 in %s4 (%d5 hammers, %d6 tools)</English>
 		<French>wagons for transport (%d1 of %d2) - build a %s3 in %s4 (%d5 hammers, %d6 tools)</French>
-		<German>Wagen für den Abtransport (%d1 von %d2) - %s3 in %s4 bauen (%d5 Hämmer, %d6 Werkzeug)</German>
+		<German>Wagen für den Abtransport (%d1 von %d2) - %s3 in %s4 bauen (%d5 Hämmer, %d6 Eisenwaren)</German>
 		<Italian>wagons for transport (%d1 of %d2) - build a %s3 in %s4 (%d5 hammers, %d6 tools)</Italian>
 		<Spanish>wagons for transport (%d1 of %d2) - build a %s3 in %s4 (%d5 hammers, %d6 tools)</Spanish>
 	</TEXT>
@@ -566,7 +566,7 @@
 		<Tag>TXT_KEY_CASUAL_CARD_NEED_WAGON_NOWHERE</Tag>
 		<English>wagons for transport (%d1 of %d2) - no colony can build one yet</English>
 		<French>wagons for transport (%d1 of %d2) - no colony can build one yet</French>
-		<German>Wagen für den Abtransport (%d1 von %d2) - noch kann keine Stadt einen bauen</German>
+		<German>Wagen für den Abtransport (%d1 von %d2) - noch kann keine Kolonie einen bauen</German>
 		<Italian>wagons for transport (%d1 of %d2) - no colony can build one yet</Italian>
 		<Spanish>wagons for transport (%d1 of %d2) - no colony can build one yet</Spanish>
 	</TEXT>
@@ -582,7 +582,7 @@
 		<Tag>TXT_KEY_CASUAL_CARD_NEED_LINK_FAR</Tag>
 		<English>a shorter way to %s1: it is %d2 squares away, wagons do not serve routes longer than %d3 - found colonies closer, use a coastal site with a ship, or carry goods by hand</English>
 		<French>a shorter way to %s1: it is %d2 squares away, wagons do not serve routes longer than %d3 - found colonies closer, use a coastal site with a ship, or carry goods by hand</French>
-		<German>ein kürzerer Weg nach %s1: %d2 Felder entfernt, Wagen fahren keine Strecken über %d3 - Städte näher gründen, einen Küstenplatz mit Schiff nutzen oder Waren von Hand tragen</German>
+		<German>ein kürzerer Weg nach %s1: %d2 Felder entfernt, Wagen fahren keine Strecken über %d3 - Kolonien näher gründen, einen Küstenplatz mit Schiff nutzen oder Waren von Hand tragen</German>
 		<Italian>a shorter way to %s1: it is %d2 squares away, wagons do not serve routes longer than %d3 - found colonies closer, use a coastal site with a ship, or carry goods by hand</Italian>
 		<Spanish>a shorter way to %s1: it is %d2 squares away, wagons do not serve routes longer than %d3 - found colonies closer, use a coastal site with a ship, or carry goods by hand</Spanish>
 	</TEXT>
@@ -670,7 +670,7 @@
 		<Tag>TXT_KEY_CASUAL_CARD_CONFIRM_HELP</Tag>
 		<English>Confirm plan: sets the role of this colony, switches on the ticked parts and switches off the unticked ones. All players see the same. Changes only what differs from now; you can change anything by hand later.</English>
 		<French>Confirm plan: sets the role of this colony, switches on the ticked parts and switches off the unticked ones. All players see the same. Changes only what differs from now; you can change anything by hand later.</French>
-		<German>Plan bestätigen: setzt die Rolle dieser Stadt, schaltet die angehakten Teile ein und die nicht angehakten aus. Alle Spieler sehen dasselbe. Geändert wird nur, was abweicht; von Hand kannst du später alles ändern.</German>
+		<German>Plan bestätigen: setzt die Rolle dieser Kolonie, schaltet die angehakten Teile ein und die nicht angehakten aus. Alle Spieler sehen dasselbe. Geändert wird nur, was abweicht; von Hand kannst du später alles ändern.</German>
 		<Italian>Confirm plan: sets the role of this colony, switches on the ticked parts and switches off the unticked ones. All players see the same. Changes only what differs from now; you can change anything by hand later.</Italian>
 		<Spanish>Confirm plan: sets the role of this colony, switches on the ticked parts and switches off the unticked ones. All players see the same. Changes only what differs from now; you can change anything by hand later.</Spanish>
 	</TEXT>
@@ -694,7 +694,7 @@
 		<Tag>TXT_KEY_CASUAL_CARD_ALL</Tag>
 		<English>Confirm all colonies</English>
 		<French>Confirm all colonies</French>
-		<German>Alle Städte bestätigen</German>
+		<German>Alle Kolonien bestätigen</German>
 		<Italian>Confirm all colonies</Italian>
 		<Spanish>Confirm all colonies</Spanish>
 	</TEXT>
@@ -702,7 +702,7 @@
 		<Tag>TXT_KEY_CASUAL_CARD_ALL_HELP</Tag>
 		<English>Confirm the plan of every colony with the role and parts shown on its card.</English>
 		<French>Confirm the plan of every colony with the role and parts shown on its card.</French>
-		<German>Den Plan jeder Stadt bestätigen, mit der Rolle und den Teilen, die auf ihrer Karte stehen.</German>
+		<German>Den Plan jeder Kolonie bestätigen, mit der Rolle und den Teilen, die auf ihrer Karte stehen.</German>
 		<Italian>Confirm the plan of every colony with the role and parts shown on its card.</Italian>
 		<Spanish>Confirm the plan of every colony with the role and parts shown on its card.</Spanish>
 	</TEXT>
@@ -710,17 +710,17 @@
 		<Tag>TXT_KEY_CASUAL_CARD_OPEN_HELP</Tag>
 		<English>Click: open or close the plan of this colony.</English>
 		<French>Click: open or close the plan of this colony.</French>
-		<German>Klick: Plan dieser Stadt auf- oder zuklappen.</German>
+		<German>Klick: Plan dieser Kolonie auf- oder zuklappen.</German>
 		<Italian>Click: open or close the plan of this colony.</Italian>
 		<Spanish>Click: open or close the plan of this colony.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_MORE</Tag>
-		<English>More colonies: close the checklist or a card to see them.</English>
-		<French>More colonies: close the checklist or a card to see them.</French>
-		<German>Weitere Städte: Checkliste oder eine Karte zuklappen, dann siehst du sie.</German>
-		<Italian>More colonies: close the checklist or a card to see them.</Italian>
-		<Spanish>More colonies: close the checklist or a card to see them.</Spanish>
+		<English>More colonies: fold the list</English>
+		<French>More colonies: fold the list</French>
+		<German>Mehr Kolonien: Liste zuklappen</German>
+		<Italian>More colonies: fold the list</Italian>
+		<Spanish>More colonies: fold the list</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DECIDE_TITLE</Tag>
@@ -742,7 +742,7 @@
 		<Tag>TXT_KEY_CASUAL_DECIDE_SITE</Tag>
 		<English>Next colony: the grey square %d1 fields from %s2, as %s3 for %s4 - about %d5 gold per turn.</English>
 		<French>Next colony: the grey square %d1 fields from %s2, as %s3 for %s4 - about %d5 gold per turn.</French>
-		<German>Nächste Stadt: das graue Feld %d1 Felder von %s2, als %s3 für %s4 - etwa %d5 Gold je Runde.</German>
+		<German>Nächste Kolonie: das graue Feld %d1 Felder von %s2, als %s3 für %s4 - etwa %d5 Gold je Runde.</German>
 		<Italian>Next colony: the grey square %d1 fields from %s2, as %s3 for %s4 - about %d5 gold per turn.</Italian>
 		<Spanish>Next colony: the grey square %d1 fields from %s2, as %s3 for %s4 - about %d5 gold per turn.</Spanish>
 	</TEXT>
@@ -750,7 +750,7 @@
 		<Tag>TXT_KEY_CASUAL_DECIDE_SITE_NOMAIN</Tag>
 		<English>Next colony: the grey square %d1 fields from %s2, as %s3 - about %d4 gold per turn.</English>
 		<French>Next colony: the grey square %d1 fields from %s2, as %s3 - about %d4 gold per turn.</French>
-		<German>Nächste Stadt: das graue Feld %d1 Felder von %s2, als %s3 - etwa %d4 Gold je Runde.</German>
+		<German>Nächste Kolonie: das graue Feld %d1 Felder von %s2, als %s3 - etwa %d4 Gold je Runde.</German>
 		<Italian>Next colony: the grey square %d1 fields from %s2, as %s3 - about %d4 gold per turn.</Italian>
 		<Spanish>Next colony: the grey square %d1 fields from %s2, as %s3 - about %d4 gold per turn.</Spanish>
 	</TEXT>
@@ -804,11 +804,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_BUY_HAVE</Tag>
-		<English>Food expert: already there from the start</English>
-		<French>Food expert: already there from the start</French>
-		<German>Nahrungs-Experte: schon vom Start da</German>
-		<Italian>Food expert: already there from the start</Italian>
-		<Spanish>Food expert: already there from the start</Spanish>
+		<English>Food expert: there from the start</English>
+		<French>Food expert: there from the start</French>
+		<German>Nahrungs-Experte: schon da</German>
+		<Italian>Food expert: there from the start</Italian>
+		<Spanish>Food expert: there from the start</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_T_PICKUP</Tag>
@@ -822,7 +822,7 @@
 		<Tag>TXT_KEY_CASUAL_CARD_TOOLS</Tag>
 		<English>Tools: the next buildings need about %d1, this colony has %d2.</English>
 		<French>Tools: the next buildings need about %d1, this colony has %d2.</French>
-		<German>Werkzeug: Die nächsten Bauten brauchen etwa %d1, die Stadt hat %d2.</German>
+		<German>Eisenwaren: Die nächsten Bauten brauchen etwa %d1, die Kolonie hat %d2.</German>
 		<Italian>Tools: the next buildings need about %d1, this colony has %d2.</Italian>
 		<Spanish>Tools: the next buildings need about %d1, this colony has %d2.</Spanish>
 	</TEXT>
@@ -830,7 +830,7 @@
 		<Tag>TXT_KEY_CASUAL_CARD_TOOLS_SAT</Tag>
 		<English>Tools: the next buildings need about %d1, this colony has %d2, %s3 has %d4.</English>
 		<French>Tools: the next buildings need about %d1, this colony has %d2, %s3 has %d4.</French>
-		<German>Werkzeug: Die nächsten Bauten brauchen etwa %d1, die Stadt hat %d2, %s3 hat %d4.</German>
+		<German>Eisenwaren: Die nächsten Bauten brauchen etwa %d1, die Kolonie hat %d2, %s3 hat %d4.</German>
 		<Italian>Tools: the next buildings need about %d1, this colony has %d2, %s3 has %d4.</Italian>
 		<Spanish>Tools: the next buildings need about %d1, this colony has %d2, %s3 has %d4.</Spanish>
 	</TEXT>
@@ -838,7 +838,7 @@
 		<Tag>TXT_KEY_CASUAL_CARD_TOOLS_BUY</Tag>
 		<English>Buy tools in Europe (F2): the next buildings need about %d1, you have %d2.</English>
 		<French>Buy tools in Europe (F2): the next buildings need about %d1, you have %d2.</French>
-		<German>Werkzeug in Europa kaufen (F2): Die nächsten Bauten brauchen etwa %d1, du hast %d2.</German>
+		<German>Eisenwaren in Europa kaufen (F2): Die nächsten Bauten brauchen etwa %d1, du hast %d2.</German>
 		<Italian>Buy tools in Europe (F2): the next buildings need about %d1, you have %d2.</Italian>
 		<Spanish>Buy tools in Europe (F2): the next buildings need about %d1, you have %d2.</Spanish>
 	</TEXT>
@@ -886,7 +886,7 @@
 		<Tag>TXT_KEY_CASUAL_DECIDE_SITE_BUY</Tag>
 		<English> Buying the missing horses and tools in Europe costs about %d1 gold.</English>
 		<French> Buying the missing horses and tools in Europe costs about %d1 gold.</French>
-		<German> Die fehlenden Pferde und Werkzeuge kosten in Europa etwa %d1 Gold.</German>
+		<German> Die fehlenden Pferde und Eisenwaren kosten in Europa etwa %d1 Gold.</German>
 		<Italian> Buying the missing horses and tools in Europe costs about %d1 gold.</Italian>
 		<Spanish> Buying the missing horses and tools in Europe costs about %d1 gold.</Spanish>
 	</TEXT>
@@ -916,27 +916,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_NOT_CASUAL</Tag>
-		<English>You are playing difficulty %s1 / speed %s2, not Casual - start gold, free experts and the king's army differ.</English>
-		<French>You are playing difficulty %s1 / speed %s2, not Casual - start gold, free experts and the king's army differ.</French>
-		<German>Du spielst Schwierigkeit %s1 / Tempo %s2, nicht Casual - Startgold, freie Experten und die Armee des Königs sind anders.</German>
-		<Italian>You are playing difficulty %s1 / speed %s2, not Casual - start gold, free experts and the king's army differ.</Italian>
-		<Spanish>You are playing difficulty %s1 / speed %s2, not Casual - start gold, free experts and the king's army differ.</Spanish>
+		<English>Not Casual: %s1 / %s2</English>
+		<French>Not Casual: %s1 / %s2</French>
+		<German>Kein Casual: %s1 / %s2</German>
+		<Italian>Not Casual: %s1 / %s2</Italian>
+		<Spanish>Not Casual: %s1 / %s2</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_NOT_CASUAL_REC</Tag>
-		<English>The advice of this panel is made for the Casual difficulty and a Casual speed. For that balance start a new game with them; otherwise just keep it in mind.</English>
-		<French>The advice of this panel is made for the Casual difficulty and a Casual speed. For that balance start a new game with them; otherwise just keep it in mind.</French>
-		<German>Die Ratschläge dieses Panels sind für die Schwierigkeit Casual und ein Casual-Tempo gemacht. Für diese Balance starte ein neues Spiel damit; sonst behalte es einfach im Hinterkopf.</German>
-		<Italian>The advice of this panel is made for the Casual difficulty and a Casual speed. For that balance start a new game with them; otherwise just keep it in mind.</Italian>
-		<Spanish>The advice of this panel is made for the Casual difficulty and a Casual speed. For that balance start a new game with them; otherwise just keep it in mind.</Spanish>
+		<English>Start gold, free experts and the king's army differ from Casual. The advice of this panel is made for the Casual difficulty and a Casual speed. For that balance start a new game with them; otherwise just keep it in mind.</English>
+		<French>Start gold, free experts and the king's army differ from Casual. The advice of this panel is made for the Casual difficulty and a Casual speed. For that balance start a new game with them; otherwise just keep it in mind.</French>
+		<German>Startgold, freie Experten und die Armee des Königs sind anders als bei Casual. Die Ratschläge dieses Panels sind für die Schwierigkeit Casual und ein Casual-Tempo gemacht. Für diese Balance starte ein neues Spiel damit; sonst behalte es einfach im Hinterkopf.</German>
+		<Italian>Start gold, free experts and the king's army differ from Casual. The advice of this panel is made for the Casual difficulty and a Casual speed. For that balance start a new game with them; otherwise just keep it in mind.</Italian>
+		<Spanish>Start gold, free experts and the king's army differ from Casual. The advice of this panel is made for the Casual difficulty and a Casual speed. For that balance start a new game with them; otherwise just keep it in mind.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_ARMS_REC_KEEP</Tag>
-		<English>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: 50 muskets arm one soldier, 50 horses make him a dragoon.</English>
-		<French>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: 50 muskets arm one soldier, 50 horses make him a dragoon.</French>
-		<German>Mit der kleineren Königsarmee wächst sie durch gelagerte Waffen nicht. Behalte sie für den Unabhängigkeitskrieg: 50 Musketen rüsten einen Soldaten aus, 50 Pferde machen ihn zum Dragoner.</German>
-		<Italian>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: 50 muskets arm one soldier, 50 horses make him a dragoon.</Italian>
-		<Spanish>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: 50 muskets arm one soldier, 50 horses make him a dragoon.</Spanish>
+		<English>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: 50 guns arm one soldier, 50 horses make him a dragoon.</English>
+		<French>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: 50 guns arm one soldier, 50 horses make him a dragoon.</French>
+		<German>Mit der kleineren Königsarmee wächst sie durch gelagerte Waffen nicht. Behalte sie für den Unabhängigkeitskrieg: 50 Schusswaffen rüsten einen Soldaten aus, 50 Pferde machen ihn zum Dragoner.</German>
+		<Italian>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: 50 guns arm one soldier, 50 horses make him a dragoon.</Italian>
+		<Spanish>With the smaller royal army stored weapons do not make the king's army grow. Keep them for the war of independence: 50 guns arm one soldier, 50 horses make him a dragoon.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_KPI_ARMY</Tag>
@@ -956,19 +956,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DASH_INDEPENDENCE_TEAM</Tag>
-		<English>Team: rebels %d1%% (needed: 50%%), your bells %d2 per turn</English>
-		<French>Team: rebels %d1%% (needed: 50%%), your bells %d2 per turn</French>
-		<German>Team: Rebellen %d1%% (nötig: 50%%), deine Glocken %d2 pro Runde</German>
-		<Italian>Team: rebels %d1%% (needed: 50%%), your bells %d2 per turn</Italian>
-		<Spanish>Team: rebels %d1%% (needed: 50%%), your bells %d2 per turn</Spanish>
+		<English>Team: %d1%% rebels, bells +%d2</English>
+		<French>Team: %d1%% rebels, bells +%d2</French>
+		<German>Team: %d1%% Rebellen, Glocken +%d2</German>
+		<Italian>Team: %d1%% rebels, bells +%d2</Italian>
+		<Spanish>Team: %d1%% rebels, bells +%d2</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DASH_ARMY_KING</Tag>
-		<English>Your armed land units: %d1 - land units of your king: %d2</English>
-		<French>Your armed land units: %d1 - land units of your king: %d2</French>
-		<German>Deine bewaffneten Landeinheiten: %d1 - Landeinheiten deines Königs: %d2</German>
-		<Italian>Your armed land units: %d1 - land units of your king: %d2</Italian>
-		<Spanish>Your armed land units: %d1 - land units of your king: %d2</Spanish>
+		<English>Army: yours %d1, king's %d2</English>
+		<French>Army: yours %d1, king's %d2</French>
+		<German>Armee: deine %d1, König %d2</German>
+		<Italian>Army: yours %d1, king's %d2</Italian>
+		<Spanish>Army: yours %d1, king's %d2</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_TITLE</Tag>
@@ -1060,35 +1060,35 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_DEF_HELP</Tag>
-		<English>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 muskets; with 50 horses more he is a dragoon. Click a line with [show me] to see the colony.</English>
-		<French>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 muskets; with 50 horses more he is a dragoon. Click a line with [show me] to see the colony.</French>
-		<German>Jede Kolonie braucht mindestens 2 Soldaten oder einen je 3 Kolonisten. Ein Soldat ist ein Kolonist mit %d1 Musketen; mit 50 Pferden mehr wird er Dragoner. Klick auf eine Zeile mit [zeig mir wo] zeigt die Kolonie.</German>
-		<Italian>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 muskets; with 50 horses more he is a dragoon. Click a line with [show me] to see the colony.</Italian>
-		<Spanish>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 muskets; with 50 horses more he is a dragoon. Click a line with [show me] to see the colony.</Spanish>
+		<English>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 guns; with 50 horses more he is a dragoon. Click a line with [show me] to see the colony.</English>
+		<French>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 guns; with 50 horses more he is a dragoon. Click a line with [show me] to see the colony.</French>
+		<German>Jede Kolonie braucht mindestens 2 Soldaten oder einen je 3 Kolonisten. Ein Soldat ist ein Kolonist mit %d1 Schusswaffen; mit 50 Pferden mehr wird er Dragoner. Klick auf eine Zeile mit [zeig mir wo] zeigt die Kolonie.</German>
+		<Italian>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 guns; with 50 horses more he is a dragoon. Click a line with [show me] to see the colony.</Italian>
+		<Spanish>Each colony wants at least 2 soldiers, or one per 3 colonists. A soldier is a colonist with %d1 guns; with 50 horses more he is a dragoon. Click a line with [show me] to see the colony.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_AUTO</Tag>
-		<English>You make soldiers yourself (colonist + %d1 muskets) and station them in the colonies. Colonies on automatic build stockade, fort and artillery when war comes and then make muskets and horses; when a colony is attacked, one colonist can take up stored muskets.</English>
-		<French>You make soldiers yourself (colonist + %d1 muskets) and station them in the colonies. Colonies on automatic build stockade, fort and artillery when war comes and then make muskets and horses; when a colony is attacked, one colonist can take up stored muskets.</French>
-		<German>Soldaten machst du selbst (Kolonist + %d1 Musketen) und stellst sie in die Kolonien. Kolonien auf Automatik bauen Palisade, Fort und Artillerie, wenn Krieg droht, und stellen danach Musketen und Pferde her; wird eine Kolonie angegriffen, kann ein Kolonist gelagerte Musketen nehmen.</German>
-		<Italian>You make soldiers yourself (colonist + %d1 muskets) and station them in the colonies. Colonies on automatic build stockade, fort and artillery when war comes and then make muskets and horses; when a colony is attacked, one colonist can take up stored muskets.</Italian>
-		<Spanish>You make soldiers yourself (colonist + %d1 muskets) and station them in the colonies. Colonies on automatic build stockade, fort and artillery when war comes and then make muskets and horses; when a colony is attacked, one colonist can take up stored muskets.</Spanish>
+		<English>You make soldiers yourself (colonist + %d1 guns) and station them in the colonies. Colonies on automatic build stockade, fort and artillery when war comes and then make guns and horses; when a colony is attacked, one colonist can take up stored guns.</English>
+		<French>You make soldiers yourself (colonist + %d1 guns) and station them in the colonies. Colonies on automatic build stockade, fort and artillery when war comes and then make guns and horses; when a colony is attacked, one colonist can take up stored guns.</French>
+		<German>Soldaten machst du selbst (Kolonist + %d1 Schusswaffen) und stellst sie in die Kolonien. Kolonien auf Automatik bauen Palisade, Fort und Artillerie, wenn Krieg droht, und stellen danach Schusswaffen und Pferde her; wird eine Kolonie angegriffen, kann ein Kolonist gelagerte Schusswaffen nehmen.</German>
+		<Italian>You make soldiers yourself (colonist + %d1 guns) and station them in the colonies. Colonies on automatic build stockade, fort and artillery when war comes and then make guns and horses; when a colony is attacked, one colonist can take up stored guns.</Italian>
+		<Spanish>You make soldiers yourself (colonist + %d1 guns) and station them in the colonies. Colonies on automatic build stockade, fort and artillery when war comes and then make guns and horses; when a colony is attacked, one colonist can take up stored guns.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_MUSKETS</Tag>
-		<English>Muskets: %d1 in stock, %d2 needed (%d3 per soldier)</English>
-		<French>Muskets: %d1 in stock, %d2 needed (%d3 per soldier)</French>
-		<German>Musketen: %d1 im Lager, %d2 nötig (%d3 je Soldat)</German>
-		<Italian>Muskets: %d1 in stock, %d2 needed (%d3 per soldier)</Italian>
-		<Spanish>Muskets: %d1 in stock, %d2 needed (%d3 per soldier)</Spanish>
+		<English>Guns: %d1 in stock, %d2 needed</English>
+		<French>Guns: %d1 in stock, %d2 needed</French>
+		<German>Schusswaffen: %d1 da, %d2 nötig</German>
+		<Italian>Guns: %d1 in stock, %d2 needed</Italian>
+		<Spanish>Guns: %d1 in stock, %d2 needed</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_HORSES</Tag>
-		<English>Horses: %d1 in stock (%d2 per dragoon)</English>
-		<French>Horses: %d1 in stock (%d2 per dragoon)</French>
-		<German>Pferde: %d1 im Lager (%d2 je Dragoner)</German>
-		<Italian>Horses: %d1 in stock (%d2 per dragoon)</Italian>
-		<Spanish>Horses: %d1 in stock (%d2 per dragoon)</Spanish>
+		<English>Horses: %d1 (%d2 per dragoon)</English>
+		<French>Horses: %d1 (%d2 per dragoon)</French>
+		<German>Pferde: %d1 (%d2 je Dragoner)</German>
+		<Italian>Horses: %d1 (%d2 per dragoon)</Italian>
+		<Spanish>Horses: %d1 (%d2 per dragoon)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_ARTILLERY</Tag>
@@ -1100,11 +1100,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_ARTILLERY_NONE</Tag>
-		<English>Artillery: none yet - build or buy some</English>
-		<French>Artillery: none yet - build or buy some</French>
-		<German>Artillerie: noch keine - bauen oder kaufen</German>
-		<Italian>Artillery: none yet - build or buy some</Italian>
-		<Spanish>Artillery: none yet - build or buy some</Spanish>
+		<English>Artillery: none - build or buy</English>
+		<French>Artillery: none - build or buy</French>
+		<German>Artillerie: keine - bauen/kaufen</German>
+		<Italian>Artillery: none - build or buy</Italian>
+		<Spanish>Artillery: none - build or buy</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_NO_FORT</Tag>
@@ -1116,19 +1116,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_COLONY</Tag>
-		<English>%s1: soldiers %d2 of %d3, %s4</English>
-		<French>%s1: soldiers %d2 of %d3, %s4</French>
-		<German>%s1: Soldaten %d2 von %d3, %s4</German>
-		<Italian>%s1: soldiers %d2 of %d3, %s4</Italian>
-		<Spanish>%s1: soldiers %d2 of %d3, %s4</Spanish>
+		<English>%s1: %d2/%d3 soldiers, %s4</English>
+		<French>%s1: %d2/%d3 soldiers, %s4</French>
+		<German>%s1: %d2/%d3 Soldaten, %s4</German>
+		<Italian>%s1: %d2/%d3 soldiers, %s4</Italian>
+		<Spanish>%s1: %d2/%d3 soldiers, %s4</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_REST</Tag>
-		<English>%d1 more colonies with gaps, %d2 colonies ready</English>
-		<French>%d1 more colonies with gaps, %d2 colonies ready</French>
-		<German>%d1 weitere Kolonien mit Lücken, %d2 Kolonien bereit</German>
-		<Italian>%d1 more colonies with gaps, %d2 colonies ready</Italian>
-		<Spanish>%d1 more colonies with gaps, %d2 colonies ready</Spanish>
+		<English>+%d1 colonies with gaps, %d2 ready</English>
+		<French>+%d1 colonies with gaps, %d2 ready</French>
+		<German>+%d1 Kolonien mit Lücken, %d2 bereit</German>
+		<Italian>+%d1 colonies with gaps, %d2 ready</Italian>
+		<Spanish>+%d1 colonies with gaps, %d2 ready</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DECIDE_SAIL</Tag>
@@ -1166,7 +1166,7 @@
 		<Tag>TXT_KEY_CASUAL_DECIDE_SHIP_HELP</Tag>
 		<English>Selects the ship and centres the map on it. Load the goods in the colony screen, then sail to Europe yourself - trips to Europe are never automatic.</English>
 		<French>Selects the ship and centres the map on it. Load the goods in the colony screen, then sail to Europe yourself - trips to Europe are never automatic.</French>
-		<German>Wählt das Schiff und zeigt es auf der Karte. Waren im Stadtbildschirm laden, dann selbst nach Europa segeln - Fahrten nach Europa laufen nie automatisch.</German>
+		<German>Wählt das Schiff und zeigt es auf der Karte. Waren im Kolonie-Bildschirm laden, dann selbst nach Europa segeln - Fahrten nach Europa laufen nie automatisch.</German>
 		<Italian>Selects the ship and centres the map on it. Load the goods in the colony screen, then sail to Europe yourself - trips to Europe are never automatic.</Italian>
 		<Spanish>Selects the ship and centres the map on it. Load the goods in the colony screen, then sail to Europe yourself - trips to Europe are never automatic.</Spanish>
 	</TEXT>

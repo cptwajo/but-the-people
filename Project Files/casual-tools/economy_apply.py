@@ -819,6 +819,63 @@ def father_bonuses():
 	save(rel, s)
 	log.append('founding fathers: %d traits changed (new bonus or locked steps)' % n)
 
+# ---------------------------------------------------------------- 16b. ship bonuses of traits (fathers, nations, leaders) on removed ships
+# Moves and strength on a removed ship class go to the ship of the same kind that stays (trade ships -> caravel,
+# merchantman or galleon, warships -> frigate); an entry whose new class is already listed is dropped.
+# Entries with the wrong prefix (UNIT_SMALL_COASTAL_SHIP in TRAIT_SEAFARERS) never worked and are dropped.
+TRAIT_SHIP = {'SMALL_COASTAL_SHIP': 'CARAVEL', 'FISHING_BOAT': 'CARAVEL', 'WHALING_BOAT': 'CARAVEL',
+	'BIG_COASTAL_SHIP': 'MERCHANTMAN', 'FLUYT': 'MERCHANTMAN', 'CARRACK': 'MERCHANTMAN', 'SCHOONER': 'MERCHANTMAN',
+	'BRIGANTINE': 'MERCHANTMAN', 'WEST_INDIAMAN': 'GALLEON',
+	'SLOOP': 'FRIGATE', 'CORVETTE': 'FRIGATE', 'NAVAL_BRIG': 'FRIGATE', 'SHIP_OF_THE_LINE': 'FRIGATE', 'COLONIAL_MAN_O_WAR': 'FRIGATE'}
+
+def trait_ships():
+	rel = 'Civilizations/CIV4TraitInfos.xml'
+	s = load(rel)
+	n = [0]
+	def fn(b, t):
+		for outer, inner in (('UnitMoveChanges', 'UnitMoveChange'), ('UnitStrengthModifiers', 'UnitStrengthModifier')):
+			present = re.findall(r'<%s>\s*<UnitClass>(\w+)</UnitClass>' % inner, b)
+			for c in present:
+				pat = r'[ \t]*<%s>\s*<UnitClass>%s</UnitClass>.*?</%s>[ \t]*\r?\n' % (inner, c, inner)
+				if c.startswith('UNIT_') and not c.startswith('UNITCLASS_'):
+					b = re.sub(pat, '', b, count=1, flags=re.S)
+					n[0] += 1
+					continue
+				new = TRAIT_SHIP.get(c[len('UNITCLASS_'):])
+				if not new:
+					continue
+				now = re.findall(r'<%s>\s*<UnitClass>(\w+)</UnitClass>' % inner, b)
+				if 'UNITCLASS_' + new in now:
+					b = re.sub(pat, '', b, count=1, flags=re.S)
+				else:
+					b = b.replace('<UnitClass>%s</UnitClass>' % c, '<UnitClass>UNITCLASS_%s</UnitClass>' % new, 1)
+				n[0] += 1
+			b = empty_to_short(b, outer)
+		return b
+	s, c = map_entries(s, 'TraitInfo', fn)
+	save(rel, s)
+	log.append('trait ship bonuses on removed ships: %d entries moved or dropped in %d traits' % (n[0], c))
+
+# ---------------------------------------------------------------- 16c. custom house in the mid game (sells the surplus by itself)
+# Ships never sail by themselves; the custom house sells what spoils. BTP: after the second warehouse expansion,
+# 550 hammers and 200 tools. Casual: after the first expansion, 300 hammers and 100 tools (XML values, the game
+# speed scales them). Shipyard and palace stay needed (the port is the capital).
+CUSTOM_HOUSE_COST = [('HAMMERS', 300), ('TOOLS', 100)]
+
+def custom_house():
+	rel = 'Buildings/CIV4BuildingInfos.xml'
+	s = load(rel)
+	def fn(b, t):
+		if t != 'BUILDING_CUSTOM_HOUSE':
+			return b
+		for y, v in CUSTOM_HOUSE_COST:
+			b = re.sub(r'(<YieldType>YIELD_%s</YieldType>\s*<iCost>)\d+' % y, r'\g<1>%d' % v, b, count=1)
+		return b.replace('<BuildingClassType>BUILDINGCLASS_WAREHOUSE_EXPANSION_2</BuildingClassType>',
+			'<BuildingClassType>BUILDINGCLASS_WAREHOUSE_EXPANSION</BuildingClassType>', 1)
+	s, n = map_entries(s, 'BuildingInfo', fn)
+	save(rel, s)
+	log.append('custom house: needs the first warehouse expansion, costs %s (%d changed)' % (', '.join('%d %s' % (v, y.lower()) for y, v in CUSTOM_HOUSE_COST), n))
+
 # ---------------------------------------------------------------- 17. element order as the schema wants it (schemacheck.py)
 # CIV4CivEffectsInfosSchema.xml: TagGroupGrowth = iLearningByDoingModifier, then iNumUnitsOnDockChange
 # (upstream Juan de Pareja had them the other way round)
@@ -856,5 +913,7 @@ names()
 building_slots()
 cargo_names()
 father_bonuses()
+trait_ships()
+custom_house()
 for l in log:
 	print(l)

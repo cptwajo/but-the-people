@@ -9,7 +9,7 @@ Colonization Casual baut auf **But the People (BTP)** auf, einer schlanken Fassu
 | Thema | Original | BTP |
 | --- | --- | --- |
 | Waren | 16 Handelswaren | rund 60 Handelswaren; Rohstoffe werden in Gebäuden veredelt, oft in mehreren Stufen |
-| Ausrüstung | Siedler brauchen nichts, Pioniere Werkzeug | Siedler brauchen Nahrung, Holz, Pferde und Werkzeug; Pioniere Proviant und Werkzeug |
+| Ausrüstung | Siedler brauchen nichts, Pioniere Eisenwaren | Siedlungsgründer brauchen Nahrung, Holz, Pferde und Eisenwaren; Pioniere Proviant und Eisenwaren |
 | Märkte | Europa, ein Preis für alle | jeder König eigene Preise, schwach gekoppelt; dazu Afrika und Port Royal (`Umschalt`+`F2`, `Strg`+`F2`) und ein Binnenmarkt |
 | Kolonien | Nahrung, Glocken, Kreuze | dazu Gesundheit (Küste und Hügel helfen), Zufriedenheit (Unruhen oder Feste), Kriminalität und Ordnung |
 | Experten | durch Schule, Ureinwohner, Europa | dazu Lernen durch Arbeit: nach einigen Runden im Beruf; ein Lehrer beschleunigt das |

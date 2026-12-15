@@ -35,6 +35,10 @@ UNIT_SOUND_ORDER = 2
 # Colonization Casual: Europe sell prices per player as seen this turn and in an earlier turn (display only, not saved)
 g_CasualPriceMemory = {}
 
+def casualResetPriceMemory():
+	' Colonization Casual: forget the prices of the previous game (CvEventManager onGameStart/onLoadGame) '
+	g_CasualPriceMemory.clear()
+
 class CvEuropeScreen:
 
 	def __init__(self):

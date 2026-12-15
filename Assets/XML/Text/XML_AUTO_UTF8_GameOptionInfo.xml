@@ -44,7 +44,7 @@
 		<Tag>TXT_KEY_GAMEOPTION_FAIR_START_HELP</Tag>
 		<English>Every colonial nation starts with the same ship (Caravela Redonda: 3 cargo, 5 moves), two colonists and its own special unit; the special unit also comes equipped as a settler. Free scouts and pioneers of the difficulty level sail on the start ship too (it gets 2 extra cargo slots for them). Nation traits stay. Without this option each nation uses its original starting units.</English>
 		<French>Every colonial nation starts with the same ship (Caravela Redonda: 3 cargo, 5 moves), two colonists and its own special unit; the special unit also comes equipped as a settler. Free scouts and pioneers of the difficulty level sail on the start ship too (it gets 2 extra cargo slots for them). Nation traits stay. Without this option each nation uses its original starting units.</French>
-		<German>Jede Kolonialnation startet mit demselben Schiff (Caravela Redonda: 3 Laderaum, 5 Züge), zwei Kolonisten und ihrer eigenen Spezialeinheit; auch die Spezialeinheit kommt als ausgerüsteter Siedlungsgründer. Freie Späher und Pioniere der Schwierigkeitsstufe fahren ebenfalls auf dem Startschiff mit (es bekommt dafür 2 zusätzliche Laderäume). Die Nationseigenschaften bleiben. Ohne diese Option gilt die ursprüngliche Startausstattung jeder Nation.</German>
+		<German>Jede Kolonialnation startet mit demselben Schiff (Quersegelkaravelle: 3 Laderaum, 5 Züge), zwei Kolonisten und ihrer eigenen Spezialeinheit; auch die Spezialeinheit kommt als ausgerüsteter Siedlungsgründer. Freie Späher und Pioniere der Schwierigkeitsstufe fahren ebenfalls auf dem Startschiff mit (es bekommt dafür 2 zusätzliche Laderäume). Die Nationseigenschaften bleiben. Ohne diese Option gilt die ursprüngliche Startausstattung jeder Nation.</German>
 		<Italian>Every colonial nation starts with the same ship (Caravela Redonda: 3 cargo, 5 moves), two colonists and its own special unit; the special unit also comes equipped as a settler. Free scouts and pioneers of the difficulty level sail on the start ship too (it gets 2 extra cargo slots for them). Nation traits stay. Without this option each nation uses its original starting units.</Italian>
 		<Spanish>Every colonial nation starts with the same ship (Caravela Redonda: 3 cargo, 5 moves), two colonists and its own special unit; the special unit also comes equipped as a settler. Free scouts and pioneers of the difficulty level sail on the start ship too (it gets 2 extra cargo slots for them). Nation traits stay. Without this option each nation uses its original starting units.</Spanish>
 	</TEXT>
@@ -283,7 +283,7 @@
 		<Tag>TXT_KEY_GAMEOPTION_NO_MORE_VARIABLES_HIDDEN_HELP</Tag>
 		<English>The game displays extra information on attitudes, taxes, Natives etc...</English>
 		<French>Des informations supplémentaires sur les attitudes, les taxes, et les indiens apparaissent a l'écran</French>
-		<German>Im Spiel werden zusätzliche Informationen angzeigt. Zur Attitude, zu den Steuern, zu den Ureinwohnern, etc...</German>
+		<German>Im Spiel werden zusätzliche Informationen angezeigt. Zur Attitude, zu den Steuern, zu den Ureinwohnern, etc...</German>
 		<Italian>Ulteriori informazioni vengono visualizzate nel gioco. Sull'atteggiamento, sulle tasse, sugli aborigeni, ecc...</Italian>
 		<Spanish>En el juego se muestra información adicional. Sobre la actitud, sobre los impuestos, sobre los aborígenes, etc...</Spanish>
 		<Russian>В игре отображается дополнительную информация об отношениях, налогах, туземцах и т.д.</Russian>
@@ -417,7 +417,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_DEACTIVATE_HEMISPHERE_RESTRICTIONS</Tag>
 		<English>No Hemisphere Restrictions for Resources</English>
-		<German>Keine Einschränkung der Hemispheren für Ressourcen</German>
+		<German>Keine Einschränkung der Hemisphären für Ressourcen</German>
 		<Russian>Нет ограничений полушария для ресурсов</Russian>
 	</TEXT>
 	<TEXT>
@@ -447,7 +447,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_UNREST_TURNS_DEPEND_ON_CITY_SIZE_HELP</Tag>
 		<English>A conquered city will stay longer in unrest if it is bigger</English>
-		<German>Eine erobertert Stadt leidet läger unter Aufständen, wenn sie größer ist</German>
+		<German>Eine eroberte Stadt leidet länger unter Aufständen, wenn sie größer ist</German>
 		<Russian>Чем больше жителей в завоеванном городе, тем дольше будут продолжаться в нем беспорядки</Russian>
 	</TEXT>	
 	<TEXT>

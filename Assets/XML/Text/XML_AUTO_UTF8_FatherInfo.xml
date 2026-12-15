@@ -686,9 +686,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_DE_GRASSE_STRATEGY</Tag>
-		<English>The Admiral [COLOR_TECH_TEXT]Comte de Grasse[COLOR_REVERT] increases the strength of your military ships to better control the oceans.</English>
+		<English>The Admiral [COLOR_TECH_TEXT]Comte de Grasse[COLOR_REVERT] makes your [COLOR_UNIT_TEXT]frigates[COLOR_REVERT] 10% stronger, the warships of the colonies.</English>
 		<French>[COLOR_TECH_TEXT]Comte de Grasse[COLOR_REVERT] augmente la puissance de vos navires militaires pour mieux maîtriser les océans.</French>
-		<German>Der Admiral [COLOR_TECH_TEXT]Comte de Grasse[COLOR_REVERT] stärkt ihre Kriegsschiffe und unterstützt damit eine Seekriegsstrategie im Unabhängigkeitskampf.</German>
+		<German>Der Admiral [COLOR_TECH_TEXT]Comte de Grasse[COLOR_REVERT] macht deine [COLOR_UNIT_TEXT]Fregatten[COLOR_REVERT], die Kriegsschiffe der Kolonien, um 10 % stärker.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_DOM_PEDRO_I</Tag>
@@ -731,7 +731,7 @@
 		<Tag>TXT_KEY_FATHER_DOM_PEDRO_I_STRATEGY</Tag>
 		<English>Make your forces even more fearsome than ever by convincing [COLOR_TECH_TEXT]Dom Pedro I[COLOR_REVERT] to join your side. This Founding Father provides all your mounted and gunpowder units with combat bonuses when fighting inside or outside settlements and increases the chances of [COLOR_UNIT_TEXT]Great Generals[COLOR_REVERT] appearing within your ranks!</English>
 		<French>Rendez vos troupes plus redoutables que jamais en convainquant [COLOR_TECH_TEXT]Dom Pedro I[COLOR_REVERT] de vous rejoindre. Ce Père fondateur confère des bonus en combat à toutes vos unités montées et vos unités équipées d'armes à feu, qu'elles combattent à l'intérieur ou à l'extérieur des colonies. De plus, il augmente les chances d'apparition d'un [COLOR_UNIT_TEXT]général illustre[COLOR_REVERT] dans vos rangs !</French>
-		<German>Stärken Sie Ihre Streitkräfte, indem Sie [COLOR_TECH_TEXT]Dom Pedro I.[COLOR_REVERT] bitten, Ihre Partei zu ergreifen. Dieser Gründervater sichert all Ihren berittenen und Schießpulver-Einheiten einen Kampfbonus bei Kämpfen inner- und außerhalb Ihrer Siedlungen und erhöht die Wahrscheinlichkeit, dass sich unter Ihren Truppen ein [COLOR_UNIT_TEXT]Großer General[COLOR_REVERT] befindet, um 50%!</German>
+		<German>Stärken Sie Ihre Streitkräfte, indem Sie [COLOR_TECH_TEXT]Dom Pedro I.[COLOR_REVERT] bitten, Ihre Partei zu ergreifen. Dieser Gründervater sichert all Ihren berittenen Einheiten und Einheiten mit Schusswaffen einen Kampfbonus bei Kämpfen inner- und außerhalb Ihrer Siedlungen und erhöht die Wahrscheinlichkeit, dass sich unter Ihren Truppen ein [COLOR_UNIT_TEXT]Großer General[COLOR_REVERT] befindet, um 50%!</German>
 		<Italian>Rendi le tue forze più temibili che mai, convincendo [COLOR_TECH_TEXT]Dom Pedro I[COLOR_REVERT] a schierarsi dalla tua parte. Questo Padre Fondatore dà un bonus a tutte le unità montate e quelle con armi da fuoco, quando combattono all'interno o all'esterno di un insediamento, e aumenta le probabilità che appaia un [COLOR_UNIT_TEXT]Grande Generale[COLOR_REVERT]!</Italian>
 		<Spanish>Haced que vuestras fuerzas sean más temibles que nunca convenciendo a [COLOR_TECH_TEXT]Dom Pedro I[COLOR_REVERT] de que se una a vuestro bando. Este Padre fundador proporciona a todas vuestras unidades montadas y unidades con armas de pólvora bonificaciones de combate cuando luchan fuera del asentamiento e incrementa la posibilidad de que aparezcan [COLOR_UNIT_TEXT]Grandes generales[COLOR_REVERT] en vuestras filas.</Spanish>
 	</TEXT>
@@ -821,7 +821,7 @@
 		<Tag>TXT_KEY_FATHER_ETHAN_ALLEN_STRATEGY</Tag>
 		<English>Take to the woods and hills with [COLOR_TECH_TEXT]Ethan Allen[COLOR_REVERT] at your side. This Founding Father will give a bonus to any of your gunpowder units that find themselves fighting in Forests, Light Forests, or Hills.</English>
 		<French>Dominez forêts et collines grâce à [COLOR_TECH_TEXT]Ethan Allen[COLOR_REVERT]. Ce Père fondateur accordera un bonus à toutes vos unités utilisant la poudre à canon et se trouvant dans des forêts, des forêts clairsemées, ou des collines.</French>
-		<German>Erobern Sie Wald und Hügel mit [COLOR_TECH_TEXT]Ethan Allen[COLOR_REVERT]. Dieser Gründervater gewährt jeder Ihrer Schießpulver-Einheiten, die in Wäldern, Lichten Wäldern oder im Hügelland kämpft, einen Bonus.</German>
+		<German>Erobern Sie Wald und Hügel mit [COLOR_TECH_TEXT]Ethan Allen[COLOR_REVERT]. Dieser Gründervater gewährt jeder Ihrer Einheiten mit Schusswaffen, die in Wäldern, Lichten Wäldern oder im Hügelland kämpft, einen Bonus.</German>
 		<Italian>Spingiti tra i boschi e sulle colline, con [COLOR_TECH_TEXT]Ethan Allen[COLOR_REVERT] al tuo fianco. Questo Padre Fondatore darà un bonus a qualsiasi unità con armi da fuoco che si troverà a combattere nella foresta, nella foresta rada o sulle colline.</Italian>
 		<Spanish>Echaos al bosque y a la colina con [COLOR_TECH_TEXT]Ethan Allen[COLOR_REVERT] de vuestro lado. Este Padre fundador dará una bonificación a todas las unidades con armas de pólvora que se encuentren luchando en bosque, bosque disperso o colina.</Spanish>
 	</TEXT>
@@ -1333,9 +1333,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_GREGORIO_DE_MATTOS_E_GUERRA_STRATEGY</Tag>
-		<English>Add a ring of liberty to your sermons by adopting [COLOR_TECH_TEXT]Gregório de Matos[COLOR_REVERT] as a Founding Father. With Matos e Guerra on your side, all your [COLOR_BUILDING_TEXT]Churches[COLOR_REVERT] and [COLOR_BUILDING_TEXT]Abbeys[COLOR_REVERT] will produce [COLOR_HIGHLIGHT_TEXT]Liberty Bells[COLOR_REVERT]!</English>
+		<English>[COLOR_TECH_TEXT]Gregório de Matos[COLOR_REVERT] brings four [COLOR_UNIT_TEXT]freed slaves[COLOR_REVERT]. Slaves cause 25% less unhappiness, and slaves, servants and criminals work their way to freedom 50% more often.</English>
 		<French>Adoptez le Père fondateur [COLOR_TECH_TEXT]Gregório de Matos[COLOR_REVERT] et vos sermons porteront la liberté aux nues. Avec Matos e Guerra de votre côté, vos [COLOR_BUILDING_TEXT]églises[COLOR_REVERT] et vos [COLOR_BUILDING_TEXT]cathédrales[COLOR_REVERT] produiront des [COLOR_HIGHLIGHT_TEXT]Cloches de la liberté[COLOR_REVERT] !</French>
-		<German>Predigen Sie Freiheit, indem Sie [COLOR_TECH_TEXT]Gregório de Matos[COLOR_REVERT] als Gründervater einsetzen. Wenn Matos e Guerra auf Ihrer Seite ist, produzieren all Ihre [COLOR_BUILDING_TEXT]Kirchen[COLOR_REVERT] und [COLOR_BUILDING_TEXT]Abteien[COLOR_REVERT] [COLOR_HIGHLIGHT_TEXT]Freiheitsglocken[COLOR_REVERT]!</German>
+		<German>[COLOR_TECH_TEXT]Gregório de Matos[COLOR_REVERT] bringt vier [COLOR_UNIT_TEXT]Befreite Sklaven[COLOR_REVERT]. Sklaven verursachen 25 % weniger Unzufriedenheit, und Sklaven, Schuldknechte und Sträflinge arbeiten sich 50 % häufiger frei.</German>
 		<Italian>Aggiungi una nota di libertà ai tuoi sermoni, adottando [COLOR_TECH_TEXT]Gregório de Matos[COLOR_REVERT] come Padre Fondatore. Con Matos e Guerra al tuo fianco, tutte le tue [COLOR_BUILDING_TEXT]chiese[COLOR_REVERT] e le tue [COLOR_BUILDING_TEXT]cattedrali[COLOR_REVERT] produrranno [COLOR_HIGHLIGHT_TEXT]campane della libertà[COLOR_REVERT]!</Italian>
 		<Spanish>Agregue un halo de libertad a vuestros sermones con [COLOR_TECH_TEXT]Gregório de Matos[COLOR_REVERT] como Padre fundador. Con de Matos e Guerrade vuestro lado, todas vuestras [COLOR_BUILDING_TEXT]Iglesias[COLOR_REVERT] y [COLOR_BUILDING_TEXT]Catedrales[COLOR_REVERT] producirán [COLOR_HIGHLIGHT_TEXT]Campanas de la libertad[COLOR_REVERT].</Spanish>
 	</TEXT>
@@ -1375,8 +1375,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_ROBERT_KING_CARTER_I_STRATEGY</Tag>
-		<English>Add [COLOR_TECH_TEXT]Robert Carter[COLOR_REVERT] as a Founding Father to have his influence and wealth will speed up all upgrades of your improvements. With him on your side, the plantations, farms, mines, quarries and all other landmarks in the colonies will flourish.</English>
-		<German>Gewinne [COLOR_TECH_TEXT]Robert Carter[COLOR_REVERT] als Gründervater, damit sein Einfluß und Reichtum das Wachstum deiner Geländeverbesserungen beschleunigt. Mit ihm an deiner Seite werden die Planatgen, Farmen, Minen, Steinbrüche und alle andere Geländeverbesserungen in den Kolonien gedeihen.</German>
+		<English>Add [COLOR_TECH_TEXT]Robert Carter[COLOR_REVERT] as a Founding Father: he brings a pioneer, and your improvements (farms, plantations, mines and all others) grow to their next level 25% faster.</English>
+		<German>Gewinne [COLOR_TECH_TEXT]Robert Carter[COLOR_REVERT] als Gründervater: Er bringt einen Pionier, und deine Geländeverbesserungen (Farmen, Plantagen, Minen und alle anderen) wachsen 25 % schneller zur nächsten Stufe.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_LOUIS_JOLLIET</Tag>
@@ -1414,8 +1414,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_LOUIS_JOLLIET_STRATEGY</Tag>
-		<English>Add [COLOR_TECH_TEXT]Louis Jolliet[COLOR_REVERT] as a Founding Father to increase chances of triggering unique events on the map when exploring Goody Huts on land. Additionally he will grant your troops better protection against wild animals on land.</English>
-		<German>Gewinne [COLOR_TECH_TEXT]Louis Jolliet[COLOR_REVERT] als Gründervater, um die Chances auf einzigartige Ereignisse beim Untersuchen von Goody Huts an Land auszulösen. Zusätzlich verleiht er deinen Tuppen besseren Schutz gegen Wilde Tiere an Land.</German>
+		<English>Add [COLOR_TECH_TEXT]Louis Jolliet[COLOR_REVERT] as a Founding Father: he brings a ranger, makes special events twice as likely when you explore ruins on land, and gives your gun, mounted and melee units the promotion Wild Animal Hunter I against wild animals.</English>
+		<German>Gewinne [COLOR_TECH_TEXT]Louis Jolliet[COLOR_REVERT] als Gründervater: Er bringt einen Ranger, verdoppelt die Chance auf besondere Ereignisse beim Erkunden von Ruinen an Land und gibt deinen Einheiten mit Schusswaffen, Reitern und Nahkämpfern die Beförderung Wildtierjäger I gegen wilde Tiere.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_JAMES_COOK</Tag>
@@ -1453,8 +1453,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_JAMES_COOK_STRATEGY</Tag>
-		<English>Add [COLOR_TECH_TEXT]James Cook[COLOR_REVERT] as a Founding Father to increase chances of triggering unique events on the map when exploring Goody Huts on Water. Additionally he will grant your troops better protection against wild animals at sea.</English>
-		<German>Gewinne [COLOR_TECH_TEXT]James Cook[COLOR_REVERT] als Gründervater, um die Chances auf einzigartige Ereignisse beim Untersuchen von Goody Huts im Wasser auszulösen. Zusätzlich verleiht er deinen Tuppen besseren Schutz gegen wilde Tiere im Wasser.</German>
+		<English>Add [COLOR_TECH_TEXT]James Cook[COLOR_REVERT] as a Founding Father: he brings an able captain and a privateer, makes special events twice as likely when you explore at sea, and gives all your ships the promotions High Sea Fisherman I and II against wild animals at sea.</English>
+		<German>Gewinne [COLOR_TECH_TEXT]James Cook[COLOR_REVERT] als Gründervater: Er bringt einen Fähigen Kapitän und ein Kaperschiff, verdoppelt die Chance auf besondere Ereignisse beim Erkunden auf See und gibt allen deinen Schiffen die Beförderungen Hochseefischer I und II gegen wilde Tiere auf See.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_VASCO_DA_GAMA</Tag>
@@ -2557,9 +2557,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_JUAN_DE_BERMUDEZ_STRATEGY</Tag>
-		<English>You'll ply the seas with added ease when [COLOR_TECH_TEXT]Juan Bermúdez[COLOR_REVERT] is at your side. By adopting Bermúdez as a Founding Father, all your [COLOR_UNIT_TEXT]Merchantmen[COLOR_REVERT], [COLOR_UNIT_TEXT]Caravels[COLOR_REVERT] and [COLOR_UNIT_TEXT]Galleons[COLOR_REVERT] will receive a bonus to their movement!</English>
+		<English>You'll ply the seas with added ease when [COLOR_TECH_TEXT]Juan Bermúdez[COLOR_REVERT] is at your side: all your [COLOR_UNIT_TEXT]caravels[COLOR_REVERT], [COLOR_UNIT_TEXT]Caravelas Redondas[COLOR_REVERT], [COLOR_UNIT_TEXT]merchantmen[COLOR_REVERT], [COLOR_UNIT_TEXT]galleons[COLOR_REVERT] and [COLOR_UNIT_TEXT]slave barques[COLOR_REVERT] get +1 movement.</English>
 		<French>Grâce à [COLOR_TECH_TEXT]Juan Bermúdez[COLOR_REVERT], ne craignez plus les déferlantes et les lames de fond. Ce Père fondateur accordera à vos [COLOR_UNIT_TEXT]navires marchands[COLOR_REVERT], [COLOR_UNIT_TEXT]caravelles[COLOR_REVERT] et [COLOR_UNIT_TEXT]galions[COLOR_REVERT] un bonus de déplacement !</French>
-		<German>Mit dem Beistand von [COLOR_TECH_TEXT]Juan Bermúdez[COLOR_REVERT] segelt Ihre Flotte noch flotter! Wenn Sie Bermúdez als Gründervater einsetzen, erhalten all Ihre [COLOR_UNIT_TEXT]Westindienfahrer[COLOR_REVERT], [COLOR_UNIT_TEXT]Karavellen[COLOR_REVERT] und [COLOR_UNIT_TEXT]Galeonen[COLOR_REVERT] einen Fortbewegungsbonus!</German>
+		<German>Mit dem Beistand von [COLOR_TECH_TEXT]Juan Bermúdez[COLOR_REVERT] segelt deine Flotte noch flotter: Alle [COLOR_UNIT_TEXT]Karavellen[COLOR_REVERT], [COLOR_UNIT_TEXT]Quersegelkaravellen[COLOR_REVERT], [COLOR_UNIT_TEXT]Handelsschiffe[COLOR_REVERT], [COLOR_UNIT_TEXT]Galeonen[COLOR_REVERT] und [COLOR_UNIT_TEXT]Sklavenbarken[COLOR_REVERT] bekommen +1 Bewegung.</German>
 		<Italian>Solcherai i mari con poco sforzo, con [COLOR_TECH_TEXT]Juan Bermúdez[COLOR_REVERT] schierato dalla tua parte. Adottando de Bermúdez come Padre Fondatore, tutti i tuoi [COLOR_UNIT_TEXT]mercantili[COLOR_REVERT], le [COLOR_UNIT_TEXT]caravelle[COLOR_REVERT] e i [COLOR_UNIT_TEXT]galeoni[COLOR_REVERT] otterranno un bonus di movimento!</Italian>
 		<Spanish>Surcaréis los mares con más facilidad cuando [COLOR_TECH_TEXT]Juan Bermúdez[COLOR_REVERT] esté a vuestro lado. Al adoptar a Bermúdez como Padre fundador, todos vuestros [COLOR_UNIT_TEXT]Navíos mercantes[COLOR_REVERT], [COLOR_UNIT_TEXT]Carabelas[COLOR_REVERT] y [COLOR_UNIT_TEXT]Galeones[COLOR_REVERT] recibirán una bonificación al movimiento.</Spanish>
 	</TEXT>
@@ -3114,7 +3114,7 @@
 		<Tag>TXT_KEY_FATHER_PAUL_CHOMEDEY_DE_MAISONNEUVE_STRATEGY</Tag>
 		<English>Make your converted Natives into speedy scouts and your gunpowder units into dangerous defenders with [COLOR_TECH_TEXT]Sieur de Maisonneuve[COLOR_REVERT] by your side. Any [COLOR_UNIT_TEXT]Converted Native[COLOR_REVERT] under your control will receive a bonus to movement with Maisonneuve in your Continental Congress and all your gunpowder units will receive the [COLOR_HIGHLIGHT_TEXT]Formation[COLOR_REVERT] promotion, giving them a bonus against mounted troops.</English>
 		<French>Transformez vos indigènes convertis en éclaireurs rapides et vos unités équipées d'armes à feu en défenseurs impitoyables grâce à [COLOR_TECH_TEXT]Sieur de Maisonneuve[COLOR_REVERT]. Avec Maisonneuve dans votre Congrès continental, tous les [COLOR_UNIT_TEXT]indigènes convertis[COLOR_REVERT] sous votre contrôle reçoivent un bonus de déplacement, et toutes vos unités équipées d'armes à feu reçoivent la promotion Formation, qui leur confère un bonus contre les cavaliers.</French>
-		<German>[COLOR_TECH_TEXT]Sieur de Maisonneuve[COLOR_REVERT] macht Ihre Konvertierten Ureinwohner zu flinken Spähern und Ihre Schießpulver-Einheiten zu gefährlichen Verteidigern. Wenn Maisonneuve Ihrem Kontinentalkongress beitritt, erhalten alle [COLOR_TECH_TEXT]Konvertierten Ureinwohner[COLOR_REVERT], die Sie kontrollieren, einen Fortbewegungsbonus und alle Schießpulver-Einheiten erhalten die Formationsbeförderung, was ihnen einen Bonus gegen berittene Truppen sichert.</German>
+		<German>[COLOR_TECH_TEXT]Sieur de Maisonneuve[COLOR_REVERT] macht Ihre Konvertierten Ureinwohner zu flinken Spähern und Ihre Einheiten mit Schusswaffen zu gefährlichen Verteidigern. Wenn Maisonneuve Ihrem Kontinentalkongress beitritt, erhalten alle [COLOR_TECH_TEXT]Konvertierten Ureinwohner[COLOR_REVERT], die Sie kontrollieren, einen Fortbewegungsbonus und alle Einheiten mit Schusswaffen erhalten die Formationsbeförderung, was ihnen einen Bonus gegen berittene Truppen sichert.</German>
 		<Italian>Trasforma i tuoi nativi convertiti in rapidi scout e le tue unità con armi da fuoco in pericolosi difensori, con [COLOR_TECH_TEXT]Sieur de Maisonneuve[COLOR_REVERT] dalla tua parte. Ogni [COLOR_UNIT_TEXT]nativo convertito[COLOR_REVERT] sotto il tuo controllo otterrà un bonus di movimento, con Maisonneuve nel tuo congresso continentale, e le unità con armi da fuoco avranno la promozione formazione, che fornisce un bonus contro le truppe a cavallo.</Italian>
 		<Spanish>Transformad a vuestros Nativos conversos en rápidos Batidores y a vuestras unidades con armas de pólvora en peligrosas defensoras con [COLOR_TECH_TEXT]Sieur de Maisonneuve[COLOR_REVERT] de vuestra parte. Cualquier [COLOR_UNIT_TEXT]Nativo converso[COLOR_REVERT] que controléis recibirá bonificaciones a su actividad con Maisonneuve en el Congreso Continental. Además, todas vuestras unidades con armas de pólvora recibirán el ascenso Formación, lo que les dará una bonificación contra las tropas montadas.</Spanish>
 	</TEXT>
@@ -3712,9 +3712,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_SOR_JUANA_STRATEGY</Tag>
-		<English>Make your colony holier than ever with [COLOR_TECH_TEXT]Sor Juana Inés de la Cruz[COLOR_REVERT] in your Continental Congress. All [COLOR_BUILDING_TEXT]Churches[COLOR_REVERT] and [COLOR_BUILDING_TEXT]Abbeys[COLOR_REVERT] in your colony will provide bonus [COLOR_HIGHLIGHT_TEXT]Crosses[COLOR_REVERT]!</English>
+		<English>With [COLOR_TECH_TEXT]Sor Juana Inés de la Cruz[COLOR_REVERT] in your Continental Congress your colonies produce 20% more [COLOR_HIGHLIGHT_TEXT]education[COLOR_REVERT], and every colony gets a free [COLOR_BUILDING_TEXT]chapel[COLOR_REVERT].</English>
 		<French>Faites de vos colonies un bastion de la foi en offrant à [COLOR_TECH_TEXT]Sor Juana Inés de la Cruz[COLOR_REVERT] un siège au Congrès continental. Grâce à elle, les [COLOR_BUILDING_TEXT]églises[COLOR_REVERT] et les [COLOR_BUILDING_TEXT]cathédrales[COLOR_REVERT] de votre colonie produiront des [COLOR_HIGHLIGHT_TEXT]croix[COLOR_REVERT] supplémentaires !</French>
-		<German>Mit [COLOR_TECH_TEXT]Sor Juana Inés de la Cruz[COLOR_REVERT] in Ihrem Kontinentalkongress erfährt Ihre Kolonie geistlichen Beistand. Alle [COLOR_BUILDING_TEXT]Kirchen[COLOR_REVERT] und [COLOR_BUILDING_TEXT]Abteien[COLOR_REVERT] in Ihrer Kolonie erzeugen zusätzliche [COLOR_HIGHLIGHT_TEXT]Kreuze[COLOR_REVERT]!</German>
+		<German>Mit [COLOR_TECH_TEXT]Sor Juana Inés de la Cruz[COLOR_REVERT] im Kontinentalkongress erzeugen deine Kolonien 20 % mehr [COLOR_HIGHLIGHT_TEXT]Bildung[COLOR_REVERT], und jede Kolonie bekommt eine kostenlose [COLOR_BUILDING_TEXT]Kapelle[COLOR_REVERT].</German>
 		<Italian>Santifica la tua colonia, facendo entrare [COLOR_TECH_TEXT]Sor Juana Inés de la Cruz[COLOR_REVERT] nel tuo congresso continentale. Tutte le [COLOR_BUILDING_TEXT]chiese[COLOR_REVERT] e le [COLOR_BUILDING_TEXT]cattedrali[COLOR_REVERT] della tua colonia produrranno [COLOR_HIGHLIGHT_TEXT]croci[COLOR_REVERT] bonus!</Italian>
 		<Spanish>Haced vuestra colonia más sacra que nunca con [COLOR_TECH_TEXT]Sor Juana Inés de la Cruz[COLOR_REVERT] en vuestro Congreso Continental. Todas las [COLOR_BUILDING_TEXT]Iglesias[COLOR_REVERT] y [COLOR_BUILDING_TEXT]Catedrales[COLOR_REVERT] de vuestra colonia darán [COLOR_HIGHLIGHT_TEXT]Cruces[COLOR_REVERT] de bonificación.</Spanish>
 	</TEXT>
@@ -3972,9 +3972,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_WALTER_RALEIGH_STRATEGY</Tag>
-		<English>[COLOR_TECH_TEXT]Sir Walter Raleigh[COLOR_REVERT] brings two [LINK=UNIT_FRIGATE]frigates[\LINK].</English>
+		<English>[COLOR_TECH_TEXT]Sir Walter Raleigh[COLOR_REVERT] brings two [LINK=UNIT_FRIGATE]frigates[\LINK]; all your frigates are 10% stronger.</English>
 		<French>Augmentez votre flotte en ajoutant [COLOR_TECH_TEXT]Sir Walter Raleigh[COLOR_REVERT] à vos Pères Fondateurs. Raleigh apportera avec lui [COLOR_HIGHLIGHT_TEXT]2 galions de guerre[COLOR_REVERT].</French>
-		<German>[COLOR_TECH_TEXT]Sir Walter Raleigh[COLOR_REVERT] bringt zwei [LINK=UNIT_FRIGATE]Fregatten[\LINK].</German>
+		<German>[COLOR_TECH_TEXT]Sir Walter Raleigh[COLOR_REVERT] bringt zwei [LINK=UNIT_FRIGATE]Fregatten[\LINK]; alle deine Fregatten sind um 10 % stärker.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_WASHINGTON_IRVING</Tag>
@@ -4221,8 +4221,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_IVAN_KUSKOV_STRATEGY</Tag>
-		<English>Looking improve your [COLOR_HIGHLIGHT_TEXT]Food Production[COLOR_REVERT] and make [COLOR_HIGHLIGHT_TEXT]Buying Land from Natives[COLOR_REVERT] cheaper? Convincing [COLOR_TECH_TEXT]Ivan Aleksandrovich Kuskov[COLOR_REVERT] to join your Continental Congress will give additional [COLOR_HIGHLIGHT_TEXT]Food in your Cities[COLOR_REVERT] and also lower the price of [COLOR_HIGHLIGHT_TEXT]buying land from Natives[COLOR_REVERT]!</English>
-		<German>Möchten Sie Ihre [COLOR_HIGHLIGHT_TEXT]Nahrungserträge[COLOR_REVERT] verbessern und [COLOR_HIGHLIGHT_TEXT]Landkauf von Ureinwohnern[COLOR_REVERT] günstiger gestalten? Wenn Sie [COLOR_TECH_TEXT]Ivan Aleksandrovich Kuskov[COLOR_REVERT] überreden, Ihrem Kontinentalkongress beizutreten, trägt dies stark dazu bei die [COLOR_HIGHLIGHT_TEXT]Nahrungserträge[COLOR_REVERT] der Kolonien zu erhöhen und den [COLOR_HIGHLIGHT_TEXT]Landkauf von Ureinwohnern[COLOR_REVERT] billiger werden zu lassen!</German>
+		<English>Convincing [COLOR_TECH_TEXT]Ivan Aleksandrovich Kuskov[COLOR_REVERT] to join your Continental Congress brings a caravel, gives every colony 2 more [COLOR_HIGHLIGHT_TEXT]food[COLOR_REVERT], makes [COLOR_HIGHLIGHT_TEXT]buying land from natives[COLOR_REVERT] 25% cheaper and gives your [COLOR_UNIT_TEXT]caravels[COLOR_REVERT] and [COLOR_UNIT_TEXT]merchantmen[COLOR_REVERT] +1 movement.</English>
+		<German>Wenn [COLOR_TECH_TEXT]Ivan Aleksandrovich Kuskov[COLOR_REVERT] deinem Kontinentalkongress beitritt, bringt er eine Karavelle, jede Kolonie erzeugt 2 [COLOR_HIGHLIGHT_TEXT]Nahrung[COLOR_REVERT] mehr, der [COLOR_HIGHLIGHT_TEXT]Landkauf von Ureinwohnern[COLOR_REVERT] wird 25 % billiger, und deine [COLOR_UNIT_TEXT]Karavellen[COLOR_REVERT] und [COLOR_UNIT_TEXT]Handelsschiffe[COLOR_REVERT] bekommen +1 Bewegung.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_IVAN_KRUZENSHTERN</Tag>

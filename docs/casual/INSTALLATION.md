@@ -6,13 +6,13 @@ Diese Anleitung ist für alle, die mit wajo eine Partie **Colonization Casual** 
 
 - **Sid Meier's Civilization IV: Colonization** (Steam oder GOG), Stand **Patch 1.01f** (Steam und GOG haben ihn schon).
 - Windows, etwa 3,5 GB freien Platz (1,3 GB Download, 2,1 GB entpackt).
-- Für die Online-Partie: das kostenlose Programm **Radmin VPN** (oder ZeroTier), siehe Schritt 6.
+- Nur für eine Partie über das Internet: das kostenlose Programm **Radmin VPN** (oder ZeroTier), siehe Schritt 6. Sitzt ihr zusammen im selben Netzwerk (LAN-Abend), braucht ihr es nicht.
 
 ## 1. Paket herunterladen
 
-1. wajo nennt dir die Version, zum Beispiel `casual-v0.8`.
-2. Seite öffnen: <https://github.com/cptwajo/but-the-people/releases> und den Eintrag **„Colonization Casual casual-v0.8“** suchen (direkt: `https://github.com/cptwajo/but-the-people/releases/tag/casual-v0.8`).
-3. Unter **Assets** die Datei `ButThePeople-casual-v0.8.zip` herunterladen (etwa 1,3 GB). **Nicht** „Source code“.
+1. wajo nennt dir die Version, zum Beispiel `casual-v0.15`.
+2. Seite öffnen: <https://github.com/cptwajo/but-the-people/releases> und den Eintrag **„Colonization Casual casual-v<Version>“** suchen (direkt: `https://github.com/cptwajo/but-the-people/releases/tag/casual-v<Version>`).
+3. Unter **Assets** die Datei `ButThePeople-casual-v<Version>.zip` herunterladen (etwa 1,3 GB). **Nicht** „Source code“.
 4. Alle spielen mit derselben Version, sonst klappt die Partie nicht. Ältere Versionen bleiben auf der Seite, eine laufende Partie kann also bei ihrer Version bleiben.
 
 ## 2. Spielordner finden
@@ -38,10 +38,12 @@ Im Ordner `Mods\ButThePeople` doppelt auf **`setup.bat`** klicken. Das Skript ko
 ## 5. Spiel mit der Mod starten
 
 1. Colonization starten.
-2. Im Hauptmenü **Erweitert → Mod laden** → **ButThePeople** wählen. Das Spiel startet neu und zeigt das Titelbild „We the People“.
+2. Im Hauptmenü **Erweitert → Mod laden** → **ButThePeople** wählen. Das Spiel startet neu und lädt die Mod (das dauert etwas).
 3. Kurztest: **Einzelspieler → Eigenes Spiel**, Spielgeschwindigkeit „Casual S“ und Schwierigkeit „Casual“ sind auswählbar. Dann wieder zurück ins Hauptmenü.
 
-## 6. Verbindung über das Internet
+## 6. Verbindung über das Internet (nur wenn ihr nicht zusammensitzt)
+
+Beim LAN-Abend hängen alle Rechner im selben Netzwerk: Dann diesen Schritt überspringen, nur die Firewall-Frage (Punkt 4) mit **Zugriff zulassen** beantworten.
 
 Die alte Internet-Lobby des Spiels gibt es nicht mehr. Am einfachsten ist ein **virtuelles LAN**:
 
@@ -54,7 +56,7 @@ Eine direkte Verbindung über IP-Adresse bietet Colonization nicht an (das Menü
 
 ## 7. Partie starten
 
-- **wajo (Gastgeber):** **Mehrspieler → LAN-Spiele → Neues Spiel**, Einstellungen nach dem Blatt „Einstellungen für die LAN (4 Spieler, Koop)“ in `MEHRSPIELER.md` (kurz: Karte „Casual_Faire_Streifen“, Streifengröße Mittel, Größe Klein, Casual M, Option „Kleineres Königliches Expeditionskorps“), Plätze für Mitspieler auf „Offen“, nicht gebrauchte Plätze auf „Geschlossen“. **Simultanrunden** unter den Mehrspieler-Optionen ankreuzen: Sie sind nicht voreingestellt.
+- **wajo (Gastgeber):** **Mehrspieler → LAN-Spiele → Neues Spiel**, Einstellungen nach dem Blatt „Einstellungen für die LAN (4 Spieler, Koop)“ in `MEHRSPIELER.md` (kurz: Karte „Casual_Faire_Streifen“, Streifengröße Mittel, Größe Klein, Casual M für einen langen Abend, Option „Kleineres Königliches Expeditionskorps“), Plätze für Mitspieler auf „Menschlich“, nicht gebrauchte Plätze auf „Geschlossen“. **Simultanrunden** unter den Mehrspieler-Optionen ankreuzen: Sie sind nicht voreingestellt.
 - **Du:** **Mehrspieler → LAN-Spiele**, das Spiel von wajo erscheint in der Liste → beitreten, Nation wählen, Schwierigkeit **„Casual (am leichtesten)“** selbst einstellen, **Bereit**.
 - Mit angekreuzten Simultanrunden zieht ihr gleichzeitig. Wer fertig ist, beendet die Runde; weiter geht es, wenn alle fertig sind.
 - Speichern macht der Gastgeber (Strg+S). Zum Weiterspielen lädt er unter **Mehrspieler → LAN-Spiele → Spiel laden**, die anderen treten bei.
@@ -63,11 +65,12 @@ Eine direkte Verbindung über IP-Adresse bietet Colonization nicht an (das Menü
 
 - **Lagebild** links oben: nächste Schritte, Hinweise nach Dringlichkeit und Ratschläge. Knöpfe wie „bauen“ und „einrichten“ erledigen den Vorschlag direkt. `[-]` klappt es auf eine Zeile zu, `[+]` wieder auf; „Hintergrund“ macht es durchscheinend oder unsichtbar.
 - **Grünes Feld** = Vorschlag für die Hauptstadt, **graue Kreise** = weitere Kolonien, **gelbe Kreise** (erste 5 Runden) = alle guten Plätze. Sprecht kurz ab, wer wohin siedelt.
+- Die ersten Handgriffe und Tasten auf einer Seite: `SCHNELLSTART.md`.
 - Was die Mod gegenüber dem Original ändert: `WAS-IST-NEU.md`.
 
 ## 9. Neue Version
 
-wajo sagt Bescheid, wenn es eine neue Version gibt (zum Beispiel `casual-v0.9`).
+wajo sagt Bescheid, wenn es eine neue Version gibt (zum Beispiel `casual-v0.16`).
 
 **Automatisch (ab Version 0.8.1):** Spiel beenden, im Ordner `Mods\ButThePeople` doppelt auf **`Casual-Update.bat`** klicken. Das Fenster zeigt die installierte und die neueste Version und fragt, ob es aktualisieren soll. Es lädt das Paket, sichert die alte Version als `Mods\ButThePeople-v0.8` (nur die letzte Sicherung bleibt), entpackt die neue, kopiert die Hilfs-DLLs wie `setup.bat` und kann danach das Spiel starten.
 
@@ -87,7 +90,7 @@ wajo sagt Bescheid, wenn es eine neue Version gibt (zum Beispiel `casual-v0.9`).
 | --- | --- |
 | Mod fehlt in „Mod laden“ | Ordner prüfen: `Mods\ButThePeople\Assets\CvGameCoreDLL.dll` muss existieren. |
 | Fehler über fehlende DLL beim Start | `setup.bat` (Schritt 4) noch einmal ausführen. |
-| Spiel von wajo nicht in der LAN-Liste | Radmin VPN: beide grün im selben Netz? Firewall für `Colonization.exe` erlaubt? Ein Neustart des Spiels hilft oft. |
+| Spiel von wajo nicht in der LAN-Liste | Im selben Raum: alle im selben Netzwerk (nicht Gast-WLAN)? Über das Internet: Radmin VPN: beide grün im selben Netz? Firewall für `Colonization.exe` erlaubt? Ein Neustart des Spiels hilft oft. |
 | Beitritt abgelehnt oder „Out of Sync“ | Version vergleichen, gleiches Zip neu entpacken. Bei „Out of Sync“ mitten im Spiel: speichern, neu laden. |
 | Etwas anderes | Ordner `Dokumente\My Games\Civilization IV Colonization\Logs` (vor allem `PythonErr.log`) an wajo schicken. |
 

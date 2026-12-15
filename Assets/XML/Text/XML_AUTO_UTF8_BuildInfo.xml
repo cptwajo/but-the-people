@@ -379,7 +379,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BUILD_REMOVE_LIGHT_FOREST</Tag>
-		<English>Chop down the [LINK=FEATURE_FOREST]forest[\LINK]</English>
+		<English>Chop down the [LINK=FEATURE_LIGHT_FOREST]light forest[\LINK]</English>
+		<German>[LINK=FEATURE_LIGHT_FOREST]Buschland[\LINK] roden</German>
 		<Russian>Вырубить [COLOR_HIGHLIGHT_TEXT]редколесье[COLOR_REVERT]</Russian>
 	</TEXT>
 	<TEXT>

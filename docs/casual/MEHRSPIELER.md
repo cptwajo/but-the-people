@@ -1,6 +1,6 @@
 # Mehrspieler: gleiche Version und Verbindung
 
-Kurzanleitung für eine Online-Partie mit Colonization Casual (Zweig `casual`). Schritt für Schritt für Mitspieler: `INSTALLATION.md`.
+Kurzanleitung für eine Online-Partie mit Colonization Casual (Zweig `casual`). Schritt für Schritt für Mitspieler: `INSTALLATION.md`. Die ersten Handgriffe und Tasten auf einer Seite: `SCHNELLSTART.md`.
 
 ## 1. Alle brauchen dieselbe Version
 
@@ -35,7 +35,7 @@ Bei Problemen: Windows-Firewall für `Colonization.exe` erlauben (privates Netz)
 ## 3. Spiel einrichten
 
 - Gastgeber: **LAN-Spiele → Neues Spiel**. Plätze auf „Menschlich“ (offen für Mitspieler), „KI“ oder „Geschlossen“ stellen. Für die Partie zu viert gilt das Einstellungsblatt unten.
-- Empfohlen: Spielgeschwindigkeit **Casual M** (oder S für einen Abend), Option **Kleineres Königliches Expeditionskorps**. Siehe `TESTPARTIE.md`.
+- Empfohlen: Spielgeschwindigkeit **Casual M** (etwa 160 Runden, ein langer Abend; S etwa 110 Runden für einen Abend, L etwa 240 Runden für zwei Abende), Option **Kleineres Königliches Expeditionskorps**. Siehe `TESTPARTIE.md`.
 - Für faire Bedingungen: Karte **Casual_Faire_Streifen**; zu viert mit 4 Stämmen Größe **Klein** (Plätze 1–8 offen, Platz 9 geschlossen), mit 8 Stämmen Größe **Groß** und 12 Plätze offen; Streifengröße **Mittel** (mit 8 Stämmen auch Groß; siehe `KARTE-FAIRE-STREIFEN.md`).
 - **Simultanrunden sind nicht voreingestellt:** Der Gastgeber muss sie unter den Mehrspieler-Optionen **selbst ankreuzen**. Dann ziehen alle gleichzeitig; wer fertig ist, beendet die Runde, und die Runde endet, wenn alle fertig sind.
 - Für Koop: alle vier Menschen in **dasselbe Team** stellen (Spalte „Team“ im Einrichtungsbildschirm), siehe nächster Abschnitt.
@@ -87,7 +87,7 @@ Das Lagebild zeigt ab 30 % Rebellen im Team den Abschnitt „Unabhängigkeit“ 
 
 1. **Schiffe heimholen.** Alles, was in Europa oder Afrika ist oder dorthin segelt, geht bei der Erklärung verloren.
 2. **Lager leeren oder verkaufen.** Danach gibt es keinen Europahandel mehr; Überlauf verdirbt, statt verkauft zu werden.
-3. **Soldaten aufstellen.** Jeder Spieler hat seinen eigenen König, der mit etwa 17 Landeinheiten (kleineres Expeditionskorps) bei seinen Kolonien landet. Je Kolonie mindestens 2 Soldaten oder einen je 3 Einwohner; ein Soldat ist ein Kolonist mit 50 Musketen, mit 50 Pferden mehr ein Dragoner. Die macht jeder selbst; Kolonien auf Automatik bauen Palisade, Fort und Artillerie und stellen nach der Erklärung Musketen und Pferde her.
+3. **Soldaten aufstellen.** Jeder Spieler hat seinen eigenen König, der mit etwa 17 Landeinheiten (kleineres Expeditionskorps) bei seinen Kolonien landet. Je Kolonie mindestens 2 Soldaten oder einen je 3 Einwohner; ein Soldat ist ein Kolonist mit 50 Schusswaffen, mit 50 Pferden mehr ein Dragoner. Die macht jeder selbst; Kolonien auf Automatik bauen Palisade, Fort und Artillerie und stellen nach der Erklärung Schusswaffen und Pferde her.
 4. **Absprechen, wer wem hilft.** Gewonnen ist erst, wenn die Landeinheiten aller vier Könige in Amerika geschlagen sind. Es gibt kein Zeitlimit; ein Team aus Menschen bekommt keine Hilfe von außen.
 
 ## 4. Was im Mehrspieler anders ist

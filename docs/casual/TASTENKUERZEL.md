@@ -1,6 +1,6 @@
 # Tastenkürzel (Spickzettel)
 
-Alle Kürzel gibt es schon in BTP. Diese Liste ist aus `Assets/XML/Units/CIV4ControlInfos.xml` und `CIV4CommandInfos.xml` erzeugt (Stand 0.3).
+Alle Kürzel gibt es schon in BTP. Diese Liste ist aus `Assets/XML/Units/CIV4ControlInfos.xml`, `CIV4CommandInfos.xml`, `CIV4MissionInfos.xml` und `CIV4AutomateInfos.xml` erzeugt (Stand 0.15).
 
 ## Die wichtigsten
 
@@ -19,6 +19,22 @@ Alle Kürzel gibt es schon in BTP. Diese Liste ist aus `Assets/XML/Units/CIV4Con
 | Beruf wechseln | `Alt`+`P` |
 | Gehe zu | `G` |
 | Einheit wecken / Befehl abbrechen | `F` / `Rücktaste` |
+
+## Einheiten-Befehle
+
+| Was | Taste |
+| --- | --- |
+| Siedlung gründen (Siedlungsgründer) / Anschluss an Siedlung (in der Kolonie) | `B` |
+| Pionier: Modernisierungen automatisch bauen | `A` |
+| Pionier: Felder rings um die nächste Kolonie modernisieren | `Strg`+`Shift`+`C` |
+| Erkunden (Späher, Schiff) | `E` |
+| Mit dem Häuptling sprechen (Späher am Dorf) | `I` |
+| Im Dorf lernen | `Alt`+`L` |
+| Schiff/Wagenzug: zugewiesene Handelsrouten fahren | `Shift`+`C` |
+| Schiff/Wagenzug: Transport komplett automatisieren | `Alt`+`Shift`+`C` |
+| Nach Afrika / Port Royal segeln | `Alt`+`A` / `Alt`+`E` |
+| Wache / Schlafen | `S` / `F` |
+| Runde für diese Einheit aussetzen | `Leertaste` (wartet keine Einheit mehr, beendet sie die Runde) |
 
 ## Bildschirme
 

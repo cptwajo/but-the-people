@@ -177,31 +177,6 @@
 		<Russian>Прекращение огня</Russian>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_TRADE_WORLD_MAP_STRING</Tag>
-		<English>World Map</English>
-		<French>
-			<Text>Carte du Nouveau Monde</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</French>
-		<German>
-			<Text>Karte der Neuen Welt</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</German>
-		<Italian>
-			<Text>Mappa del Nuovo Mondo</Text>
-			<Gender>Female</Gender>
-			<Plural>0</Plural>
-		</Italian>
-		<Spanish>
-			<Text>Mapa del Nuevo Mundo</Text>
-			<Gender>Male</Gender>
-			<Plural>0</Plural>
-		</Spanish>
-		<Russian>Карта мира</Russian>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_TRADE_OPEN_BORDERS_STRING</Tag>
 		<English>Open Borders</English>
 		<French>

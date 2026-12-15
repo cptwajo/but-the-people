@@ -2848,14 +2848,6 @@
 		<Spanish>Aunque el Renacimiento fue una época de grandes avances en filosofía, ciencia y arte, también marcó el inicio de un periodo de rápido desarrollo de la artillería. Antes del Renacimiento, los cañones eran en esencia gruesos calderos en los que se embutía pólvora y objeto pesados, se disparaba y, con suerte, se daba a un blanco en la dirección aproximada hacia la que se apuntaba el arma (si no había suerte, el cañón simplemente explotaba).[PARAGRAPH:1]Con los inventos de los innovadores tácticos, como el rey Gustavo Adolfo de Suecia, la artillería pasó de ser un arma de guerra inestable a un conjunto de instrumentos de destrucción muy sofisticados que se desplegaron por todos los campos de batalla europeos. Las unidades de artillería del s. XVIII solían conformar la élite de cualquier ejército europeo, ya que los artilleros necesitaban una gran cantidad de conocimientos para conseguir llevar a cabo su cometido, incluyendo estudios de geometría, química y física. Estos soldados de élite tenían a su cargo una plétora de aparatos de destrucción, que iban desde los ligeros cañones de colisa, que podían ser disparados por un solo artillero, hasta las piezas que podían disparar proyectiles enormes a kilómetros de distancia, capaces de hacer un daño aplastante.</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_HINT_INTERFACE_44</Tag>
-		<English>Hold down the [ALT] key to have a Settlement build an item indefinitely.</English>
-		<French>Maintenez la touche [ALT] enfoncée pour que la colonie construise indéfiniment l'élément choisi.</French>
-		<German>Halten Sie [ALT] gedrückt, um das gewünschte Objekt unbegrenzt zu bauen.</German>
-		<Italian>Tieni premuto [ALT] per fare in modo che un insediamento costruisca un oggetto all'infinito...</Italian>
-		<Spanish>Mantener pulsada la tecla [ALT] para hacer que el asentamiento construya un elemento indefinidamente.</Spanish>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_UNIT_MAN_O_WAR_STRATEGY</Tag>
 		<English>The [COLOR_UNIT_TEXT]Man-o-War[COLOR_REVERT] is Europe's most powerful ship. Their design is a closely guarded secret, meaning no colony will ever be able to build one. The best defense against this ship is the [COLOR_UNIT_TEXT]Ship of the Line[COLOR_REVERT], a ship of comparable naval might. </English>
 		<French>Le [COLOR_UNIT_TEXT]Vaisseau de guerre[COLOR_REVERT]est le navire le plus puissant d'Europe. Leur conception est un secret jalousement gardé, ce qui signifie qu'aucune colonie ne pourra jamais en fabriquer. La meilleure défense contre ce navire est le [COLOR_UNIT_TEXT]Galion de guerre [COLOR_REVERT], vaisseau de puissance comparable.</French>
@@ -2897,9 +2889,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HINT_47</Tag>
-		<English>Any colonist unit can build a new settlement. All you need to do is move a unit to the desired location and press the "Found Settlement" button.</English>
+		<English>To found a colony you need a unit in the Settler profession (equipment: food, lumber, horses and tools - from Europe or from the store of a colony). Move it to the place and press B (Build Settlement).</English>
 		<French>N'importe quel colon peut fonder une nouvelle colonie. Il vous suffit de déplacer une unité à l'endroit de votre choix et de cliquer sur le bouton "Fonder colonie".</French>
-		<German>Jede Kolonisteneinheit kann eine neue Siedlung errichten. Sie müssen dazu lediglich eine Einheit an den gewünschten Ort bewegen und auf "Siedlung gründen" klicken.</German>
+		<German>Um eine Kolonie zu gründen, braucht man eine Einheit im Beruf Siedlungsgründer (Ausrüstung: Nahrung, Holz, Pferde und Eisenwaren - aus Europa oder aus dem Lager einer Kolonie). Die Einheit an den Ort ziehen und B drücken (Siedlung gründen).</German>
 		<Italian>Qualsiasi colono può costruire un nuovo insediamento. Tutto quello che devi fare è spostarlo nella posizione desiderata e premere il pulsante "Costruisci insediamento".</Italian>
 		<Spanish>Cualquier unidad de Colonos puede construir un nuevo asentamiento. Todo lo que tenéis que hacer es trasladar una unidad al lugar deseado y pulsar el botón "Fundar asentamiento".</Spanish>
 	</TEXT>
@@ -2955,7 +2947,7 @@
 		<Tag>TXT_KEY_HINT_28</Tag>
 		<English>Furs become coats. Sugar becomes rum. Tobacco becomes cigars. Cotton becomes cloth. Ore becomes Tools, which can in turn become Guns.</English>
 		<French>La fourrure sert à produire des manteaux ; le sucre, du rhum ; le tabac, des cigares ; le coton, du tissu ; le fer, des outils qui peuvent ensuite être changés en armes à feu.</French>
-		<German>Aus Pelzen werden Mäntel. Aus Zucker wird Rum. Aus Tabak werden Zigarren. Aus Baumwolle wird Stoff. Aus Eisenerz werden Werkzeuge, die wiederum zu Schusswaffen werden können.</German>
+		<German>Aus Pelzen werden Mäntel. Aus Zucker wird Rum. Aus Tabak werden Zigarren. Aus Baumwolle wird Stoff. Aus Eisenerz werden Eisenwaren, die wiederum zu Schusswaffen werden können.</German>
 		<Italian>Le pellicce diventano mantelli. Lo zucchero diventa rum. Il tabacco diventa sigari. Il cotone diventa tessuto. Il minerale diventa attrezzi, che a loro volta possono diventare armi.</Italian>
 		<Spanish>Las Pieles se convierten en Abrigos. El Azúcar se convierte en Ron. El Tabaco se convierte en Puros. El Algodón se convierte en Tejido. El Mineral se convierte en Herramientas, que a su vez se pueden convertir en Armas.</Spanish>
 	</TEXT>

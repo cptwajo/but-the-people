@@ -312,12 +312,13 @@ class CvPediaProfession:
 		i = 0
 		for iI in range(gc.getNumProfessionInfos()):
 			# TAC - Hide Whaling Profession - koma13 - START
-			if not self.isWhalingProfession(iI) and not CvPediaScreen.isCasualHidden("profession", ProfessionList[iI][1]):
+			# Colonization Casual: test the profession id (not the sorted position) and select by visible row
+			if not self.isWhalingProfession(ProfessionList[iI][1]) and not CvPediaScreen.isCasualHidden("profession", ProfessionList[iI][1]):
 				if bRedraw:
 					screen.appendListBoxStringNoUpdate(self.top.LIST_ID, ProfessionList[iI][0], WidgetTypes.WIDGET_PEDIA_JUMP_TO_PROFESSION, ProfessionList[iI][1], 0, CvUtil.FONT_LEFT_JUSTIFY)
 				if ProfessionList[iI][1] == self.iProfession:
-					iSelected = iI
-					i += 1
+					iSelected = i
+				i += 1
 			# TAC - Hide Whaling Profession - koma13 - END
 
 		if bRedraw:

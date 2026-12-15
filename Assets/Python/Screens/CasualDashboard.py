@@ -183,6 +183,17 @@ def collectItems(iPlayer):
 					iTurns = iStored / (-iNet)
 					items.append((SEV_WARNING, sKey + "low" + str(iYield), text("TXT_KEY_CASUAL_HINT_INPUT_LOW", (szName, szYield, iTurns)), "TXT_KEY_CASUAL_HINT_INPUT_REC", iCity))
 
+			# 0.15: the custom house sells what spoils by itself (ships never sail alone) - for the port, once it has
+			# the first warehouse expansion and goods spoil there
+			if capital is not None and iCity == capital.getID() and city.getTotalYieldStored() > iCapacity:
+				szCustomType = "BUILDING_CUSTOM_HOUSE"
+				iCustom = gc.getInfoTypeForString(szCustomType)
+				szExpansionType = "BUILDING_WAREHOUSE_EXPANSION"
+				iExpansion = gc.getInfoTypeForString(szExpansionType)
+				if iCustom >= 0 and iExpansion >= 0 and city.isHasBuilding(iExpansion) and not city.isHasBuilding(iCustom):
+					if city.getProductionBuilding() != iCustom and city.canConstruct(iCustom, False, False, False):
+						items.append((SEV_INFO, sKey + "custom", text("TXT_KEY_CASUAL_HINT_CUSTOM_HOUSE", (szName,)), "TXT_KEY_CASUAL_HINT_CUSTOM_HOUSE_REC", iCity))
+
 			# stored weapons make the royal army grow - not with the smaller royal army (0.14): then they are the defence stock
 			if not player.isInRevolution():
 				szArmsRec = "TXT_KEY_CASUAL_HINT_ARMS_REC"
@@ -2120,7 +2131,7 @@ def decideOverflow(iPlayer, player, capital):
 						iMost = iYield
 				if iMost >= 0:
 					iBest = iTotal * 10000 / iCapacity + 1
-					best = (text("TXT_KEY_CASUAL_DECIDE_OVERFLOW", (city.getName(), gc.getYieldInfo(iMost).getDescription(), iTotal, iCapacity)), city.getX(), city.getY())
+					best = (text("TXT_KEY_CASUAL_DECIDE_OVERFLOW_LINE", (city.getName(),)) + u"\n" + text("TXT_KEY_CASUAL_DECIDE_OVERFLOW", (city.getName(), gc.getYieldInfo(iMost).getDescription(), iTotal, iCapacity)), city.getX(), city.getY())
 		(city, iter) = player.nextCity(iter, False)
 	return best
 
@@ -2184,7 +2195,7 @@ def decideCargo(iPlayer, player, capital):
 	iValue = cargoValue(player, capital, iHolds)
 	if iValue < DECIDE_CARGO_GOLD:
 		return None
-	return (text("TXT_KEY_CASUAL_DECIDE_CARGO", (capital.getName(), iValue, iHolds)), capital.getX(), capital.getY())
+	return (text("TXT_KEY_CASUAL_DECIDE_CARGO_LINE", (capital.getName(), iValue)) + u"\n" + text("TXT_KEY_CASUAL_DECIDE_CARGO", (capital.getName(), iValue, iHolds)), capital.getX(), capital.getY())
 
 
 def shipIdle(unit):
@@ -2261,14 +2272,14 @@ def decideSail(iPlayer, player, capital):
 			idle = ship
 			break
 	if idle is not None:
-		return (text("TXT_KEY_CASUAL_DECIDE_SAIL", (szName, iValue, iTotal, iCapacity, idle.getName())), idle.getX(), idle.getY(), idle.getID())
+		return (text("TXT_KEY_CASUAL_DECIDE_SAIL_LINE", (szName, iValue)) + u"\n" + text("TXT_KEY_CASUAL_DECIDE_SAIL", (szName, iValue, iTotal, iCapacity, idle.getName())), idle.getX(), idle.getY(), idle.getID())
 	if near is not None:
 		szWhere = u"?"
 		(colony, iDist) = nearestColony(player, near.getX(), near.getY())
 		if colony is not None:
 			szWhere = colony.getName()
-		return (text("TXT_KEY_CASUAL_DECIDE_SAIL_FAR", (szName, iValue, near.getName(), iNear, szWhere)), near.getX(), near.getY(), near.getID())
-	return (text("TXT_KEY_CASUAL_DECIDE_SAIL_EUROPE", (szName, iValue)), city.getX(), city.getY(), -1)
+		return (text("TXT_KEY_CASUAL_DECIDE_SAIL_LINE", (szName, iValue)) + u"\n" + text("TXT_KEY_CASUAL_DECIDE_SAIL_FAR", (szName, iValue, near.getName(), iNear, szWhere)), near.getX(), near.getY(), near.getID())
+	return (text("TXT_KEY_CASUAL_DECIDE_SAIL_LINE", (szName, iValue)) + u"\n" + text("TXT_KEY_CASUAL_DECIDE_SAIL_EUROPE", (szName, iValue)), city.getX(), city.getY(), -1)
 
 
 def decideSite(iPlayer, player, capital):
@@ -2288,11 +2299,14 @@ def decideSite(iPlayer, player, capital):
 		iRole = game.getCasualSiteRole(iPlayer, i)
 		iMain = game.getCasualSiteMainYield(iPlayer, i)
 		iValue = game.getCasualSiteValue(iPlayer, i)
+		# one short line on the panel (main good or role), the whole sentence in the tooltip
 		if iMain >= 0:
+			szLine = text("TXT_KEY_CASUAL_DECIDE_SITE_LINE", (gc.getYieldInfo(iMain).getDescription(), colony.getName(), iValue))
 			szText = text("TXT_KEY_CASUAL_DECIDE_SITE", (iDist, colony.getName(), roleName(iRole), gc.getYieldInfo(iMain).getDescription(), iValue))
 		else:
+			szLine = text("TXT_KEY_CASUAL_DECIDE_SITE_LINE", (roleName(iRole), colony.getName(), iValue))
 			szText = text("TXT_KEY_CASUAL_DECIDE_SITE_NOMAIN", (iDist, colony.getName(), roleName(iRole), iValue))
-		szText = szText + siteForeignText(iPlayer, i) + settlerNeeds(player)
+		szText = szLine + u"\n" + szText + siteForeignText(iPlayer, i) + settlerNeeds(player)
 		return (szText, plot.getX(), plot.getY())
 	return None
 
@@ -2420,11 +2434,17 @@ def decideExpert(iPlayer, player, capital):
 					iGain = max(1, yieldMade(city, iMain) / iWorkers) * iValue / 100
 					iUnit = civ.getCivilizationUnits(iExpertClass)
 					iPrice = -1
+					szWhere = ""
 					if iUnit >= 0:
 						iPrice = player.getEuropeUnitBuyPrice(iUnit)
+						# field experts that Europe does not sell (planters, miner, hunter): Africa sells them
+						if iPrice <= 0 and gc.getUnitInfo(iUnit).getEuropeCost() < 0 and hasattr(player, "getAfricaUnitBuyPrice"):
+							iPrice = player.getAfricaUnitBuyPrice(iUnit)
+							szWhere = "_AFRICA"
 					if iPrice > 0 and iGain > iBestGain:
 						iBestGain = iGain
-						best = (text("TXT_KEY_CASUAL_DECIDE_EXPERT", (gc.getUnitInfo(iUnit).getDescription(), city.getName(), iPrice, iGain)), city.getX(), city.getY())
+						szUnit = gc.getUnitInfo(iUnit).getDescription()
+						best = (text("TXT_KEY_CASUAL_DECIDE_EXPERT_LINE" + szWhere, (szUnit, iGain)) + u"\n" + text("TXT_KEY_CASUAL_DECIDE_EXPERT" + szWhere, (szUnit, city.getName(), iPrice, iGain)), city.getX(), city.getY())
 		(city, iter) = player.nextCity(iter, False)
 	return best
 
@@ -2467,7 +2487,7 @@ def decideChain(iPlayer, player, capital):
 					iGain = min(iMade, DECIDE_CHAIN_MAX) * (casualYieldValue(iOut) - casualYieldValue(iMain)) / 100
 					if iGain > iBestGain:
 						iBestGain = iGain
-						best = (text("TXT_KEY_CASUAL_DECIDE_CHAIN", (city.getName(), gc.getYieldInfo(iMain).getDescription(), gc.getBuildingInfo(iSuggest).getDescription(), gc.getYieldInfo(iOut).getDescription(), iGain)), city.getX(), city.getY())
+						best = (text("TXT_KEY_CASUAL_DECIDE_CHAIN_LINE", (gc.getYieldInfo(iMain).getDescription(), iGain)) + u"\n" + text("TXT_KEY_CASUAL_DECIDE_CHAIN", (city.getName(), gc.getYieldInfo(iMain).getDescription(), gc.getBuildingInfo(iSuggest).getDescription(), gc.getYieldInfo(iOut).getDescription(), iGain)), city.getX(), city.getY())
 		(city, iter) = player.nextCity(iter, False)
 	return best
 
@@ -2804,7 +2824,7 @@ def draw(screen, bVisible, iXRes, iYRes, iTop, iBottom):
 				szShip = text("TXT_KEY_CASUAL_DECIDE_SHIP", ())
 				iLimit -= len(szShip) + 4
 				addText(screen, PREFIX + "DecideShip" + str(i), u"<font=2><color=120,230,120>[" + szShip + u"]</color></font>", CvUtil.FONT_RIGHT_JUSTIFY, iRx, iCy, DASH_DECIDE_SHIP, i)
-			addText(screen, PREFIX + "Decide" + str(i), u"<font=2><color=120,190,255>i</color> <color=230,230,230>" + cut(decisions[i][0], iLimit) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_DECIDE, i)
+			addText(screen, PREFIX + "Decide" + str(i), u"<font=2><color=120,190,255>i</color> <color=230,230,230>" + cut(decisions[i][0].split(u"\n")[0], iLimit) + "</color></font>", CvUtil.FONT_LEFT_JUSTIFY, iTx, iCy, DASH_DECIDE, i)
 			iCy += iLine
 
 	# notes, most urgent first

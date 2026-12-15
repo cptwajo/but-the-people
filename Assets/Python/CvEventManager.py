@@ -381,10 +381,21 @@ class CvEventManager:
 		return ""
 
 	def onLoadGame(self, argsList):
+		self.casualResetPriceMemory()
 		return 0
+
+	# Colonization Casual: the Europe screen remembers prices per player; a new or loaded game starts empty
+	def casualResetPriceMemory(self):
+		try:
+			import CvEuropeScreen
+			CvEuropeScreen.casualResetPriceMemory()
+		except:
+			import traceback
+			traceback.print_exc()
 
 	def onGameStart(self, argsList):
 		'Called at the start of the game'
+		self.casualResetPriceMemory()
 		if (gc.getGame().getGameTurnYear() == GlobalDefines.START_YEAR and not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_ADVANCED_START)):
 			for iPlayer in range(gc.getMAX_PLAYERS()):
 				player = gc.getPlayer(iPlayer)

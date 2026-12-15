@@ -1075,7 +1075,7 @@
 	</Define>
 	<Define>
 		<DefineName>BASE_CHANCE_STEALING_IMMIGRANT</DefineName>
-		<iDefineIntVal>100</iDefineIntVal>
+		<iDefineIntVal>-1</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>TIMER_STEALING_IMMIGRANT</DefineName>
@@ -1229,7 +1229,7 @@
 	</Define>
 	<Define>
 		<DefineName>TAX_DIVISOR_UNHAPPINESS</DefineName>
-		<iDefineIntVal>5</iDefineIntVal>
+		<iDefineIntVal>20</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>BASE_CHANCE_UNREST_UNHAPPINESS</DefineName>

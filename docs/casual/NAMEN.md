@@ -73,7 +73,7 @@ Alle Waren, Berufe, kaufbaren oder baubaren Einheiten und Gebäude, die es nach 
 | `RANCHER` | **Horse Breeder:Horse Breeders** | **Pferdezüchter:Pferdezüchter** |
 | `CARPENTER` | Carpenter:Carpenters | Zimmermann:Zimmerleute |
 | `STATESMAN` | Statesman:Statesmen | Staatsmann:Staatsmänner |
-| `HEALER` | Healer | Heiler |
+| `HEALER` | Healer:Healers | Heiler:Heiler |
 | `JUDGE` | Judge:Judges | Richter:Richter |
 | `ENTERTAINER` | Entertainer:Entertainers | Unterhalter:Unterhalter |
 | `PREACHER` | Preacher:Preachers | Prediger:Prediger |
@@ -151,7 +151,7 @@ Alle Waren, Berufe, kaufbaren oder baubaren Einheiten und Gebäude, die es nach 
 | `PREACHER` | Firebrand Preacher:Firebrand Preachers | Mitreißender Prediger:Mitreißende Prediger |
 | `PRIEST` | Devout Priest:Devout Priests | Frommer Priester:Fromme Priester |
 | `STATESMAN` | Elder Statesman:Elder Statesmen | Weiser Staatsmann:Weise Staatsmänner |
-| `DOCTOR` | **Renowned Medic** | **Angesehener Arzt:Angesehene Ärzte** |
+| `DOCTOR` | **Renowned Medic:Renowned Medics** | **Angesehener Arzt:Angesehene Ärzte** |
 | `JUDGE` | Honourable Judge:Honourable Judges | Ehrenwerter Richter:Ehrenwerte Richter |
 | `ENTERTAINER` | Famous Actress:Famous Actresses | Berühmte Schauspielerin:Berühmte Schauspielerinnen |
 | `NATIVE` | **Native:Natives** | **Ureinwohner:Ureinwohner** |
@@ -318,10 +318,22 @@ Ihr Bonus lag nur auf Waren, Gebäuden oder Einheiten, die es nicht mehr gibt od
 | Comte de Tocqueville, Adam Smith, James Wilson, Michiel de Ruyter | Bau +100 % Produktion, auch für gesperrte Stufen | Eintrag der gesperrten Stufe entfernt, die übrigen Stufen wie bisher |
 | Lewis und Clark, Sir James Lancaster | Bewegung bzw. Stärke auch für Postkutsche und Conestoga-Wagen | Einträge entfernt; Planwagen und Treck wie bisher |
 
+### Schiffsboni (0.15)
+
+Gründerväter und Eigenschaften gaben Bewegung oder Stärke auch an entfernte Schiffe (Karacke, Fleute, Brigantine, Linienschiff ...). Diese Einträge zeigen jetzt auf die verbliebenen Schiffe oder sind entfernt, wenn das Ziel schon einen Eintrag hat (`economy_apply.py`, `TRAIT_SHIP`); `economy_check.py` (Prüfung 8) meldet jeden Schiffs- oder Einheitenbonus auf eine entfernte oder gesperrte Einheitenklasse.
+
+| Gründervater / Eigenschaft | jetzt |
+| --- | --- |
+| Juan de Bermúdez | +1 Bewegung für Karavelle, Quersegelkaravelle, Handelsschiff, Galeone, Königliche Truppengaleone, Sklavenbarke |
+| Iwan Kuskow | +1 Bewegung für Karavelle und Handelsschiff (dazu wie bisher Karavelle, Nahrung +2, Landkauf −25 %) |
+| Comte de Grasse | +10 % Stärke für Fregatte und die königlichen Kriegsschiffe |
+| Walter Raleigh | +10 % Stärke für Fregatte (statt Linienschiff) und die königlichen Kriegsschiffe |
+| Pedro Menéndez de Avilés, Seefahrer (Dänemark), Admiral (de Sá, Munk) | Einträge auf entfernte Schiffe entfernt, die übrigen wie bisher |
+
 Unverändert: Sir Thomas Gates gibt weiter zwei Einheiten (statt Hirte und Metzger jetzt zwei Pferdezüchter), ohne eigenen Bonus wie schon in BTP.
 
 ## Offen
 
-- Werkzeug heißt im Deutschen „Eisenwaren“ (wie in WTP). Bleibt vorerst, weil viele Hilfetexte das Wort benutzen.
+- Erledigt (0.15): Die Ware heißt in allen Casual-Texten und Casual-Dokumenten „Eisenwaren“ (wie in WTP), Musketen heißen „Schusswaffen“, und die Casual-Texte sagen „Kolonie“ statt „Stadt“. `names_apply.py` (`TERMS`) hält das für alle `TXT_KEY_CASUAL_*`-Texte fest. Gebäude- und Berufsnamen wie Werkzeugschmied bleiben.
 - „Proviant“ ist die Ware Brot/Backwaren aus dem Plan.
 - „Siedler“ (Beruf Kolonist) heißt jetzt „Kolonist“; der Beruf „Siedlungsgründer“ bleibt.

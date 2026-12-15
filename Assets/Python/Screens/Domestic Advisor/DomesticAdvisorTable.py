@@ -16,6 +16,51 @@ gc = CyGlobalContext()
 ArtFileMgr = CyArtFileMgr()
 localText = CyTranslator()
 
+# Colonization Casual: hidden buildings of the casual economy (isCasualHidden)
+try:
+	import CvPediaScreen
+except:
+	CvPediaScreen = None
+
+class CasualInfoArray:
+	' Colonization Casual: a CyInfoArray without some entries (get, getLength and getType like CyInfoArray) '
+	def __init__(self, kArray, aTypes):
+		self.kArray = kArray
+		self.aTypes = aTypes
+
+	def getLength(self):
+		return len(self.aTypes)
+
+	def get(self, i):
+		return self.aTypes[i]
+
+	def getType(self, i):
+		return self.kArray.getType(i)
+
+def casualSpecialBuildingTypes(kArray):
+	' Colonization Casual: leave out special buildings whose buildings the casual economy all took out (whale oil, ...) '
+	if CvPediaScreen is None:
+		return kArray
+	try:
+		dShown = {}
+		dSeen = {}
+		for iBuilding in range(gc.getNumBuildingInfos()):
+			iSpecial = gc.getBuildingInfo(iBuilding).getSpecialBuildingType()
+			if iSpecial >= 0:
+				dSeen[iSpecial] = True
+				if not CvPediaScreen.isCasualHidden("building", iBuilding):
+					dShown[iSpecial] = True
+		aTypes = []
+		for i in range(kArray.getLength()):
+			iSpecial = kArray.get(i)
+			if dShown.has_key(iSpecial) or not dSeen.has_key(iSpecial):
+				aTypes.append(iSpecial)
+		if len(aTypes) == 0 or len(aTypes) == kArray.getLength():
+			return kArray
+		return CasualInfoArray(kArray, aTypes)
+	except:
+		return kArray
+
 class DomesticAdvisorTable:
 	def __init__(self, parent):
 
@@ -264,7 +309,7 @@ class DomesticAdvisorTable:
 		self.__addHeaderArray(iTableWidth)
 
 	def __addHeaderArrayBuildings(self):
-		self.InfoArray = gc.getPlayer(CyGame().getActivePlayer()).getSpecialBuildingTypes()
+		self.InfoArray = casualSpecialBuildingTypes(gc.getPlayer(CyGame().getActivePlayer()).getSpecialBuildingTypes())
 		iTableWidth = self.iWidth - self.columnWidth[0][0] - self.columnWidth[0][1]
 		self.__addHeaderArray(iTableWidth)
 		self.curPage = JITarrayTypes.JIT_ARRAY_BUILDING_SPECIAL

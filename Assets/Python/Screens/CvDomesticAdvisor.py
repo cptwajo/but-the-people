@@ -45,6 +45,20 @@ gc = CyGlobalContext()
 ArtFileMgr = CyArtFileMgr()
 localText = CyTranslator()
 
+# Colonization Casual: hidden professions of the casual economy (isCasualHidden)
+try:
+	import CvPediaScreen
+except:
+	CvPediaScreen = None
+
+def casualIsHidden(szKind, iIndex):
+	if CvPediaScreen is None:
+		return False
+	try:
+		return CvPediaScreen.isCasualHidden(szKind, iIndex)
+	except:
+		return False
+
 class CvDomesticAdvisor:
 	"Domestic Advisor Screen"
 	def __init__(self):
@@ -443,9 +457,10 @@ class CvDomesticAdvisor:
 					iUnproducedYield = pLoopCity.calculateActualYieldProduced(iYield) - pLoopCity.getBaseRawYieldProduced(iYield)
 					if iUnproducedYield < 0:
 						for iProfession in range(gc.getNumProfessionInfos()):
-							if gc.getProfessionInfo(iProfession).getYieldsProduced(0) == iYield: #MultipleYieldsProduced Start
+							if gc.getProfessionInfo(iProfession).getYieldsProduced(0) == iYield and not casualIsHidden("profession", iProfession): #MultipleYieldsProduced Start
 								iNeedYield = gc.getProfessionInfo(iProfession).getYieldsConsumed(0) #MultipleYieldsProduced Start
-								aiProducedYields[iNeedYield] += iUnproducedYield
+								if iNeedYield >= 0:	# Colonization Casual: no input good (-1) would count on the last yield
+									aiProducedYields[iNeedYield] += iUnproducedYield
 					iProducedYield = pLoopCity.calculateNetYield(iYield)
 					aiProducedYields[iYield] += iProducedYield
 

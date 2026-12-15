@@ -234,3 +234,36 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Verteidigung der Rollenstädte | CvCityAI.cpp (AI_casualDefenceThreat) | Befestigung nur bei Erklärung oder Feind in 3 Feldern | Feind in 5 Feldern oder beladenes Schiff in 6; eine Artillerie; Musketen/Pferde nach Erklärung vorrangig |
 | Staatsmänner | CvCityAI.cpp, CasualEconomy.cpp | einer ab Größe 6 | ab Größe 4, je 6 Einwohner einer mehr bis 50 %; Druckerei und Zeitung in jeder Liste |
 | Build-Nummer | CasualVersion.h | 1210 | 1230 |
+
+### Version 0.15
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Lagebild abgesichert | CvMainInterface.py | Import und Aufrufe von CasualDashboard ungeschützt: ein Fehler stört Hauptoberfläche, Tooltips und Klicks | Import und jeder Aufruf in try/except, Fehler nur im Python-Log |
+| Import/Export-Fenster | CvDLLButtonPopup.cpp | alle 63 Waren (gefiltert nur im Kurzmodus) | für das Volk gesperrte Waren fehlen, außer die Kolonie lagert sie oder hat eine Einstellung dafür; Aufbau und Auslesen nutzen dieselbe Prüfung |
+| Zollhaus-, Binnenmarkt- und Stadtfeld-Fenster | CvDLLButtonPopup.cpp | gesperrte Waren gelistet | dieselbe Prüfung wie Import/Export (Stadtfeld: nur wenn nicht schon gewählt) |
+| Gebäudesymbole im Koloniebildschirm | CvMainInterface.py | zweiter Beruf ohne Sperrprüfung (Weber Wollstoff, Schneider Alltagskleidung, Silberschmiede Salz ...) | gesperrte Berufe übersprungen |
+| Berater: Gebäudeseite | DomesticAdvisorTable.py | Spalte für jedes Sondergebäude, auch Walöl und entfernte | Sondergebäude ohne verbliebenes Gebäude haben keine Spalte |
+| Zivilopädie Berufe | CvPediaProfession.py | Walfang-Test mit Listenposition, Markierung in falscher Zeile | Test mit Berufs-ID, Markierung nach sichtbarer Zeile |
+| Zivilopädie Geländeverbesserungen | CvPediaScreen.py, CvPediaMain.py, CvPediaImprovement.py | Steinbruch, Lehmgrube, Saline, Weinberg, Sammelposten gelistet | ausgeblendet samt ihren Ausbaustufen; Hütten und Karten-Verbesserungen bleiben |
+| Warenleiste | CvMainInterface.py | nur beim Start der Oberfläche aufgebaut | beim Öffnen einer Kolonie neu aufgebaut, wenn sich die Warenliste geändert hat |
+| Warenleiste Abschlussstücke | CvMainInterface.py | bei 25 oder 26 Waren Abschluss an falscher Stelle | Abschluss an der letzten Spalte jeder Zeile |
+| Europa-Preisgedächtnis | CvEuropeScreen.py, CvEventManager.py | nie geleert | bei Spielstart und Laden geleert |
+| Lagerprognose | CvMainInterface.py, CvDomesticAdvisor.py | gesperrte Berufe mitgezählt | übersprungen |
+| Build-Nummer | CasualVersion.h | 1230 | 1240 |
+| Steuer-Unzufriedenheit | GlobalDefinesAlt.xml | TAX_DIVISOR_UNHAPPINESS 5 (20 % Steuer = 4 Unzufriedene) | 20 (20 % Steuer = 1, 40 % = 2) |
+| Diebstahl von Einwanderern | GlobalDefinesAlt.xml | BASE_CHANCE_STEALING_IMMIGRANT 100 | -1 (aus; 0 ließe 0,1 % je Runde) |
+| Kirchenforderung | GlobalDefinesAlt.xml | BASE_CHURCH_DEMAND 600 | unverändert: 0 ergäbe einen negativen Zufallsbereich und negative Preise |
+| Zollhaus | economy_apply.py, CIV4BuildingInfos.xml | 550 Hämmer, 200 Eisenwaren, braucht Große Lagerhauserweiterung | 300 Hämmer, 100 Eisenwaren, braucht Lagerhauserweiterung (Schiffswerft und Palast weiter nötig) |
+| Lagebild: Zollhaus-Hinweis | CasualDashboard.py | - | Hauptstadt mit Lagerhauserweiterung und vollem Lager: „Zollhaus bauen“ |
+| Schiffsboni von Gründervätern und Eigenschaften | economy_apply.py (TRAIT_SHIP), CIV4TraitInfos.xml | 38 Einträge auf entfernte Schiffe (Bermúdez, Kuskow, de Grasse, Raleigh, Menéndez, Seefahrer, Admiral) | auf Karavelle, Handelsschiff, Galeone, Fregatte umgelegt oder entfernt |
+| Prüfung Schiffsboni | economy_check.py | - | Prüfung 8: Bewegung/Stärke einer Eigenschaft auf entfernte oder gesperrte Einheitenklasse |
+| Doppelte Text-Tags | Assets/XML/Text (11 Dateien), dupcheck.py | 12 Tags doppelt mit verschiedenem Text, einer davon nie definiert | veraltete Kopien entfernt; TXT_KEY_ERROR_XML_UNSIGNED_NEGATIVE_NUMBER angelegt; neues Werkzeug dupcheck.py |
+| Hilfetexte | names_apply.py | Pedia: rund 60 Waren, Zufriedenheit ohne Schwellen; Erste Schritte: Soldat schließt sich an; Häuptling-Knopf falsch benannt | 24 Waren, ab 8/12/16 Einwohnern; zweiter Siedlungsgründer mit B, Soldat bleibt Wache; Knopftexte wie im Spiel |
+| Schwierigkeit Casual, Lager, Wälder | names_apply.py | Späher und Pionier immer am Kai; Lager „verdirbt“ ohne Menge; Option Wälder unklar | mit Fairem Start auf dem Startschiff; Hälfte des Überschusses je Runde, Erweiterungen verkaufen; Option nur für Forts, Mindestwald 5/9 gilt immer |
+| Gründerväter-Texte | names_apply.py | Gregório, Sor Juana, Bermúdez, Kuskow, de Grasse, Raleigh, Cook, Jolliet, Carter nannten alte Boni; Recht, Schießpulver-Einheiten | Texte nach den XML-Werten; Justiz, Einheiten mit Schusswaffen |
+| Begriffe | names_apply.py (TERMS), Casual-Dokumente | Werkzeug, Musketen, Stadt gemischt | Eisenwaren, Schusswaffen, Kolonie in allen Casual-Texten |
+| Tippfehler und Namen | names_apply.py | angzeigt, Hemispheren, erobertert, läger, Caravela Redonda, Ihrer, Iguana, Llamas, Shrimps, Buschland roden englisch | korrigiert |
+| Spielgeschwindigkeiten | names_apply.py, WAS-IST-NEU.md, MEHRSPIELER.md, TESTPARTIE.md | verschiedene Angaben | S 110 Runden (ein Abend), M 160 (langer Abend), L 240 (zwei Abende), kein Rundenlimit |
+| Lagebild: kurze Zeilen | CasualDashboard.py, names_apply.py | Hinweise und Entscheidungen bis über 100 Zeichen, abgeschnitten | eine Zeile bis etwa 34 Zeichen, ganzer Satz im Tooltip; Experte aus Afrika mit Afrika-Preis |
+| Dokumente | SCHNELLSTART.md (neu), INSTALLATION.md, TASTENKUERZEL.md, NAMEN.md | - | Schnellstart-Seite; LAN-Abend ohne Radmin; Einheiten-Befehle; Schiffsboni und Plurale |

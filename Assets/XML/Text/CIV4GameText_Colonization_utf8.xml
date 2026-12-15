@@ -6,6 +6,86 @@
 <!-- Game Text - New -->
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_CARGO_LINE</Tag>
+		<English>%s1: cargo for %d2 gold</English>
+		<French>%s1: cargo for %d2 gold</French>
+		<German>%s1: Ladung für %d2 Gold</German>
+		<Italian>%s1: cargo for %d2 gold</Italian>
+		<Spanish>%s1: cargo for %d2 gold</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_CHAIN_LINE</Tag>
+		<English>Process %s1: +%d2 gold</English>
+		<French>Process %s1: +%d2 gold</French>
+		<German>%s1 verarbeiten: +%d2 Gold</German>
+		<Italian>Process %s1: +%d2 gold</Italian>
+		<Spanish>Process %s1: +%d2 gold</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_EXPERT_AFRICA</Tag>
+		<English>Buy: %s1 for %s2 (about %d3 gold in Africa, Shift+F2; Europe does not sell it) - brings about +%d4 gold per turn.</English>
+		<French>Buy: %s1 for %s2 (about %d3 gold in Africa, Shift+F2; Europe does not sell it) - brings about +%d4 gold per turn.</French>
+		<German>Kaufen: %s1 für %s2 (etwa %d3 Gold in Afrika, Umschalt+F2; Europa verkauft ihn nicht) - bringt etwa +%d4 Gold je Runde.</German>
+		<Italian>Buy: %s1 for %s2 (about %d3 gold in Africa, Shift+F2; Europe does not sell it) - brings about +%d4 gold per turn.</Italian>
+		<Spanish>Buy: %s1 for %s2 (about %d3 gold in Africa, Shift+F2; Europe does not sell it) - brings about +%d4 gold per turn.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_EXPERT_LINE</Tag>
+		<English>Buy (+%d2 gold): %s1</English>
+		<French>Buy (+%d2 gold): %s1</French>
+		<German>Kaufen (+%d2 Gold): %s1</German>
+		<Italian>Buy (+%d2 gold): %s1</Italian>
+		<Spanish>Buy (+%d2 gold): %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_EXPERT_LINE_AFRICA</Tag>
+		<English>Buy (Africa, +%d2 gold): %s1</English>
+		<French>Buy (Africa, +%d2 gold): %s1</French>
+		<German>Kaufen (Afrika, +%d2 Gold): %s1</German>
+		<Italian>Buy (Africa, +%d2 gold): %s1</Italian>
+		<Spanish>Buy (Africa, +%d2 gold): %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_OVERFLOW_LINE</Tag>
+		<English>%s1: storage nearly full</English>
+		<French>%s1: storage nearly full</French>
+		<German>%s1: Lager fast voll</German>
+		<Italian>%s1: storage nearly full</Italian>
+		<Spanish>%s1: storage nearly full</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_SAIL_LINE</Tag>
+		<English>%s1: goods for %d2 gold</English>
+		<French>%s1: goods for %d2 gold</French>
+		<German>%s1: Waren für %d2 Gold</German>
+		<Italian>%s1: goods for %d2 gold</Italian>
+		<Spanish>%s1: goods for %d2 gold</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_SITE_LINE</Tag>
+		<English>New: %s1 near %s2, +%d3 gold</English>
+		<French>New: %s1 near %s2, +%d3 gold</French>
+		<German>Neu: %s1 bei %s2, +%d3 Gold</German>
+		<Italian>New: %s1 near %s2, +%d3 gold</Italian>
+		<Spanish>New: %s1 near %s2, +%d3 gold</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_CUSTOM_HOUSE</Tag>
+		<English>%s1: build a Custom House</English>
+		<French>%s1: build a Custom House</French>
+		<German>%s1: Zollhaus bauen</German>
+		<Italian>%s1: build a Custom House</Italian>
+		<Spanish>%s1: build a Custom House</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_CUSTOM_HOUSE_REC</Tag>
+		<English>Goods spoil in your port. The Custom House sells the surplus every turn by itself - ships never sail on their own.</English>
+		<French>Goods spoil in your port. The Custom House sells the surplus every turn by itself - ships never sail on their own.</French>
+		<German>In deinem Hafen verderben Waren. Das Zollhaus verkauft den Überschuss jede Runde von selbst - Schiffe segeln nie von allein.</German>
+		<Italian>Goods spoil in your port. The Custom House sells the surplus every turn by itself - ships never sail on their own.</Italian>
+		<Spanish>Goods spoil in your port. The Custom House sells the surplus every turn by itself - ships never sail on their own.</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_PROFESSION_ROYAL_HELP</Tag>
 		<English>Siege unit of the King's Royal Expeditionary Force. It cannot be built in the New World.</English>
 		<French>Siege unit of the King's Royal Expeditionary Force. It cannot be built in the New World.</French>
@@ -25,7 +105,7 @@
 		<Tag>TXT_KEY_CASUAL_YIELD_SILVER_PEDIA</Tag>
 		<English>Silver comes from silver deposits on hills and mountains. A colonist mines it there as a silver miner, an expert prospector mines much more. A river alone gives no silver. You can also buy silver from the natives or in Europe. Europe pays well for it, and a silversmith turns it into silverware with tools.</English>
 		<French>Silver is mined in the mountains and hills of the New World. Europe pays well for it, and a silversmith turns it into silverware with tools.</French>
-		<German>Silber kommt aus Silbervorkommen auf Hügeln und Bergen. Dort schürft es ein Kolonist im Beruf Schürfer (Silber), ein Erfahrener Schürfer deutlich mehr. Ein Fluss allein bringt kein Silber. Silber kann man auch bei den Ureinwohnern oder in Europa kaufen. Europa zahlt gut dafür, und ein Silberschmied macht daraus mit Werkzeug Silberwaren.</German>
+		<German>Silber kommt aus Silbervorkommen auf Hügeln und Bergen. Dort schürft es ein Kolonist im Beruf Schürfer (Silber), ein Erfahrener Schürfer deutlich mehr. Ein Fluss allein bringt kein Silber. Silber kann man auch bei den Ureinwohnern oder in Europa kaufen. Europa zahlt gut dafür, und ein Silberschmied macht daraus mit Eisenwaren Silberwaren.</German>
 		<Italian>Silver is mined in the mountains and hills of the New World. Europe pays well for it, and a silversmith turns it into silverware with tools.</Italian>
 		<Spanish>Silver is mined in the mountains and hills of the New World. Europe pays well for it, and a silversmith turns it into silverware with tools.</Spanish>
 	</TEXT>
@@ -57,7 +137,7 @@
 		<Tag>TXT_KEY_CASUAL_YIELD_SILVERWARE_PEDIA</Tag>
 		<English>A silversmith makes silverware from silver and tools. It is worth more in Europe than the silver alone.</English>
 		<French>A silversmith makes silverware from silver and tools. It is worth more in Europe than the silver alone.</French>
-		<German>Ein Silberschmied fertigt Silberwaren aus Silber und Werkzeug. In Europa sind sie mehr wert als das Silber allein.</German>
+		<German>Ein Silberschmied fertigt Silberwaren aus Silber und Eisenwaren. In Europa sind sie mehr wert als das Silber allein.</German>
 		<Italian>A silversmith makes silverware from silver and tools. It is worth more in Europe than the silver alone.</Italian>
 		<Spanish>A silversmith makes silverware from silver and tools. It is worth more in Europe than the silver alone.</Spanish>
 	</TEXT>
@@ -89,7 +169,7 @@
 		<Tag>TXT_KEY_CASUAL_PROFESSION_SILVERSMITH_PEDIA</Tag>
 		<English>The silversmith works in the silversmithy and makes silverware from silver and tools.</English>
 		<French>The silversmith works in the silversmithy and makes silverware from silver and tools.</French>
-		<German>Der Silberschmied arbeitet in der Silberschmiede und fertigt Silberwaren aus Silber und Werkzeug.</German>
+		<German>Der Silberschmied arbeitet in der Silberschmiede und fertigt Silberwaren aus Silber und Eisenwaren.</German>
 		<Italian>The silversmith works in the silversmithy and makes silverware from silver and tools.</Italian>
 		<Spanish>The silversmith works in the silversmithy and makes silverware from silver and tools.</Spanish>
 	</TEXT>
@@ -121,33 +201,33 @@
 		<Tag>TXT_KEY_CASUAL_BUILDING_SILVERSMITH_PEDIA</Tag>
 		<English>Silversmiths work here, turning silver and tools into silverware. Each level offers more workplaces.</English>
 		<French>Silversmiths work here, turning silver and tools into silverware. Each level offers more workplaces.</French>
-		<German>Hier arbeiten Silberschmiede und machen aus Silber und Werkzeug Silberwaren. Jede Stufe bietet mehr Arbeitsplätze.</German>
+		<German>Hier arbeiten Silberschmiede und machen aus Silber und Eisenwaren Silberwaren. Jede Stufe bietet mehr Arbeitsplätze.</German>
 		<Italian>Silversmiths work here, turning silver and tools into silverware. Each level offers more workplaces.</Italian>
 		<Spanish>Silversmiths work here, turning silver and tools into silverware. Each level offers more workplaces.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_UNREST_REC</Tag>
-		<English>Build a church or tavern, put a preacher to work, store beer or rum, keep a soldier in the colony.</English>
-		<French>Build a church or tavern, put a preacher to work, store beer or rum, keep a soldier in the colony.</French>
-		<German>Kirche oder Taverne bauen, Prediger einsetzen, Bier oder Rum einlagern, einen Soldaten in der Kolonie lassen.</German>
-		<Italian>Build a church or tavern, put a preacher to work, store beer or rum, keep a soldier in the colony.</Italian>
-		<Spanish>Build a church or tavern, put a preacher to work, store beer or rum, keep a soldier in the colony.</Spanish>
+		<English>(-: discontent, +: contentment) Build a church or tavern, put a preacher to work, store beer or rum, keep a soldier in the colony.</English>
+		<French>(-: discontent, +: contentment) Build a church or tavern, put a preacher to work, store beer or rum, keep a soldier in the colony.</French>
+		<German>(-: Unzufriedenheit, +: Zufriedenheit) Kirche oder Taverne bauen, Prediger einsetzen, Bier oder Rum einlagern, einen Soldaten in der Kolonie lassen.</German>
+		<Italian>(-: discontent, +: contentment) Build a church or tavern, put a preacher to work, store beer or rum, keep a soldier in the colony.</Italian>
+		<Spanish>(-: discontent, +: contentment) Build a church or tavern, put a preacher to work, store beer or rum, keep a soldier in the colony.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_UNHAPPY</Tag>
-		<English>%s1 is close to unrest (discontent %d2, contentment %d3)</English>
-		<French>%s1 is close to unrest (discontent %d2, contentment %d3)</French>
-		<German>%s1 steht kurz vor Unruhe (Unzufriedenheit %d2, Zufriedenheit %d3)</German>
-		<Italian>%s1 is close to unrest (discontent %d2, contentment %d3)</Italian>
-		<Spanish>%s1 is close to unrest (discontent %d2, contentment %d3)</Spanish>
+		<English>%s1: unrest soon (-%d2/+%d3)</English>
+		<French>%s1: unrest soon (-%d2/+%d3)</French>
+		<German>%s1: Unruhe droht (-%d2/+%d3)</German>
+		<Italian>%s1: unrest soon (-%d2/+%d3)</Italian>
+		<Spanish>%s1: unrest soon (-%d2/+%d3)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_UNREST</Tag>
-		<English>%s1 stands still: unrest for %d2 more turn(s) (discontent %d3, contentment %d4)</English>
-		<French>%s1 stands still: unrest for %d2 more turn(s) (discontent %d3, contentment %d4)</French>
-		<German>%s1 steht still: Unruhe noch %d2 Runde(n) (Unzufriedenheit %d3, Zufriedenheit %d4)</German>
-		<Italian>%s1 stands still: unrest for %d2 more turn(s) (discontent %d3, contentment %d4)</Italian>
-		<Spanish>%s1 stands still: unrest for %d2 more turn(s) (discontent %d3, contentment %d4)</Spanish>
+		<English>%s1: unrest, %d2 more turn(s)</English>
+		<French>%s1: unrest, %d2 more turn(s)</French>
+		<German>%s1: Unruhe, noch %d2 Runde(n)</German>
+		<Italian>%s1: unrest, %d2 more turn(s)</Italian>
+		<Spanish>%s1: unrest, %d2 more turn(s)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_HUGE</Tag>
@@ -279,19 +359,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_BELLS</Tag>
-		<English>No liberty bells are produced</English>
-		<French>No liberty bells are produced</French>
-		<German>Es werden keine Freiheitsglocken erzeugt</German>
-		<Italian>No liberty bells are produced</Italian>
-		<Spanish>No liberty bells are produced</Spanish>
+		<English>No liberty bells</English>
+		<French>No liberty bells</French>
+		<German>Keine Freiheitsglocken</German>
+		<Italian>No liberty bells</Italian>
+		<Spanish>No liberty bells</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_DEFENCE_REC</Tag>
-		<English>The AI never leaves a colony empty: natives and rivals raid unguarded colonies first. One colonist with muskets is enough at first; a stockade makes him much stronger.</English>
-		<French>The AI never leaves a colony empty: natives and rivals raid unguarded colonies first. One colonist with muskets is enough at first; a stockade makes him much stronger.</French>
-		<German>Die KI lässt keine Kolonie leer: Ureinwohner und Rivalen plündern unbewachte Kolonien zuerst. Anfangs genügt ein Kolonist mit Musketen; eine Palisade macht ihn deutlich stärker.</German>
-		<Italian>The AI never leaves a colony empty: natives and rivals raid unguarded colonies first. One colonist with muskets is enough at first; a stockade makes him much stronger.</Italian>
-		<Spanish>The AI never leaves a colony empty: natives and rivals raid unguarded colonies first. One colonist with muskets is enough at first; a stockade makes him much stronger.</Spanish>
+		<English>The AI never leaves a colony empty: natives and rivals raid unguarded colonies first. One colonist with guns is enough at first; a stockade makes him much stronger.</English>
+		<French>The AI never leaves a colony empty: natives and rivals raid unguarded colonies first. One colonist with guns is enough at first; a stockade makes him much stronger.</French>
+		<German>Die KI lässt keine Kolonie leer: Ureinwohner und Rivalen plündern unbewachte Kolonien zuerst. Anfangs genügt ein Kolonist mit Schusswaffen; eine Palisade macht ihn deutlich stärker.</German>
+		<Italian>The AI never leaves a colony empty: natives and rivals raid unguarded colonies first. One colonist with guns is enough at first; a stockade makes him much stronger.</Italian>
+		<Spanish>The AI never leaves a colony empty: natives and rivals raid unguarded colonies first. One colonist with guns is enough at first; a stockade makes him much stronger.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_DEFENCE</Tag>
@@ -321,7 +401,7 @@
 		<Tag>TXT_KEY_CASUAL_HINT_EXPERT_REC</Tag>
 		<English>Experts produce clearly more in their own trade. Swap jobs in the colony screen or move the expert to a colony that needs his trade.</English>
 		<French>Experts produce clearly more in their own trade. Swap jobs in the colony screen or move the expert to a colony that needs his trade.</French>
-		<German>Experten erzeugen in ihrem Beruf deutlich mehr. Im Koloniebildschirm tauschen oder den Experten in eine Kolonie bringen, die seinen Beruf braucht.</German>
+		<German>Experten erzeugen in ihrem Beruf deutlich mehr. Im Kolonie-Bildschirm tauschen oder den Experten in eine Kolonie bringen, die seinen Beruf braucht.</German>
 		<Italian>Experts produce clearly more in their own trade. Swap jobs in the colony screen or move the expert to a colony that needs his trade.</Italian>
 		<Spanish>Experts produce clearly more in their own trade. Swap jobs in the colony screen or move the expert to a colony that needs his trade.</Spanish>
 	</TEXT>
@@ -335,11 +415,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_BUILT_SUGGEST</Tag>
-		<English>%s1: %s2 done next turn, then %s3?</English>
-		<French>%s1: %s2 done next turn, then %s3?</French>
-		<German>%s1: %s2 fertig nächste Runde, danach %s3?</German>
-		<Italian>%s1: %s2 done next turn, then %s3?</Italian>
-		<Spanish>%s1: %s2 done next turn, then %s3?</Spanish>
+		<English>%s1: %s2 done soon, then %s3?</English>
+		<French>%s1: %s2 done soon, then %s3?</French>
+		<German>%s1: %s2 bald fertig, dann %s3?</German>
+		<Italian>%s1: %s2 done soon, then %s3?</Italian>
+		<Spanish>%s1: %s2 done soon, then %s3?</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_ENEMY_REC</Tag>
@@ -367,11 +447,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_SUGGEST</Tag>
-		<English>%s1 builds nothing; suggestion: %s2</English>
-		<French>%s1 builds nothing; suggestion: %s2</French>
-		<German>%s1 baut nichts; Vorschlag: %s2</German>
-		<Italian>%s1 builds nothing; suggestion: %s2</Italian>
-		<Spanish>%s1 builds nothing; suggestion: %s2</Spanish>
+		<English>%s1 builds nothing: %s2?</English>
+		<French>%s1 builds nothing: %s2?</French>
+		<German>%s1 baut nichts: %s2?</German>
+		<Italian>%s1 builds nothing: %s2?</Italian>
+		<Spanish>%s1 builds nothing: %s2?</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DASH_BUILD</Tag>
@@ -407,11 +487,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_ROUTE</Tag>
-		<English>%s1: surplus %s2 not delivered to %s3</English>
-		<French>%s1: surplus %s2 not delivered to %s3</French>
-		<German>%s1: Überschuss %s2 geht nicht nach %s3</German>
-		<Italian>%s1: surplus %s2 not delivered to %s3</Italian>
-		<Spanish>%s1: surplus %s2 not delivered to %s3</Spanish>
+		<English>%s1: %s2 not sent to %s3</English>
+		<French>%s1: %s2 not sent to %s3</French>
+		<German>%s1: %s2 kommt nicht nach %s3</German>
+		<Italian>%s1: %s2 not sent to %s3</Italian>
+		<Spanish>%s1: %s2 not sent to %s3</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DASH_SETUP</Tag>
@@ -423,11 +503,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_ARMS_REC</Tag>
-		<English>Stored muskets and horses make the royal army grow. Arm soldiers with them or make weapons shortly before independence.</English>
-		<French>Stored muskets and horses make the royal army grow. Arm soldiers with them or make weapons shortly before independence.</French>
-		<German>Gelagerte Musketen und Pferde lassen die Königsarmee wachsen. Damit Soldaten ausrüsten oder Waffen erst kurz vor der Unabhängigkeit herstellen.</German>
-		<Italian>Stored muskets and horses make the royal army grow. Arm soldiers with them or make weapons shortly before independence.</Italian>
-		<Spanish>Stored muskets and horses make the royal army grow. Arm soldiers with them or make weapons shortly before independence.</Spanish>
+		<English>Stored guns and horses make the royal army grow. Arm soldiers with them or make weapons shortly before independence.</English>
+		<French>Stored guns and horses make the royal army grow. Arm soldiers with them or make weapons shortly before independence.</French>
+		<German>Gelagerte Schusswaffen und Pferde lassen die Königsarmee wachsen. Damit Soldaten ausrüsten oder Waffen erst kurz vor der Unabhängigkeit herstellen.</German>
+		<Italian>Stored guns and horses make the royal army grow. Arm soldiers with them or make weapons shortly before independence.</Italian>
+		<Spanish>Stored guns and horses make the royal army grow. Arm soldiers with them or make weapons shortly before independence.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_ARMS</Tag>
@@ -583,11 +663,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_GUIDE_TITLE</Tag>
-		<English>First steps (%d1 of %d2 done)</English>
-		<French>First steps (%d1 of %d2 done)</French>
-		<German>Erste Schritte (%d1 von %d2 erledigt)</German>
-		<Italian>First steps (%d1 of %d2 done)</Italian>
-		<Spanish>First steps (%d1 of %d2 done)</Spanish>
+		<English>First steps (%d1 of %d2)</English>
+		<French>First steps (%d1 of %d2)</French>
+		<German>Erste Schritte (%d1 von %d2)</German>
+		<Italian>First steps (%d1 of %d2)</Italian>
+		<Spanish>First steps (%d1 of %d2)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_KPI_POWER</Tag>
@@ -703,11 +783,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_DOCKS</Tag>
-		<English>%d1 units wait on the Europe docks</English>
-		<French>%d1 units wait on the Europe docks</French>
-		<German>%d1 Einheiten warten am Kai in Europa</German>
-		<Italian>%d1 units wait on the Europe docks</Italian>
-		<Spanish>%d1 units wait on the Europe docks</Spanish>
+		<English>%d1 units on the Europe docks</English>
+		<French>%d1 units on the Europe docks</French>
+		<German>%d1 Einheiten am Kai in Europa</German>
+		<Italian>%d1 units on the Europe docks</Italian>
+		<Spanish>%d1 units on the Europe docks</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_NO_PRODUCTION_REC</Tag>
@@ -743,27 +823,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_STORAGE_REC</Tag>
-		<English>Sell the good, carry it away, or build a warehouse.</English>
-		<French>Sell the good, carry it away, or build a warehouse.</French>
-		<German>Ware verkaufen, abtransportieren oder ein Lagerhaus bauen.</German>
-		<Italian>Sell the good, carry it away, or build a warehouse.</Italian>
-		<Spanish>Sell the good, carry it away, or build a warehouse.</Spanish>
+		<English>Half the surplus spoils every turn. Sell the good, carry it away or build a warehouse; the warehouse expansions sell what spoils.</English>
+		<French>Half the surplus spoils every turn. Sell the good, carry it away or build a warehouse; the warehouse expansions sell what spoils.</French>
+		<German>Jede Runde verdirbt die Hälfte des Überschusses. Ware verkaufen, abtransportieren oder ein Lagerhaus bauen; die Lagerhauserweiterungen verkaufen, was verdirbt.</German>
+		<Italian>Half the surplus spoils every turn. Sell the good, carry it away or build a warehouse; the warehouse expansions sell what spoils.</Italian>
+		<Spanish>Half the surplus spoils every turn. Sell the good, carry it away or build a warehouse; the warehouse expansions sell what spoils.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_STORAGE_SOON</Tag>
-		<English>%s1: storage full of %s2 in %d3 turns</English>
-		<French>%s1: storage full of %s2 in %d3 turns</French>
-		<German>%s1: Lager voll mit %s2 in %d3 Runden</German>
-		<Italian>%s1: storage full of %s2 in %d3 turns</Italian>
-		<Spanish>%s1: storage full of %s2 in %d3 turns</Spanish>
+		<English>%s1: %s2 full in %d3 turns</English>
+		<French>%s1: %s2 full in %d3 turns</French>
+		<German>%s1: %s2 voll in %d3 Runden</German>
+		<Italian>%s1: %s2 full in %d3 turns</Italian>
+		<Spanish>%s1: %s2 full in %d3 turns</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_OVERFLOW</Tag>
-		<English>%s1: %s2 above the storage limit, half the excess spoils</English>
-		<French>%s1: %s2 above the storage limit, half the excess spoils</French>
-		<German>%s1: %s2 über der Lagergrenze, die Hälfte des Überschusses verdirbt</German>
-		<Italian>%s1: %s2 above the storage limit, half the excess spoils</Italian>
-		<Spanish>%s1: %s2 above the storage limit, half the excess spoils</Spanish>
+		<English>%s1: %s2 spoils (storage full)</English>
+		<French>%s1: %s2 spoils (storage full)</French>
+		<German>%s1: %s2 verdirbt (Lager voll)</German>
+		<Italian>%s1: %s2 spoils (storage full)</Italian>
+		<Spanish>%s1: %s2 spoils (storage full)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_HUNGER_REC</Tag>
@@ -863,11 +943,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DASH_COLLAPSED</Tag>
-		<English>Situation: %d1 critical, %d2 warnings, %d3 info</English>
-		<French>Situation: %d1 critical, %d2 warnings, %d3 info</French>
-		<German>Lagebild: %d1 kritisch, %d2 Warnung, %d3 Info</German>
-		<Italian>Situation: %d1 critical, %d2 warnings, %d3 info</Italian>
-		<Spanish>Situation: %d1 critical, %d2 warnings, %d3 info</Spanish>
+		<English>%d1 critical, %d2 warnings, %d3 info</English>
+		<French>%d1 critical, %d2 warnings, %d3 info</French>
+		<German>%d1 kritisch, %d2 Warnungen, %d3 Info</German>
+		<Italian>%d1 critical, %d2 warnings, %d3 info</Italian>
+		<Spanish>%d1 critical, %d2 warnings, %d3 info</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DASH_TITLE</Tag>
@@ -935,11 +1015,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_SITE_WORKSHOP_HELP</Tag>
-		<English>Much lumber, ore or stone: supplies tools, muskets and building material to the capital.</English>
-		<French>Much lumber, ore or stone: supplies tools, muskets and building material to the capital.</French>
-		<German>Viel Holz, Erz oder Stein: liefert Werkzeug, Musketen und Baumaterial an die Hauptstadt.</German>
-		<Italian>Much lumber, ore or stone: supplies tools, muskets and building material to the capital.</Italian>
-		<Spanish>Much lumber, ore or stone: supplies tools, muskets and building material to the capital.</Spanish>
+		<English>Much lumber, ore or stone: supplies tools, guns and building material to the capital.</English>
+		<French>Much lumber, ore or stone: supplies tools, guns and building material to the capital.</French>
+		<German>Viel Holz, Erz oder Stein: liefert Eisenwaren, Schusswaffen und Baumaterial an die Hauptstadt.</German>
+		<Italian>Much lumber, ore or stone: supplies tools, guns and building material to the capital.</Italian>
+		<Spanish>Much lumber, ore or stone: supplies tools, guns and building material to the capital.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_SITE_WORKSHOP</Tag>
@@ -953,7 +1033,7 @@
 		<Tag>TXT_KEY_CASUAL_SITE_CAPITAL_HELP</Tag>
 		<English>Coast with access to Europe: harbour, processing of your main good, bells and school.</English>
 		<French>Coast with access to Europe: harbour, processing of your main good, bells and school.</French>
-		<German>Küste mit Zugang nach Europa: Hafen, Verarbeitung Ihrer Hauptware, Glocken und Schule.</German>
+		<German>Küste mit Zugang nach Europa: Hafen, Verarbeitung deiner Hauptware, Glocken und Schule.</German>
 		<Italian>Coast with access to Europe: harbour, processing of your main good, bells and school.</Italian>
 		<Spanish>Coast with access to Europe: harbour, processing of your main good, bells and school.</Spanish>
 	</TEXT>
@@ -1007,11 +1087,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_STORAGE_OVERFULL</Tag>
-		<English>[COLOR_NEGATIVE_TEXT]Storage overfull (%d1/%d2): the surplus will be lost[COLOR_REVERT]</English>
-		<French>[COLOR_NEGATIVE_TEXT]Storage overfull (%d1/%d2): the surplus will be lost[COLOR_REVERT]</French>
-		<German>[COLOR_NEGATIVE_TEXT]Lager überfüllt (%d1/%d2): der Überschuss geht verloren[COLOR_REVERT]</German>
-		<Italian>[COLOR_NEGATIVE_TEXT]Storage overfull (%d1/%d2): the surplus will be lost[COLOR_REVERT]</Italian>
-		<Spanish>[COLOR_NEGATIVE_TEXT]Storage overfull (%d1/%d2): the surplus will be lost[COLOR_REVERT]</Spanish>
+		<English>[COLOR_NEGATIVE_TEXT]Storage overfull (%d1/%d2): half the surplus spoils every turn[COLOR_REVERT]</English>
+		<French>[COLOR_NEGATIVE_TEXT]Storage overfull (%d1/%d2): half the surplus spoils every turn[COLOR_REVERT]</French>
+		<German>[COLOR_NEGATIVE_TEXT]Lager überfüllt (%d1/%d2): Jede Runde verdirbt die Hälfte des Überschusses[COLOR_REVERT]</German>
+		<Italian>[COLOR_NEGATIVE_TEXT]Storage overfull (%d1/%d2): half the surplus spoils every turn[COLOR_REVERT]</Italian>
+		<Spanish>[COLOR_NEGATIVE_TEXT]Storage overfull (%d1/%d2): half the surplus spoils every turn[COLOR_REVERT]</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_STORAGE_FULL_SOON</Tag>
@@ -4290,11 +4370,6 @@
 		<Tag>TXT_KEY_DOMESTIC_ADVISOR_STATE_TRADE_COUNT</Tag>
 		<English>Exported goods</English>
 		<Russian>Товарооборот</Russian>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_DOMESTIC_ADVISOR_STATE_CITIZEN</Tag>
-		<English>Citizens</English>
-		<Russian>Граждане</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_DOMESTIC_ADVISOR_TRADE_STATE_HELP</Tag>

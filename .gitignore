@@ -31,3 +31,6 @@ Thumbs.db
 /Assets/EditorSettings.xml
 # Colonization Casual: written by CI into the package
 casual-version.txt
+
+__pycache__/
+*.pyc

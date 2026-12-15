@@ -739,7 +739,7 @@ SUB.setdefault('TXT_KEY_CONCEPT_FATHERS_PEDIA', []).append(('DE', r"[LINK=BUILDI
 SUB.setdefault('TXT_KEY_CONCEPT_UNITS_PEDIA', []).append(('DE', r"[LINK=BUILDING_CATHEDRAL]Kathedralen[\LINK]", r"[LINK=BUILDING_CATHEDRAL]Abteien[\LINK]"))
 SUB.setdefault('TXT_KEY_CONCEPT_SPECIALISTS_PEDIA', []).append(('DE', r"[LINK=BUILDING_CATHEDRAL]Kathedrale[\LINK]", r"[LINK=BUILDING_CATHEDRAL]Abtei[\LINK]"))
 SUB.setdefault('TXT_KEY_CONCEPT_PROFESSIONS_PEDIA', []).append(('DE', r"[LINK=BUILDING_CATHEDRAL]Kathedrale[\LINK]", r"[LINK=BUILDING_CATHEDRAL]Abtei[\LINK]"))
-for _t in ('TXT_KEY_FATHER_GREGORIO_DE_MATTOS_E_GUERRA_STRATEGY', 'TXT_KEY_FATHER_SOR_JUANA_STRATEGY'):
+for _t in ():	# 0.15: both strategy texts are rewritten whole (FIX below)
 	SUB.setdefault(_t, []).extend([
 		('EN', r"[COLOR_BUILDING_TEXT]Cathedrals[COLOR_REVERT]", r"[COLOR_BUILDING_TEXT]Abbeys[COLOR_REVERT]"),
 		('DE', r"[COLOR_BUILDING_TEXT]Kathedralen[COLOR_REVERT]", r"[COLOR_BUILDING_TEXT]Abteien[COLOR_REVERT]")])
@@ -766,6 +766,164 @@ FIX['TXT_KEY_BONUS_GOLD'] = ('Silver deposits', 'Silbervorkommen')
 SECTION['TXT_KEY_BONUS_GOLD_PEDIA'] = (
 	r"[COLOR_HIGHLIGHT_TEXT]Silver deposits[COLOR_REVERT] occur on [COLOR_HIGHLIGHT_TEXT]hills[COLOR_REVERT] and [COLOR_HIGHLIGHT_TEXT]mountain[COLOR_REVERT] plots and are the only place where colonists mine [LINK=YIELD_GOLD]silver[\LINK]: 2 silver for a [LINK=PROFESSION_GOLD_MINER]silver miner[\LINK], 3 more for an [LINK=UNIT_PROSPECTOR]expert prospector[\LINK]. ",
 	r"[COLOR_HIGHLIGHT_TEXT]Silbervorkommen[COLOR_REVERT] gibt es auf [COLOR_HIGHLIGHT_TEXT]Hügeln[COLOR_REVERT] und [COLOR_HIGHLIGHT_TEXT]Bergen[COLOR_REVERT]. Nur dort schürfen Kolonisten [LINK=YIELD_GOLD]Silber[\LINK]: 2 Silber im Beruf [LINK=PROFESSION_GOLD_MINER]Schürfer (Silber)[\LINK], 3 mehr für einen [LINK=UNIT_PROSPECTOR]Erfahrenen Schürfer[\LINK].")
+
+# ---------------------------------------------------------------- 0.15: audit of the player texts (docs/casual/CHANGELOG.md 0.15)
+CT, CR = '[COLOR_TECH_TEXT]', '[COLOR_REVERT]'
+CU = '[COLOR_UNIT_TEXT]'
+FIX.update({
+	# Lagebild: second settler joins, the soldier guards; real button and popup texts
+	'TXT_KEY_CASUAL_LAGE_FOODWOOD_DO': (
+		"Double-click your colony. Put one colonist on a field with food and one on a forest field (lumber). Only one colonist in the colony? Walk your second settler into the colony and press B (Join settlement) - then he works there too. The soldier stays in the colony as its guard.",
+		"Doppelklick auf deine Kolonie. Setz einen Kolonisten auf ein Feld mit Nahrung und einen auf ein Waldfeld (Holz). Nur ein Kolonist in der Kolonie? Lauf mit dem zweiten Siedlungsgründer in die Kolonie und drück B (Anschluss an Siedlung) - dann arbeitet er dort mit. Der Soldat bleibt als Wache in der Kolonie."),
+	'TXT_KEY_CASUAL_LAGE_SCOUT_WHY': ("Chiefs give gold and maps and show what a village teaches.", "Häuptlinge schenken Gold und Karten und zeigen, was ein Dorf lehrt."),
+	'TXT_KEY_CASUAL_LAGE_SCOUT_DO': (
+		"Click 'show me': it picks your scout (the unit called Scout - not the soldier, who rides a horse too). Then right-click a native village and choose 'Ask to speak with the chief'.",
+		"Klick „zeig mir wo“: Das wählt deinen Späher aus (die Einheit namens Späher - nicht den Soldaten, der auch reitet). Dann Rechtsklick auf ein Dorf der Ureinwohner und im Fenster „Um ein Gespräch mit dem Häuptling bitten“ wählen."),
+	'TXT_KEY_CASUAL_LAGE_WAREHOUSE_WHY': (
+		"Above the storage limit half the surplus spoils every turn. The Storage House holds more; its expansions sell what spoils.",
+		"Über der Lagergrenze verdirbt jede Runde die Hälfte des Überschusses. Das Lagerhaus fasst mehr, seine Erweiterungen verkaufen, was verdirbt."),
+	'TXT_KEY_CASUAL_STORAGE_OVERFULL': (
+		"[COLOR_NEGATIVE_TEXT]Storage overfull (%d1/%d2): half the surplus spoils every turn[COLOR_REVERT]",
+		"[COLOR_NEGATIVE_TEXT]Lager überfüllt (%d1/%d2): Jede Runde verdirbt die Hälfte des Überschusses[COLOR_REVERT]"),
+	'TXT_KEY_CASUAL_HINT_STORAGE_REC': (
+		"Half the surplus spoils every turn. Sell the good, carry it away or build a warehouse; the warehouse expansions sell what spoils.",
+		"Jede Runde verdirbt die Hälfte des Überschusses. Ware verkaufen, abtransportieren oder ein Lagerhaus bauen; die Lagerhauserweiterungen verkaufen, was verdirbt."),
+	'TXT_KEY_HANDICAP_CASUAL_HELP': (
+		"Casual difficulty for a relaxed cooperative evening: about 2000 gold at the start, plus an experienced scout and an experienced pioneer. With Fair Start they sail on your start ship; without it they wait on the Europe docks (pick them up with a ship or the emigrant ship). Everything else as on Pilgrim.",
+		"Casual-Schwierigkeit für einen entspannten Koop-Abend: rund 2000 Gold zu Beginn, dazu ein erfahrener Späher und ein erfahrener Pionier. Mit „Fairer Start“ fahren sie auf deinem Startschiff mit, ohne die Option warten sie am Kai in Europa (mit dem Schiff oder dem Auswandererschiff abholen). Alles andere wie bei Pilger."),
+	'TXT_KEY_PLAYEROPTION_LEAVE_FORESTS_HELP': (
+		"With this option automated pioneers never clear a forest to build a fort there. Without it too, automated pioneers keep every colony's forest minimum (5 forest plots, 9 in a forest city, at most half of its land plots) and replant forest when there are fewer.",
+		"Mit dieser Option roden automatisierte Pioniere keinen Wald, um dort ein Fort zu bauen. Auch ohne die Option halten automatisierte Pioniere in jeder Kolonie den Mindestwald (5 Waldfelder, 9 in einer Waldstadt, höchstens die Hälfte ihrer Landfelder) und forsten auf, wenn es weniger sind."),
+	# founding fathers: what the XML gives now
+	'TXT_KEY_FATHER_GREGORIO_DE_MATTOS_E_GUERRA_STRATEGY': (
+		CT + "Gregório de Matos" + CR + " brings four " + CU + "freed slaves" + CR + ". Slaves cause 25% less unhappiness, and slaves, servants and criminals work their way to freedom 50% more often.",
+		CT + "Gregório de Matos" + CR + " bringt vier " + CU + "Befreite Sklaven" + CR + ". Sklaven verursachen 25 % weniger Unzufriedenheit, und Sklaven, Schuldknechte und Sträflinge arbeiten sich 50 % häufiger frei."),
+	'TXT_KEY_FATHER_SOR_JUANA_STRATEGY': (
+		"With " + CT + "Sor Juana Inés de la Cruz" + CR + " in your Continental Congress your colonies produce 20% more [COLOR_HIGHLIGHT_TEXT]education[COLOR_REVERT], and every colony gets a free [COLOR_BUILDING_TEXT]chapel[COLOR_REVERT].",
+		"Mit " + CT + "Sor Juana Inés de la Cruz" + CR + " im Kontinentalkongress erzeugen deine Kolonien 20 % mehr [COLOR_HIGHLIGHT_TEXT]Bildung[COLOR_REVERT], und jede Kolonie bekommt eine kostenlose [COLOR_BUILDING_TEXT]Kapelle[COLOR_REVERT]."),
+	'TXT_KEY_FATHER_JUAN_DE_BERMUDEZ_STRATEGY': (
+		"You'll ply the seas with added ease when " + CT + "Juan Bermúdez" + CR + " is at your side: all your " + CU + "caravels" + CR + ", " + CU + "Caravelas Redondas" + CR + ", " + CU + "merchantmen" + CR + ", " + CU + "galleons" + CR + " and " + CU + "slave barques" + CR + " get +1 movement.",
+		"Mit dem Beistand von " + CT + "Juan Bermúdez" + CR + " segelt deine Flotte noch flotter: Alle " + CU + "Karavellen" + CR + ", " + CU + "Quersegelkaravellen" + CR + ", " + CU + "Handelsschiffe" + CR + ", " + CU + "Galeonen" + CR + " und " + CU + "Sklavenbarken" + CR + " bekommen +1 Bewegung."),
+	'TXT_KEY_FATHER_IVAN_KUSKOV_STRATEGY': (
+		"Convincing " + CT + "Ivan Aleksandrovich Kuskov" + CR + " to join your Continental Congress brings a caravel, gives every colony 2 more [COLOR_HIGHLIGHT_TEXT]food[COLOR_REVERT], makes [COLOR_HIGHLIGHT_TEXT]buying land from natives[COLOR_REVERT] 25% cheaper and gives your " + CU + "caravels" + CR + " and " + CU + "merchantmen" + CR + " +1 movement.",
+		"Wenn " + CT + "Ivan Aleksandrovich Kuskov" + CR + " deinem Kontinentalkongress beitritt, bringt er eine Karavelle, jede Kolonie erzeugt 2 [COLOR_HIGHLIGHT_TEXT]Nahrung[COLOR_REVERT] mehr, der [COLOR_HIGHLIGHT_TEXT]Landkauf von Ureinwohnern[COLOR_REVERT] wird 25 % billiger, und deine " + CU + "Karavellen" + CR + " und " + CU + "Handelsschiffe" + CR + " bekommen +1 Bewegung."),
+	'TXT_KEY_FATHER_DE_GRASSE_STRATEGY': (
+		"The Admiral " + CT + "Comte de Grasse" + CR + " makes your " + CU + "frigates" + CR + " 10% stronger, the warships of the colonies.",
+		"Der Admiral " + CT + "Comte de Grasse" + CR + " macht deine " + CU + "Fregatten" + CR + ", die Kriegsschiffe der Kolonien, um 10 % stärker."),
+	'TXT_KEY_FATHER_WALTER_RALEIGH_STRATEGY': (
+		CT + "Sir Walter Raleigh" + CR + r" brings two [LINK=UNIT_FRIGATE]frigates[\LINK]; all your frigates are 10% stronger.",
+		CT + "Sir Walter Raleigh" + CR + r" bringt zwei [LINK=UNIT_FRIGATE]Fregatten[\LINK]; alle deine Fregatten sind um 10 % stärker."),
+	'TXT_KEY_FATHER_JAMES_COOK_STRATEGY': (
+		"Add " + CT + "James Cook" + CR + " as a Founding Father: he brings an able captain and a privateer, makes special events twice as likely when you explore at sea, and gives all your ships the promotions High Sea Fisherman I and II against wild animals at sea.",
+		"Gewinne " + CT + "James Cook" + CR + " als Gründervater: Er bringt einen Fähigen Kapitän und ein Kaperschiff, verdoppelt die Chance auf besondere Ereignisse beim Erkunden auf See und gibt allen deinen Schiffen die Beförderungen Hochseefischer I und II gegen wilde Tiere auf See."),
+	'TXT_KEY_FATHER_LOUIS_JOLLIET_STRATEGY': (
+		"Add " + CT + "Louis Jolliet" + CR + " as a Founding Father: he brings a ranger, makes special events twice as likely when you explore ruins on land, and gives your gun, mounted and melee units the promotion Wild Animal Hunter I against wild animals.",
+		"Gewinne " + CT + "Louis Jolliet" + CR + " als Gründervater: Er bringt einen Ranger, verdoppelt die Chance auf besondere Ereignisse beim Erkunden von Ruinen an Land und gibt deinen Einheiten mit Schusswaffen, Reitern und Nahkämpfern die Beförderung Wildtierjäger I gegen wilde Tiere."),
+	'TXT_KEY_FATHER_ROBERT_KING_CARTER_I_STRATEGY': (
+		"Add " + CT + "Robert Carter" + CR + " as a Founding Father: he brings a pioneer, and your improvements (farms, plantations, mines and all others) grow to their next level 25% faster.",
+		"Gewinne " + CT + "Robert Carter" + CR + " als Gründervater: Er bringt einen Pionier, und deine Geländeverbesserungen (Farmen, Plantagen, Minen und alle anderen) wachsen 25 % schneller zur nächsten Stufe."),
+	'TXT_KEY_UNITCOMBAT_GUN': (None, 'Schusswaffen-Einheiten'),
+	# names and typos
+	'TXT_KEY_CASUAL_SITE_CAPITAL_HELP': (None, 'Küste mit Zugang nach Europa: Hafen, Verarbeitung deiner Hauptware, Glocken und Schule.'),
+	'TXT_KEY_BUILD_REMOVE_LIGHT_FOREST': (r'Chop down the [LINK=FEATURE_LIGHT_FOREST]light forest[\LINK]', r'[LINK=FEATURE_LIGHT_FOREST]Buschland[\LINK] roden'),
+	'TXT_KEY_BONUS_IGUANA': (None, 'Leguan'),
+	'TXT_KEY_BONUS_LLAMA': (None, 'Lamas'),
+	'TXT_KEY_BONUS_SHRIMP': (None, 'Garnelen'),
+	'TXT_KEY_HINT_47': (
+		'To found a colony you need a unit in the Settler profession (equipment: food, lumber, horses and tools - from Europe or from the store of a colony). Move it to the place and press B (Build Settlement).',
+		'Um eine Kolonie zu gründen, braucht man eine Einheit im Beruf Siedlungsgründer (Ausrüstung: Nahrung, Holz, Pferde und Eisenwaren - aus Europa oder aus dem Lager einer Kolonie). Die Einheit an den Ort ziehen und B drücken (Siedlung gründen).'),
+	# game speeds: the same turn counts as CIV4GameSpeedInfo.xml, which evening, no turn limit
+	'TXT_KEY_GAMESPEED_CASUAL_SHORT_HELP': (
+		'Colonization Casual, short: about 110 turns, 3 years per turn - for one evening (2–3 hours with four players). Training, buildings and founding fathers at 35 percent, growth at 50 percent. No turn limit: the game goes on until independence is won.',
+		'Colonization Casual, kurz: etwa 110 Runden, 3 Jahre pro Runde - für einen Abend (2–3 Stunden zu viert). Ausbildung, Gebäude und Gründerväter 35 Prozent, Wachstum 50 Prozent. Kein Rundenlimit: Die Partie läuft, bis die Unabhängigkeit gewonnen ist.'),
+	'TXT_KEY_GAMESPEED_CASUAL_HELP': (
+		'Colonization Casual, medium: about 160 turns, 2 years per turn - for a long evening (3–4 hours with four players). Growth, training, buildings and founding fathers at 50 percent; units in Europe cost half. No turn limit: the game goes on until independence is won.',
+		'Colonization Casual, mittel: etwa 160 Runden, 2 Jahre pro Runde - für einen langen Abend (3–4 Stunden zu viert). Wachstum, Ausbildung, Gebäude und Gründerväter 50 Prozent; Einheiten in Europa kosten die Hälfte. Kein Rundenlimit: Die Partie läuft, bis die Unabhängigkeit gewonnen ist.'),
+	'TXT_KEY_GAMESPEED_CASUAL_LONG_HELP': (
+		'Colonization Casual, long: about 240 turns, 16 months per turn - for two evenings (4–6 hours with four players). Everything at 75 percent. No turn limit: the game goes on until independence is won.',
+		'Colonization Casual, lang: etwa 240 Runden, 16 Monate pro Runde - für zwei Abende (4–6 Stunden zu viert). Alles 75 Prozent. Kein Rundenlimit: Die Partie läuft, bis die Unabhängigkeit gewonnen ist.'),
+	# dashboard one-liners (about 34 characters; the whole sentence is in the tooltip)
+	'TXT_KEY_CASUAL_DASH_COLLAPSED': ('%d1 critical, %d2 warnings, %d3 info', '%d1 kritisch, %d2 Warnungen, %d3 Info'),
+	'TXT_KEY_CASUAL_CARD_MORE': ('More colonies: fold the list', 'Mehr Kolonien: Liste zuklappen'),
+	'TXT_KEY_CASUAL_CARD_TITLE': ('Plans: %d1 running, %d2 to check', 'Pläne: %d1 laufen, %d2 zu prüfen'),
+	'TXT_KEY_CASUAL_DASH_ARMY_KING': ("Army: yours %d1, king's %d2", 'Armee: deine %d1, König %d2'),
+	'TXT_KEY_CASUAL_DASH_INDEPENDENCE_TEAM': ('Team: %d1%% rebels, bells +%d2', 'Team: %d1%% Rebellen, Glocken +%d2'),
+	'TXT_KEY_CASUAL_GUIDE_TITLE': ('First steps (%d1 of %d2)', 'Erste Schritte (%d1 von %d2)'),
+	'TXT_KEY_CASUAL_HINT_NOT_CASUAL': ('Not Casual: %s1 / %s2', 'Kein Casual: %s1 / %s2'),
+	'TXT_KEY_CASUAL_HINT_NOT_CASUAL_REC': (
+		"Start gold, free experts and the king's army differ from Casual. The advice of this panel is made for the Casual difficulty and a Casual speed. For that balance start a new game with them; otherwise just keep it in mind.",
+		'Startgold, freie Experten und die Armee des Königs sind anders als bei Casual. Die Ratschläge dieses Panels sind für die Schwierigkeit Casual und ein Casual-Tempo gemacht. Für diese Balance starte ein neues Spiel damit; sonst behalte es einfach im Hinterkopf.'),
+	'TXT_KEY_CASUAL_HINT_OVERFLOW': ('%s1: %s2 spoils (storage full)', '%s1: %s2 verdirbt (Lager voll)'),
+	'TXT_KEY_CASUAL_HINT_UNHAPPY': ('%s1: unrest soon (-%d2/+%d3)', '%s1: Unruhe droht (-%d2/+%d3)'),
+	'TXT_KEY_CASUAL_HINT_UNREST': ('%s1: unrest, %d2 more turn(s)', '%s1: Unruhe, noch %d2 Runde(n)'),
+	'TXT_KEY_CASUAL_HINT_UNREST_REC': (
+		'(-: discontent, +: contentment) Build a church or tavern, put a preacher to work, store beer or rum, keep a soldier in the colony.',
+		'(-: Unzufriedenheit, +: Zufriedenheit) Kirche oder Taverne bauen, Prediger einsetzen, Bier oder Rum einlagern, einen Soldaten in der Kolonie lassen.'),
+	'TXT_KEY_CASUAL_HINT_BELLS': ('No liberty bells', 'Keine Freiheitsglocken'),
+	'TXT_KEY_CASUAL_HINT_BUILT_SUGGEST': ('%s1: %s2 done soon, then %s3?', '%s1: %s2 bald fertig, dann %s3?'),
+	'TXT_KEY_CASUAL_HINT_ROUTE': ('%s1: %s2 not sent to %s3', '%s1: %s2 kommt nicht nach %s3'),
+	'TXT_KEY_CASUAL_HINT_DOCKS': ('%d1 units on the Europe docks', '%d1 Einheiten am Kai in Europa'),
+	'TXT_KEY_CASUAL_HINT_STORAGE_SOON': ('%s1: %s2 full in %d3 turns', '%s1: %s2 voll in %d3 Runden'),
+	'TXT_KEY_CASUAL_HINT_SUGGEST': ('%s1 builds nothing: %s2?', '%s1 baut nichts: %s2?'),
+	'TXT_KEY_CASUAL_INDEP_MUSKETS': ('Guns: %d1 in stock, %d2 needed', 'Schusswaffen: %d1 da, %d2 nötig'),
+	'TXT_KEY_CASUAL_INDEP_HORSES': ('Horses: %d1 (%d2 per dragoon)', 'Pferde: %d1 (%d2 je Dragoner)'),
+	'TXT_KEY_CASUAL_INDEP_ARTILLERY_NONE': ('Artillery: none - build or buy', 'Artillerie: keine - bauen/kaufen'),
+	'TXT_KEY_CASUAL_INDEP_COLONY': ('%s1: %d2/%d3 soldiers, %s4', '%s1: %d2/%d3 Soldaten, %s4'),
+	'TXT_KEY_CASUAL_INDEP_REST': ('+%d1 colonies with gaps, %d2 ready', '+%d1 Kolonien mit Lücken, %d2 bereit'),
+	'TXT_KEY_CASUAL_LAGE_FOUND': ('Found capital on green square', 'Hauptstadt auf grünem Feld gründen'),
+	'TXT_KEY_CASUAL_LAGE_SECOND': (None, 'Zweite Kolonie auf grauem Feld'),
+	'TXT_KEY_CASUAL_LAGE_PIONEER': ('Pioneer: road, first special field', 'Pionier: Straße, erstes Sonderfeld'),
+	'TXT_KEY_CASUAL_LAGE_TRAIN': (None, 'Kolonisten im Dorf lernen lassen'),
+	'TXT_KEY_CASUAL_LAGE_BUY_HAVE': ('Food expert: there from the start', 'Nahrungs-Experte: schon da'),
+	'TXT_KEY_CASUAL_LAGE_WAGON_SHIP': ('Ship route instead of a wagon', 'Schiffsroute statt Wagen'),
+})
+ADD.update({
+	# decisions: one short line on the panel, the sentence of the old key in the tooltip
+	'TXT_KEY_CASUAL_DECIDE_SITE_LINE': ('New: %s1 near %s2, +%d3 gold', 'Neu: %s1 bei %s2, +%d3 Gold'),
+	'TXT_KEY_CASUAL_DECIDE_EXPERT_LINE': ('Buy (+%d2 gold): %s1', 'Kaufen (+%d2 Gold): %s1'),
+	'TXT_KEY_CASUAL_DECIDE_EXPERT_LINE_AFRICA': ('Buy (Africa, +%d2 gold): %s1', 'Kaufen (Afrika, +%d2 Gold): %s1'),
+	'TXT_KEY_CASUAL_DECIDE_EXPERT_AFRICA': ('Buy: %s1 for %s2 (about %d3 gold in Africa, Shift+F2; Europe does not sell it) - brings about +%d4 gold per turn.',
+		'Kaufen: %s1 für %s2 (etwa %d3 Gold in Afrika, Umschalt+F2; Europa verkauft ihn nicht) - bringt etwa +%d4 Gold je Runde.'),
+	'TXT_KEY_CASUAL_DECIDE_CHAIN_LINE': ('Process %s1: +%d2 gold', '%s1 verarbeiten: +%d2 Gold'),
+	'TXT_KEY_CASUAL_DECIDE_SAIL_LINE': ('%s1: goods for %d2 gold', '%s1: Waren für %d2 Gold'),
+	'TXT_KEY_CASUAL_DECIDE_OVERFLOW_LINE': ('%s1: storage nearly full', '%s1: Lager fast voll'),
+	'TXT_KEY_CASUAL_DECIDE_CARGO_LINE': ('%s1: cargo for %d2 gold', '%s1: Ladung für %d2 Gold'),
+	# custom house hint (0.15)
+	'TXT_KEY_CASUAL_HINT_CUSTOM_HOUSE': ('%s1: build a Custom House', '%s1: Zollhaus bauen'),
+	'TXT_KEY_CASUAL_HINT_CUSTOM_HOUSE_REC': ('Goods spoil in your port. The Custom House sells the surplus every turn by itself - ships never sail on their own.',
+		'In deinem Hafen verderben Waren. Das Zollhaus verkauft den Überschuss jede Runde von selbst - Schiffe segeln nie von allein.'),
+})
+_GUN = ('DE', 'Schießpulver-Einheiten', 'Einheiten mit Schusswaffen')
+SUB.update({
+	'TXT_KEY_CONCEPT_CASUAL_BTP_PEDIA': [
+		('EN', 'about 60 trade goods instead of 16', '24 trade goods instead of 16'),
+		('EN', 'colonies have health (coast and hills help) and contentment. Unhappy colonies riot, happy ones celebrate. Crime and law matter in big colonies.',
+			'from 8 citizens on, health (coast and hills help) and contentment count, from 12 on crime too. Riots and festivals only happen from 16 citizens on.'),
+		('DE', 'rund 60 Handelswaren statt 16', '24 Handelswaren statt 16'),
+		('DE', 'Siedler brauchen Nahrung', 'Siedlungsgründer brauchen Nahrung'),
+		('DE', 'Kolonien haben Gesundheit (Küste und Hügel helfen) und Zufriedenheit. Unzufriedene Kolonien machen Unruhe, zufriedene feiern Feste. In großen Kolonien zählen Kriminalität und Ordnung.',
+			'Ab 8 Einwohnern zählen Gesundheit (Küste und Hügel helfen) und Zufriedenheit, ab 12 auch Kriminalität. Unruhen und Feste gibt es erst ab 16 Einwohnern.')],
+	'TXT_KEY_CASUAL_LAGE_FOUND_DO': [('EN', 'press B (found colony)', 'press B (Build Settlement)'), ('DE', 'drück B (Kolonie gründen)', 'drück B (Siedlung gründen)')],
+	'TXT_KEY_CASUAL_LAGE_CONFIRM_DO': [('EN', "under 'Colony plans'", "under 'Plans'"), ('DE', 'bei „Stadtpläne“', 'bei „Pläne“')],
+	'TXT_KEY_GAMEOPTION_FAIR_START_HELP': [('DE', 'Caravela Redonda', 'Quersegelkaravelle')],
+	'TXT_KEY_GAMEOPTION_NO_MORE_VARIABLES_HIDDEN_HELP': [('DE', 'angzeigt', 'angezeigt')],
+	'TXT_KEY_GAMEOPTION_DEACTIVATE_HEMISPHERE_RESTRICTIONS': [('DE', 'Hemispheren', 'Hemisphären')],
+	'TXT_KEY_GAMEOPTION_UNREST_TURNS_DEPEND_ON_CITY_SIZE_HELP': [('DE', 'erobertert', 'eroberte'), ('DE', 'läger', 'länger')],
+	'TXT_KEY_FATHER_BENJAMIN_KISSAM_STRATEGY': [('DE', '1 bis 4 Recht mehr', '1 bis 4 Justiz mehr')],
+	'TXT_KEY_FATHER_ETHAN_ALLEN_STRATEGY': [_GUN],
+	'TXT_KEY_FATHER_DOM_PEDRO_I_STRATEGY': [('DE', 'berittenen und Schießpulver-Einheiten', 'berittenen Einheiten und Einheiten mit Schusswaffen')],
+	'TXT_KEY_FATHER_PAUL_CHOMEDEY_DE_MAISONNEUVE_STRATEGY': [_GUN, _GUN],
+	'TXT_KEY_BONUS_LLAMA_PEDIA': [('DE', 'Llamas[COLOR_REVERT]', 'Lamas[COLOR_REVERT]')],
+	'TXT_KEY_BONUS_SHRIMP_PEDIA': [('DE', 'Shrimps[COLOR_REVERT]', 'Garnelen[COLOR_REVERT]')],
+	'TXT_KEY_BONUS_IGUANA_PEDIA': [('DE', 'Iguana[COLOR_REVERT]', 'Leguane[COLOR_REVERT]')],
+})
+# one word per thing in the casual texts (NAMEN.md): Eisenwaren (YIELD_TOOLS), Schusswaffen / guns (YIELD_MUSKETS),
+# Kolonie instead of Stadt; whole words only (Hauptstadt, Waldstadt, Werkzeugschmied stay)
+TERMS = [('DE', r'\bWerkzeuge?\b', 'Eisenwaren'), ('DE', r'\bMusketen\b', 'Schusswaffen'), ('DE', r'\bStädte\b', 'Kolonien'),
+	('DE', r'\bStadt\b', 'Kolonie'), ('DE', r'\bStadtpläne\b', 'Koloniepläne'), ('DE', r'\bStadtrollen\b', 'Kolonierollen'),
+	('DE', r'\b(?:Stadtbildschirm|Koloniebildschirm)\b', 'Kolonie-Bildschirm'), ('EN', r'\bmuskets\b', 'guns'), ('EN', r'\bMuskets\b', 'Guns')]
+def terms_for(tag):
+	return tag.startswith('TXT_KEY_CASUAL_') or tag in ('TXT_KEY_CONCEPT_CASUAL_BTP_PEDIA', 'TXT_KEY_HINT_28')
 
 
 LANGS = {'EN': 'English', 'DE': 'German'}
@@ -819,6 +977,7 @@ def subst(tag, lang, text, old, new):
 
 def apply(tag, b):
 	n = 0
+	old_en = get_lang(b, 'English')
 	for lang, i in (('English', 0), ('German', 1)):
 		v = None
 		if tag in FIX and FIX[tag][i] is not None:
@@ -829,9 +988,24 @@ def apply(tag, b):
 		for l, old, new in SUB.get(tag, ()):
 			if LANGS[l] == lang:
 				v = subst(tag, lang, v if v is not None else cur, old, new)
+		if terms_for(tag):
+			t = v if v is not None else cur
+			if t is not None:
+				for l, pat, new in TERMS:
+					if LANGS[l] == lang:
+						t = re.sub(pat, new, t)
+				if t != cur or v is not None:
+					v = t
 		if v is not None:
 			b, c = set_lang(b, lang, v)
 			n += c
+	# languages without a translation carry the English text: they follow a changed English
+	new_en = get_lang(b, 'English')
+	if old_en is not None and new_en != old_en:
+		for lang in ('French', 'Italian', 'Spanish'):
+			if get_lang(b, lang) == old_en:
+				b, c = set_lang(b, lang, new_en)
+				n += c
 	return b, n
 
 WANTED = set(FIX) | set(SECTION) | set(SUB)
@@ -846,7 +1020,7 @@ for path in paths:
 		if not tag:
 			continue
 		found.add(tag.group(1))
-		if tag.group(1) not in WANTED:
+		if tag.group(1) not in WANTED and not terms_for(tag.group(1)):
 			continue
 		b, c = apply(tag.group(1), m.group(0))
 		changed += c

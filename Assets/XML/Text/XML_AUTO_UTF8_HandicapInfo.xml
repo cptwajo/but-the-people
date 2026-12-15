@@ -10,11 +10,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HANDICAP_CASUAL_HELP</Tag>
-		<English>Casual difficulty for a relaxed cooperative evening: about 2000 gold at the start, plus an experienced scout and an experienced pioneer who wait on the Europe docks (pick them up with a ship or the emigrant ship); otherwise like Pilgrim.</English>
-		<French>Casual difficulty for a relaxed cooperative evening: about 2000 gold at the start, plus an experienced scout and an experienced pioneer who wait on the Europe docks (pick them up with a ship or the emigrant ship); otherwise like Pilgrim.</French>
-		<German>Casual-Schwierigkeit für einen entspannten Koop-Abend: rund 2000 Gold zu Beginn, dazu ein erfahrener Späher und ein erfahrener Pionier, die am Kai in Europa warten (mit dem Schiff oder dem Auswandererschiff abholen); sonst wie Pilger.</German>
-		<Italian>Casual difficulty for a relaxed cooperative evening: about 2000 gold at the start, plus an experienced scout and an experienced pioneer who wait on the Europe docks (pick them up with a ship or the emigrant ship); otherwise like Pilgrim.</Italian>
-		<Spanish>Casual difficulty for a relaxed cooperative evening: about 2000 gold at the start, plus an experienced scout and an experienced pioneer who wait on the Europe docks (pick them up with a ship or the emigrant ship); otherwise like Pilgrim.</Spanish>
+		<English>Casual difficulty for a relaxed cooperative evening: about 2000 gold at the start, plus an experienced scout and an experienced pioneer. With Fair Start they sail on your start ship; without it they wait on the Europe docks (pick them up with a ship or the emigrant ship). Everything else as on Pilgrim.</English>
+		<French>Casual difficulty for a relaxed cooperative evening: about 2000 gold at the start, plus an experienced scout and an experienced pioneer. With Fair Start they sail on your start ship; without it they wait on the Europe docks (pick them up with a ship or the emigrant ship). Everything else as on Pilgrim.</French>
+		<German>Casual-Schwierigkeit für einen entspannten Koop-Abend: rund 2000 Gold zu Beginn, dazu ein erfahrener Späher und ein erfahrener Pionier. Mit „Fairer Start“ fahren sie auf deinem Startschiff mit, ohne die Option warten sie am Kai in Europa (mit dem Schiff oder dem Auswandererschiff abholen). Alles andere wie bei Pilger.</German>
+		<Italian>Casual difficulty for a relaxed cooperative evening: about 2000 gold at the start, plus an experienced scout and an experienced pioneer. With Fair Start they sail on your start ship; without it they wait on the Europe docks (pick them up with a ship or the emigrant ship). Everything else as on Pilgrim.</Italian>
+		<Spanish>Casual difficulty for a relaxed cooperative evening: about 2000 gold at the start, plus an experienced scout and an experienced pioneer. With Fair Start they sail on your start ship; without it they wait on the Europe docks (pick them up with a ship or the emigrant ship). Everything else as on Pilgrim.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HANDICAP_PILGRIM</Tag>

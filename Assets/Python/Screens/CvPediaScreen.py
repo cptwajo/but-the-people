@@ -49,6 +49,9 @@ CASUAL_LOCKED_BUILDINGCLASSES_EUROPEAN = """BUILDINGCLASS_GREAT_TOOL_FACTORY BUI
 BUILDINGCLASS_GREAT_WHEELWRIGHTS_WORKSHOP BUILDINGCLASS_GREAT_CATHEDRAL BUILDINGCLASS_MINSTER BUILDINGCLASS_GREAT_UNIVERSITY
 BUILDINGCLASS_GREAT_SHIPYARD BUILDINGCLASS_CITADEL BUILDINGCLASS_GREAT_BASTION BUILDINGCLASS_CUSTOM_OFFICE
 BUILDINGCLASS_CENTRAL_CITY_MARKET BUILDINGCLASS_TRAIN_STATION""".split()
+# builds forbidden for everybody (CIV_EFFECT_DEFAULT_ALL, REMOVED_BUILDS of economy_apply.py)
+CASUAL_LOCKED_BUILDS = """BUILD_QUARRY BUILD_CLAY_PIT BUILD_SALINA BUILD_VINEYARD BUILD_COLLECTORS_POST
+BUILD_COLLECTORS_POST2 BUILD_DESERT_IRRIGATION""".split()
 
 g_casualHidden = {}
 
@@ -99,6 +102,46 @@ def casualBuildHidden(szKind):
 				kInfo = gc.getBonusInfo(i)
 				if kInfo.getPlacementOrder() < 0 and kInfo.getConstAppearance() <= 0:
 					dHidden[i] = True
+		elif szKind == "improvement":
+			# hidden: every build that creates it is locked (quarry, clay pit, ...), plus the upgrade
+			# stages that only these improvements grow into (large quarry, ...). Improvements that no
+			# build creates (goody huts, native or map placed ones) stay visible.
+			dLocked = casualTypeDict(CASUAL_LOCKED_BUILDS)
+			dOpen = {}
+			dLockedOnly = {}
+			for i in range(gc.getNumBuildInfos()):
+				kBuild = gc.getBuildInfo(i)
+				iImprovement = kBuild.getImprovement()
+				if iImprovement >= 0:
+					if dLocked.has_key(kBuild.getType()):
+						dLockedOnly[iImprovement] = True
+					else:
+						dOpen[iImprovement] = True
+			for iImprovement in dLockedOnly.keys():
+				if not dOpen.has_key(iImprovement):
+					dHidden[iImprovement] = True
+			dSources = {}
+			for i in range(gc.getNumImprovementInfos()):
+				iUpgrade = gc.getImprovementInfo(i).getImprovementUpgrade()
+				if iUpgrade >= 0 and iUpgrade != i:
+					if not dSources.has_key(iUpgrade):
+						dSources[iUpgrade] = []
+					dSources[iUpgrade].append(i)
+			bChanged = True
+			iPass = 0
+			while bChanged and iPass < 10:
+				bChanged = False
+				iPass += 1
+				for iUpgrade in dSources.keys():
+					if dHidden.has_key(iUpgrade) or dOpen.has_key(iUpgrade):
+						continue
+					bAllHidden = True
+					for iSource in dSources[iUpgrade]:
+						if not dHidden.has_key(iSource):
+							bAllHidden = False
+					if bAllHidden:
+						dHidden[iUpgrade] = True
+						bChanged = True
 	except:
 		# never break the pedia: show everything
 		dHidden = {}
