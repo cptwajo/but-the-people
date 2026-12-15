@@ -53,6 +53,7 @@ namespace CasualEconomy
 		int iProfit;		// goods only (x100), what the site earns per turn at target size
 		int iForestPlots;	// forest plots that stay
 		int iPopulation;	// citizens the food supports, at most the target size
+		int iForeignPlots;	// Casual: work area plots owned by others that the city cannot use (natives beyond radius 1)
 		CasualRoleTypes eRole;
 		YieldTypes eMainYield;
 		int aiYieldValue[NUM_YIELD_TYPES];

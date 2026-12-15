@@ -343,7 +343,12 @@ def units():
 		if c in REMOVED_SHIPS:
 			b = re.sub(r'<PrereqBuilding>\w+</PrereqBuilding>', '<PrereqBuilding>%s</PrereqBuilding>' % DISABLED_PREREQ, b, count=1)
 		if t in AFRICA_EXPERTS:
-			b = set_or_insert(b, 'iAfricaCost', AFRICA_EXPERTS[t], 'iEuropeCostIncrease')
+			# schema order: Europe, Port Royal, Africa - a wrong order stops the game at "XML Load Error"
+			b = re.sub(r'([ \t]*<iAfricaCost>[^<]*</iAfricaCost>\r?\n[ \t]*<iAfricaCostIncrease>[^<]*</iAfricaCostIncrease>\r?\n)([ \t]*<iPortRoyalCost>[^<]*</iPortRoyalCost>\r?\n[ \t]*<iPortRoyalCostIncrease>[^<]*</iPortRoyalCostIncrease>\r?\n)', r'\2\1', b)
+			after = 'iEuropeCostIncrease'
+			if '<iPortRoyalCostIncrease>' in b:
+				after = 'iPortRoyalCostIncrease'
+			b = set_or_insert(b, 'iAfricaCost', AFRICA_EXPERTS[t], after)
 			b = set_or_insert(b, 'iAfricaCostIncrease', 100, 'iAfricaCost')
 			if t not in EUROPE_PLOT_EXPERTS:
 				b = re.sub(r'(<iEuropeCost>)-?\d+(</iEuropeCost>)', r'\g<1>-1\g<2>', b)
@@ -550,7 +555,7 @@ def trait_remap():
 SLIM_BUILDING_CLASSES = """GREAT_TOOL_FACTORY GREAT_ARSENAL GREAT_WHEELWRIGHTS_WORKSHOP GREAT_CATHEDRAL MINSTER
 GREAT_UNIVERSITY GREAT_SHIPYARD CITADEL GREAT_BASTION CUSTOM_OFFICE CENTRAL_CITY_MARKET TRAIN_STATION""".split()
 # the trek (4 slots, needs a lumber mill) stays as the big wagon
-SLIM_UNIT_CLASSES = 'STAGECOACH CARRIER TRAIN'.split()
+SLIM_UNIT_CLASSES = """STAGECOACH CARRIER TRAIN""".split()
 
 def slim():
 	rel = 'CivEffects/CIV4CivEffectsInfos.xml'
@@ -579,8 +584,186 @@ def slim():
 	save(rel, s)
 	log.append('less depth: colonial players cannot build %d buildings and %d land transports' % (len(SLIM_BUILDING_CLASSES), len(SLIM_UNIT_CLASSES)))
 
+# ---------------------------------------------------------------- 13. price gaps (ENTWURF-1.0.md 5.2 "Preisabstände")
+# Every processing step must pay: the finished good sells for at least 1.5 times, better about 2 times,
+# the value of the raw goods one unit consumes (economy_check.py fails below 1.5).
+# Silver was the outlier (39.5 raw against 16 for silverware): silver comes down, silverware and the
+# two-input goods (padded furniture, lined coats: 2 inputs of about 10 each) go up, muskets a little.
+# per location: (iBuyLow, iBuyHigh, iBuyLowInit, iBuyHighInit); iSellPriceDifference stays as it is
+PRICE_GAPS = {
+	'GOLD':                 {'EUROPE': (6, 13, 11, 13), 'AFRICA': (6, 12, 11, 12), 'PORT_ROYAL': (6, 13, 12, 13)},
+	'LUXURY_GOODS':         {'EUROPE': (18, 38, 36, 38), 'AFRICA': (19, 40, 38, 40), 'PORT_ROYAL': (19, 40, 38, 40)},
+	'PADDED_FURNITURE':     {'EUROPE': (19, 39, 37, 39), 'AFRICA': (18, 38, 36, 38), 'PORT_ROYAL': (18, 39, 37, 39)},
+	'PADDED_LEATHER_COATS': {'EUROPE': (19, 39, 37, 39), 'AFRICA': (17, 37, 35, 37), 'PORT_ROYAL': (17, 37, 35, 37)},
+	'MUSKETS':              {'EUROPE': (6, 13, 12, 13)},
+}
+# natives sold silver for 20 when Europe paid 39.5: keep about half of the Europe price
+NATIVE_PRICE_GAPS = {'GOLD': {'iNativeSellPrice': 6}}
+
+def price_gaps():
+	rel = 'Terrain/CIV4YieldInfos.xml'
+	s = load(rel)
+	def fn(b, t):
+		y = t[6:]
+		for loc, vals in PRICE_GAPS.get(y, {}).items():
+			def table(m):
+				p = m.group(0)
+				for tag, v in zip(('iBuyLow', 'iBuyHigh', 'iBuyLowInit', 'iBuyHighInit'), vals):
+					p = re.sub(r'(<%s>)-?\d+(</%s>)' % (tag, tag), r'\g<1>%d\g<2>' % v, p, count=1)
+				return p
+			b = re.sub(r'<PriceTable>\s*<location>TRADE_LOCATION_%s</location>.*?</PriceTable>' % loc, table, b, count=1, flags=re.S)
+		for tag, v in NATIVE_PRICE_GAPS.get(y, {}).items():
+			b = re.sub(r'(<%s>)-?\d+(</%s>)' % (tag, tag), r'\g<1>%d\g<2>' % v, b, count=1)
+		return b
+	s, n = map_entries(s, 'YieldInfo', fn)
+	save(rel, s)
+	log.append('price gaps: %d goods changed (%d with new prices)' % (n, len(PRICE_GAPS)))
+
+# ---------------------------------------------------------------- 14. buildings whose workplaces nobody can fill any more
+# market (household goods / field tools traders), docks (sailcloth maker), stables (milkmaids): every profession of their
+# special building type is removed. The slots go (economy_check.py checks it); storage, market, harbour and horse modifiers stay.
+NO_WORKER_BUILDINGS = """MARKET TOWN_MARKET DOCK DRYDOCK SHIPYARD STABLE RANCH HORSE_MARKET""".split()
+# third steps of a chain get +50 % on their product; the silverworks lost it with spices and salt
+THIRD_TIER_MODIFIERS = {'SPICE_TRADERS_HALL': [('LUXURY_GOODS', 50)]}
+
+def yield_modifiers_xml(ind, nl, mods, value_tag):
+	rows = ''.join('%s\t<YieldModifier>%s%s\t\t<YieldType>YIELD_%s</YieldType>%s%s\t\t<%s>%d</%s>%s%s\t</YieldModifier>%s'
+		% (ind, nl, ind, y, nl, ind, value_tag, v, value_tag, nl, ind, nl) for y, v in mods)
+	return '<YieldModifiers>%s%s%s</YieldModifiers>' % (nl, rows, ind)
+
+def building_slots():
+	rel = 'Buildings/CIV4BuildingInfos.xml'
+	s = load(rel)
+	nl = nl_of(s)
+	def fn(b, t):
+		name = t[9:]
+		if name in NO_WORKER_BUILDINGS:
+			for tag in ('iMaxWorkers', 'iProfessionOutput'):
+				b = re.sub(r'(<%s>)-?\d+(</%s>)' % (tag, tag), r'\g<1>0\g<2>', b, count=1)
+		if name in THIRD_TIER_MODIFIERS:
+			ind = re.search(r'([ \t]*)<YieldModifiers', b).group(1)
+			b = re.sub(r'<YieldModifiers>.*?</YieldModifiers>|<YieldModifiers/>',
+				lambda m: yield_modifiers_xml(ind, nl, THIRD_TIER_MODIFIERS[name], 'iModifier'), b, count=1, flags=re.S)
+		return b
+	s, n = map_entries(s, 'BuildingInfo', fn)
+	save(rel, s)
+	log.append('buildings: %d without workplaces, %d third steps with +50 %%' % (len(NO_WORKER_BUILDINGS), len(THIRD_TIER_MODIFIERS)))
+
+# ---------------------------------------------------------------- 15. cargo units carry the name of their good (ship and wagon tooltips)
+def cargo_names():
+	ys = load('Terrain/CIV4YieldInfos.xml')
+	desc = {}
+	for b in re.findall(r'<YieldInfo>.*?</YieldInfo>', ys, re.S):
+		y = re.search(r'<Type>YIELD_(\w+)</Type>', b).group(1)
+		if y in KEEP and '<bCargo>1</bCargo>' in b:
+			desc['UNIT_' + y] = re.search(r'<Description>(\w+)</Description>', b).group(1)
+	rel = 'Units/CIV4UnitInfos.xml'
+	s = load(rel)
+	def fn(b, t):
+		if t not in desc:
+			return b
+		return re.sub(r'<Description>\w+</Description>', '<Description>%s</Description>' % desc[t], b, count=1)
+	s, n = map_entries(s, 'UnitInfo', fn)
+	save(rel, s)
+	log.append('cargo units named like their good: %d changed' % n)
+
+# ---------------------------------------------------------------- 16. founding fathers whose bonus was only on removed goods, or on locked steps
+# trait: {list tag: [(class or None, yield or unit class, value)]}; the list is written as given (replaces the old one)
+FATHER_BONUS = {
+	# hemp and sailcloth in the docks -> production in the docks (ships are built there)
+	'TRAIT_ROBERT_MORRIS': {'BuildingYieldChanges': [('DOCK', 'HAMMERS', 1), ('DRYDOCK', 'HAMMERS', 2), ('SHIPYARD', 'HAMMERS', 3)]},
+	# wool and wool cloth at the weaver -> the seamstress: formal clothes at the tailor
+	'TRAIT_BETSY_ROSS': {'BuildingYieldChanges': [('TAILOR_HOUSE', 'FESTIVE_CLOTHES', 1), ('TAILOR_SHOP', 'FESTIVE_CLOTHES', 2), ('TAILOR_FACTORY', 'FESTIVE_CLOTHES', 3)]},
+	# cheese in the stables -> horses in the stables
+	'TRAIT_JOHN_MAURICE': {'BuildingYieldChanges': [('STABLE', 'HORSES', 1), ('RANCH', 'HORSES', 2), ('HORSE_MARKET', 'HORSES', 3)]},
+	# cattle and sheep +20 % -> horses +20 % (the breeder)
+	'TRAIT_ROBERT_BAKEWELL': {'YieldModifiers': [(None, 'HORSES', 20)]},
+	# chicken +20 % -> food +10 % (he saved starving Jamestown)
+	'TRAIT_THOMAS_WEST_DE_LA_WARR': {'YieldModifiers': [(None, 'FOOD', 10)]},
+	# coca leaves +35 % -> health +25 % (the physician)
+	'TRAIT_NICOLAS_MONARDES': {'YieldModifiers': [(None, 'HEALTH', 25)]},
+	# whale oil +25 %, whaling boats +1 move -> caravels +1 move (his free whaling boats are caravels now)
+	'TRAIT_WILLEM_BARENTS': {'YieldModifiers': [], 'UnitMoveChanges': [(None, 'CARAVEL', 1)]},
+}
+# locked 4th and 5th steps (SLIM_BUILDING_CLASSES, SLIM_UNIT_CLASSES): a father's bonus moves to the highest step that stays;
+# a yield bonus there rises to the value of the first locked step
+LOCKED_STEP = {'GREAT_UNIVERSITY': 'UNIVERSITY', 'GREAT_CATHEDRAL': 'CATHEDRAL', 'MINSTER': 'CATHEDRAL',
+	'GREAT_ARSENAL': 'ARSENAL', 'GREAT_TOOL_FACTORY': 'TOOL_FACTORY', 'GREAT_SHIPYARD': 'SHIPYARD',
+	'CENTRAL_CITY_MARKET': 'TOWN_MARKET', 'CUSTOM_OFFICE': 'CUSTOM_HOUSE', 'GREAT_WHEELWRIGHTS_WORKSHOP': 'WHEELWRIGHTS_WORKSHOP',
+	'CITADEL': 'STRONGHOLD', 'STAGECOACH': 'TREK', 'CARRIER': 'TREK', 'TRAIN': 'TREK'}
+
+def trait_list_xml(tag, rows, ind, nl):
+	if not rows:
+		return '<%s/>' % tag
+	i1, i2, i3, i4 = ind + '\t', ind + '\t\t', ind + '\t\t\t', ind + '\t\t\t\t'
+	out = []
+	for c, y, v in rows:
+		if tag == 'BuildingYieldChanges':
+			out.append('%s<BuildingYieldChange>%s%s<BuildingClassType>BUILDINGCLASS_%s</BuildingClassType>%s%s<BuildingYields>%s'
+				'%s<YieldChange>%s%s<YieldType>YIELD_%s</YieldType>%s%s<iYieldChange>%d</iYieldChange>%s%s</YieldChange>%s'
+				'%s</BuildingYields>%s%s</BuildingYieldChange>%s'
+				% (i1, nl, i2, c, nl, i2, nl, i3, nl, i4, y, nl, i4, v, nl, i3, nl, i2, nl, i1, nl))
+		elif tag == 'YieldModifiers':
+			out.append('%s<YieldModifier>%s%s<YieldType>YIELD_%s</YieldType>%s%s<iYield>%d</iYield>%s%s</YieldModifier>%s'
+				% (i1, nl, i2, y, nl, i2, v, nl, i1, nl))
+		elif tag == 'UnitMoveChanges':
+			out.append('%s<UnitMoveChange>%s%s<UnitClass>UNITCLASS_%s</UnitClass>%s%s<iChange>%d</iChange>%s%s</UnitMoveChange>%s'
+				% (i1, nl, i2, y, nl, i2, v, nl, i1, nl))
+	return '<%s>%s%s%s</%s>' % (tag, nl, ''.join(out), ind, tag)
+
+def locked_steps(b):
+	"move bonuses on locked classes to the highest step that stays (only father traits)"
+	# yields per building: the step that stays gets the value of the first locked step if that is higher
+	entries = re.findall(r'<BuildingYieldChange>\s*<BuildingClassType>BUILDINGCLASS_(\w+)</BuildingClassType>\s*<BuildingYields>(.*?)</BuildingYields>', b, re.S)
+	have = dict((c, dict(re.findall(r'<YieldType>YIELD_(\w+)</YieldType>\s*<iYieldChange>(-?\d+)<', ys))) for c, ys in entries)
+	for c, ys in entries:
+		new = LOCKED_STEP.get(c)
+		if not new or new not in have:
+			continue
+		for y, v in re.findall(r'<YieldType>YIELD_(\w+)</YieldType>\s*<iYieldChange>(-?\d+)<', ys):
+			cur = have[new].get(y)
+			if cur is not None and int(v) > int(cur) and not have[new].get('_raised_' + y):
+				b = re.sub(r'(<BuildingClassType>BUILDINGCLASS_%s</BuildingClassType>\s*<BuildingYields>.*?<YieldType>YIELD_%s</YieldType>\s*<iYieldChange>)-?\d+' % (new, y),
+					r'\g<1>%s' % v, b, count=1, flags=re.S)
+				have[new][y] = v
+				have[new]['_raised_' + y] = True	# first locked step only
+	for inner, key in (('BuildingYieldChange', 'BuildingClassType'), ('BuildingProductionModifier', 'BuildingClass'),
+			('UnitMoveChange', 'UnitClass'), ('UnitStrengthModifier', 'UnitClass')):
+		prefix = 'UNITCLASS_' if key == 'UnitClass' else 'BUILDINGCLASS_'
+		present = set(re.findall(r'<%s>\s*<%s>%s(\w+)</%s>' % (inner, key, prefix, key), b))
+		for c in sorted(present):
+			new = LOCKED_STEP.get(c)
+			if not new:
+				continue
+			pat = r'[ \t]*<%s>\s*<%s>%s%s</%s>.*?</%s>[ \t]*\r?\n' % (inner, key, prefix, c, key, inner)
+			if new in present or inner == 'BuildingYieldChange':
+				b = re.sub(pat, '', b, count=1, flags=re.S)	# the step that stays has its own bonus already
+			else:
+				b = b.replace('<%s>%s%s</%s>' % (key, prefix, c, key), '<%s>%s%s</%s>' % (key, prefix, new, key), 1)
+				present.add(new)
+	return b
+
+def father_bonuses():
+	fathers = set(re.findall(r'<Trait>(\w+)</Trait>', load('GameInfo/CIV4FatherInfos.xml')))
+	rel = 'Civilizations/CIV4TraitInfos.xml'
+	s = load(rel)
+	nl = nl_of(s)
+	def fn(b, t):
+		for tag, rows in FATHER_BONUS.get(t, {}).items():
+			ind = re.search(r'([ \t]*)<%s[ />]' % tag, b).group(1)
+			b = re.sub(r'<%s>.*?</%s>|<%s/>' % (tag, tag, tag), lambda m: trait_list_xml(tag, rows, ind, nl), b, count=1, flags=re.S)
+		if t in fathers:
+			b = locked_steps(b)
+			for tag in ('BuildingYieldChanges', 'BuildingProductionModifiers', 'UnitMoveChanges', 'UnitStrengthModifiers'):
+				b = empty_to_short(b, tag)
+		return b
+	s, n = map_entries(s, 'TraitInfo', fn)
+	save(rel, s)
+	log.append('founding fathers: %d traits changed (new bonus or locked steps)' % n)
+
 trait_remap()
 goods()
+price_gaps()
 for rel, tag in [('Terrain/CIV4TerrainInfos.xml', 'TerrainInfo'), ('Terrain/CIV4FeatureInfos.xml', 'FeatureInfo'),
 		('Terrain/CIV4ImprovementInfos.xml', 'ImprovementInfo'), ('Units/CIV4BuildInfos.xml', 'BuildInfo'),
 		('Civilizations/CIV4TraitInfos.xml', 'TraitInfo'), ('GameInfo/CIV4CivicInfos.xml', 'CivicInfo'),
@@ -600,5 +783,8 @@ disabled_list(events())
 event_params()
 slim()
 names()
+building_slots()
+cargo_names()
+father_bonuses()
 for l in log:
 	print(l)

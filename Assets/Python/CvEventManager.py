@@ -940,7 +940,8 @@ class CvEventManager:
 		popup.createPullDown(2)
 		popup.addPullDownString(localText.getText("TXT_KEY_NO_YIELD", ()), -1, 2)
 		for i in range( YieldTypes.NUM_YIELD_TYPES ):
-			if (gc.getYieldInfo(i).isCargo()):
+			# Casual: goods taken out of the game (no Europe price) are not offered
+			if (gc.getYieldInfo(i).isCargo() and gc.getYieldInfo(i).getBuyPriceLow() > 0):
 				popup.addPullDownString(gc.getYieldInfo(i).getDescription(), i, 2)
 
 		popup.launch(True, PopupStates.POPUPSTATE_IMMEDIATE)
@@ -1001,7 +1002,8 @@ class CvEventManager:
 		popup.setBodyString(localText.getText("TXT_KEY_YIELD", ()), CvUtil.FONT_LEFT_JUSTIFY)
 		popup.createPullDown(2)
 		for i in range( YieldTypes.NUM_YIELD_TYPES ):
-			if (gc.getYieldInfo(i).isCargo()):
+			# Casual: goods taken out of the game are not offered, except the one the route carries now
+			if (gc.getYieldInfo(i).isCargo() and (gc.getYieldInfo(i).getBuyPriceLow() > 0 or i == pRoute.getYield())):
 				popup.addPullDownString(gc.getYieldInfo(i).getDescription(), i, 2)
 		popup.setSelectedPulldownID(pRoute.getYield(), 2);
 

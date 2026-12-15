@@ -106,7 +106,8 @@ class CvTradeRoutesAdvisor:
 		self.YieldList = []
 		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
 			kYield = gc.getYieldInfo(iYield)
-			if kYield.isCargo():
+			# Casual: goods taken out of the game have no price and are not offered (same test as CvEuropeScreen.py)
+			if kYield.isCargo() and kYield.getBuyPriceLow() > 0:
 				self.YieldList.append(iYield)
 		
 		self.iNumYields = len(self.YieldList)
@@ -449,14 +450,15 @@ class CvTradeRoutesAdvisor:
 		screen.modifyLabel(self.szTitle, u"<font=3b>" + self.TableLabel[self.CURRENT_TABLE] + u"</font>", CvUtil.FONT_LEFT_JUSTIFY)
 		screen.addPanel(szTable, u"", u"", True, True, self.TABLE_X, self.TABLE_Y, self.TABLE_WIDTH, self.TABLE_HEIGHT, PanelStyles.PANEL_STYLE_EMPTY, WidgetTypes.WIDGET_GENERAL, -1, -1)
 		
-		for iYield in self.YieldList:
+		for iPos in range(len(self.YieldList)):
+			iYield = self.YieldList[iPos]	# Casual: iPos = place in the grid, iYield = widget name and data
 			screen.addDDSGFCAt(szTable + "Highlight" + str(iYield), szTable, "Art/Interface/Screens/TradeRoutes/BoxSelected.dds", YIELD_X, YIELD_Y, BOX_SIZE, BOX_SIZE, WidgetTypes.WIDGET_GENERAL, -1, -1, False)
 			screen.hide(szTable + "Highlight" + str(iYield))
 			screen.addDDSGFCAt(szTable + "Box" + str(iYield), szTable, ArtFileMgr.getInterfaceArtInfo("INTERFACE_EUROPE_BOX_PRICE").getPath(), YIELD_X, YIELD_Y, BOX_SIZE, BOX_SIZE, WidgetTypes.WIDGET_GENERAL, -1, -1, False)
 			screen.setImageButtonAt(szTable + "Selector" + str(iYield), szTable + "Box" + str(iYield), gc.getYieldInfo(iYield).getIcon(), BOX_SIZE / 6, BOX_SIZE / 6, BOX_SIZE * 2 / 3, BOX_SIZE * 2 / 3, WidgetTypes.WIDGET_GENERAL, self.YIELD_LIST_ID, iYield)
 		
 			YIELD_X += BOX_SIZE
-			if (iYield % iRows) + 1 == iRows:
+			if (iPos % iRows) + 1 == iRows:
 				YIELD_X = 0
 				YIELD_Y += BOX_SIZE
 		

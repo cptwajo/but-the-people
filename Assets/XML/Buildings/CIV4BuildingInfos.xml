@@ -1384,7 +1384,12 @@
 			<SeaPlotYieldChanges/>
 			<RiverPlotYieldChanges/>
 			<YieldChanges/>
-			<YieldModifiers/>
+			<YieldModifiers>
+				<YieldModifier>
+					<YieldType>YIELD_LUXURY_GOODS</YieldType>
+					<iModifier>50</iModifier>
+				</YieldModifier>
+			</YieldModifiers>
 			<ConstructSound/>
 			<UnitCombatFreeExperiences/>
 			<DomainFreeExperiences/>
@@ -1451,8 +1456,8 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iProfessionOutput>3</iProfessionOutput>
-			<iMaxWorkers>2</iMaxWorkers>
+			<iProfessionOutput>0</iProfessionOutput>
+			<iMaxWorkers>0</iMaxWorkers>
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iConquestProb>100</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
@@ -1542,8 +1547,8 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iProfessionOutput>6</iProfessionOutput>
-			<iMaxWorkers>3</iMaxWorkers>
+			<iProfessionOutput>0</iProfessionOutput>
+			<iMaxWorkers>0</iMaxWorkers>
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iConquestProb>100</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
@@ -3066,8 +3071,8 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iProfessionOutput>3</iProfessionOutput>
-			<iMaxWorkers>2</iMaxWorkers>
+			<iProfessionOutput>0</iProfessionOutput>
+			<iMaxWorkers>0</iMaxWorkers>
 			<iMinAreaSize>10</iMinAreaSize>
 			<iConquestProb>100</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
@@ -3174,8 +3179,8 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iProfessionOutput>4</iProfessionOutput>
-			<iMaxWorkers>3</iMaxWorkers>
+			<iProfessionOutput>0</iProfessionOutput>
+			<iMaxWorkers>0</iMaxWorkers>
 			<iMinAreaSize>10</iMinAreaSize>
 			<iConquestProb>100</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
@@ -3278,8 +3283,8 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iProfessionOutput>5</iProfessionOutput>
-			<iMaxWorkers>4</iMaxWorkers>
+			<iProfessionOutput>0</iProfessionOutput>
+			<iMaxWorkers>0</iMaxWorkers>
 			<iMinAreaSize>10</iMinAreaSize>
 			<iConquestProb>100</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
@@ -7471,8 +7476,8 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iProfessionOutput>3</iProfessionOutput>
-			<iMaxWorkers>3</iMaxWorkers>
+			<iProfessionOutput>0</iProfessionOutput>
+			<iMaxWorkers>0</iMaxWorkers>
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iConquestProb>100</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
@@ -7562,8 +7567,8 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iProfessionOutput>6</iProfessionOutput>
-			<iMaxWorkers>4</iMaxWorkers>
+			<iProfessionOutput>0</iProfessionOutput>
+			<iMaxWorkers>0</iMaxWorkers>
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iConquestProb>100</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>
@@ -7657,8 +7662,8 @@
 			<iHurryCostModifier>0</iHurryCostModifier>
 			<iAdvancedStartCost>-1</iAdvancedStartCost>
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
-			<iProfessionOutput>6</iProfessionOutput>
-			<iMaxWorkers>4</iMaxWorkers>
+			<iProfessionOutput>0</iProfessionOutput>
+			<iMaxWorkers>0</iMaxWorkers>
 			<iMinAreaSize>-1</iMinAreaSize>
 			<iConquestProb>100</iConquestProb>
 			<iCitiesPrereq>0</iCitiesPrereq>

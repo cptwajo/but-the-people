@@ -159,9 +159,6 @@ Alle Waren, Berufe, kaufbaren oder baubaren Einheiten und Gebäude, die es nach 
 | `OXCART` | Oxcart:Oxcarts | Ochsenkarren:Ochsenkarren |
 | `WAGON_TRAIN` | Wagon Train:Wagon Trains | Planwagen:Planwagen |
 | `TREK` | Trek:Treks | Treck:Trecks |
-| `STAGECOACH` | Stagecoach:Stagecoaches | Postkutsche:Postkutschen |
-| `CARRIER` | **Conestoga:Conestogas** | **Conestoga-Wagen:Conestoga-Wagen** |
-| `TRAIN` | Carriage:Carriages | Fuhrwerk:Fuhrwerke |
 | `CARAVEL` | **Caravel:Caravels** | **Karavelle:Karavellen** |
 | `CARAVELA_REDONDA` | Caravela Redonda:Caravelas Redondas | Quersegelkaravelle:Quersegelkaravellen |
 | `MERCHANTMAN` | **Merchantman:Merchantmen** | **Handelsschiff:Handelsschiffe** |
@@ -188,13 +185,11 @@ Alle Waren, Berufe, kaufbaren oder baubaren Einheiten und Gebäude, die es nach 
 | `WAREHOUSE_EXPANSION` | Warehouse | Lagerhauserweiterung |
 | `WAREHOUSE_EXPANSION_2` | Warehouse Expansion | Große Lagerhauserweiterung |
 | `CUSTOM_HOUSE` | Custom House | Zollhaus |
-| `CUSTOM_OFFICE` | Central Customs Authority | Zentrales Zollamt |
 | `SPICE_TRADERS_HOUSE` | Silversmith's House | Haus des Silberschmieds |
 | `SPICE_TRADERS_POST` | Silversmithy | Silberschmiede |
 | `SPICE_TRADERS_HALL` | Silverworks | Silbermanufaktur |
 | `MARKET` | Village Market | Dorfmarkt:Dorfmärkte |
 | `TOWN_MARKET` | Town Market | Städtischer Markt:Städtische Märkte |
-| `CENTRAL_CITY_MARKET` | Regional Market | Überregionaler Kolonialmarkt |
 | `STATUE_GOVERNOR` | Statue of Governor | Statue des Gouverneurs |
 | `TAVERN` | Tavern | Taverne |
 | `SALOON` | Saloon | Saloon |
@@ -206,14 +201,11 @@ Alle Waren, Berufe, kaufbaren oder baubaren Einheiten und Gebäude, die es nach 
 | `FORT` | Stockade | Palisade |
 | `FORTRESS` | Fort | Fort:Forts |
 | `STRONGHOLD` | Fortress | Festung |
-| `CITADEL` | Citadel | Zitadelle |
-| `GREAT_BASTION` | Great Bastion | Große Bastion |
 | `NATIVE_WALL` | Native Wall | Stadtmauer |
 | `LANDING_STAGE` | Pier | Landungssteg |
 | `DOCK` | Dock | Hafen |
 | `DRYDOCK` | Drydock | Trockendock |
 | `SHIPYARD` | Shipyard | Schiffswerft |
-| `GREAT_SHIPYARD` | Naval Port | Marinehafen |
 | `WEAVERS_HOUSE` | Weaver's House | Haus des Webers |
 | `WEAVERS_SHOP` | Weaver's Shop | Webereibetrieb |
 | `TEXTILE_MILL` | Textile Mill | Textilfabrik |
@@ -236,11 +228,9 @@ Alle Waren, Berufe, kaufbaren oder baubaren Einheiten und Gebäude, die es nach 
 | `BLACKSMITH_SHOP` | Blacksmith's Shop | Stadtschmiede |
 | `IRONWORKS` | Ironworks | Schmiedemanufaktur |
 | `TOOL_FACTORY` | Tool Factory | Eisenwarenfabrik |
-| `GREAT_TOOL_FACTORY` | Great Tool Factory | Große Eisenwarenfabrik |
 | `ARMORY` | Armoury | Waffenkammer |
 | `MAGAZINE` | Magazine | Magazin |
 | `ARSENAL` | Arsenal | Arsenal |
-| `GREAT_ARSENAL` | Great Arsenal | Großes Zeughaus |
 | `NATIVE_STABLE` | Horse Pasture | Pferdeweide |
 | `STABLE` | Stable | Stallungen |
 | `RANCH` | Large Stable | Große Stallungen |
@@ -248,22 +238,17 @@ Alle Waren, Berufe, kaufbaren oder baubaren Einheiten und Gebäude, die es nach 
 | `CARPENTER_SHOP` | Carpenter's Shop | Zimmerei |
 | `LUMBER_MILL` | Lumber Mill | Sägewerk |
 | `WHEELWRIGHTS_WORKSHOP` | Wheelwright's Workshop | Wagnerei |
-| `GREAT_WHEELWRIGHTS_WORKSHOP` | Great Wheelwrights Workshop | Holzmanufaktur |
 | `PRINTING_PRESS` | Printing Press | Druckerpresse |
 | `NEWSPAPER` | Newspaper | Zeitung |
 | `PUBLISHING` | Colonial Publisher | Kolonialer Zeitungsverlag |
 | `CHAPEL` | Chapel | Kapelle:Kapellen |
 | `CHURCH` | Church | Kirche |
 | `CATHEDRAL` | Abbey | Abtei |
-| `GREAT_CATHEDRAL` | Cathedral | Kathedrale:Kathedralen |
-| `MINSTER` | **Cathedral of the Archbishop** | **Kathedrale des Erzbischofs** |
 | `SCHOOLHOUSE` | Schoolhouse | Schule |
 | `COLLEGE` | College | Akademie |
 | `UNIVERSITY` | University | Universität |
-| `GREAT_UNIVERSITY` | Great University | Elitehochschule |
 | `WINDMILL` | Windmill:Windmills | Windmühle:Windmühlen |
 | `WATERMILL` | Watermill:Watermills | Wassermühle:Wassermühlen |
-| `TRAIN_STATION` | Waystation | Postreiter- und Pferdewechselstation |
 | `CORN_CHAMBER` | Corn Chamber | Getreidekammer |
 | `GRANARY` | Granary | Getreidespeicher |
 | `NATIVE_CORN_CHAMBER` | Corn Hut | Getreidehütte |
@@ -286,6 +271,54 @@ Alle Waren, Berufe, kaufbaren oder baubaren Einheiten und Gebäude, die es nach 
 | `BAKER_HOUSE` | Baker's House | Haus des Bäckers |
 | `BAKER_SHOP` | Baker's Shop | Bäckerladen |
 | `BAKERY` | Bakery | Bäckerei |
+
+## Gesperrt (nur für Kolonialmächte)
+
+Seit 0.10 können Kolonialmächte die 4. und 5. Stufe einer Gebäudekette und drei der sechs Landtransporte nicht mehr bauen (`casual-tools/economy_apply.py`, `SLIM_BUILDING_CLASSES` und `SLIM_UNIT_CLASSES`; `docs/casual/KOMPLEXITAET.md`). Die Namen bleiben in den Textdateien, weil Ureinwohner und Könige einige der Typen weiter benutzen (Große Bastion und Zentrales Zollamt sind bei den Ureinwohnern Stadtmauer und Chickee).
+
+| Typ | Englisch | Deutsch |
+| --- | --- | --- |
+| `CUSTOM_OFFICE` | Central Customs Authority | Zentrales Zollamt |
+| `CENTRAL_CITY_MARKET` | Regional Market | Überregionaler Kolonialmarkt |
+| `CITADEL` | Citadel | Zitadelle |
+| `GREAT_BASTION` | Great Bastion | Große Bastion |
+| `GREAT_SHIPYARD` | Naval Port | Marinehafen |
+| `GREAT_TOOL_FACTORY` | Great Tool Factory | Große Eisenwarenfabrik |
+| `GREAT_ARSENAL` | Great Arsenal | Großes Zeughaus |
+| `GREAT_WHEELWRIGHTS_WORKSHOP` | Great Wheelwrights Workshop | Holzmanufaktur |
+| `GREAT_CATHEDRAL` | Cathedral | Kathedrale:Kathedralen |
+| `MINSTER` | **Cathedral of the Archbishop** | **Kathedrale des Erzbischofs** |
+| `GREAT_UNIVERSITY` | Great University | Elitehochschule |
+| `TRAIN_STATION` | Waystation | Postreiter- und Pferdewechselstation |
+| `STAGECOACH` | Stagecoach:Stagecoaches | Postkutsche:Postkutschen |
+| `CARRIER` | **Conestoga:Conestogas** | **Conestoga-Wagen:Conestoga-Wagen** |
+| `TRAIN` | Carriage:Carriages | Fuhrwerk:Fuhrwerke |
+
+## Gründerväter mit geändertem Bonus
+
+Ihr Bonus lag nur auf Waren, Gebäuden oder Einheiten, die es nicht mehr gibt oder die gesperrt sind. Geändert in `casual-tools/economy_apply.py` (`FATHER_BONUS`, `LOCKED_STEP`); `economy_check.py` prüft, dass kein Gründervater mehr auf eine gesperrte Stufe zeigt.
+
+| Gründervater | vorher | jetzt |
+| --- | --- | --- |
+| Robert Morris | Hanf +25 %, Segeltuch +1/+2/+3/+4 in Hafen, Trockendock, Schiffswerft, Marinehafen | Produktion (Hämmer) +1/+2/+3 in Hafen, Trockendock, Schiffswerft |
+| Betsy Ross | Wolle +25 %, Wollstoff +1/+2/+3 beim Weber | Festliche Kleidung +1/+2/+3 in Haus des Schneiders, Schneiderladen, Schneiderei (freie Einheiten unverändert) |
+| Johann Moritz | Käse +25 %, Käse +1/+2/+3 in den Stallungen | Pferde +1/+2/+3 in Stallungen, Großen Stallungen, Großem Pferdemarkt (freie Einheiten unverändert) |
+| Robert Bakewell | Rinder und Schafe +20 % | Pferde +20 % |
+| Baron De La Warr | Hühner +20 % | Nahrung +10 % |
+| Nicolás Monardes | Kokablätter +35 % | Gesundheit +25 % |
+| Willem Barentsz | Walöl +25 %, Walfangboote +1 Bewegung | Karavellen +1 Bewegung (seine freien Walfangboote sind schon Karavellen) |
+| Roger Williams | Kreuze +3 Universität, +4 Elitehochschule | Kreuze +4 Universität |
+| John Adams | Glocken +5 Universität, +10 Elitehochschule | Glocken +10 Universität |
+| Washington Irving | Glocken +6 Universität, +8 Elitehochschule | Glocken +8 Universität |
+| John Winthrop | Hämmer +3 Abtei, +4 Kathedrale, +5 Kathedrale des Erzbischofs | Hämmer +4 Abtei |
+| Miguel Hidalgo y Costilla | Glocken +6 Abtei, +8 Kathedrale, +10 Kathedrale des Erzbischofs | Glocken +8 Abtei |
+| German Alyaskinskiy | Zufriedenheit +3 Abtei, +4 Kathedrale, +5 Kathedrale des Erzbischofs | Zufriedenheit +4 Abtei |
+| James Madison | Schusswaffen und Kanonen +3 Arsenal, +4 Großes Zeughaus | Schusswaffen und Kanonen +4 Arsenal |
+| George Fox | Kreuze +2 Städtischer Markt, +3 Überregionaler Kolonialmarkt | Kreuze +3 Städtischer Markt |
+| Comte de Tocqueville, Adam Smith, James Wilson, Michiel de Ruyter | Bau +100 % Produktion, auch für gesperrte Stufen | Eintrag der gesperrten Stufe entfernt, die übrigen Stufen wie bisher |
+| Lewis und Clark, Sir James Lancaster | Bewegung bzw. Stärke auch für Postkutsche und Conestoga-Wagen | Einträge entfernt; Planwagen und Treck wie bisher |
+
+Unverändert: Sir Thomas Gates gibt weiter zwei Einheiten (statt Hirte und Metzger jetzt zwei Pferdezüchter), ohne eigenen Bonus wie schon in BTP.
 
 ## Offen
 

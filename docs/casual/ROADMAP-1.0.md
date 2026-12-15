@@ -13,7 +13,7 @@ Stand: 13.12.2026, nach Beta `v0.2.0-beta` und 0.3. Analyse und Vorschläge; was
 | Gute Stadtplätze | Das Spiel markiert schon Plätze in Reichweite 4 eines Siedlers, nach derselben Bewertung wie die KI | „Siedlungsplan“: pro Spieler eine Hauptstadt (grün) und 2 Nebenkolonien (grau), die sich ergänzen; einmal beim Start berechnet, dauerhaft sichtbar | mittel, C++ |
 | Züge verbessern | Viele Popups, kein Überblick, was zum Sieg fehlt | Rundenübersicht (M2), Unabhängigkeits-Anzeige, Kolonie-Schwerpunkte | mittel |
 | Spiellänge S/M/L | Eine Geschwindigkeit mit 160 Runden | Drei Casual-Geschwindigkeiten (≈110 / 160 / 240 Runden) | klein (XML), aber mit zwei Fallen |
-| Königsarmee | „Reduzierte Königsarmee“ halbiert nur das Minimum; die Startarmee hat trotzdem 30 Landeinheiten pro König | Eigene, kleinere Startarmee für Casual | klein (XML) |
+| Königsarmee | „Kleineres Königliches Expeditionskorps“ halbiert nur das Minimum; die Startarmee hat trotzdem 30 Landeinheiten pro König | Eigene, kleinere Startarmee für Casual | klein (XML) |
 | Rundenlimit | 160 Runden sind nur Kalender; der Zeitsieg ist standardmäßig aus | Entscheiden: Zeitsieg an oder Hinweis im Text | klein |
 | Sprachen | Alle 28 neuen oder geänderten Texte haben Englisch und Deutsch | Bei jedem neuen Text beibehalten | – |
 
@@ -86,7 +86,7 @@ Der Preis fällt erst nach rund 1500 verkauften Zigarren um 1 Gold (Schwelle, YL
 | Lager 100 % | Unverändert | Passt: Produktion pro Runde ist nicht skaliert, Lagerbedarf daher wie in BTP |
 | Europa 1/2 Runden | Ergibt sich aus Wachstum 50 % × XML 2/4 | **Falle bei kürzeren Geschwindigkeiten:** Wachstum 35 % ergäbe 0 Runden. |
 | 160 Runden | Nur Kalender: Der Zeitsieg ist aus (`bDefault` 0), Herrschaftssieg an. Nach der Erklärung mindestens 40 Runden Verlängerung | **Offen:** Soll das Spiel nach 160 Runden enden? Sonst den Hilfetext anpassen („etwa 160 Runden“). |
-| Reduzierte Königsarmee | Halbiert nur das Minimum (P:11597–11610, ≈ 178 Wert auf einer 40×64-Karte); die Startarmee mit 30 Landeinheiten liegt schon darüber | **Wirkt kaum.** Für 3–4 Stunden eine kleinere Casual-Startarmee festlegen (z. B. 6 Linieninfanterie, 2 leichte, 2 Kavallerie, 3 Artillerie, 2 Hessen). |
+| Kleineres Königliches Expeditionskorps | Halbiert nur das Minimum (P:11597–11610, ≈ 178 Wert auf einer 40×64-Karte); die Startarmee mit 30 Landeinheiten liegt schon darüber | **Wirkt kaum.** Für 3–4 Stunden eine kleinere Casual-Startarmee festlegen (z. B. 6 Linieninfanterie, 2 leichte, 2 Kavallerie, 3 Artillerie, 2 Hessen). |
 | Gründerväter | Geschwindigkeit 50 % × Schwierigkeit 60 % = 30 % der Normalkosten | Viele Gründerväter; prüfen, ob das Spiel zu leicht wird |
 | Getrennte Märkte | Jeder Spieler hat eigene Preise | Gewollt; Koop-Absprache „eine Hauptware pro Spieler“ empfehlen |
 | Experten 1200 Gold | Auf Casual 600 (Ausbildung 50 %) | Günstig; passt zu Casual |

@@ -47,5 +47,7 @@ void CyGamePythonInterface3(python::class_<CyGame>& x)
 		.def("getCasualSiteValue", &CyGame::getCasualSiteValue, "int (int /*PlayerTypes*/ ePlayer, int iIndex) - expected gold per turn at target size")
 		.def("getCasualYieldValue", &CyGame::getCasualYieldValue, "int (int /*YieldTypes*/ eYield) - gold per unit x100")
 		.def("getCasualBuild", &CyGame::getCasualBuild, "int () - Casual: DLL build number (CASUAL_DLL_BUILD)")
+		.def("isCasualLandSighted", &CyGame::isCasualLandSighted, "bool (int /*PlayerTypes*/ ePlayer) - Casual: a land plot of the plan region is revealed")
+		.def("getCasualSiteForeignPlots", &CyGame::getCasualSiteForeignPlots, "int (int /*PlayerTypes*/ ePlayer, int iIndex) - Casual: work area plots owned by others")
 		;
 }

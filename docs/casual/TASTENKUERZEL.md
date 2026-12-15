@@ -14,7 +14,7 @@ Alle Kürzel gibt es schon in BTP. Diese Liste ist aus `Assets/XML/Units/CIV4Con
 | Runde beenden | `Enter` oder `Leertaste`; erzwingen mit `Shift`+`Enter` |
 | Nach Europa segeln | `Strg`+`E` |
 | Europa-Bildschirm | `F2` |
-| Handelsrouten | `R` |
+| Handelsrouten | `R`, nur wenn ein Wagenzug oder Schiff gewählt ist (mit einem Pionier baut `R` eine Straße) |
 | Ware handeln (am Dorf/Markt) | `T` |
 | Beruf wechseln | `Alt`+`P` |
 | Gehe zu | `G` |
@@ -48,5 +48,8 @@ Alle Kürzel gibt es schon in BTP. Diese Liste ist aus `Assets/XML/Units/CIV4Con
 | Ertragsanzeige auf der Karte | `Strg`+`Y` |
 | Raster | `Strg`+`T` |
 | Ressourcen anzeigen | `Alt`+`R` |
+| Aufgeben (Partie verlassen) | `Alt`+`Q`, mit Rückfrage |
 
-Achtung: `Esc` auf der Karte öffnet das Spielmenü; „Verlassen“ darin gibt die Partie auf.
+Achtung: `Esc` auf der Karte öffnet das Spielmenü; „Verlassen“ darin gibt die Partie auf. Dasselbe tut `Alt`+`Q` (nach einer Rückfrage); im Mehrspieler verlässt man damit die laufende Partie.
+
+`F10` ist doppelt belegt: „Hauptstadt wählen“ und der Bildschirm „Ereignischronik“. Welche der beiden Aktionen kommt, ist nicht festgelegt; im Zweifel die Hauptstadt mit `Pos1`/`Ende` ansteuern.

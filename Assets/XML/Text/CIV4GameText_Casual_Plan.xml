@@ -121,4 +121,12 @@
 		<Italian>Completes a combination good with the rest of the plan: %s1</Italian>
 		<Spanish>Completes a combination good with the rest of the plan: %s1</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_PLAN_FOREIGN_PLOTS</Tag>
+		<English>%d1 squares of this site belong to natives or neighbours and cannot be worked until bought.</English>
+		<French>%d1 squares of this site belong to natives or neighbours and cannot be worked until bought.</French>
+		<German>%d1 Felder dieses Platzes gehören Ureinwohnern oder Nachbarn und können erst nach dem Kauf bearbeitet werden.</German>
+		<Italian>%d1 squares of this site belong to natives or neighbours and cannot be worked until bought.</Italian>
+		<Spanish>%d1 squares of this site belong to natives or neighbours and cannot be worked until bought.</Spanish>
+	</TEXT>
 </Civ4GameText>

@@ -4,6 +4,7 @@ from CvPythonExtensions import *
 import CvUtil
 import ScreenInput
 import CvScreenEnums
+import CvPediaScreen	# Colonization Casual: list filter (isCasualHidden)
 import string
 
 # globals
@@ -252,7 +253,7 @@ class CvPediaYields:
 		iSelected = 0
 		i = 0
 		for iI in range(gc.getNumYieldInfos()):
-			if (not gc.getYieldInfo(listSorted[iI][1]).isGraphicalOnly()):
+			if (not gc.getYieldInfo(listSorted[iI][1]).isGraphicalOnly()) and not CvPediaScreen.isCasualHidden("yield", listSorted[iI][1]):
 				if bRedraw:
 					screen.appendListBoxString(self.top.LIST_ID, listSorted[iI][0], WidgetTypes.WIDGET_PEDIA_JUMP_TO_YIELDS, listSorted[iI][1], 0, CvUtil.FONT_LEFT_JUSTIFY )
 				if listSorted[iI][1] == self.iYields:

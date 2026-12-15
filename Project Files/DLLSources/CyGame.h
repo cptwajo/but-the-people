@@ -202,6 +202,8 @@ public:
 	int getCasualSiteValue(int /*PlayerTypes*/ ePlayer, int iIndex);
 	int getCasualYieldValue(int /*YieldTypes*/ eYield);
 	int getCasualBuild(); // Casual: CASUAL_DLL_BUILD of the running DLL
+	bool isCasualLandSighted(int /*PlayerTypes*/ ePlayer); // Casual: land of the plan region revealed
+	int getCasualSiteForeignPlots(int /*PlayerTypes*/ ePlayer, int iIndex); // Casual: work area plots owned by others
 
 protected:
 	const CvGame* const m_pGame;

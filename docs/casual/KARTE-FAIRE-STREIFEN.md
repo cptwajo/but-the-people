@@ -21,7 +21,7 @@ Ein Kartenskript für faire Partien unter Freunden. Jede Partie ist neu gewürfe
 
 - **Benutzerdefiniertes Spiel** (im Mehrspieler: Neues Spiel), Karte **Casual_Faire_Streifen**.
 - **Streifengröße** (Kartenoption): Klein, Mittel (Standard) oder Groß. Sie bestimmt, wie viel Land jede Nation bekommt: Kolonistenland 7, 9 oder 11 Felder breit, dahinter das Land der Ureinwohner (8, 10 oder 12). Das erste Dorf liegt damit 7, 9 oder 11 Felder von den Kolonieplätzen entfernt (seit 0.9; vorher bis 22).
-- **Arbeitsradius:** Städte bewirtschaften immer 2 Felder rund um sich (24 Felder), auch große Städte nicht mehr. Die drei vorbereiteten Plätze liegen deshalb mindestens 5 Reihen auseinander, damit sich Nachbarstädte kein Feld teilen. Der kleine Streifen ist dafür 18 statt 16 Reihen hoch (seit 0.10). Rinder liegen nicht mehr als Nahrung an den Plätzen, weil es die Ware nicht mehr gibt.
+- **Arbeitsradius:** Städte bewirtschaften immer 2 Felder rund um sich (24 Felder), auch große Städte nicht mehr. Die Spieloption dafür ist fest eingeschaltet und im Einrichtungsbildschirm nicht mehr zu sehen; auch das Kartenskript FaireWeatherTweakEx bietet keinen eigenen Radius mehr an. Die drei vorbereiteten Plätze liegen deshalb mindestens 5 Reihen auseinander, damit sich Nachbarstädte kein Feld teilen. Der kleine Streifen ist dafür 18 statt 16 Reihen hoch (seit 0.10). Rinder liegen nicht mehr als Nahrung an den Plätzen, weil es die Ware nicht mehr gibt.
 - **Fische:** Der mittlere Platz (Hauptstadt, dort kommen die Schiffe an) hat im Stadtradius mindestens 2 Meeresnahrung, meist Fisch; die anderen beiden Plätze mindestens 1. Ein Fischer bearbeitet sie direkt von der Kolonie aus.
 - **Größe** (die normale Kartengröße) bestimmt hier nur, wie viele Ureinwohner-Stämme das Spiel anlegt. Das Spiel füllt die offenen KI-Plätze zuerst mit Ureinwohnern, der Rest sind Kolonialmächte:
 
@@ -35,11 +35,12 @@ Ein Kartenskript für faire Partien unter Freunden. Jede Partie ist neu gewürfe
 | Riesig | 12 | 16 | 4 Kolonialmächte, je 3 Stämme |
 
 - Fair ist es, wenn die Zahl der Stämme durch die Zahl der Kolonialmächte teilbar ist. Für vier Spieler:
-  - mit 4 Stämmen: **Größe Klein, 8 Plätze offen, Streifengröße Mittel**;
+  - mit 4 Stämmen: **Größe Klein, 8 Plätze offen (Platz 9 schließen), Streifengröße Mittel**. Das ganze Einstellungsblatt für die Koop-Partie zu viert steht in `MEHRSPIELER.md` („Einstellungen für die LAN (4 Spieler, Koop)“);
   - mit 8 Stämmen: **Größe Groß, 12 Plätze offen, Streifengröße Mittel oder Groß**. Bei Streifengröße Klein bleiben für 2 Stämme je Streifen nur etwa 20 Dorf-Felder.
 - Seit 0.9 kommt jeder Stamm nur einmal vor, und es gibt nur friedliche Stämme (18 von 31).
 - Menschen sind immer Kolonialmächte. Im Einzelspieler zum Ausprobieren: einem KI-Platz eine Nation geben, dann wird er Kolonialmacht.
 - Die Kartenoption „Kolonialmächte (falls nicht erkannt)“ gilt nur, wenn das Spiel die Zahl beim Kartenbau nicht kennt.
+- Bleibt ein Platz offen, den niemand nehmen soll, macht das Spiel daraus eine KI-Kolonialmacht. Dann gibt es einen Streifen mehr, und die Stämme lassen sich nicht mehr gleich verteilen. Das Skript bricht nicht ab: Stamm 1 kommt in Streifen 1, Stamm 2 in Streifen 2 usw., reihum; jeder Streifen hat gleich viele Stämme oder einen weniger. In `PythonDbg.log` steht dann eine Zeile „WARNING … colonial nations … bands … tribes“.
 - Empfohlen dazu: Option **Ureinwohner im Landesinneren** und **Fairer Start**.
 
 ## Was nicht ganz gleich sein kann

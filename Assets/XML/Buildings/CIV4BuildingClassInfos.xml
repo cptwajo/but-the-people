@@ -746,7 +746,7 @@
 		</BuildingClassInfo>
 		<BuildingClassInfo>
 			<Type>BUILDINGCLASS_BAKER_HOUSE</Type>
-			<Description>TXT_KEY_BUILDINGCLASS_BAKERS_HOUSE</Description>
+			<Description>TXT_KEY_BUILDINGCLASS_BAKER_HOUSE</Description>
 			<DefaultBuilding>BUILDING_BAKER_HOUSE</DefaultBuilding>
 			<VictoryThresholds/>
 		</BuildingClassInfo>

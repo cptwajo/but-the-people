@@ -79,6 +79,12 @@ def collectItems(iPlayer):
 	if team.canDoRevolution() and not player.isInRevolution():
 		items.append((SEV_INFO, "revolution", text("TXT_KEY_CASUAL_HINT_REVOLUTION", ()), "TXT_KEY_CASUAL_HINT_REVOLUTION_REC", -1))
 
+	# game start: difficulty or speed is not the casual one (shown during the first turns, can be dismissed)
+	if gc.getGame().getElapsedGameTurns() <= NOT_CASUAL_TURNS:
+		szNotCasual = notCasualText(player)
+		if len(szNotCasual) > 0:
+			items.append((SEV_INFO, "notcasual", szNotCasual, "TXT_KEY_CASUAL_HINT_NOT_CASUAL_REC", -1))
+
 	iDocks = waitingOnDocks(player)
 	if iDocks > 0:
 		items.append((SEV_WARNING, "docks", text("TXT_KEY_CASUAL_HINT_DOCKS", (iDocks,)), "TXT_KEY_CASUAL_HINT_DOCKS_REC", -1))
@@ -236,6 +242,26 @@ def collectItems(iPlayer):
 ADVICE_DEFENCE_TURN = 25	# early colonies are rarely attacked; afterwards natives and rivals look for empty colonies
 ADVICE_BELLS_TURN = 15
 ADVICE_TEACH_RANGE = 10
+NOT_CASUAL_TURNS = 5		# the "not Casual difficulty/speed" note is shown during these first turns
+CASUAL_HANDICAP = "HANDICAP_CASUAL"
+CASUAL_SPEED_PREFIX = "GAMESPEED_CASUAL"	# GAMESPEED_CASUAL, _SHORT, _LONG
+
+
+def notCasualText(player):
+	"""The note when the player's difficulty or the game speed is not a casual one (start gold, free experts and
+	the king's army differ); "" otherwise or when anything is unknown. Compared by the type names of the infos."""
+	try:
+		iHandicap = player.getHandicapType()
+		iSpeed = gc.getGame().getGameSpeedType()
+		if iHandicap < 0 or iSpeed < 0:
+			return u""
+		kHandicap = gc.getHandicapInfo(iHandicap)
+		kSpeed = gc.getGameSpeedInfo(iSpeed)
+		if kHandicap.getType() == CASUAL_HANDICAP and kSpeed.getType().startswith(CASUAL_SPEED_PREFIX):
+			return u""
+		return text("TXT_KEY_CASUAL_HINT_NOT_CASUAL", (kHandicap.getDescription(), kSpeed.getDescription()))
+	except:
+		return u""
 g_expertProfessions = None	# expert unit class -> professions it is expert for
 
 
@@ -592,7 +618,41 @@ def guideState(iPlayer):
 			g_guideText[("SCOUT", "_DO")] = "TXT_KEY_CASUAL_LAGE_SCOUT_FETCH_DO"
 		else:
 			g_guideText[("SCOUT", "_DO")] = "TXT_KEY_CASUAL_LAGE_SCOUT_NONE_DO"
+
+	# hidden map: no land seen yet, so there is no green square either - the first step is to sail
+	if not done["FOUND"] and player.getNumCities() <= 0 and not landSighted(iPlayer):
+		g_guideText[("FOUND", "_DO")] = "TXT_KEY_CASUAL_LAGE_FOUND_SAIL_DO"
+		g_guideText[("FOUND", "_WHY")] = "TXT_KEY_CASUAL_LAGE_FOUND_SAIL_WHY"
 	return done
+
+
+LAND_SIGHT_RANGE = 12	# older DLL: land counts as seen when a revealed land plot lies this close to the ship
+
+
+def landSighted(iPlayer):
+	"""True once the player has seen land (the settlement plan shows its green square only then).
+	The DLL knows it (CyGame.isCasualLandSighted); an older DLL: a revealed land plot within
+	LAND_SIGHT_RANGE squares of the ship. True when unsure, so the usual text is shown."""
+	game = gc.getGame()
+	if hasattr(game, "isCasualLandSighted"):
+		try:
+			return game.isCasualLandSighted(iPlayer)
+		except:
+			return True
+	try:
+		player = gc.getPlayer(iPlayer)
+		ship = findMapUnit(player, "SHIP")
+		if ship is None:
+			return True
+		eTeam = player.getTeam()
+		for iDX in range(-LAND_SIGHT_RANGE, LAND_SIGHT_RANGE + 1):
+			for iDY in range(-LAND_SIGHT_RANGE, LAND_SIGHT_RANGE + 1):
+				plot = plotXY(ship.getX(), ship.getY(), iDX, iDY)
+				if plot and not plot.isNone() and not plot.isWater() and plot.isRevealed(eTeam, False):
+					return True
+	except:
+		return True
+	return False
 
 
 def guideKey(szStep, szPart):
@@ -698,7 +758,10 @@ def guideTarget(iPlayer, szStep):
 	player = gc.getPlayer(iPlayer)
 	unit = None
 	plot = None
-	if szStep == "FOUND" or szStep == "SECOND":
+	if szStep == "FOUND" and player.getNumCities() <= 0 and not landSighted(iPlayer):
+		# hidden map, no land seen yet: the ship has to sail first
+		unit = findMapUnit(player, "SHIP")
+	elif szStep == "FOUND" or szStep == "SECOND":
 		plot = casualSitePlot(iPlayer, szStep == "FOUND")
 		if plot is None:
 			unit = findMapUnit(player, "SETTLER")
@@ -1845,9 +1908,41 @@ def decideSite(iPlayer, player, capital):
 			szText = text("TXT_KEY_CASUAL_DECIDE_SITE", (iDist, colony.getName(), roleName(iRole), gc.getYieldInfo(iMain).getDescription(), iValue))
 		else:
 			szText = text("TXT_KEY_CASUAL_DECIDE_SITE_NOMAIN", (iDist, colony.getName(), roleName(iRole), iValue))
-		szText = szText + settlerNeeds(player)
+		szText = szText + siteForeignText(iPlayer, i) + settlerNeeds(player)
 		return (szText, plot.getX(), plot.getY())
 	return None
+
+
+def siteForeignText(iPlayer, iSite):
+	"""One sentence when fields of a planned site belong to natives (CyGame.getCasualSiteForeignPlots, newer DLL); else ""."""
+	game = gc.getGame()
+	if not hasattr(game, "getCasualSiteForeignPlots"):
+		return u""
+	try:
+		iForeign = game.getCasualSiteForeignPlots(iPlayer, iSite)
+	except:
+		return u""
+	if iForeign <= 0:
+		return u""
+	return u" " + text("TXT_KEY_CASUAL_DECIDE_SITE_FOREIGN", (iForeign,))
+
+
+def guideSiteForeignText(iPlayer, szStep):
+	"""siteForeignText of the square "show me" points at for FOUND / SECOND; "" for other steps or when unknown."""
+	if szStep != "FOUND" and szStep != "SECOND":
+		return u""
+	plot = casualSitePlot(iPlayer, szStep == "FOUND")
+	if plot is None:
+		return u""
+	game = gc.getGame()
+	try:
+		for i in range(game.getCasualSiteCount(iPlayer)):
+			sitePlot = game.getCasualSitePlot(iPlayer, i)
+			if sitePlot is not None and not sitePlot.isNone() and sitePlot.getX() == plot.getX() and sitePlot.getY() == plot.getY():
+				return siteForeignText(iPlayer, i)
+	except:
+		pass
+	return u""
 
 
 def settlerNeeds(player):
@@ -2466,7 +2561,11 @@ def getHelp(iData1, iData2):
 		return text("TXT_KEY_CASUAL_DECIDE_HELP", ())
 	if iData1 == DASH_GUIDE and 0 <= iData2 < len(GUIDE_STEPS):
 		szStep = GUIDE_STEPS[iData2]
-		return u"<color=255,220,120>" + text(guideKey(szStep, ""), ()) + u"</color>\n" + text(guideKey(szStep, "_DO"), ()) + u"\n" + text("TXT_KEY_CASUAL_LAGE_WHY", (text(guideKey(szStep, "_WHY"), ()),)) + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ())
+		szForeign = u""
+		iPlayer = gc.getGame().getActivePlayer()
+		if iPlayer >= 0:
+			szForeign = guideSiteForeignText(iPlayer, szStep)
+		return u"<color=255,220,120>" + text(guideKey(szStep, ""), ()) + u"</color>\n" + text(guideKey(szStep, "_DO"), ()) + szForeign + u"\n" + text("TXT_KEY_CASUAL_LAGE_WHY", (text(guideKey(szStep, "_WHY"), ()),)) + u"\n" + text("TXT_KEY_CASUAL_LAGE_CLICK", ())
 	if iData1 == DASH_ITEM and 0 <= iData2 < len(g_items):
 		item = g_items[iData2]
 		szHelp = SEV_COLOR[item[0]] + text(SEV_KEY[item[0]], ()) + "</color>: " + item[2] + "\n" + text(item[3], ())

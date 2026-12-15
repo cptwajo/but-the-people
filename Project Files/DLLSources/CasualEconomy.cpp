@@ -80,7 +80,7 @@ namespace
 		{
 			return iOwn;
 		}
-		// the raw good is worth at least its own price (e.g. silver sells better raw than as silverware)
+		// the raw good is worth at least its own price (prices keep a gap of 50-100 % per step, ENTWURF 5.2 "Preisabstaende")
 		int iBestTarget = 0;
 		YieldTypes aeTargets[2];
 		const int iNum = casualChainTargets(eYield, aeTargets);
@@ -477,9 +477,60 @@ namespace
 	// ---------------------------------------------------------------------------------
 	// sites
 
+	// Casual: sea plot = coast, shallow coast or ocean; large rivers, lakes and ice lakes do not count
+	bool casualIsSeaPlot(const CvPlot* pPlot)
+	{
+		if (pPlot == NULL || !pPlot->isWater())
+		{
+			return false;
+		}
+		const TerrainTypes eTerrain = pPlot->getTerrainType();
+		return eTerrain == TERRAIN_COAST || eTerrain == TERRAIN_SHALLOW_COAST || eTerrain == TERRAIN_OCEAN;
+	}
+
+	// Casual: a port needs a deep water coast plot (CvPlot::hasDeepWaterCoast: adjacent TERRAIN_COAST)
+	// that an ocean ship can reach: in an ocean-sized water area, not ice-locked and not blocked for the
+	// caravel (impassable: large rivers, lakes, stone and pearl reefs)
+	bool casualHasShipAccess(const CvPlot* pCenter)
+	{
+		if (!pCenter->hasDeepWaterCoast())
+		{
+			return false;
+		}
+		static int s_iShip = -2;
+		if (s_iShip == -2)
+		{
+			s_iShip = GC.getInfoTypeForString("UNIT_CARAVEL", true);
+		}
+		for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; ++iDir)
+		{
+			const CvPlot* pAdjacent = plotDirection(pCenter->getX_INLINE(), pCenter->getY_INLINE(), (DirectionTypes)iDir);
+			if (pAdjacent == NULL || !pAdjacent->isWater() || pAdjacent->getTerrainType() != TERRAIN_COAST)
+			{
+				continue;
+			}
+			if (pAdjacent->area() == NULL || pAdjacent->area()->getNumTiles() < GC.getMIN_WATER_SIZE_FOR_OCEAN() || !pAdjacent->isEuropeAccessable())
+			{
+				continue;
+			}
+			if (s_iShip >= 0 && s_iShip < GC.getNumUnitInfos() && pAdjacent->getFeatureType() != NO_FEATURE &&
+				GC.getUnitInfo((UnitTypes)s_iShip).getFeatureImpassable(pAdjacent->getFeatureType()))
+			{
+				continue;
+			}
+			return true;
+		}
+		return false;
+	}
+
 	bool casualIsPortSite(const CvPlot* pCenter, int iMinSeaFoodPlots)
 	{
 		if (!pCenter->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+		{
+			return false;
+		}
+		// Casual: a large-river bank is no port, even if the river belongs to the ocean's water area
+		if (!casualHasShipAccess(pCenter))
 		{
 			return false;
 		}
@@ -489,7 +540,7 @@ namespace
 			for (int iDY = -CITY_RADIUS; iDY <= CITY_RADIUS; ++iDY)
 			{
 				const CvPlot* pLoopPlot = plotXY(pCenter->getX_INLINE(), pCenter->getY_INLINE(), iDX, iDY);
-				if (pLoopPlot != NULL && pLoopPlot->isWater() && pLoopPlot->calculateNatureYield(YIELD_FOOD, NO_TEAM, false) >= PORT_SEA_FOOD_MIN)
+				if (casualIsSeaPlot(pLoopPlot) && pLoopPlot->calculateNatureYield(YIELD_FOOD, NO_TEAM, false) >= PORT_SEA_FOOD_MIN)
 				{
 					++iSeaFood;
 				}
@@ -821,6 +872,7 @@ namespace CasualEconomy
 		kInfo.iProfit = 0;
 		kInfo.iForestPlots = 0;
 		kInfo.iPopulation = 0;
+		kInfo.iForeignPlots = 0;
 		kInfo.eRole = NO_CASUAL_ROLE;
 		kInfo.eMainYield = NO_YIELD;
 		for (int i = 0; i < NUM_YIELD_TYPES; ++i)
@@ -864,8 +916,18 @@ namespace CasualEconomy
 					continue;
 				}
 				const CvPlot* pLoopPlot = plotXY(pCenter->getX_INLINE(), pCenter->getY_INLINE(), iDX, iDY);
-				if (pLoopPlot == NULL || pLoopPlot->isCity() || casualIsOtherOwner(pLoopPlot, ePlayer))
+				if (pLoopPlot == NULL || pLoopPlot->isCity())
 				{
+					continue;
+				}
+				// Casual: founding buys only the inner ring from the natives (CvUnit::doFound) and a
+				// citizen works only plots of its owner (CvPlot), so foreign plots beyond radius 1 -
+				// native land included - are not part of the work area
+				const PlayerTypes eLoopOwner = pLoopPlot->getOwnerINLINE();
+				if (eLoopOwner != NO_PLAYER && eLoopOwner != ePlayer &&
+					(casualIsOtherOwner(pLoopPlot, ePlayer) || std::max(abs(iDX), abs(iDY)) > 1))
+				{
+					++kInfo.iForeignPlots;
 					continue;
 				}
 				// plots of another colony are taken

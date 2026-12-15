@@ -68,7 +68,7 @@ except Exception:
 class MapConstants :
     def __init__(self):
         self.mapOptionNames = []
-        self.mapOptionNames.append("colony catchment radius")
+        # Casual: no own choice of the colony catchment radius, it is always 2 plots (game option TWO_PLOT_CITY_RADIUS)
         self.mapOptionNames.append("distance")
         self.mapOptionNames.append("border north")
         self.mapOptionNames.append("border south")
@@ -382,8 +382,8 @@ class MapConstants :
             gc = CyGlobalContext()
             mmap = gc.getMap()
     
-            # set city catchment radius
-            mmap.setCityCatchmentRadiusMapMaker(mmap.getCustomMapOption(mc.getMapOption("colony catchment radius")))
+            # set city catchment radius: Casual always plays with 2 plots (setting 1 = 2 plots)
+            mmap.setCityCatchmentRadiusMapMaker(1)
     
             #Distance to Europe
             selectionID = mmap.getCustomMapOption(self.getMapOption("distance"))

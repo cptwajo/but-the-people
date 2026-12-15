@@ -6,7 +6,7 @@ Stand 13.12.2026 vormittags: **Beta `v0.2.0-beta` ist fertig**, getaggt und als 
 
 ### Fertig
 
-- **0.1 (XML):** Spielgeschwindigkeit „Casual“ (160 Runden, 50 %), Europa-Überfahrt 1/2 Runden (über die Geschwindigkeit), Schwierigkeit „Casual“ (2000 Gold, erfahrener Pionier und Späher), Standardwerte für reduzierte Königsarmee und „beliebiger Anführer“, getrennte Märkte, zehn Kolonialexperten für 1200 Gold in Europa, Lernen durch Arbeit nach 10 Runden, Texte DE/EN.
+- **0.1 (XML):** Spielgeschwindigkeit „Casual“ (160 Runden, 50 %), Europa-Überfahrt 1/2 Runden (über die Geschwindigkeit), Schwierigkeit „Casual“ (2000 Gold, erfahrener Pionier und Späher), Standardwerte für „Kleineres Königliches Expeditionskorps“ und „beliebiger Anführer“, getrennte Märkte, zehn Kolonialexperten für 1200 Gold in Europa, Lernen durch Arbeit nach 10 Runden, Texte DE/EN.
 - **0.2 (C++/Python):** Spieloptionen „Aufgedeckte Karte“, „Ureinwohner im Landesinneren“ und „Fairer Start“ (alle standardmäßig an), Auswandererschiff (Knopf im Europa-Bildschirm), Unabhängigkeit ab 50 % Rebellen (war schon so, nur dokumentiert).
 - **Nebenbei behoben:** Zusatzeinheiten der Schwierigkeit wurden in BTP nie erzeugt; CI-Debug-Build war seit „Fairer Start“ rot (fehlende Enum-Einträge); CI-Läufe überschrieben sich gegenseitig.
 - **Geprüft:** alle XML wohlgeformt; DLL baut lokal (Release und Debug) und auf GitHub; Abnahme im Spiel (11 Runden, Speichern, Laden, keine Python- oder XML-Fehler). Einzelheiten in den Tabellen unten und in `CHANGELOG.md`.
@@ -92,7 +92,7 @@ Hinweise:
 | 11:14 | M9: neue Tastenkürzel anlegen? | Nein, Spickzettel statt neuer Kürzel | Die drei Kürzel aus PLAN.md existieren schon; neue Belegungen würden mit vorhandenen kollidieren (U, L, Pos1 sind vergeben) |
 | 11:47 | Reihenfolge bis 1.0 | Vorschlag in ROADMAP-1.0 Abschnitt 8 (0.4 Bildschirme statt Warenset) | Wunsch des Teams nach Bildschirm-Optimierung; Neuling braucht lesbare Oberfläche; Entscheidung liegt beim Team |
 | 12:30 | Lagebild und Siedlungsplan spielkritisch? | Nein: reine Anzeige, nichts gespeichert, mehrspielersicher | Vision des Teams umsetzen ohne Balance- oder Spielstand-Risiko |
-| 12:30 | Königsarmee kleiner | Mit Option Reduzierte Königsarmee startet der König mit der Hälfte (je Typ aufgerundet) | Balance, nicht spielkritisch; leicht rückgängig |
+| 12:30 | Königsarmee kleiner | Mit Option Kleineres Königliches Expeditionskorps startet der König mit der Hälfte (je Typ aufgerundet) | Balance, nicht spielkritisch; leicht rückgängig |
 | 12:30 | Rundenlimit | Kein Zeitsieg, Hilfetext sagt etwa 160 Züge | Partie soll nicht mitten im Krieg enden |
 | 12:30 | Lagebild-Ort | Linker Kartenrand unter der oberen Leiste | Rechts überdecken Ereignisfenster das Lagebild (im Test gesehen) |
 | 12:30 | Empfehlung per Tooltip? | Zweite Zeile unter jedem Hinweis | Tooltips auf Text-Widgets erscheinen im Hauptbildschirm nicht; ohne Hover ohnehin besser für Neulinge |
@@ -102,7 +102,7 @@ Hinweise:
 | 14:50 | Handelsrouten-Vorlage über Spielbefehle | sendDoTask statt direkter Änderung | Läuft über das Netzwerk, damit mehrspielersicher |
 | 15:37 | Wie viele Runden? | 5 (Zählung ab Spielstart, getElapsedGameTurns) | obere Grenze des Wunsches; danach bleibt nur der eigene Plan, damit die Karte ruhig wird |
 | 15:37 | Sammelkauf in Europa? | nicht gebaut | Europa-Bildschirm ist BTP-Kernbildschirm, Kauf ändert Spielstand; Risiko vor der Testpartie zu hoch |
-| 17:09 | Reduzierte Königsarmee wird durch NBMOD aufgefüllt? | nicht geändert | NBMOD füllt nur bis zum schon reduzierten Zielwert auf; die Option senkt die Armee also, wo die XML-Liste über dem Ziel liegt, sonst bleibt der Zielwert. Balance-Frage, nicht vor der Testpartie ändern |
+| 17:09 | Kleineres Königliches Expeditionskorps wird durch NBMOD aufgefüllt? | nicht geändert | NBMOD füllt nur bis zum schon reduzierten Zielwert auf; die Option senkt die Armee also, wo die XML-Liste über dem Ziel liegt, sonst bleibt der Zielwert. Balance-Frage, nicht vor der Testpartie ändern |
 | 17:09 | Wie kommen Mitspieler an dieselbe Version? | CI-Paket casual-snapshot für alle | CI baut bei jedem Push ein Zip aus dem Commit; lokale Builds und Git-Arbeitskopien unterscheiden sich in DLL und Zeilenenden |
 | 17:51 | Dorf-Hinweis dauerhaft? | nur solange ein freier Kolonist auf der Karte steht | Dörfer lehren in BTP immer wieder (nur langsamer); ohne Bedingung stünde der Hinweis die ganze Partie da |
 | 18:03 | Standard-Hintergrund | durchscheinend | Wunsch nach Transparenz; Pergament und ohne bleiben per Klick wählbar |
@@ -124,6 +124,7 @@ Hinweise:
 | 11:26 | Kombinationsbonus | 25 % | Entwurf 5.2 lässt die Zahl offen; maßvoll gewählt | Agent/Claude |
 | 11:54 | Piraten | aus | feindliche Fregatte ohne Dialog passt nicht zu Koop-Casual | Claude, wajo kann widersprechen |
 | 11:54 | Fairer Start | jede Nation zweiter Gründer | gleich und großzügig statt wegnehmen | Claude, wajo kann widersprechen |
+| 13:11 | Sperren im DLL erzwingen | canConstruct/canTrain prüfen CivEffect | sonst sind gestrichene Gebäude baubar | gilt für alle Spieler |
 
 ## Verlauf
 
@@ -196,3 +197,4 @@ Hinweise:
 | 11:26 | Fehlende Entwurfspunkte eingebaut | Vier Opus-Agenten: Nahrung +2, Kombinationswaren, Streifen-Regel, Transport auf Handrouten, Plan-Karten-Lücken. DLL-Bau fehlerfrei. Nichts im Spiel getestet. | siehe CHANGELOG 0.12 |
 | 11:54 | Partie im Code durchgegangen (4 Spieler, 4 Stämme) | Vier Opus-Agenten: Runden 1–20, Runden 20–100, Ureinwohner/König/Spielende, Mehrspieler-Zug. Kein Sync-/Absturzfund; rund 30 Logik- und Bedienfunde, von drei Agenten behoben. DLL gebaut, Prüfskripte fehlerfrei, 81 Testkarten fehlerfrei. Nichts im Spiel getestet. | siehe CHANGELOG 0.12 |
 | 12:06 | Schlussprüfung und Siedlungsgründer-Zeile | Unabhängige Prüfung des Korrektur-Commits: kein Sync-/Absturzfund, ein bestätigter Fehler (Tabellen beim Laden) behoben. Lagebild nennt jetzt, was für die nächste Kolonie fehlt (Wunsch wajo). DLL neu gebaut. | CvGameAI.cpp, CvCityAI.cpp, CasualDashboard.py |
+| 13:11 | Runde 2: Prüfungen aller Gebäude, Waren, Optionen, zweite Partie; erster Start im Spiel | Sechs Opus-Prüfungen und vier Korrektur-Agenten. Erster echter Spielstart fand einen Ladefehler (Elementreihenfolge bei zwei Pflanzern, seit 0.10), behoben. Danach Hauptmenü, Spielstart auf der Streifenkarte, Koloniegründung, Kolonie-Bildschirm und alle 16 Schaltflächen der Leiste ohne Python-Fehler. Hilfetexte noch in Arbeit. | siehe CHANGELOG 0.13 |

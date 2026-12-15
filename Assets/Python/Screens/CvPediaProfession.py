@@ -6,6 +6,7 @@ from CvPythonExtensions import *
 import CvUtil
 import ScreenInput
 import CvScreenEnums
+import CvPediaScreen	# Colonization Casual: list filter (isCasualHidden)
 import random
 
 # globals
@@ -311,7 +312,7 @@ class CvPediaProfession:
 		i = 0
 		for iI in range(gc.getNumProfessionInfos()):
 			# TAC - Hide Whaling Profession - koma13 - START
-			if not self.isWhalingProfession(iI):
+			if not self.isWhalingProfession(iI) and not CvPediaScreen.isCasualHidden("profession", ProfessionList[iI][1]):
 				if bRedraw:
 					screen.appendListBoxStringNoUpdate(self.top.LIST_ID, ProfessionList[iI][0], WidgetTypes.WIDGET_PEDIA_JUMP_TO_PROFESSION, ProfessionList[iI][1], 0, CvUtil.FONT_LEFT_JUSTIFY)
 				if ProfessionList[iI][1] == self.iProfession:

@@ -250,6 +250,7 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 		screen = self.getScreen()
 		# Create and place a unit pane
 		list = self.getSortedList( gc.getNumUnitInfos(), gc.getUnitInfo )
+		list = CvPediaScreen.casualFilterList(list, "unit")	# Casual: units taken out of the game are not listed
 
 		if GlobalDefines.CIVILOPEDIA_SHOW_ACTIVE_CIVS_ONLY and gc.getGame().isFinalInitialized():
 			listCopy = list[:]
@@ -288,11 +289,17 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 		screen = self.getScreen()
 		# Create and place a profession pane
 		list = self.getSortedList( gc.getNumProfessionInfos(), gc.getProfessionInfo )
+		list = CvPediaScreen.casualFilterList(list, "profession")	# Casual: professions taken out of the game are not listed
 
 		ButtonSize = 24
 		nColumns = 4
-		nEntries = len(list)
-		nEntries -= 1	# TAC - Hide Whaling Profession - koma13
+		# TAC - Hide Whaling Profession - koma13 (Casual: count the entries really shown, at least 1)
+		nEntries = 0
+		for item in list:
+			if not self.pediaProfessionScreen.isWhalingProfession(item[1]):
+				nEntries += 1
+		if nEntries < 1:
+			nEntries = 1
 		nRows = nEntries // nColumns
 		if (nEntries % nColumns):
 			nRows += 1
@@ -319,6 +326,7 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 		screen = self.getScreen()
 		# Create and place a building pane
 		list = self.pediaBuildingScreen.getBuildingSortedList()
+		list = CvPediaScreen.casualFilterList(list, "building")	# Casual: buildings taken out of the game are not listed
 
 		if GlobalDefines.CIVILOPEDIA_SHOW_ACTIVE_CIVS_ONLY and gc.getGame().isFinalInitialized():
 			listCopy = list[:]
@@ -354,6 +362,7 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 		screen = self.getScreen()
 		# Create and place a boni pane
 		list = self.getSortedList( gc.getNumBonusInfos(), gc.getBonusInfo )
+		list = CvPediaScreen.casualFilterList(list, "bonus")	# Casual: resources that are not placed any more are not listed
 
 		ButtonSize = 24
 		nColumns = 3
@@ -583,6 +592,7 @@ class CvPediaMain( CvPediaScreen.CvPediaScreen ):
 		screen = self.getScreen()
 		# Create and place a terrain pane
 		list = self.getSortedList( gc.getNumYieldInfos(), gc.getYieldInfo )
+		list = CvPediaScreen.casualFilterList(list, "yield")	# Casual: goods taken out of the game are not listed
 
 		ButtonSize = 24
 		nColumns = 3

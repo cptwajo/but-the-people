@@ -238,7 +238,7 @@ def setup():
 	iWidth = mmap.getGridWidth()
 	iHeight = mmap.getGridHeight()
 	(iBand, iColonist, iNative) = bandSize()
-	iBands = iHeight // iBand
+	iBands = max(1, iHeight // iBand)
 	G["W"] = iWidth
 	G["H"] = iHeight
 	G["band"] = iBand
@@ -257,17 +257,26 @@ def setup():
 		G["sites"].append((G["coast"], iMid + (iSite - NUM_SITES // 2) * iStep))
 	aColonial, aNative = classifyPlayers()
 	G["tribes"] = (len(aNative) + iBands - 1) // iBands
-	if len(aNative) % iBands != 0:
-		print "Casual fair strips: %d tribes do not split evenly over %d bands - native villages will differ" % (len(aNative), iBands)
+	warnUneven(len(aColonial), len(aNative), iBands)
 	print "Casual fair strips: width %d, height %d, %d bands, sites %s, %d tribes per band" % (iWidth, iHeight, iBands, str(G["sites"]), G["tribes"])
 
+def warnUneven(iColonial, iTribes, iBands):
+	"""log only: the tribes cannot be shared evenly (or the bands do not match the colonial nations).
+	Usual cause: an open slot became an AI colonial power, so there is one band more than planned."""
+	if iTribes % iBands == 0 and (iColonial == 0 or iColonial == iBands):
+		return
+	print "Casual fair strips: WARNING %d colonial nations, %d bands, %d tribes - not one band per nation or the tribes do not split evenly over the bands, the strips will not be equal" % (iColonial, iBands, iTribes)
+	print "Casual fair strips: WARNING usual cause: an open slot became an AI colonial power. Close every slot that is not meant for a player or a tribe (see MEHRSPIELER.md)"
+
 def nativeSpots(iPerBand):
-	"positions of the tribe centres inside the template band: one column up to three tribes, then two"
+	"positions of the tribe centres inside the template band: one column up to three tribes, two up to eight, then three"
 	iPerBand = max(1, iPerBand)
 	iLand = G["band"] - CHANNEL
 	iCols = 1
 	if iPerBand > 3:
 		iCols = 2
+	if iPerBand > 8:
+		iCols = 3
 	iRows = (iPerBand + iCols - 1) // iCols
 	aSpots = []
 	for j in range(iPerBand):
@@ -638,17 +647,21 @@ def computeStarts():
 	g_starts = {}
 	aBands = shuffled(range(iBands))
 	(mx, my) = G["sites"][len(G["sites"]) // 2]
+	# more colonial nations than bands (the map size was fixed before all players were known): they share
+	# a band, one plot further out to sea each, never into the Europe columns
 	for i in range(len(aColonial)):
 		k = aBands[i % iBands]
-		x = mx + 3 + (i // iBands)
+		x = min(mx + 3 + (i // iBands), G["europe"] - 1)
 		g_starts[aColonial[i]] = mmap.plotNum(x, my + k * iBand)
 	if len(aNative) > 0:
+		# tribe i goes to band i % bands, so every band gets the same number of tribes or one less;
+		# the order is the player order, no dice
 		aSpots = nativeSpots((len(aNative) + iBands - 1) // iBands)
 		for i in range(len(aNative)):
 			k = i % iBands
 			j = (i // iBands) % len(aSpots)
 			(x, y) = aSpots[j]
-			g_starts[aNative[i]] = mmap.plotNum(x, y + k * iBand)
+			g_starts[aNative[i]] = mmap.plotNum(x, (y + k * iBand) % G["H"])
 	print "Casual fair strips: %d colonial nations, %d tribes, starts %s" % (len(aColonial), len(aNative), str(g_starts))
 
 def findStartingPlot(argsList):

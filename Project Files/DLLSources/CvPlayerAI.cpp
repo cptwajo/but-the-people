@@ -12881,9 +12881,23 @@ void CvPlayerAI::AI_doSuppressRevolution()
 	}
 
 	// Find our target colony that we're at war with
+	// Casual: with several humans on one team every king used to pick the first player of
+	// that team, so all royal armies went for the same colony. A king now targets its own
+	// child (getParent() == us) while that child still has a city; otherwise the old choice.
 	bool bFound = false;
 	PlayerTypes eColony = NO_PLAYER;
 	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
+	{
+		const CvPlayer& kLoop = GET_PLAYER((PlayerTypes)iPlayer);
+		if (kLoop.isAlive() && kLoop.getParent() == getID() && kLoop.getNumCities() > 0 &&
+			atWar(getTeam(), kLoop.getTeam()))
+		{
+			eColony = (PlayerTypes)iPlayer;
+			bFound = true;
+			break;
+		}
+	}
+	for (int iPlayer = 0; !bFound && iPlayer < MAX_PLAYERS; ++iPlayer)
 	{
 		const CvPlayer& kLoop = GET_PLAYER((PlayerTypes)iPlayer);
 		if (kLoop.isAlive() &&

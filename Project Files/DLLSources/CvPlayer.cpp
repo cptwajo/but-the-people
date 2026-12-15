@@ -512,6 +512,61 @@ void CvPlayer::initFreeUnits()
 			addFreeUnitAI(UNITAI_DEFENSIVE, iFreeCount);
 		}
 
+		// Casual: with "Fair Start" the free pioneer and scout of the difficulty level sail on the start ship together
+		// with the other colonists instead of waiting on the Europe docks. The start ship is already full, so it gets
+		// the extra cargo slots of the event promotion (a saved real promotion, the same rule for every colonial player).
+		// If that does not make room (other XML), addFreeUnit still sends them to the docks as before.
+		if (GC.getGameINLINE().isOption(GAMEOPTION_FAIR_START) && is(CIV_CATEGORY_COLONIAL))
+		{
+			int iExtraLandUnits = 0;
+			if (GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_PIONEER) != NO_UNIT)
+			{
+				iExtraLandUnits += std::max(0, GC.getEraInfo(GC.getGameINLINE().getStartEra()).getStartingWorkerUnits() + GC.getHandicapInfo(getHandicapType()).getStartingWorkerUnits());
+			}
+			if (GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_SCOUT) != NO_UNIT)
+			{
+				iExtraLandUnits += std::max(0, GC.getEraInfo(GC.getGameINLINE().getStartEra()).getStartingExploreUnits() + GC.getHandicapInfo(getHandicapType()).getStartingExploreUnits());
+			}
+
+			CvPlot* pShipPlot = getStartingPlot();
+			if (iExtraLandUnits > 0 && pShipPlot != NULL && pShipPlot->isWater())
+			{
+				const PromotionTypes eCargoPromotion = (PromotionTypes)GC.getInfoTypeForString("PROMOTION_EVENT_CARGOSPACE");
+				int iRoom = 0;
+				CLLNode<IDInfo>* pUnitNode = pShipPlot->headUnitNode();
+				while (pUnitNode != NULL)
+				{
+					CvUnit* pLoopUnit = pShipPlot->getUnitNodeLoop(pUnitNode);
+					if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getID())
+					{
+						iRoom += pLoopUnit->cargoSpaceAvailable(NO_SPECIALUNIT, DOMAIN_LAND);
+					}
+				}
+
+				pUnitNode = pShipPlot->headUnitNode();
+				while (pUnitNode != NULL && iRoom < iExtraLandUnits && eCargoPromotion != NO_PROMOTION)
+				{
+					CvUnit* pLoopUnit = pShipPlot->getUnitNodeLoop(pUnitNode);
+					if (pLoopUnit != NULL && pLoopUnit->getOwnerINLINE() == getID() && pLoopUnit->getDomainType() == DOMAIN_SEA
+						&& pLoopUnit->cargoSpace() > 0 && !pLoopUnit->isHasRealPromotion(eCargoPromotion))
+					{
+						const int iOldRoom = pLoopUnit->cargoSpaceAvailable(NO_SPECIALUNIT, DOMAIN_LAND);
+						pLoopUnit->setHasRealPromotion(eCargoPromotion, true);
+						const int iGain = pLoopUnit->cargoSpaceAvailable(NO_SPECIALUNIT, DOMAIN_LAND) - iOldRoom;
+						if (iGain > 0)
+						{
+							iRoom += iGain;
+						}
+						else
+						{
+							// Casual: the promotion does not work for this ship, do not leave it behind
+							pLoopUnit->setHasRealPromotion(eCargoPromotion, false);
+						}
+					}
+				}
+			}
+		}
+
 		iFreeCount = GC.getEraInfo(GC.getGameINLINE().getStartEra()).getStartingWorkerUnits();
 		iFreeCount += GC.getHandicapInfo(getHandicapType()).getStartingWorkerUnits();
 
@@ -6333,6 +6388,12 @@ bool CvPlayer::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool
 		return false;
 	}
 
+	// Casual: unit classes locked by a CivEffect (AllowUnitClasses) cannot be built in a colony
+	if (!CivEffect().canUseUnit(eUnit))
+	{
+		return false;
+	}
+
 	if (!bIgnoreCost)
 	{
 		bool bCanBuild = false;
@@ -6383,6 +6444,13 @@ bool CvPlayer::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestV
 
 	FAssert(GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(eBuildingClass) == eBuilding);
 	if (GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(eBuildingClass) != eBuilding)
+	{
+		return false;
+	}
+
+	// Casual: building classes locked by a CivEffect (AllowBuildingClasses) cannot be built.
+	// The lock was only stored, never checked here, so locked buildings still showed in the build list.
+	if (!CivEffect().canUseBuilding(eBuilding))
 	{
 		return false;
 	}

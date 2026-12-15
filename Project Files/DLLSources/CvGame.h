@@ -67,6 +67,8 @@ public:
 	bool isCasualSiteCapital(PlayerTypes ePlayer, int iIndex) const;
 	int getCasualSiteForest(PlayerTypes ePlayer, int iIndex) const;
 	int getCasualSiteTargetPop(PlayerTypes ePlayer, int iIndex) const;
+	int getCasualSiteForeignPlots(PlayerTypes ePlayer, int iIndex) const;	// Casual: work area plots owned by others the city cannot use
+	bool isCasualLandSighted(PlayerTypes ePlayer) const;	// Casual: a land plot of the plan region is revealed to the player
 	int getCasualSiteCombination(PlayerTypes ePlayer, int iIndex) const;	// Casual: YieldTypes of the combination good the site completes, NO_YIELD if none
 	int getCasualSiteYields(const CvPlot* pPlot, PlayerTypes ePlayer, YieldTypes eYield) const;
 

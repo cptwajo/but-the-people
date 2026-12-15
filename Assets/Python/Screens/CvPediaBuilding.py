@@ -4,6 +4,7 @@ from CvPythonExtensions import *
 import CvUtil
 import ScreenInput
 import CvScreenEnums
+import CvPediaScreen	# Colonization Casual: list filter (isCasualHidden)
 
 # globals
 gc = CyGlobalContext()
@@ -226,7 +227,7 @@ class CvPediaBuilding:
 		iSelected = 0
 		i = 0
 		for iI in range(len(listSorted)):
-			if (not gc.getBuildingInfo(listSorted[iI][1]).isGraphicalOnly()):
+			if (not gc.getBuildingInfo(listSorted[iI][1]).isGraphicalOnly()) and not CvPediaScreen.isCasualHidden("building", listSorted[iI][1]):
 				if (not GlobalDefines.CIVILOPEDIA_SHOW_ACTIVE_CIVS_ONLY or not gc.getGame().isFinalInitialized() or gc.getGame().isBuildingEverActive(listSorted[iI][1])):
 					if bRedraw:
 						screen.appendListBoxStringNoUpdate(self.top.LIST_ID, listSorted[iI][0], WidgetTypes.WIDGET_PEDIA_JUMP_TO_BUILDING, listSorted[iI][1], 0, CvUtil.FONT_LEFT_JUSTIFY)

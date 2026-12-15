@@ -259,6 +259,92 @@ for f in sorted(callbacks):
                 continue
         problems.append(('Python/CvRandomEventInterface.py', '%s (%s)' % (f, callbacks[f]), n))
 
+# 4. price gaps (ENTWURF-1.0.md 5.2): every processing step pays at least 50 % on its inputs.
+# Value = middle of the start price range (iBuyLowInit/iBuyHighInit) at each trade location; one unit
+# of every consumed good makes one unit of the product. Products without a price (hammers) are skipped.
+MIN_MARGIN_PERCENT = 50
+CIVEFFECT_FORBIDDEN = set(re.findall(r'<eProfession>(PROFESSION_\w+)</eProfession>\s*<iAllow>-\d+</iAllow>',
+    read(os.path.join(xml, 'CivEffects', 'CIV4CivEffectsInfos.xml'))))
+
+def mid_prices():
+    out = {}
+    for b in entries(ys, 'YieldInfo'):
+        y = typ(b)[6:]
+        for loc, p in re.findall(r'<PriceTable>\s*<location>TRADE_LOCATION_(\w+)</location>(.*?)</PriceTable>', b, re.S):
+            lo = int(re.search(r'<iBuyLowInit>(-?\d+)<', p).group(1))
+            hi = int(re.search(r'<iBuyHighInit>(-?\d+)<', p).group(1))
+            if lo > 0 or hi > 0:
+                out.setdefault(loc, {})[y] = (lo + hi) / 2.0
+    return out
+
+PRICES = mid_prices()
+chains = []
+for b in entries(read(os.path.join(xml, 'Units', 'CIV4ProfessionInfos.xml')), 'ProfessionInfo'):
+    t = typ(b)
+    if t in disabled or t in CIVEFFECT_FORBIDDEN:
+        continue
+    m_in = re.search(r'<YieldsConsumed>(.*?)</YieldsConsumed>', b, re.S)
+    m_out = re.search(r'<YieldsProduced>(.*?)</YieldsProduced>', b, re.S)
+    ins = re.findall(r'YIELD_(\w+)', m_in.group(1)) if m_in else []
+    outs = re.findall(r'YIELD_(\w+)', m_out.group(1)) if m_out else []
+    if ins and outs:
+        chains.append((t, ins, outs[0]))
+for loc in sorted(PRICES):
+    pr = PRICES[loc]
+    for t, ins, out in chains:
+        if out not in pr or any(y not in pr for y in ins):
+            continue
+        cost = sum(pr[y] for y in ins)
+        margin = int(round((pr[out] / cost - 1) * 100))
+        if verbose:
+            print('    margin %-11s %-40s %s -> %s: %.1f -> %.1f = %+d %%' % (loc, t, '+'.join(ins), out, cost, pr[out], margin))
+        if margin < MIN_MARGIN_PERCENT:
+            problems.append(('Terrain/CIV4YieldInfos.xml', '%s %s' % (t, loc), 'price gap %+d %% < %d %% (%s %.1f -> %s %.1f)'
+                % (margin, MIN_MARGIN_PERCENT, '+'.join(ins), cost, out, pr[out])))
+
+# 5. workplaces nobody can fill: a building that stays and has worker slots needs a profession that is still allowed
+# for its special building type (economy_apply.py NO_WORKER_BUILDINGS)
+LOCKED_BUILDINGCLASSES = set('BUILDINGCLASS_' + c for c in L.get('SLIM_BUILDING_CLASSES', []))
+prof_xml = read(os.path.join(xml, 'Units', 'CIV4ProfessionInfos.xml'))
+WORKPLACES = set()
+for b in entries(prof_xml, 'ProfessionInfo'):
+    t = typ(b)
+    m = re.search(r'<SpecialBuilding>(\w+)</SpecialBuilding>', b)
+    if m and t not in CIVEFFECT_FORBIDDEN and t not in disabled:
+        WORKPLACES.add(m.group(1))
+for b in entries(bld_xml, 'BuildingInfo'):
+    t = typ(b)
+    c = re.search(r'<BuildingClass>(\w+)</BuildingClass>', b)
+    if t in GONE_BUILDINGS or (c and c.group(1) in LOCKED_BUILDINGCLASSES):
+        continue
+    w = re.search(r'<iMaxWorkers>(-?\d+)</iMaxWorkers>', b)
+    sb = re.search(r'<SpecialBuildingType>(\w+)</SpecialBuildingType>', b)
+    if w and int(w.group(1)) > 0 and sb and sb.group(1) not in WORKPLACES:
+        problems.append(('Buildings/CIV4BuildingInfos.xml', t, '%s worker slots, no allowed profession for %s' % (w.group(1), sb.group(1))))
+
+# 6. cargo units of goods that stay carry the name of their good (tooltips of ships and wagons)
+YIELD_DESC = {}
+for b in entries(ys, 'YieldInfo'):
+    y = typ(b)[6:]
+    if y in KEEP and '<bCargo>1</bCargo>' in b:
+        YIELD_DESC['UNIT_' + y] = re.search(r'<Description>(\w+)</Description>', b).group(1)
+for b in entries(unit_xml, 'UnitInfo'):
+    t = typ(b)
+    if t in YIELD_DESC:
+        d = re.search(r'<Description>(\w+)</Description>', b).group(1)
+        if d != YIELD_DESC[t]:
+            problems.append(('Units/CIV4UnitInfos.xml', t, 'Description %s, its good uses %s' % (d, YIELD_DESC[t])))
+
+# 7. founding father bonuses on locked 4th/5th steps or locked land transports do nothing
+LOCKED_UNITCLASSES = set('UNITCLASS_' + c for c in L.get('SLIM_UNIT_CLASSES', []))
+father_traits = set(re.findall(r'<Trait>(\w+)</Trait>', read(os.path.join(xml, 'GameInfo', 'CIV4FatherInfos.xml'))))
+for b in entries(read(os.path.join(xml, 'Civilizations', 'CIV4TraitInfos.xml')), 'TraitInfo'):
+    if typ(b) not in father_traits:
+        continue
+    found = sorted(set(n for n in re.findall(r'\b(?:BUILDINGCLASS|UNITCLASS)_\w+\b', b) if n in LOCKED_BUILDINGCLASSES | LOCKED_UNITCLASSES))
+    if found:
+        problems.append(('Civilizations/CIV4TraitInfos.xml', typ(b), 'bonus on locked ' + ','.join(found)))
+
 by_file = {}
 for f, t, what in problems:
     by_file.setdefault(f, []).append((t, what))

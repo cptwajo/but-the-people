@@ -34,12 +34,36 @@ Bei Problemen: Windows-Firewall für `Colonization.exe` erlauben (privates Netz)
 
 ## 3. Spiel einrichten
 
-- Gastgeber: **LAN-Spiele → Neues Spiel**. Plätze auf „Menschlich“ (offen für Mitspieler) oder „KI“ stellen.
-- Empfohlen: Spielgeschwindigkeit **Casual M** (oder S für einen Abend), Option **Reduzierte Königsarmee**. Siehe `TESTPARTIE.md`.
-- Für faire Bedingungen: Karte **Casual_Faire_Streifen**; zu viert mit 4 Stämmen Größe **Klein** und 8 Plätze offen, mit 8 Stämmen Größe **Groß** und 12 Plätze offen; Streifengröße **Groß** (siehe `KARTE-FAIRE-STREIFEN.md`).
-- Gleichzeitige Züge sind Standard. Wer fertig ist, beendet die Runde; die Runde endet, wenn alle fertig sind.
+- Gastgeber: **LAN-Spiele → Neues Spiel**. Plätze auf „Menschlich“ (offen für Mitspieler), „KI“ oder „Geschlossen“ stellen. Für die Partie zu viert gilt das Einstellungsblatt unten.
+- Empfohlen: Spielgeschwindigkeit **Casual M** (oder S für einen Abend), Option **Kleineres Königliches Expeditionskorps**. Siehe `TESTPARTIE.md`.
+- Für faire Bedingungen: Karte **Casual_Faire_Streifen**; zu viert mit 4 Stämmen Größe **Klein** (Plätze 1–8 offen, Platz 9 geschlossen), mit 8 Stämmen Größe **Groß** und 12 Plätze offen; Streifengröße **Mittel** (mit 8 Stämmen auch Groß; siehe `KARTE-FAIRE-STREIFEN.md`).
+- **Simultanrunden sind nicht voreingestellt:** Der Gastgeber muss sie unter den Mehrspieler-Optionen **selbst ankreuzen**. Dann ziehen alle gleichzeitig; wer fertig ist, beendet die Runde, und die Runde endet, wenn alle fertig sind.
 - Für Koop: alle vier Menschen in **dasselbe Team** stellen (Spalte „Team“ im Einrichtungsbildschirm), siehe nächster Abschnitt.
 - Der Zeitsieg ist standardmäßig aus. Dann gibt es kein Rundenlimit: Die Partie läuft auch nach der letzten geplanten Runde der Spielgeschwindigkeit weiter, bis jemand die Unabhängigkeit gewinnt.
+
+### Einstellungen für die LAN (4 Spieler, Koop)
+
+Der Gastgeber geht das Blatt vor dem Start Zeile für Zeile durch; die Schwierigkeit stellt jeder Spieler selbst ein.
+
+| Einstellung | Wert |
+| --- | --- |
+| Karte | **Casual_Faire_Streifen** |
+| Streifengröße (Kartenoption) | **Mittel** |
+| Größe | **Klein** (4 Stämme) |
+| Plätze 1–4 | **Menschlich**, alle in **Team 1** |
+| Plätze 5–8 | **KI**: Das Spiel macht daraus die 4 Stämme |
+| Platz 9 | **Geschlossen**. Bleibt er offen, kommt eine KI-Kolonialmacht dazu: ein fünfter Streifen, und die 4 Stämme lassen sich nicht mehr gleich verteilen |
+| Spielgeschwindigkeit | **Casual M (mittel)**; nie die alte Voreinstellung stehen lassen |
+| Schwierigkeit | **Jeder Spieler** stellt selbst **„Casual (am leichtesten)“** ein. Wer auf „Kundschafter (Ausgewogen)“ bleibt, startet mit 0 Gold, ohne erfahrenen Späher und Pionier und mit einer doppelt so großen Königsarmee |
+| Fairer Start | an |
+| Aufgedeckte Karte | an |
+| Ureinwohner im Landesinneren | an |
+| Kleineres Königliches Expeditionskorps | an |
+| Keine Wilden Tiere an Land / im Wasser | an |
+| Siegbedingungen | nur **Unabhängigkeit** |
+| Simultanrunden (Mehrspieler-Optionen) | vom Gastgeber **ankreuzen**, nicht voreingestellt |
+| KI übernehmen (Mehrspieler-Optionen) | an |
+| Version | „Build …“ oben im Lagebild ist auf allen vier Rechnern gleich |
 
 ## Koop: alle vier in ein Team
 

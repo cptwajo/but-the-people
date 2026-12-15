@@ -70,7 +70,7 @@
 			<Type>VICTORY_DOMINATION</Type>
 			<Description>TXT_KEY_VICTORY_DOMINATION</Description>
 			<Civilopedia>TXT_KEY_VICTORY_DOMINATION_PEDIA</Civilopedia>
-			<bDefault>1</bDefault>
+			<bDefault>0</bDefault>
 			<bTargetScore>0</bTargetScore>
 			<bEndEurope>0</bEndEurope>
 			<bEndScore>0</bEndScore>

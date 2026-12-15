@@ -1526,6 +1526,7 @@ namespace
 		int iForest;		// forest plots that stay
 		int iTargetPop;
 		int iCombination;	// YieldTypes: combination good this site completes (Entwurf 5.2), NO_YIELD if none
+		int iForeignPlots;	// Casual: work area plots owned by others (natives beyond the inner ring included)
 	};
 
 	// Casual: plan rules
@@ -1539,6 +1540,8 @@ namespace
 	const int CASUAL_PLAN_MISSING_ROLE_PERCENT = 150;	// a role the plan still lacks counts +50 %
 	const int CASUAL_PLAN_CAPITAL_DISTANCE = 20;	// capital: value x 20 / (20 + distance to start), so it is founded early
 	const int CASUAL_PLAN_NO_SITE_RETRY_TURNS = 5;	// no capital site found: search again only after 5 turns or when the cities change
+	const int CASUAL_PLAN_SWITCH_PERCENT = 120;	// Casual: a shown capital site is replaced only by one worth >= 20 % more
+	const int CASUAL_PLAN_MAX_CLAIMED = 3;		// Casual: at most 3 sites of a player are taboo for the players after him
 	// Casual: map script with one land stripe per colonial player (Entwurf 5.5, docs/casual/KARTE-FAIRE-STREIFEN.md)
 	const wchar_t* CASUAL_STRIPE_MAP_SCRIPT = L"Casual_Faire_Streifen";
 
@@ -1552,6 +1555,11 @@ namespace
 	// "no capital site" of the last search per player (plan key and turn), so the wide search does not run every turn
 	int s_aiCasualNoSiteKey[MAX_PLAYERS];
 	int s_aiCasualNoSiteTurn[MAX_PLAYERS];
+	// Casual: capital site shown to a player without a city (plot index, -1 = none); kept stable, see casualPlanForPlayer
+	int s_aiCasualShownCapital[MAX_PLAYERS];
+	// Casual: game turn when land of the plan region was first revealed to the player, -1 = not yet
+	int s_aiCasualSightedTurn[MAX_PLAYERS];
+	bool s_bCasualPlanSighted = false;	// land sighted by the active player when the plan was built
 	// stripe map: start plots of all colonial players, refreshed with the plan
 	bool s_bCasualStripeMap = false;
 	std::vector<int> s_aiCasualStripeStarts;		// plot index per colonial player
@@ -1562,12 +1570,15 @@ namespace
 		s_iCasualPlanTurn = -1;
 		s_iCasualPlanKey = -1;
 		s_iCasualPlanActive = -1;
+		s_bCasualPlanSighted = false;
 		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
 		{
 			s_aCasualSites[iPlayer].clear();
 			s_aCasualGoodSites[iPlayer].clear();
 			s_aiCasualNoSiteKey[iPlayer] = -1;
 			s_aiCasualNoSiteTurn[iPlayer] = -1;
+			s_aiCasualShownCapital[iPlayer] = -1;
+			s_aiCasualSightedTurn[iPlayer] = -1;
 		}
 		s_bCasualStripeMap = false;
 		s_aiCasualStripeStarts.clear();
@@ -1580,15 +1591,13 @@ namespace
 	// A plot therefore belongs to the stripe of the nearest colonial start plot (squared distance, map wrap;
 	// ties: lower player index). With equal start columns this is a cut by rows halfway between two starts,
 	// which always falls into the strait. Uses only saved data (start plots, map script name).
+	// Casual: the start plots are collected on every map: elsewhere the same rule splits the land of
+	// teammates whose regions overlap, but only until the player has founded a city (casualInOwnStripe).
 	void casualInitStripes()
 	{
 		s_aiCasualStripeStarts.clear();
 		s_aeCasualStripePlayers.clear();
 		s_bCasualStripeMap = (GC.getInitCore().getMapScriptName().find(CASUAL_STRIPE_MAP_SCRIPT) != CvWString::npos);
-		if (!s_bCasualStripeMap)
-		{
-			return;
-		}
 		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
 		{
 			const CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
@@ -1613,10 +1622,11 @@ namespace
 		return iDX * iDX + iDY * iDY;
 	}
 
-	// true on every other map
+	// Casual: on other maps the rule holds only until the player has founded his first city;
+	// afterwards his region is the land around his own capital
 	bool casualInOwnStripe(const CvPlot* pPlot, PlayerTypes ePlayer)
 	{
-		if (!s_bCasualStripeMap)
+		if (!s_bCasualStripeMap && GET_PLAYER(ePlayer).getNumCities() > 0)
 		{
 			return true;
 		}
@@ -1667,6 +1677,51 @@ namespace
 			}
 		}
 		return iKey;
+	}
+
+	// Casual: true once a land plot of the plan region (CASUAL_PLAN_REGION around the start plot, or any
+	// city) is revealed to the player. Remembers the turn of the first sighting for the early overview;
+	// after loading a game with cities the overview stays off. Display only.
+	bool casualLandSighted(PlayerTypes ePlayer)
+	{
+		if (ePlayer <= NO_PLAYER || ePlayer >= MAX_PLAYERS)
+		{
+			return false;
+		}
+		if (s_aiCasualSightedTurn[ePlayer] >= 0)
+		{
+			return true;
+		}
+		const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+		if (!kPlayer.isAlive())
+		{
+			return false;
+		}
+		const int iTurn = GC.getGameINLINE().getGameTurn();
+		if (kPlayer.getNumCities() > 0)
+		{
+			s_aiCasualSightedTurn[ePlayer] = std::max(0, iTurn - CASUAL_OVERVIEW_TURNS);
+			return true;
+		}
+		const CvPlot* pStart = kPlayer.getStartingPlot();
+		if (pStart == NULL)
+		{
+			return false;
+		}
+		const TeamTypes eTeam = kPlayer.getTeam();
+		for (int iDX = -CASUAL_PLAN_REGION; iDX <= CASUAL_PLAN_REGION; ++iDX)
+		{
+			for (int iDY = -CASUAL_PLAN_REGION; iDY <= CASUAL_PLAN_REGION; ++iDY)
+			{
+				const CvPlot* pLoopPlot = plotXY(pStart->getX_INLINE(), pStart->getY_INLINE(), iDX, iDY);
+				if (pLoopPlot != NULL && !pLoopPlot->isWater() && pLoopPlot->isRevealed(eTeam, false))
+				{
+					s_aiCasualSightedTurn[ePlayer] = iTurn;
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	int casualSiteYield(const CvPlot* pPlot, TeamTypes eTeam, YieldTypes eYield)
@@ -1811,7 +1866,9 @@ namespace
 	// All good founding sites on the revealed map, regardless of distance, so players can share them out fairly.
 	void casualUpdateGoodSites()
 	{
-		const bool bOverview = GC.getGameINLINE().getElapsedGameTurns() < CASUAL_OVERVIEW_TURNS;
+		// Casual: the overview runs for CASUAL_OVERVIEW_TURNS turns from the first sighting of land
+		// (casualLandSighted), not from game turn 0, when nothing is revealed yet
+		const int iGameTurn = GC.getGameINLINE().getGameTurn();
 		int iColonial = 0;
 		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
 		{
@@ -1830,11 +1887,15 @@ namespace
 			s_aCasualGoodSites[iPlayer].clear();
 			const PlayerTypes ePlayer = (PlayerTypes)iPlayer;
 			const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
-			if (!bOverview || !kPlayer.isAlive() || !kPlayer.isHuman() || kPlayer.isNative() || kPlayer.getParent() == NO_PLAYER)
+			if (!kPlayer.isAlive() || !kPlayer.isHuman() || kPlayer.isNative() || kPlayer.getParent() == NO_PLAYER)
 			{
 				continue;
 			}
 			if (eActive != NO_PLAYER && ePlayer != eActive)
+			{
+				continue;
+			}
+			if (!casualLandSighted(ePlayer) || iGameTurn - s_aiCasualSightedTurn[ePlayer] >= CASUAL_OVERVIEW_TURNS)
 			{
 				continue;
 			}
@@ -1951,17 +2012,57 @@ namespace
 		kSite.iForest = kInfo.iForestPlots;
 		kSite.iTargetPop = iTargetPop;
 		kSite.iCombination = (int)eCombination;
+		kSite.iForeignPlots = kInfo.iForeignPlots;
 		aSites.push_back(kSite);
+	}
+
+	// Casual: rating of one capital candidate, shared by the search and the check of the shown site.
+	// iValue: site value weighted by the distance to the start; iRelax: 0 = with sea food, 1 = coast is enough.
+	bool casualRateCapital(PlayerTypes ePlayer, const CvPlot* pStart, const std::vector<int>& aiClaimed, const CvPlot* pLoopPlot,
+		CasualEconomy::SiteInfo& kInfo, int& iValue, int& iRelaxOut)
+	{
+		if (pLoopPlot == NULL || !casualCandidate(pLoopPlot, ePlayer) || !pLoopPlot->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+		{
+			return false;
+		}
+		if (!casualInOwnStripe(pLoopPlot, ePlayer))
+		{
+			return false;
+		}
+		if (casualNearAny(pLoopPlot, aiClaimed, CASUAL_PLAN_MIN_SPACING) || casualColonyNear(pLoopPlot, CASUAL_PLAN_MIN_SPACING - 1))
+		{
+			return false;
+		}
+		// the colony must feed its first colonist, as BTP's own rating demands
+		if (pLoopPlot->calculateNatureYield(YIELD_FOOD, GET_PLAYER(ePlayer).getTeam(), true) < GLOBAL_DEFINE_FOOD_CONSUMPTION_PER_POPULATION)
+		{
+			return false;
+		}
+		const int iTargetPop = CasualEconomy::targetPop(true);
+		const int iBaseFlags = CasualEconomy::SITE_CHECK_CONDITIONS | CasualEconomy::SITE_REQUIRE_PORT;
+		const int iDistance = stepDistance(pStart->getX_INLINE(), pStart->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
+		for (int iRelax = 0; iRelax < 2; ++iRelax)
+		{
+			const int iFlags = iBaseFlags | ((iRelax == 1) ? (int)CasualEconomy::SITE_RELAX_SEA_FOOD : 0);
+			if (!CasualEconomy::evaluateSite(pLoopPlot, ePlayer, iTargetPop, iFlags, kInfo))
+			{
+				continue;
+			}
+			// a site with sea food only competes in the first list (the second is used only if the first is empty)
+			iValue = kInfo.iValue * CASUAL_PLAN_CAPITAL_DISTANCE / (CASUAL_PLAN_CAPITAL_DISTANCE + iDistance);
+			iRelaxOut = iRelax;
+			return true;
+		}
+		return false;
 	}
 
 	// the capital site: highest port city value near the start.
 	// Order: region with sea food, region with coast only, then the same two in the fallback range.
 	// Casual: one scan per range (the fallback skips the region, which had no site), each plot rated at most
 	// twice, and a failed search is remembered (casualPlanForPlayer), so a map without any site stays cheap.
-	int casualPickCapital(PlayerTypes ePlayer, const CvPlot* pStart, const std::vector<int>& aiClaimed, CasualEconomy::SiteInfo& kBestInfo)
+	int casualPickCapital(PlayerTypes ePlayer, const CvPlot* pStart, const std::vector<int>& aiClaimed, CasualEconomy::SiteInfo& kBestInfo,
+		int& iBestValueOut, int& iBestRelaxOut)
 	{
-		const int iTargetPop = CasualEconomy::targetPop(true);
-		const int iBaseFlags = CasualEconomy::SITE_CHECK_CONDITIONS | CasualEconomy::SITE_REQUIRE_PORT;
 		for (int iStage = 0; iStage < 2; ++iStage)
 		{
 			const int iRange = (iStage == 0) ? CASUAL_PLAN_REGION : CASUAL_PLAN_REGION_FALLBACK;
@@ -1978,42 +2079,19 @@ namespace
 						continue;
 					}
 					const CvPlot* pLoopPlot = plotXY(pStart->getX_INLINE(), pStart->getY_INLINE(), iDX, iDY);
-					if (pLoopPlot == NULL || !casualCandidate(pLoopPlot, ePlayer) || !pLoopPlot->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+					CasualEconomy::SiteInfo kInfo;
+					int iValue = 0;
+					int iRelax = 0;
+					if (!casualRateCapital(ePlayer, pStart, aiClaimed, pLoopPlot, kInfo, iValue, iRelax))
 					{
 						continue;
 					}
-					if (!casualInOwnStripe(pLoopPlot, ePlayer))
-					{
-						continue;
-					}
-					if (casualNearAny(pLoopPlot, aiClaimed, CASUAL_PLAN_MIN_SPACING) || casualColonyNear(pLoopPlot, CASUAL_PLAN_MIN_SPACING - 1))
-					{
-						continue;
-					}
-					// the colony must feed its first colonist, as BTP's own rating demands
-					if (pLoopPlot->calculateNatureYield(YIELD_FOOD, GET_PLAYER(ePlayer).getTeam(), true) < GLOBAL_DEFINE_FOOD_CONSUMPTION_PER_POPULATION)
-					{
-						continue;
-					}
-					const int iDistance = stepDistance(pStart->getX_INLINE(), pStart->getY_INLINE(), pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
 					const int iIndex = GC.getMap().plotNumINLINE(pLoopPlot->getX_INLINE(), pLoopPlot->getY_INLINE());
-					for (int iRelax = 0; iRelax < 2; ++iRelax)
+					if (iValue > aiBestValue[iRelax] || (iValue == aiBestValue[iRelax] && aiBestPlot[iRelax] != -1 && iIndex < aiBestPlot[iRelax]))
 					{
-						CasualEconomy::SiteInfo kInfo;
-						const int iFlags = iBaseFlags | ((iRelax == 1) ? (int)CasualEconomy::SITE_RELAX_SEA_FOOD : 0);
-						if (!CasualEconomy::evaluateSite(pLoopPlot, ePlayer, iTargetPop, iFlags, kInfo))
-						{
-							continue;
-						}
-						const int iValue = kInfo.iValue * CASUAL_PLAN_CAPITAL_DISTANCE / (CASUAL_PLAN_CAPITAL_DISTANCE + iDistance);
-						if (iValue > aiBestValue[iRelax] || (iValue == aiBestValue[iRelax] && aiBestPlot[iRelax] != -1 && iIndex < aiBestPlot[iRelax]))
-						{
-							aiBestValue[iRelax] = iValue;
-							aiBestPlot[iRelax] = iIndex;
-							akBestInfo[iRelax] = kInfo;
-						}
-						// a site with sea food only competes in the first list (the second is used only if the first is empty)
-						break;
+						aiBestValue[iRelax] = iValue;
+						aiBestPlot[iRelax] = iIndex;
+						akBestInfo[iRelax] = kInfo;
 					}
 				}
 			}
@@ -2022,6 +2100,8 @@ namespace
 				if (aiBestPlot[iRelax] != -1)
 				{
 					kBestInfo = akBestInfo[iRelax];
+					iBestValueOut = aiBestValue[iRelax];
+					iBestRelaxOut = iRelax;
 					return aiBestPlot[iRelax];
 				}
 			}
@@ -2068,6 +2148,10 @@ namespace
 		}
 
 		std::vector<int> aiOwn;
+		if (kPlayer.getNumCities() > 0)
+		{
+			s_aiCasualShownCapital[ePlayer] = -1;
+		}
 		if (pCapitalPlot == NULL && kPlayer.getNumCities() == 0)
 		{
 			// Casual: the last search found no capital site - wait for new cities or a few turns
@@ -2078,13 +2162,41 @@ namespace
 				return;
 			}
 			CasualEconomy::SiteInfo kInfo;
-			const int iPlot = casualPickCapital(ePlayer, pCenter, aiClaimed, kInfo);
+			int iValue = 0;
+			int iRelax = 0;
+			int iPlot = casualPickCapital(ePlayer, pCenter, aiClaimed, kInfo, iValue, iRelax);
+			// Casual: a capital site once shown stays while it is valid, unless the new best one is clearly
+			// better: it has sea food where the shown one has none, or is worth >= 20 % more
+			const int iShown = s_aiCasualShownCapital[ePlayer];
+			if (iShown != -1 && iShown != iPlot)
+			{
+				CasualEconomy::SiteInfo kShownInfo;
+				int iShownValue = 0;
+				int iShownRelax = 0;
+				if (casualRateCapital(ePlayer, pCenter, aiClaimed, GC.getMap().plotByIndexINLINE(iShown), kShownInfo, iShownValue, iShownRelax))
+				{
+					const bool bSwitch = (iPlot != -1) && (iRelax < iShownRelax
+						|| (iRelax == iShownRelax && iValue * 100 >= iShownValue * CASUAL_PLAN_SWITCH_PERCENT));
+					if (!bSwitch)
+					{
+						iPlot = iShown;
+						kInfo = kShownInfo;
+					}
+				}
+			}
 			if (iPlot == -1)
 			{
-				s_aiCasualNoSiteKey[ePlayer] = s_iCasualPlanKey;
-				s_aiCasualNoSiteTurn[ePlayer] = iTurn;
+				s_aiCasualShownCapital[ePlayer] = -1;
+				// Casual: no memory while no land of the region is revealed yet (turn 0 at sea), so the site
+				// appears as soon as the coast comes into view
+				if (casualLandSighted(ePlayer))
+				{
+					s_aiCasualNoSiteKey[ePlayer] = s_iCasualPlanKey;
+					s_aiCasualNoSiteTurn[ePlayer] = iTurn;
+				}
 				return;
 			}
+			s_aiCasualShownCapital[ePlayer] = iPlot;
 			s_aiCasualNoSiteKey[ePlayer] = -1;
 			s_aiCasualNoSiteTurn[ePlayer] = -1;
 			casualPushSite(aSites, iPlot, true, kInfo, CasualEconomy::targetPop(true), NO_YIELD);
@@ -2179,7 +2291,8 @@ namespace
 			CasualEconomy::addPlanYields(kPicked.kInfo, abPlanYields);
 		}
 
-		for (uint i = 0; i < aiOwn.size(); ++i)
+		// Casual: only the first CASUAL_PLAN_MAX_CLAIMED sites (capital first) are taboo for the others
+		for (uint i = 0; i < aiOwn.size() && (int)i < CASUAL_PLAN_MAX_CLAIMED; ++i)
 		{
 			aiClaimed.push_back(aiOwn[i]);
 		}
@@ -2192,13 +2305,16 @@ namespace
 		// Casual: only the active player's plan is shown (map, tooltip, Lagebild); players after him
 		// in the list cannot change his claims, so they are skipped. NO_PLAYER: plan for everybody.
 		const PlayerTypes eActive = GC.getGameINLINE().getActivePlayer();
-		if (iTurn == s_iCasualPlanTurn && iKey == s_iCasualPlanKey && (int)eActive == s_iCasualPlanActive)
+		// Casual: also rebuilt once when the active player first sights land during a turn
+		const bool bSighted = (eActive != NO_PLAYER) ? casualLandSighted(eActive) : true;
+		if (iTurn == s_iCasualPlanTurn && iKey == s_iCasualPlanKey && (int)eActive == s_iCasualPlanActive && bSighted == s_bCasualPlanSighted)
 		{
 			return;
 		}
 		s_iCasualPlanTurn = iTurn;
 		s_iCasualPlanKey = iKey;
 		s_iCasualPlanActive = (int)eActive;
+		s_bCasualPlanSighted = bSighted;
 
 		casualInitStripes();
 
@@ -2325,6 +2441,19 @@ int CvGame::getCasualSiteCombination(PlayerTypes ePlayer, int iIndex) const
 {
 	const CasualSite* pSite = casualGetSite(ePlayer, iIndex);
 	return (pSite != NULL) ? pSite->iCombination : (int)NO_YIELD;
+}
+
+// Casual: plots of the site's work area owned by others that the city cannot use
+int CvGame::getCasualSiteForeignPlots(PlayerTypes ePlayer, int iIndex) const
+{
+	const CasualSite* pSite = casualGetSite(ePlayer, iIndex);
+	return (pSite != NULL) ? pSite->iForeignPlots : 0;
+}
+
+// Casual: true once a land plot of the plan region is revealed to the player (display only)
+bool CvGame::isCasualLandSighted(PlayerTypes ePlayer) const
+{
+	return casualLandSighted(ePlayer);
 }
 
 int CvGame::getCasualSiteYields(const CvPlot* pPlot, PlayerTypes ePlayer, YieldTypes eYield) const

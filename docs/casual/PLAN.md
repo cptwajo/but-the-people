@@ -24,7 +24,7 @@ Die meiste Zeit geht heute für Erkunden, Pendeln nach Europa und fehlende Exper
 | Ohne Ureinwohner spielen | Experten für Tabak, Baumwolle, Zucker, Indigo, Kaffee sowie Fallensteller gibt es in BTP **nicht in Europa zu kaufen**, sie lernen ihr Handwerk nur bei Ureinwohnern | Vier Wege zu diesen Experten, die mit und ohne Ureinwohner funktionieren (siehe „Ureinwohner: beide Wege“). |
 | Gründungsort ansteuern, zurück nach Europa, Siedler holen, wieder zurück | Viele Runden reines Hin- und Herfahren | „Auswandererschiff“: In Europa gekaufte oder rekrutierte Siedler werden gegen eine Gebühr automatisch in eine gewählte Hafenkolonie gebracht. Die Überfahrt nach Osten dauert 1 statt 2 Runden. |
 | 2–3 Städte pro Spieler, Reichtum, Universitäten | Funktioniert, dauert aber lange | Bleibt der Kern. Wachstum und Bauzeiten werden mit der neuen Spielgeschwindigkeit verkürzt. |
-| Weise Staatsmänner und Soldaten kaufen, ausbilden | Das Endspiel zieht sich bis zur Revolution | Die Unabhängigkeit ist früher möglich, die königliche Armee ist kleiner (BTP hat dafür schon die Option „Reduzierte Königsarmee“), der Krieg läuft in wenigen festen Wellen. |
+| Weise Staatsmänner und Soldaten kaufen, ausbilden | Das Endspiel zieht sich bis zur Revolution | Die Unabhängigkeit ist früher möglich, die königliche Armee ist kleiner (BTP hat dafür schon die Option „Kleineres Königliches Expeditionskorps“), der Krieg läuft in wenigen festen Wellen. |
 
 ## Faire Bedingungen für vier Spieler
 
@@ -122,7 +122,7 @@ Die Waren sind im C++-Code namentlich verankert: 32 Quelldateien verweisen direk
 
 | Version | Inhalt | Ebene |
 | --- | --- | --- |
-| 0.1 | Spielgeschwindigkeit „Casual“, Europa-Überfahrt 1/2 Runden, Schwierigkeit „Casual“, reduzierte Königsarmee und beliebiger Anführer standardmäßig an, gleiche Startschiffe und -einheiten, getrennte Märkte, Kolonialexperten in Europa käuflich, Lernen durch Arbeit nach 10 Runden | XML |
+| 0.1 | Spielgeschwindigkeit „Casual“, Europa-Überfahrt 1/2 Runden, Schwierigkeit „Casual“, „Kleineres Königliches Expeditionskorps“ und beliebiger Anführer standardmäßig an, gleiche Startschiffe und -einheiten, getrennte Märkte, Kolonialexperten in Europa käuflich, Lernen durch Arbeit nach 10 Runden | XML |
 | 0.2 | Optionen „Aufgedeckte Karte“, „Ureinwohner im Landesinneren“, „Fairer Start“ abschaltbar; frühere Unabhängigkeit; Auswandererschiff | C++, Python |
 | 0.3 | Komfort: Kolonie-Bilanz, Europa-Bildschirm, Rundenübersicht, Routen-Vorlagen | Python, C++ |
 | 0.4 | Silber zurück, Warenset Casual, Kronaufträge, Marktzyklen | C++, XML |

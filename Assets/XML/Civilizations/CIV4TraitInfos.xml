@@ -3246,15 +3246,6 @@
 					<BuildingYields>
 						<YieldChange>
 							<YieldType>YIELD_CROSSES</YieldType>
-							<iYieldChange>3</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
-				</BuildingYieldChange>
-				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_GREAT_UNIVERSITY</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_CROSSES</YieldType>
 							<iYieldChange>4</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
@@ -3698,15 +3689,30 @@
 			<BuildingYieldChanges>
 				<BuildingYieldChange>
 					<BuildingClassType>BUILDINGCLASS_STABLE</BuildingClassType>
-					<BuildingYields/>
+					<BuildingYields>
+						<YieldChange>
+							<YieldType>YIELD_HORSES</YieldType>
+							<iYieldChange>1</iYieldChange>
+						</YieldChange>
+					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
 					<BuildingClassType>BUILDINGCLASS_RANCH</BuildingClassType>
-					<BuildingYields/>
+					<BuildingYields>
+						<YieldChange>
+							<YieldType>YIELD_HORSES</YieldType>
+							<iYieldChange>2</iYieldChange>
+						</YieldChange>
+					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
 					<BuildingClassType>BUILDINGCLASS_HORSE_MARKET</BuildingClassType>
-					<BuildingYields/>
+					<BuildingYields>
+						<YieldChange>
+							<YieldType>YIELD_HORSES</YieldType>
+							<iYieldChange>3</iYieldChange>
+						</YieldChange>
+					</BuildingYields>
 				</BuildingYieldChange>
 			</BuildingYieldChanges>
 			<UnitMoveChanges/>
@@ -4718,15 +4724,6 @@
 					<BuildingYields>
 						<YieldChange>
 							<YieldType>YIELD_BELLS</YieldType>
-							<iYieldChange>5</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
-				</BuildingYieldChange>
-				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_GREAT_UNIVERSITY</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_BELLS</YieldType>
 							<iYieldChange>10</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
@@ -5339,25 +5336,7 @@
 					<BuildingYields>
 						<YieldChange>
 							<YieldType>YIELD_HAMMERS</YieldType>
-							<iYieldChange>3</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
-				</BuildingYieldChange>
-				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_GREAT_CATHEDRAL</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_HAMMERS</YieldType>
 							<iYieldChange>4</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
-				</BuildingYieldChange>
-				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_MINSTER</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_HAMMERS</YieldType>
-							<iYieldChange>5</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
@@ -5647,19 +5626,6 @@
 					<BuildingYields>
 						<YieldChange>
 							<YieldType>YIELD_MUSKETS</YieldType>
-							<iYieldChange>3</iYieldChange>
-						</YieldChange>
-						<YieldChange>
-							<YieldType>YIELD_CANNONS</YieldType>
-							<iYieldChange>3</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
-				</BuildingYieldChange>
-				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_GREAT_ARSENAL</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_MUSKETS</YieldType>
 							<iYieldChange>4</iYieldChange>
 						</YieldChange>
 						<YieldChange>
@@ -5730,16 +5696,31 @@
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_WEAVERS_HOUSE</BuildingClassType>
-					<BuildingYields/>
+					<BuildingClassType>BUILDINGCLASS_TAILOR_HOUSE</BuildingClassType>
+					<BuildingYields>
+						<YieldChange>
+							<YieldType>YIELD_FESTIVE_CLOTHES</YieldType>
+							<iYieldChange>1</iYieldChange>
+						</YieldChange>
+					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_WEAVERS_SHOP</BuildingClassType>
-					<BuildingYields/>
+					<BuildingClassType>BUILDINGCLASS_TAILOR_SHOP</BuildingClassType>
+					<BuildingYields>
+						<YieldChange>
+							<YieldType>YIELD_FESTIVE_CLOTHES</YieldType>
+							<iYieldChange>2</iYieldChange>
+						</YieldChange>
+					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_TEXTILE_MILL</BuildingClassType>
-					<BuildingYields/>
+					<BuildingClassType>BUILDINGCLASS_TAILOR_FACTORY</BuildingClassType>
+					<BuildingYields>
+						<YieldChange>
+							<YieldType>YIELD_FESTIVE_CLOTHES</YieldType>
+							<iYieldChange>3</iYieldChange>
+						</YieldChange>
+					</BuildingYields>
 				</BuildingYieldChange>
 			</BuildingYieldChanges>
 			<UnitMoveChanges/>
@@ -5825,15 +5806,6 @@
 					<BuildingYields>
 						<YieldChange>
 							<YieldType>YIELD_BELLS</YieldType>
-							<iYieldChange>6</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
-				</BuildingYieldChange>
-				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_GREAT_UNIVERSITY</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_BELLS</YieldType>
 							<iYieldChange>8</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
@@ -5912,10 +5884,6 @@
 				</BuildingProductionModifier>
 				<BuildingProductionModifier>
 					<BuildingClass>BUILDINGCLASS_UNIVERSITY</BuildingClass>
-					<iModifier>100</iModifier>
-				</BuildingProductionModifier>
-				<BuildingProductionModifier>
-					<BuildingClass>BUILDINGCLASS_GREAT_UNIVERSITY</BuildingClass>
 					<iModifier>100</iModifier>
 				</BuildingProductionModifier>
 			</BuildingProductionModifiers>
@@ -6534,15 +6502,7 @@
 					<iModifier>100</iModifier>
 				</BuildingProductionModifier>
 				<BuildingProductionModifier>
-					<BuildingClass>BUILDINGCLASS_GREAT_TOOL_FACTORY</BuildingClass>
-					<iModifier>100</iModifier>
-				</BuildingProductionModifier>
-				<BuildingProductionModifier>
 					<BuildingClass>BUILDINGCLASS_ARSENAL</BuildingClass>
-					<iModifier>100</iModifier>
-				</BuildingProductionModifier>
-				<BuildingProductionModifier>
-					<BuildingClass>BUILDINGCLASS_GREAT_ARSENAL</BuildingClass>
 					<iModifier>100</iModifier>
 				</BuildingProductionModifier>
 			</BuildingProductionModifiers>
@@ -6762,14 +6722,6 @@
 				</UnitMoveChange>
 				<UnitMoveChange>
 					<UnitClass>UNITCLASS_TREK</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
-					<UnitClass>UNITCLASS_STAGECOACH</UnitClass>
-					<iChange>1</iChange>
-				</UnitMoveChange>
-				<UnitMoveChange>
-					<UnitClass>UNITCLASS_CARRIER</UnitClass>
 					<iChange>1</iChange>
 				</UnitMoveChange>
 			</UnitMoveChanges>
@@ -7920,7 +7872,7 @@
 			<BuildingYieldChanges/>
 			<UnitMoveChanges>
 				<UnitMoveChange>
-					<UnitClass>UNITCLASS_WHALING_BOAT</UnitClass>
+					<UnitClass>UNITCLASS_CARAVEL</UnitClass>
 					<iChange>1</iChange>
 				</UnitMoveChange>
 			</UnitMoveChanges>
@@ -8459,10 +8411,6 @@
 					<BuildingClass>BUILDINGCLASS_CUSTOM_HOUSE</BuildingClass>
 					<iModifier>100</iModifier>
 				</BuildingProductionModifier>
-				<BuildingProductionModifier>
-					<BuildingClass>BUILDINGCLASS_CUSTOM_OFFICE</BuildingClass>
-					<iModifier>100</iModifier>
-				</BuildingProductionModifier>
 			</BuildingProductionModifiers>
 			<BuildingRequiredYieldModifiers/>
 			<UnitStrengthModifiers/>
@@ -8628,19 +8576,30 @@
 			<BuildingYieldChanges>
 				<BuildingYieldChange>
 					<BuildingClassType>BUILDINGCLASS_DOCK</BuildingClassType>
-					<BuildingYields/>
+					<BuildingYields>
+						<YieldChange>
+							<YieldType>YIELD_HAMMERS</YieldType>
+							<iYieldChange>1</iYieldChange>
+						</YieldChange>
+					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
 					<BuildingClassType>BUILDINGCLASS_DRYDOCK</BuildingClassType>
-					<BuildingYields/>
+					<BuildingYields>
+						<YieldChange>
+							<YieldType>YIELD_HAMMERS</YieldType>
+							<iYieldChange>2</iYieldChange>
+						</YieldChange>
+					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
 					<BuildingClassType>BUILDINGCLASS_SHIPYARD</BuildingClassType>
-					<BuildingYields/>
-				</BuildingYieldChange>
-				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_GREAT_SHIPYARD</BuildingClassType>
-					<BuildingYields/>
+					<BuildingYields>
+						<YieldChange>
+							<YieldType>YIELD_HAMMERS</YieldType>
+							<iYieldChange>3</iYieldChange>
+						</YieldChange>
+					</BuildingYields>
 				</BuildingYieldChange>
 			</BuildingYieldChanges>
 			<UnitMoveChanges/>
@@ -9183,7 +9142,12 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers/>
+			<YieldModifiers>
+				<YieldModifier>
+					<YieldType>YIELD_HORSES</YieldType>
+					<iYield>20</iYield>
+				</YieldModifier>
+			</YieldModifiers>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges/>
@@ -9243,7 +9207,12 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers/>
+			<YieldModifiers>
+				<YieldModifier>
+					<YieldType>YIELD_FOOD</YieldType>
+					<iYield>10</iYield>
+				</YieldModifier>
+			</YieldModifiers>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges/>
@@ -9623,15 +9592,6 @@
 					<BuildingYields>
 						<YieldChange>
 							<YieldType>YIELD_CROSSES</YieldType>
-							<iYieldChange>2</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
-				</BuildingYieldChange>
-				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_CENTRAL_CITY_MARKET</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_CROSSES</YieldType>
 							<iYieldChange>3</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
@@ -9869,25 +9829,7 @@
 					<BuildingYields>
 						<YieldChange>
 							<YieldType>YIELD_BELLS</YieldType>
-							<iYieldChange>6</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
-				</BuildingYieldChange>
-				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_GREAT_CATHEDRAL</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_BELLS</YieldType>
 							<iYieldChange>8</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
-				</BuildingYieldChange>
-				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_MINSTER</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_BELLS</YieldType>
-							<iYieldChange>10</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
@@ -10212,10 +10154,6 @@
 				</BuildingProductionModifier>
 				<BuildingProductionModifier>
 					<BuildingClass>BUILDINGCLASS_SHIPYARD</BuildingClass>
-					<iModifier>100</iModifier>
-				</BuildingProductionModifier>
-				<BuildingProductionModifier>
-					<BuildingClass>BUILDINGCLASS_GREAT_SHIPYARD</BuildingClass>
 					<iModifier>100</iModifier>
 				</BuildingProductionModifier>
 			</BuildingProductionModifiers>
@@ -10597,7 +10535,12 @@
 			<ProfessionEquipmentModifiers/>
 			<FreePromotions/>
 			<FreePromotionUnitCombats/>
-			<YieldModifiers/>
+			<YieldModifiers>
+				<YieldModifier>
+					<YieldType>YIELD_HEALTH</YieldType>
+					<iYield>25</iYield>
+				</YieldModifier>
+			</YieldModifiers>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
 			<UnitMoveChanges/>
@@ -10882,25 +10825,7 @@
 					<BuildingYields>
 						<YieldChange>
 							<YieldType>YIELD_HAPPINESS</YieldType>
-							<iYieldChange>3</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
-				</BuildingYieldChange>
-				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_GREAT_CATHEDRAL</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_HAPPINESS</YieldType>
 							<iYieldChange>4</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
-				</BuildingYieldChange>
-				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_MINSTER</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_HAPPINESS</YieldType>
-							<iYieldChange>5</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
@@ -11656,14 +11581,6 @@
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_TREK</UnitClass>
-					<iCombatModifier>25</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_CARRIER</UnitClass>
-					<iCombatModifier>25</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_STAGECOACH</UnitClass>
 					<iCombatModifier>25</iCombatModifier>
 				</UnitStrengthModifier>
 			</UnitStrengthModifiers>

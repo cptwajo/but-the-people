@@ -19,7 +19,7 @@
 	</Define>
 	<Define>
 		<DefineName>STANDARD_GAMESPEED</DefineName>
-		<DefineTextVal>GAMESPEED_TAC_NORMAL</DefineTextVal>
+		<DefineTextVal>GAMESPEED_CASUAL</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>AI_HANDICAP</DefineName>

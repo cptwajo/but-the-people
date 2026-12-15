@@ -9365,10 +9365,10 @@
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iEuropeCost>-1</iEuropeCost>
 			<iEuropeCostIncrease>200</iEuropeCostIncrease>
-			<iAfricaCost>1000</iAfricaCost>
-			<iAfricaCostIncrease>100</iAfricaCostIncrease>
 			<iPortRoyalCost>-1</iPortRoyalCost>
 			<iPortRoyalCostIncrease>100</iPortRoyalCostIncrease>
+			<iAfricaCost>1000</iAfricaCost>
+			<iAfricaCostIncrease>100</iAfricaCostIncrease>
 			<iImmigrationWeight>0</iImmigrationWeight>
 			<iImmigrationWeightDecay>0</iImmigrationWeightDecay>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -11317,10 +11317,10 @@
 			<iAdvancedStartCostIncrease>0</iAdvancedStartCostIncrease>
 			<iEuropeCost>-1</iEuropeCost>
 			<iEuropeCostIncrease>200</iEuropeCostIncrease>
-			<iAfricaCost>1000</iAfricaCost>
-			<iAfricaCostIncrease>100</iAfricaCostIncrease>
 			<iPortRoyalCost>-1</iPortRoyalCost>
 			<iPortRoyalCostIncrease>100</iPortRoyalCostIncrease>
+			<iAfricaCost>1000</iAfricaCost>
+			<iAfricaCostIncrease>100</iAfricaCostIncrease>
 			<iImmigrationWeight>0</iImmigrationWeight>
 			<iImmigrationWeightDecay>0</iImmigrationWeightDecay>
 			<iMinAreaSize>-1</iMinAreaSize>
@@ -60671,7 +60671,7 @@
 			<eCitizenStatus>NONE</eCitizenStatus>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_YIELD_GOLD</Description>
+			<Description>TXT_KEY_CASUAL_YIELD_SILVER</Description>
 			<Civilopedia>TXT_KEY_UNIT_GOLD_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_GOLD_STRATEGY</Strategy>
 			<iTeachLevel>100</iTeachLevel>
@@ -61859,7 +61859,7 @@
 			<eCitizenStatus>NONE</eCitizenStatus>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_COTTON</Description>
+			<Description>TXT_KEY_YIELD_COTTON</Description>
 			<Civilopedia>TXT_KEY_UNIT_COTTON_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_COTTON_STRATEGY</Strategy>
 			<iTeachLevel>100</iTeachLevel>
@@ -62387,7 +62387,7 @@
 			<eCitizenStatus>NONE</eCitizenStatus>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_FUR</Description>
+			<Description>TXT_KEY_YIELD_FUR</Description>
 			<Civilopedia>TXT_KEY_UNIT_FUR_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_FUR_STRATEGY</Strategy>
 			<iTeachLevel>100</iTeachLevel>
@@ -62783,7 +62783,7 @@
 			<eCitizenStatus>NONE</eCitizenStatus>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_SUGAR</Description>
+			<Description>TXT_KEY_YIELD_SUGAR</Description>
 			<Civilopedia>TXT_KEY_UNIT_SUGAR_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_SUGAR_STRATEGY</Strategy>
 			<iTeachLevel>100</iTeachLevel>
@@ -63179,7 +63179,7 @@
 			<eCitizenStatus>NONE</eCitizenStatus>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_TOBACCO</Description>
+			<Description>TXT_KEY_YIELD_TOBACCO</Description>
 			<Civilopedia>TXT_KEY_UNIT_TOBACCO_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_TOBACCO_STRATEGY</Strategy>
 			<iTeachLevel>100</iTeachLevel>
@@ -64367,7 +64367,7 @@
 			<eCitizenStatus>NONE</eCitizenStatus>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_CLOTH</Description>
+			<Description>TXT_KEY_YIELD_CLOTH</Description>
 			<Civilopedia>TXT_KEY_UNIT_CLOTH_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_CLOTH_STRATEGY</Strategy>
 			<iTeachLevel>100</iTeachLevel>
@@ -64631,7 +64631,7 @@
 			<eCitizenStatus>NONE</eCitizenStatus>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_FESTIVE_CLOTHES</Description>
+			<Description>TXT_KEY_YIELD_FESTIVE_CLOTHES</Description>
 			<Civilopedia>TXT_KEY_UNIT_FESTIVE_CLOTHES_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_FESTIVE_CLOTHES_STRATEGY</Strategy>
 			<iTeachLevel>100</iTeachLevel>
@@ -65159,7 +65159,7 @@
 			<eCitizenStatus>NONE</eCitizenStatus>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_PADDED_LEATHER_COATS</Description>
+			<Description>TXT_KEY_CASUAL_YIELD_LINED_COATS</Description>
 			<Civilopedia>TXT_KEY_UNIT_PADDED_LEATHER_COATS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PADDED_LEATHER_COATS_STRATEGY</Strategy>
 			<iTeachLevel>100</iTeachLevel>
@@ -65291,7 +65291,7 @@
 			<eCitizenStatus>NONE</eCitizenStatus>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_COATS</Description>
+			<Description>TXT_KEY_YIELD_COATS</Description>
 			<Civilopedia>TXT_KEY_UNIT_COATS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_COATS_STRATEGY</Strategy>
 			<iTeachLevel>100</iTeachLevel>
@@ -65555,7 +65555,7 @@
 			<eCitizenStatus>NONE</eCitizenStatus>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_BEER</Description>
+			<Description>TXT_KEY_YIELD_BEER</Description>
 			<Civilopedia>TXT_KEY_UNIT_BEER_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_BEER_STRATEGY</Strategy>
 			<iTeachLevel>100</iTeachLevel>
@@ -65687,7 +65687,7 @@
 			<eCitizenStatus>NONE</eCitizenStatus>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_RUM</Description>
+			<Description>TXT_KEY_YIELD_RUM</Description>
 			<Civilopedia>TXT_KEY_UNIT_RUM_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_RUM_STRATEGY</Strategy>
 			<iTeachLevel>100</iTeachLevel>
@@ -66083,7 +66083,7 @@
 			<eCitizenStatus>NONE</eCitizenStatus>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_CIGARS</Description>
+			<Description>TXT_KEY_YIELD_CIGARS</Description>
 			<Civilopedia>TXT_KEY_UNIT_CIGARS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_CIGARS_STRATEGY</Strategy>
 			<iTeachLevel>100</iTeachLevel>
@@ -66479,7 +66479,7 @@
 			<eCitizenStatus>NONE</eCitizenStatus>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_FURNITURE</Description>
+			<Description>TXT_KEY_YIELD_FURNITURE</Description>
 			<Civilopedia>TXT_KEY_UNIT_FURNITURE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_FURNITURE_STRATEGY</Strategy>
 			<iTeachLevel>100</iTeachLevel>
@@ -66611,7 +66611,7 @@
 			<eCitizenStatus>NONE</eCitizenStatus>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_PADDED_FURNITURE</Description>
+			<Description>TXT_KEY_YIELD_PADDED_FURNITURE</Description>
 			<Civilopedia>TXT_KEY_UNIT_PADDED_FURNITURE_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_PADDED_FURNITURE_STRATEGY</Strategy>
 			<iTeachLevel>100</iTeachLevel>
@@ -67007,7 +67007,7 @@
 			<eCitizenStatus>NONE</eCitizenStatus>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_CANNONS</Description>
+			<Description>TXT_KEY_YIELD_CANNONS</Description>
 			<Civilopedia>TXT_KEY_UNIT_CANNONS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_CANNONS_STRATEGY</Strategy>
 			<iTeachLevel>100</iTeachLevel>
@@ -68063,7 +68063,7 @@
 			<eCitizenStatus>NONE</eCitizenStatus>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_HOUSEHOLD_GOODS</Description>
+			<Description>TXT_KEY_CASUAL_YIELD_TRADE_GOODS</Description>
 			<Civilopedia>TXT_KEY_UNIT_HOUSEHOLD_GOODS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_HOUSEHOLD_GOODS_STRATEGY</Strategy>
 			<iTeachLevel>100</iTeachLevel>
@@ -68195,7 +68195,7 @@
 			<eCitizenStatus>NONE</eCitizenStatus>
 			<Invisible>NONE</Invisible>
 			<SeeInvisible>NONE</SeeInvisible>
-			<Description>TXT_KEY_UNIT_LUXURY_GOODS</Description>
+			<Description>TXT_KEY_CASUAL_YIELD_SILVERWARE</Description>
 			<Civilopedia>TXT_KEY_UNIT_LUXURY_GOODS_PEDIA</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_LUXURY_GOODS_STRATEGY</Strategy>
 			<iTeachLevel>100</iTeachLevel>

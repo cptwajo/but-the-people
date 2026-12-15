@@ -864,3 +864,13 @@ int CyGame::getCasualBuild()
 {
 	return CASUAL_DLL_BUILD;
 }
+
+bool CyGame::isCasualLandSighted(int /*PlayerTypes*/ ePlayer)
+{
+	return (NULL != m_pGame ? m_pGame->isCasualLandSighted((PlayerTypes) ePlayer) : false);
+}
+
+int CyGame::getCasualSiteForeignPlots(int /*PlayerTypes*/ ePlayer, int iIndex)
+{
+	return (NULL != m_pGame ? m_pGame->getCasualSiteForeignPlots((PlayerTypes) ePlayer, iIndex) : 0);
+}

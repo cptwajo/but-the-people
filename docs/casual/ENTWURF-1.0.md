@@ -61,6 +61,18 @@ Eine neue Datei `CasualEconomy.cpp/.h` mit reinen Rechenfunktionen (lesen nur Sp
 - Nahrung hat keinen Verkaufswert, sondern einen Wachstumswert: Jede 2 Nahrung tragen einen weiteren Bürger; ihr Wert ist der Durchschnittsgewinn eines Bürgers.
 - Kombinationswaren zählen als Aufschlag, wenn beide Vorprodukte im Plan eines Spielers vorkommen.
 
+**Preisabstände (wajo, 15.12.: „Silberschmiede wieder rein“).** Jede Verarbeitungsstufe muss sich lohnen: Die Fertigware bringt mindestens das 1,5-Fache, besser etwa das Doppelte der Vorprodukte, die eine Einheit verbraucht (1 Einheit je Vorprodukt, Silberwaren also 1 Silber + 1 Werkzeug). Gerechnet mit der Mitte der Startpreise (`iBuyLowInit`/`iBuyHighInit`) in Europa, Afrika und Port Royal; `economy_check.py` meldet jede Stufe unter +50 %. Bisher war Silber roh dreimal so viel wert wie Silberwaren, und die Polsterwaren brachten weniger als ihre zwei Vorprodukte – niemand verarbeitete sie. Geändert (`economy_apply.py`, `price_gaps`), Europa, Mitte der Startpreise:
+
+| Ware | vorher | nachher | Stufe | Abstand vorher → nachher |
+| --- | --- | --- | --- | --- |
+| Silber | 39,5 (Spanne 10–40) | 12 (6–13) | – | – |
+| Silberwaren | 16 (15–17) | 37 (18–38) | Silber + Werkzeug (12 + 6,5) | −65 % → +100 % |
+| Gepolsterte Möbel | 15 (9–16) | 38 (19–39) | Möbel + Stoff (10 + 10) | −25 % → +90 % |
+| Gefütterte Mäntel | 17 (8–18) | 38 (19–39) | Mäntel + Stoff (10 + 10) | −15 % → +90 % |
+| Musketen | 11 (6–12) | 12,5 (6–13) | Werkzeug (6,5) | +69 % → +92 % |
+
+Afrika und Port Royal wurden für dieselben Waren gleichsinnig gesetzt (Silber 11,5/12,5; Silberwaren 39; Polstermöbel 37/38; Mäntel 36); die Ureinwohner verkaufen Silber für 6 statt 20. Unverändert, weil schon über +100 %: Erz → Werkzeug (+117 %), Werkzeug → Kanonen (+131 %), Tabak/Zucker/Baumwolle/Felle → Zigarren/Rum/Stoff/Mäntel (je +122 %), Stoff → Festkleidung (+195 %), Holz → Möbel (+567 %), Nahrung → Bier/Backwaren (+467/+600 %). Pferde und Handelswaren haben keine Kette. Werkzeug bleibt bei 6,5, damit Kaufen billig bleibt.
+
 **5.3 Wert eines Stadtplatzes.** Die Stadt besetzt ihre besten Felder im Radius 2, solange die Nahrung reicht (2 je Bürger), bis zur Zielgröße (Hauptstadt 16, Nebenstadt 10). Platzwert = Summe der Feldwerte dieser Besetzung. Harte Bedingungen: gründbar (`canFound`), mindestens 1 Waldfeld, Stadtfeld nicht auf einem Bodenschatz; Hauptstadt zusätzlich Küste mit Hochseezugang und ≥ 2 Meeresnahrung.
 
 **5.4 Rolle eines Platzes.** Ergibt sich aus der Besetzung: die Ware mit dem größten Gewinnanteil. Vier Rollen:

@@ -19,7 +19,7 @@
 			<Description>TXT_KEY_GAMEOPTION_TWO_PLOT_CITY_RADIUS</Description>
 			<Help>TXT_KEY_GAMEOPTION_TWO_PLOT_CITY_RADIUS_HELP</Help>
 			<bDefault>1</bDefault>
-			<bVisible>1</bVisible>
+			<bVisible>0</bVisible>
 			<bScenarioOnly>1</bScenarioOnly>
 		</GameOptionInfo>
 		<GameOptionInfo>

@@ -9,6 +9,114 @@ from CvPythonExtensions import *
 import CvUtil
 import CvScreen
 
+# Colonization Casual: the pedia lists leave out what the casual economy took out of the game
+# (removed goods, the professions, units and buildings that CIV_EFFECT_DEFAULT_ALL forbids for everybody and
+# CIV_EFFECT_DEFAULT_EUROPEAN for the colonial players, and the resources that are not placed any more).
+# Only the lists are filtered: a direct pedia link to such an entry still opens its page.
+# CvCivEffectInfo is not exposed to Python and the pedia also runs from the main menu (no game, no player),
+# so the type names are copied from Assets/XML/CivEffects/CIV4CivEffectsInfos.xml, which
+# "Project Files/casual-tools/economy_apply.py" writes (REMOVED_PROFESSIONS, REMOVED_EXPERTS,
+# REMOVED_BUILDING_CLASSES + BONUS, SLIM_BUILDING_CLASSES, SLIM_UNIT_CLASSES). Keep both in step.
+# The names are compared with getType() of the infos, so no type string is looked up.
+CASUAL_LOCKED_PROFESSIONS = """PROFESSION_VALUABLE_WOOD_LUMBERJACK PROFESSION_STONECUTTER PROFESSION_CLAY_CUTTER
+PROFESSION_COAL_MINER PROFESSION_GEMSTONES_MINER PROFESSION_PEARLS_HUNTER PROFESSION_INDIGO_PLANTER PROFESSION_FUR_TRAPPER
+PROFESSION_FUR_TRAPPER_WATER PROFESSION_BARLEY_FARMER PROFESSION_GRAPES_PICKER PROFESSION_HEMP_PLANTER PROFESSION_OLIVES_PLANTER
+PROFESSION_COCA_COLLECTOR PROFESSION_MAPLE_SIRUP_COLLECTOR PROFESSION_COFFEE_PLANTER PROFESSION_RED_PEPPER_PLANTER
+PROFESSION_SALT_MINER PROFESSION_SALT_PANNER PROFESSION_COFFEE_ROASTER PROFESSION_SALT_TRADER PROFESSION_WEAVER_WOOL
+PROFESSION_DYER PROFESSION_WOOL_DYER PROFESSION_EVERYDAY_CLOTHES_TAILOR PROFESSION_BAKER_SALT PROFESSION_PREMIUM_FUR_TRADER
+PROFESSION_TANNER PROFESSION_WINE_MAKER PROFESSION_SAILCLOTH_MAKER PROFESSION_WHALE_OIL_COOKER
+PROFESSION_FIELD_WORKER_TOOLS_TRADER PROFESSION_HOUSEHOLD_GOODS_TRADER PROFESSION_SHEPHERD PROFESSION_CHICKEN_BREEDER
+PROFESSION_COWBOY PROFESSION_BUTCHER_SHEEP PROFESSION_BUTCHER_CATTLE PROFESSION_BUTCHER_CHICKEN PROFESSION_MILKMAID_CATTLE
+PROFESSION_MILKMAID_SHEEP PROFESSION_PROSTITUTE PROFESSION_OLIVE_OIL_TRADER PROFESSION_FIREWORKER""".split()
+# forbidden for everybody: every unit of the class is left out
+CASUAL_LOCKED_UNITCLASSES_ALL = """UNITCLASS_STONECUTTER UNITCLASS_CLAY_CUTTER UNITCLASS_COAL_MINER UNITCLASS_INDIGO_PLANTER
+UNITCLASS_TRAPPER UNITCLASS_HEMP_PLANTER UNITCLASS_OLIVES_PLANTER UNITCLASS_GRAPES_PICKER UNITCLASS_COCA_COLLECTOR
+UNITCLASS_MAPLE_SIRUP_COLLECTOR UNITCLASS_COFFEE_PLANTER UNITCLASS_RED_PEPPER_PLANTER UNITCLASS_DYER UNITCLASS_ROASTER
+UNITCLASS_MILK_MAID UNITCLASS_TANNER UNITCLASS_WINE_MAKER UNITCLASS_OIL_TRADER UNITCLASS_SAILCLOTH_MAKER
+UNITCLASS_WHALE_OIL_COOKER UNITCLASS_BREEDER UNITCLASS_HERDER UNITCLASS_BUTCHER UNITCLASS_POULTRY_BUTCHER UNITCLASS_FIREWORKER
+UNITCLASS_HOUSEHOLD_TRADER UNITCLASS_HARLOT""".split()
+CASUAL_LOCKED_BUILDINGCLASSES_ALL = """BUILDINGCLASS_BONUS BUILDINGCLASS_FIREWORKERS_HOUSE BUILDINGCLASS_FIREWORKERS_SHOP
+BUILDINGCLASS_FIREWORKERS_FACTORY BUILDINGCLASS_DYERS_HOUSE BUILDINGCLASS_DYERY BUILDINGCLASS_LARGE_DYERY
+BUILDINGCLASS_TANNERS_HOUSE BUILDINGCLASS_TANNERY BUILDINGCLASS_LEATHER_FACTORY BUILDINGCLASS_BUTCHERS_HOUSE
+BUILDINGCLASS_BUTCHERY BUILDINGCLASS_SLAUGHTERHOUSE BUILDINGCLASS_OIL_TRADER_HOUSE BUILDINGCLASS_OIL_TRADER_SHOP
+BUILDINGCLASS_OIL_TRADER_FACTORY BUILDINGCLASS_ROASTER_HOUSE BUILDINGCLASS_ROASTER_SHOP BUILDINGCLASS_ROASTER_FACTORY
+BUILDINGCLASS_WHALE_OIL_HOUSE BUILDINGCLASS_WHALE_OIL_FACTORY BUILDINGCLASS_VINTAGERS_HOUSE BUILDINGCLASS_WINERY
+BUILDINGCLASS_WINE_FACTORY""".split()
+# forbidden for the colonial players only: only the default unit/building of the class is left out, so the
+# natives' own buildings of these classes (native wall, chickee) stay in the pedia
+CASUAL_LOCKED_UNITCLASSES_EUROPEAN = """UNITCLASS_STAGECOACH UNITCLASS_CARRIER UNITCLASS_TRAIN""".split()
+CASUAL_LOCKED_BUILDINGCLASSES_EUROPEAN = """BUILDINGCLASS_GREAT_TOOL_FACTORY BUILDINGCLASS_GREAT_ARSENAL
+BUILDINGCLASS_GREAT_WHEELWRIGHTS_WORKSHOP BUILDINGCLASS_GREAT_CATHEDRAL BUILDINGCLASS_MINSTER BUILDINGCLASS_GREAT_UNIVERSITY
+BUILDINGCLASS_GREAT_SHIPYARD BUILDINGCLASS_CITADEL BUILDINGCLASS_GREAT_BASTION BUILDINGCLASS_CUSTOM_OFFICE
+BUILDINGCLASS_CENTRAL_CITY_MARKET BUILDINGCLASS_TRAIN_STATION""".split()
+
+g_casualHidden = {}
+
+def casualTypeDict(aTypes):
+	dTypes = {}
+	for szType in aTypes:
+		dTypes[szType] = True
+	return dTypes
+
+def casualBuildHidden(szKind):
+	gc = CyGlobalContext()
+	dHidden = {}
+	try:
+		if szKind == "yield":
+			# goods without a Europe price (the test of CvEuropeScreen.py); hammers, bells etc. stay
+			for i in range(gc.getNumYieldInfos()):
+				kInfo = gc.getYieldInfo(i)
+				if kInfo.isCargo() and kInfo.getBuyPriceLow() <= 0:
+					dHidden[i] = True
+		elif szKind == "profession":
+			dTypes = casualTypeDict(CASUAL_LOCKED_PROFESSIONS)
+			for i in range(gc.getNumProfessionInfos()):
+				if dTypes.has_key(gc.getProfessionInfo(i).getType()):
+					dHidden[i] = True
+		elif szKind == "unit":
+			dAll = casualTypeDict(CASUAL_LOCKED_UNITCLASSES_ALL)
+			dEuropean = casualTypeDict(CASUAL_LOCKED_UNITCLASSES_EUROPEAN)
+			for i in range(gc.getNumUnitInfos()):
+				iClass = gc.getUnitInfo(i).getUnitClassType()
+				if iClass >= 0:
+					kClass = gc.getUnitClassInfo(iClass)
+					szClass = kClass.getType()
+					if dAll.has_key(szClass) or (dEuropean.has_key(szClass) and kClass.getDefaultUnitIndex() == i):
+						dHidden[i] = True
+		elif szKind == "building":
+			dAll = casualTypeDict(CASUAL_LOCKED_BUILDINGCLASSES_ALL)
+			dEuropean = casualTypeDict(CASUAL_LOCKED_BUILDINGCLASSES_EUROPEAN)
+			for i in range(gc.getNumBuildingInfos()):
+				iClass = gc.getBuildingInfo(i).getBuildingClassType()
+				if iClass >= 0:
+					kClass = gc.getBuildingClassInfo(iClass)
+					szClass = kClass.getType()
+					if dAll.has_key(szClass) or (dEuropean.has_key(szClass) and kClass.getDefaultBuildingIndex() == i):
+						dHidden[i] = True
+		elif szKind == "bonus":
+			# economy_apply.py stops placing resources whose goods were all removed (no resource had this before)
+			for i in range(gc.getNumBonusInfos()):
+				kInfo = gc.getBonusInfo(i)
+				if kInfo.getPlacementOrder() < 0 and kInfo.getConstAppearance() <= 0:
+					dHidden[i] = True
+	except:
+		# never break the pedia: show everything
+		dHidden = {}
+	return dHidden
+
+def isCasualHidden(szKind, iIndex):
+	if not g_casualHidden.has_key(szKind):
+		g_casualHidden[szKind] = casualBuildHidden(szKind)
+	return g_casualHidden[szKind].has_key(iIndex)
+
+def casualFilterList(aList, szKind):
+	' the (description, index) list without the entries the casual economy took out of the game '
+	aResult = []
+	for item in aList:
+		if not isCasualHidden(szKind, item[1]):
+			aResult.append(item)
+	return aResult
+
 class CvPediaScreen( CvScreen.CvScreen ):
 	"Civilopedia Base Screen"
 

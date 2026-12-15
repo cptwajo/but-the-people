@@ -3278,6 +3278,13 @@ void CvGameTextMgr::setPlotHelp(CvWStringBuffer& szString, CvPlot* pPlot)
 			szString.append(gDLL->getText("TXT_KEY_CASUAL_PLAN_PROFIT", kGame.getCasualSiteTargetPop(eActive, iSite), kGame.getCasualSiteValue(eActive, iSite)));
 			szString.append(NEWLINE);
 			szString.append(gDLL->getText("TXT_KEY_CASUAL_PLAN_FOREST", kGame.getCasualSiteForest(eActive, iSite), CasualEconomy::minForestPlots((CasualRoleTypes)iRole)));
+			// Casual: work area plots owned by others (natives beyond the inner ring) are not counted
+			const int iForeignPlots = kGame.getCasualSiteForeignPlots(eActive, iSite);
+			if (iForeignPlots > 0)
+			{
+				szString.append(NEWLINE);
+				szString.append(gDLL->getText("TXT_KEY_CASUAL_PLAN_FOREIGN_PLOTS", iForeignPlots));
+			}
 			szString.append(NEWLINE);
 			szString.append(gDLL->getText(pPlot->isCoastalLand(GC.getMIN_WATER_SIZE_FOR_OCEAN()) ? "TXT_KEY_CASUAL_SITE_COASTAL" : "TXT_KEY_CASUAL_SITE_INLAND"));
 		}

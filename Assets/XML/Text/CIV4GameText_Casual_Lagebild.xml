@@ -866,4 +866,44 @@
 		<Italian> Buying the missing horses and tools in Europe costs about %d1 gold.</Italian>
 		<Spanish> Buying the missing horses and tools in Europe costs about %d1 gold.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_FOUND_SAIL_DO</Tag>
+		<English>Sail your ship west, toward land, until you see the coast; the green square for your capital appears then.</English>
+		<French>Sail your ship west, toward land, until you see the coast; the green square for your capital appears then.</French>
+		<German>Segle mit deinem Schiff nach Westen auf das Land zu, bis du die Küste siehst; dann erscheint das grüne Feld für deine Hauptstadt.</German>
+		<Italian>Sail your ship west, toward land, until you see the coast; the green square for your capital appears then.</Italian>
+		<Spanish>Sail your ship west, toward land, until you see the coast; the green square for your capital appears then.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_LAGE_FOUND_SAIL_WHY</Tag>
+		<English>The map is still hidden: the best spot can only be chosen from land you have seen.</English>
+		<French>The map is still hidden: the best spot can only be chosen from land you have seen.</French>
+		<German>Die Karte ist noch verdeckt: der beste Platz lässt sich nur aus Land wählen, das du schon gesehen hast.</German>
+		<Italian>The map is still hidden: the best spot can only be chosen from land you have seen.</Italian>
+		<Spanish>The map is still hidden: the best spot can only be chosen from land you have seen.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_SITE_FOREIGN</Tag>
+		<English>%d1 fields there belong to natives; the inner ring is bought when you found (free for your first colony), the rest only when you buy it from the village.</English>
+		<French>%d1 fields there belong to natives; the inner ring is bought when you found (free for your first colony), the rest only when you buy it from the village.</French>
+		<German>%d1 Felder dort gehören Ureinwohnern; den inneren Ring kaufst du beim Gründen mit (für deine erste Kolonie gratis), den Rest erst, wenn du ihn dem Dorf abkaufst.</German>
+		<Italian>%d1 fields there belong to natives; the inner ring is bought when you found (free for your first colony), the rest only when you buy it from the village.</Italian>
+		<Spanish>%d1 fields there belong to natives; the inner ring is bought when you found (free for your first colony), the rest only when you buy it from the village.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_NOT_CASUAL</Tag>
+		<English>You are playing difficulty %s1 / speed %s2, not Casual - start gold, free experts and the king's army differ.</English>
+		<French>You are playing difficulty %s1 / speed %s2, not Casual - start gold, free experts and the king's army differ.</French>
+		<German>Du spielst Schwierigkeit %s1 / Tempo %s2, nicht Casual - Startgold, freie Experten und die Armee des Königs sind anders.</German>
+		<Italian>You are playing difficulty %s1 / speed %s2, not Casual - start gold, free experts and the king's army differ.</Italian>
+		<Spanish>You are playing difficulty %s1 / speed %s2, not Casual - start gold, free experts and the king's army differ.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_NOT_CASUAL_REC</Tag>
+		<English>The advice of this panel is made for the Casual difficulty and a Casual speed. For that balance start a new game with them; otherwise just keep it in mind.</English>
+		<French>The advice of this panel is made for the Casual difficulty and a Casual speed. For that balance start a new game with them; otherwise just keep it in mind.</French>
+		<German>Die Ratschläge dieses Panels sind für die Schwierigkeit Casual und ein Casual-Tempo gemacht. Für diese Balance starte ein neues Spiel damit; sonst behalte es einfach im Hinterkopf.</German>
+		<Italian>The advice of this panel is made for the Casual difficulty and a Casual speed. For that balance start a new game with them; otherwise just keep it in mind.</Italian>
+		<Spanish>The advice of this panel is made for the Casual difficulty and a Casual speed. For that balance start a new game with them; otherwise just keep it in mind.</Spanish>
+	</TEXT>
 </Civ4GameText>

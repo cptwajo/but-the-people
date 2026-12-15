@@ -26,10 +26,11 @@ Im Spiel steht eine Kurzfassung in der Zivilopädie unter **Konzepte → Casual:
 
 - **Spielgeschwindigkeit Casual S / M / L:** etwa 110 / 160 / 240 Runden (ungefähr 2–3, 3–4 und 4–6 Stunden zu viert). Bau, Ausbildung und Gründerväter sind entsprechend schneller. Kein hartes Zeitlimit.
 - **Schwierigkeit „Casual (am leichtesten)“:** rund 2000 Gold zu Beginn, dazu ein erfahrener Späher und ein erfahrener Pionier, die am Kai in Europa warten.
-- **Reduzierte Königsarmee** ist voreingestellt und halbiert auch die Startarmee des Königs.
-- **Fairer Start (Option):** jede Kolonialnation startet mit Schiff, Dragoner, Siedlungsgründer und einer Spezialeinheit ihrer Nation; die Spezialeinheit kommt ebenfalls als ausgerüsteter Siedlungsgründer (Spanien: Missionar statt berittenem Konquistador, der keinen Beruf annehmen kann).
+- **Kleineres Königliches Expeditionskorps** ist voreingestellt und halbiert auch die Startarmee des Königs.
+- **Fairer Start (Option):** jede Kolonialnation startet mit Schiff, Dragoner, Siedlungsgründer und einer Spezialeinheit ihrer Nation; die Spezialeinheit kommt ebenfalls als ausgerüsteter Siedlungsgründer (Spanien: Missionar statt berittenem Konquistador, der keinen Beruf annehmen kann). Späher und Pionier der Schwierigkeit „Casual“ warten dann nicht am Kai, sondern fahren ausgerüstet auf dem Startschiff mit, das dafür dauerhaft 2 zusätzliche Laderäume bekommt.
 - **Getrennte Märkte:** Was ein Spieler verkauft, drückt nur die Preise seines eigenen Königs.
-- **Kolonialexperten in Europa käuflich** (Tabak-, Baumwoll-, Zuckerpflanzer usw.), **Lernen durch Arbeit** schneller.
+- **Experten für die Felder:** Europa verkauft davon nur Bauer, Fischer und Holzfäller. Pflanzer (Tabak, Baumwolle, Zucker), Jäger, Bergleute, Schürfer und Pferdezüchter gibt es in **Afrika** (800–1000 Gold), bei den Ureinwohnern, in der Schule oder durch **Lernen durch Arbeit** (schneller als in BTP).
+- **Ausrüstung kostet Waren:** Pionier 50 Werkzeug + 50 Proviant, Späher 50 Pferde + 20 Proviant, Siedlungsgründer 30 Nahrung, 30 Holz, 20 Pferde und 20 Werkzeug. Pferde vermehren sich erst, wenn eine Kolonie welche hat: Die ersten Pferde muss man kaufen.
 - **Auswandererschiff:** Knopf im Europa-Bildschirm; alle Wartenden am Kai fahren gegen eine Gebühr (Casual 100 Gold je Person, 2 Runden) zur Hauptkolonie, ohne eigenes Schiff.
 - Weitere Spieloptionen: **Aufgedeckte Karte**, **Ureinwohner im Landesinneren**.
 

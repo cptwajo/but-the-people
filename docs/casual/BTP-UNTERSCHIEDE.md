@@ -24,7 +24,7 @@ Colonization Casual baut auf **But the People (BTP)** auf, einer schlanken Fassu
 | Lagebild: Erste Schritte, Hinweise nach Dringlichkeit (Kritisch, Warnung, Info); darunter zuklappbar „Vergleich und Unabhängigkeit“ (zu: schmal, Ratschlag im Tooltip); „Hintergrund“ wechselt Pergament / durchscheinend / ohne | Karte oben links | `[-]` oder Titel: auf eine Zeile zuklappen, `[+]` wieder auf; ✕ je Hinweis, „Bereinigen“ |
 | Kartenskript „Casual_Faire_Streifen“: gleicher Landstreifen je Kolonialmacht, drei vorbereitete Küstenplätze, Dörfer nur im Ureinwohnerland | Spiel einrichten → Karte | Streifengröße als Kartenoption; Größe Klein + 8 Plätze = 4 Nationen mit je 1 Stamm |
 | Erste Schritte: 7 Aufgaben für die ersten etwa 30 Runden | im Lagebild | ✕ neben der Überschrift (bis zum nächsten Laden) |
-| Reduzierte Königsarmee halbiert auch die Startarmee | Spieloptionen | Option aus |
+| Kleineres Königliches Expeditionskorps halbiert auch die Startarmee | Spieloptionen | Option aus |
 | Lagebild: Zeile Königsarmee gegen eigene Kampfeinheiten; Hinweise zu Einheiten ohne Befehl und gelagerten Waffen | Karte oben links | wie Lagebild |
 | Gute Gründungsplätze: gelbe Kreise auf der ganzen aufgedeckten Karte in den ersten 5 Runden, zum fairen Aufteilen; keine Vorschläge auf ungesundem Gelände (Sumpf) | Karte | wie Siedlungsplan |
 | Bauvorschlag: „baut nichts; Vorschlag: …“ bzw. „… fertig, danach …?“ mit „bauen“ (hängt an die Bauliste an); Warnung bei Feinden neben einer Kolonie | Lagebild | ✕ am Hinweis |

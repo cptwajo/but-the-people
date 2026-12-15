@@ -171,6 +171,7 @@ class CvDomesticAdvisor:
 		self.StateButtons.append("INTERFACE_CITY_RIGHT_ARROW")
 		# Next Page / Previous Page
 		self.MAX_YIELDS_IN_A_PAGE = 20
+		self.CasualYields = self.casualYieldList()
 		#self.MAX_YIELDS_IN_A_PAGE = 19
 		#self.MAX_BUILDINGS_IN_A_PAGE = 26
 		self.MAX_BUILDINGS_IN_A_PAGE = 18
@@ -241,9 +242,10 @@ class CvDomesticAdvisor:
 		####screen.setTableColumnHeader( "WareHouseStateListBackground", 2, "<font=3>" + "MAX" + "</font>", self.iWareHouseW )
 		## R&R, Robert Surcouf,  Domestic Advisor Screen END
 #VET NewCapacity - begin 3/4
-		for iYield in range(YieldTypes.YIELD_FOOD, YieldTypes.YIELD_LUXURY_GOODS + 1):
-			iYieldOnPage = iYield % self.MAX_YIELDS_IN_A_PAGE
-			iPage = iYield // self.MAX_YIELDS_IN_A_PAGE
+		for iPos in range(len(self.CasualYields)):
+			iYield = self.CasualYields[iPos]
+			iYieldOnPage = iPos % self.MAX_YIELDS_IN_A_PAGE
+			iPage = iPos // self.MAX_YIELDS_IN_A_PAGE
 			self.createSubpage(self.WAREHOUSE_STATE, iPage)
 			screen.setTableColumnHeader( self.StatePages[self.WAREHOUSE_STATE][iPage] + "ListBackground", iYieldOnPage + 3, "<font=2> " + (u" %c" % gc.getYieldInfo(iYield).getChar()) + "</font>", (self.WAREHOUSE_COLUMN_SIZE * self.nTableWidth) / self.nNormalizedTableWidth )
 
@@ -253,9 +255,10 @@ class CvDomesticAdvisor:
 		# Headers for pages showing yields
 		for iState in [self.PRODUCTION_STATE, self.IMPORTEXPORT_STATE, self.TOTAL_PRODUCTION_STATE]: # total production page - Nightinggale
 			self.YieldPages.add(iState)
-			for iYield in range(YieldTypes.YIELD_FOOD, YieldTypes.YIELD_LUXURY_GOODS + 1):
-				iYieldOnPage = iYield % self.MAX_YIELDS_IN_A_PAGE
-				iPage = iYield // self.MAX_YIELDS_IN_A_PAGE
+			for iPos in range(len(self.CasualYields)):
+				iYield = self.CasualYields[iPos]
+				iYieldOnPage = iPos % self.MAX_YIELDS_IN_A_PAGE
+				iPage = iPos // self.MAX_YIELDS_IN_A_PAGE
 				self.createSubpage(iState, iPage)
 				screen.setTableColumnHeader( self.StatePages[iState][iPage] + "ListBackground", iYieldOnPage + 2, "<font=2> " + (u" %c" % gc.getYieldInfo(iYield).getChar()) + "</font>", (self.PRODUCTION_COLUMN_SIZE * self.nTableWidth) / self.nNormalizedTableWidth )
 
@@ -403,7 +406,8 @@ class CvDomesticAdvisor:
 
 		elif(self.CurrentState == self.PRODUCTION_STATE):
 			start = self.YieldStart()
-			for iYield in range(start, self.YieldEnd()):
+			for iPos in range(start, self.YieldEnd()):
+				iYield = self.CasualYields[iPos]
 				iNetYield = pLoopCity.calculateNetYield(iYield)
 				szText = unicode(iNetYield)
 				if iNetYield > 0:
@@ -412,7 +416,7 @@ class CvDomesticAdvisor:
 					szText = localText.getText("TXT_KEY_COLOR_NEGATIVE", ()) + szText + localText.getText("TXT_KEY_COLOR_REVERT", ())
 				elif iNetYield == 0:
 					szText = ""
-				screen.setTableInt(szState + "ListBackground", iYield - start + 2, i, "<font=1>" + szText + "<font/>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+				screen.setTableInt(szState + "ListBackground", iPos - start + 2, i, "<font=1>" + szText + "<font/>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 
 		elif(self.CurrentState == self.WAREHOUSE_STATE):
 #VET NewCapacity - begin 4/4
@@ -472,16 +476,18 @@ class CvDomesticAdvisor:
 				szText += u"/" + str(iMaxYield) + u"</color></font>"
 				screen.setTableInt(self.StatePages[self.WAREHOUSE_STATE][self.CurrentPage] + "ListBackground", 2, i, szText, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 
-				for iYield in range(self.YieldStart(), self.YieldEnd()):
+				for iPos in range(self.YieldStart(), self.YieldEnd()):
+					iYield = self.CasualYields[iPos]
 					iNetYield = pLoopCity.getYieldStored(iYield)
 					szText = unicode(iNetYield)
 					if iNetYield == 0:
 						szText = ""
 					else:
-						screen.setTableInt(szState + "ListBackground", (iYield % self.MAX_YIELDS_IN_A_PAGE) + 3, i, u"<font=2><color=0,255,0>" + szText + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+						screen.setTableInt(szState + "ListBackground", (iPos % self.MAX_YIELDS_IN_A_PAGE) + 3, i, u"<font=2><color=0,255,0>" + szText + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 			else:
 				screen.setTableInt(self.StatePages[self.WAREHOUSE_STATE][0] + "ListBackground", 2, i, u"<font=2><color=255,255,255>" + str(pLoopCity.getMaxYieldCapacity()) + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
-				for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+				for iPos in range(len(self.CasualYields)):
+					iYield = self.CasualYields[iPos]
 					iNetYield = pLoopCity.getYieldStored(iYield)
 					szText = unicode(iNetYield)
 					# ray, making special storage capacity rules for Yields XML configurable
@@ -489,22 +495,22 @@ class CvDomesticAdvisor:
 					if iNetYield == 0:
 						szText = ""
 					## R&R, Robert Surcouf,  Domestic Advisor Screen - Start
-					if (iYield < self.MAX_YIELDS_IN_A_PAGE ):
+					if (iPos < self.MAX_YIELDS_IN_A_PAGE ):
 						#if (pLoopCity.calculateNetYield(iYield) * 5 + pLoopCity.getYieldStored(iYield) <= pLoopCity.getMaxYieldCapacity() or iYield == YieldTypes.YIELD_FOOD or iYield == YieldTypes.YIELD_LUMBER or iYield == YieldTypes.YIELD_STONE):  # R&R, ray, small fix for Display
 						if ((pLoopCity.calculateNetYield(iYield) * 5 + pLoopCity.getYieldStored(iYield) <= pLoopCity.getMaxYieldCapacity()) or bIgnoredForStorageCapacity):
-							screen.setTableInt(self.StatePages[self.WAREHOUSE_STATE][0] + "ListBackground", iYield + 3, i, u"<font=1><color=0,255,255>" + szText + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+							screen.setTableInt(self.StatePages[self.WAREHOUSE_STATE][0] + "ListBackground", iPos + 3, i, u"<font=1><color=0,255,255>" + szText + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 						elif (pLoopCity.getYieldStored(iYield) <= pLoopCity.getMaxYieldCapacity()):
-							screen.setTableInt(self.StatePages[self.WAREHOUSE_STATE][0] + "ListBackground", iYield + 3, i, u"<font=1><color=255,255,0>" + szText + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+							screen.setTableInt(self.StatePages[self.WAREHOUSE_STATE][0] + "ListBackground", iPos + 3, i, u"<font=1><color=255,255,0>" + szText + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 						else:
-							screen.setTableInt(self.StatePages[self.WAREHOUSE_STATE][0] + "ListBackground", iYield + 3, i, u"<font=1><color=255,0,0>" + szText + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+							screen.setTableInt(self.StatePages[self.WAREHOUSE_STATE][0] + "ListBackground", iPos + 3, i, u"<font=1><color=255,0,0>" + szText + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 					else:
 						#if (pLoopCity.calculateNetYield(iYield) * 5 + pLoopCity.getYieldStored(iYield) <= pLoopCity.getMaxYieldCapacity() or iYield == YieldTypes.YIELD_FOOD or iYield == YieldTypes.YIELD_LUMBER or iYield == YieldTypes.YIELD_STONE):  # R&R, ray, small fix for Display
 						if ((pLoopCity.calculateNetYield(iYield) * 5 + pLoopCity.getYieldStored(iYield) <= pLoopCity.getMaxYieldCapacity()) or bIgnoredForStorageCapacity):
-							screen.setTableInt(self.StatePages[self.WAREHOUSE_STATE][1] + "ListBackground", iYield - self.MAX_YIELDS_IN_A_PAGE + 3, i, u"<font=1><color=0,255,255>" + szText + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+							screen.setTableInt(self.StatePages[self.WAREHOUSE_STATE][1] + "ListBackground", iPos - self.MAX_YIELDS_IN_A_PAGE + 3, i, u"<font=1><color=0,255,255>" + szText + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 						elif (pLoopCity.getYieldStored(iYield) <= pLoopCity.getMaxYieldCapacity()):
-							screen.setTableInt(self.StatePages[self.WAREHOUSE_STATE][1] + "ListBackground", iYield - self.MAX_YIELDS_IN_A_PAGE + 3, i, u"<font=1><color=255,255,0>" + szText + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+							screen.setTableInt(self.StatePages[self.WAREHOUSE_STATE][1] + "ListBackground", iPos - self.MAX_YIELDS_IN_A_PAGE + 3, i, u"<font=1><color=255,255,0>" + szText + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 						else:
-							screen.setTableInt(self.StatePages[self.WAREHOUSE_STATE][1] + "ListBackground", iYield - self.MAX_YIELDS_IN_A_PAGE + 3, i, u"<font=1><color=255,0,0>" + szText + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+							screen.setTableInt(self.StatePages[self.WAREHOUSE_STATE][1] + "ListBackground", iPos - self.MAX_YIELDS_IN_A_PAGE + 3, i, u"<font=1><color=255,0,0>" + szText + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 							#screen.setTableText("WareHouseStatePage2ListBackground", iYield - self.MAX_YIELDS_IN_A_PAGE + 3, i, u"<font=1><color=255,0,0>" + szText + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 					## R&R, Robert Surcouf,  Domestic Advisor Screen - End
 #VET NewCapacity - end 4/4
@@ -526,16 +532,17 @@ class CvDomesticAdvisor:
 
 		elif(self.CurrentState == self.IMPORTEXPORT_STATE):
 			start = self.YieldStart()
-			for iYield in range(start, self.YieldEnd()):
+			for iPos in range(start, self.YieldEnd()):
+				iYield = self.CasualYields[iPos]
 				bExportYield = pLoopCity.isExport(iYield)
 				bImportYield = pLoopCity.isImport(iYield)
 				## R&R, Robert Surcouf,  Domestic Advisor Screen - End
 				if (bExportYield and bImportYield):
-					screen.setTableInt(szState + "ListBackground", iYield - start + 2, i, u"<font=2><color=255,255,0>" + localText.getText("TXT_KEY_IN_AND_OUT", ()) + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+					screen.setTableInt(szState + "ListBackground", iPos - start + 2, i, u"<font=2><color=255,255,0>" + localText.getText("TXT_KEY_IN_AND_OUT", ()) + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 				elif (not bExportYield and bImportYield):
-					screen.setTableInt(szState + "ListBackground", iYield - start + 2, i, u"<font=2><color=0,255,0>" + localText.getText("TXT_KEY_IN", ()) + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+					screen.setTableInt(szState + "ListBackground", iPos - start + 2, i, u"<font=2><color=0,255,0>" + localText.getText("TXT_KEY_IN", ()) + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 				elif (bExportYield and not bImportYield):
-					screen.setTableInt(szState + "ListBackground", iYield - start + 2, i, u"<font=2><color=255,0,0>" + localText.getText("TXT_KEY_OUT", ()) + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+					screen.setTableInt(szState + "ListBackground", iPos - start + 2, i, u"<font=2><color=255,0,0>" + localText.getText("TXT_KEY_OUT", ()) + u"</color></font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 
 			screen.setTableText(szState + "ListBackground", 1, i, "<font=2>" + pLoopCity.getName() + "</font>", "", WidgetTypes.WIDGET_YIELD_IMPORT_EXPORT, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 			# RR - Domestic Advisor Screen - END
@@ -708,7 +715,8 @@ class CvDomesticAdvisor:
 				line_name = "Production"
 			screen.setTableText(szState + "ListBackground", 0, i, "<font=2>" +""         + "</font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 			screen.setTableText(szState + "ListBackground", 1, i, "<font=2>" + line_name + "</font>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
-			for iYield in range(start, self.YieldEnd()):
+			for iPos in range(start, self.YieldEnd()):
+				iYield = self.CasualYields[iPos]
 				iNetYield = 0
 				if i == 0:
 					for iCity in range(len(self.Cities)):
@@ -724,7 +732,7 @@ class CvDomesticAdvisor:
 				elif iNetYield == 0:
 					szText = ""
 
-				screen.setTableInt(szState + "ListBackground", iYield - start + 2, i, "<font=1>" + szText + "<font/>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
+				screen.setTableInt(szState + "ListBackground", iPos - start + 2, i, "<font=1>" + szText + "<font/>", "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_LEFT_JUSTIFY )
 	# total production page - end - Nightinggale
 
 	def BuildAllTransportsRow(self, iRow):
@@ -1029,7 +1037,25 @@ class CvDomesticAdvisor:
 
 	def YieldEnd(self):
 		#return min((self.MAX_YIELDS_IN_A_PAGE * (self.CurrentPage + 1)) - 1, YieldTypes.YIELD_LUXURY_GOODS + 1)
-		return min((self.MAX_YIELDS_IN_A_PAGE * (self.CurrentPage + 1)), YieldTypes.YIELD_LUXURY_GOODS + 1)
+		return min((self.MAX_YIELDS_IN_A_PAGE * (self.CurrentPage + 1)), len(self.CasualYields))
+
+	# Colonization Casual: the yield pages show only the goods the player can use (the same list as the
+	# advisor pages in "Domestic Advisor/", player.getStoredYieldTypes()); goods taken out of the game get
+	# no column. YieldStart/YieldEnd and the column numbers are positions in this list, not yield ids.
+	def casualYieldList(self):
+		aList = []
+		try:
+			pArray = gc.getPlayer(CyGame().getActivePlayer()).getStoredYieldTypes()
+			for i in range(pArray.getLength()):
+				iYield = pArray.get(i)
+				if iYield >= YieldTypes.YIELD_FOOD and iYield <= YieldTypes.YIELD_LUXURY_GOODS:
+					aList.append(iYield)
+		except:
+			aList = []
+		if len(aList) == 0:
+			for iYield in range(YieldTypes.YIELD_FOOD, YieldTypes.YIELD_LUXURY_GOODS + 1):
+				aList.append(iYield)
+		return aList
 
 	# auto-generated list creation - start - Nightinggale
 	def addButton(self, state_type, state_button, state_class = None):

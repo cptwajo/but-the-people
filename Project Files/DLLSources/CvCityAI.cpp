@@ -52,6 +52,7 @@ namespace
 	const int CASUAL_PREREQ_DEPTH = 3;				// Casual: build list resolves missing prerequisites this deep
 	const int CASUAL_FOREST_MIN_POP = 3;			// Casual: minimum forest / reforestation only from size 3
 	const int CASUAL_GENERAL_BUILDINGS_MIN_POP = 8;	// medical office, tavern, well from size 8
+	const int CASUAL_THREAT_RANGE = 3;				// Casual: an enemy land unit this close puts the defence chain first
 	const int CASUAL_FOOD_SURPLUS_TARGET = 2;		// Casual: food surplus aimed for below the target size (rule 1)
 
 	// Casual: pioneers (Entwurf 6.5)
@@ -7352,6 +7353,73 @@ bool CvCityAI::AI_casualChooseProduction()
 	}
 	CvPlayerAI& kPlayer = GET_PLAYER(getOwnerINLINE());
 	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(getCivilizationType());
+
+	// Casual: threat - independence declared or a visible enemy land unit within 3 plots: the next tier of
+	// the defence chain (stockade -> fort -> fortress, the buildings sharing the stockade's special building
+	// type, by priority) comes first. One tier at a time, tools rule as for the other buildings.
+	{
+		bool bThreat = GET_TEAM(getTeam()).isInRevolution();
+		for (int iDX = -CASUAL_THREAT_RANGE; iDX <= CASUAL_THREAT_RANGE && !bThreat; ++iDX)
+		{
+			for (int iDY = -CASUAL_THREAT_RANGE; iDY <= CASUAL_THREAT_RANGE && !bThreat; ++iDY)
+			{
+				const CvPlot* pLoopPlot = plotXY(getX_INLINE(), getY_INLINE(), iDX, iDY);
+				if (pLoopPlot == NULL || !pLoopPlot->isVisible(getTeam(), false))
+				{
+					continue;
+				}
+				CLLNode<IDInfo>* pUnitNode = pLoopPlot->headUnitNode();
+				while (pUnitNode != NULL)
+				{
+					const CvUnit* pLoopUnit = pLoopPlot->getUnitNodeLoop(pUnitNode);
+					if (pLoopUnit != NULL && pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->canAttack()
+						&& ::atWar(pLoopUnit->getTeam(), getTeam()))
+					{
+						bThreat = true;
+						break;
+					}
+				}
+			}
+		}
+		const int iStockadeClass = GC.getInfoTypeForString("BUILDINGCLASS_STOCKADE", true);
+		if (bThreat && iStockadeClass >= 0 && iStockadeClass < GC.getNumBuildingClassInfos())
+		{
+			BuildingTypes eStockade = kCiv.getCivilizationBuildings((BuildingClassTypes)iStockadeClass);
+			if (eStockade == NO_BUILDING)
+			{
+				eStockade = (BuildingTypes)GC.getBuildingClassInfo((BuildingClassTypes)iStockadeClass).getDefaultBuildingIndex();
+			}
+			const int iSpecial = (eStockade != NO_BUILDING) ? GC.getBuildingInfo(eStockade).getSpecialBuildingType() : NO_SPECIALBUILDING;
+			// lowest tier this city does not have yet (classes locked by a CivEffect are skipped)
+			BuildingTypes eNext = NO_BUILDING;
+			for (int iClass = 0; iClass < GC.getNumBuildingClassInfos() && iSpecial != NO_SPECIALBUILDING; ++iClass)
+			{
+				const BuildingTypes eLoop = kCiv.getCivilizationBuildings((BuildingClassTypes)iClass);
+				if (eLoop == NO_BUILDING || GC.getBuildingInfo(eLoop).getSpecialBuildingType() != iSpecial)
+				{
+					continue;
+				}
+				if (!kPlayer.CivEffect().canUseBuilding(eLoop) || isHasConceptualBuilding(eLoop))
+				{
+					continue;
+				}
+				if (eNext == NO_BUILDING || GC.getBuildingInfo(eLoop).getSpecialBuildingPriority() < GC.getBuildingInfo(eNext).getSpecialBuildingPriority())
+				{
+					eNext = eLoop;
+				}
+			}
+			if (eNext != NO_BUILDING && canConstruct(eNext))
+			{
+				const int iTools = getYieldProductionNeeded(eNext, YIELD_TOOLS);
+				if (AI_casualToolsReady(iTools)
+					&& !(getBuildingProduction(eNext) >= getYieldProductionNeeded(eNext, YIELD_HAMMERS) && getYieldStored(YIELD_TOOLS) < iTools))
+				{
+					pushOrder(ORDER_CONSTRUCT, eNext, -1, false, false, false);
+					return true;
+				}
+			}
+		}
+	}
 
 	// transport is a precondition of the role plan (Entwurf 6.1, 6.4); never forced in a city below size 3
 	if (getPopulation() >= CASUAL_WAGON_MIN_POP)
