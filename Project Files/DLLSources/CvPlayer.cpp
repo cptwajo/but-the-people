@@ -17151,6 +17151,12 @@ CvUnit* CvPlayer::buyYieldUnitFromEurope(YieldTypes eYield, int iAmount, CvUnit*
 int CvPlayer::getEuropeUnitBuyPrice(UnitTypes eUnit, bool bIncrease) const
 // TAC - AI purchases military units - koma13 - END
 {
+	// Casual 0.24: experts whose trade does not exist in the "Simple" economy are not for sale
+	if (CasualEconomy::isExpertDisabled(eUnit))
+	{
+		return -1;
+	}
+
 	CvUnitInfo& kUnit = GC.getUnitInfo(eUnit);
 
 	int iCost = kUnit.getEuropeCost();
@@ -24302,7 +24308,8 @@ UnitClassTypes CvPlayer::getRandomForeignImmigrantClassTypeID(PlayerTypes eKing)
 			if (eUnit != NULL && GC.getUnitInfo(eUnit).getDomainType() == DOMAIN_LAND && GC.getUnitInfo(eUnit).getEuropeCost() > 0 && getGold() > GC.getUnitInfo(eUnit).getEuropeCost())
 			{
 				// we are looking only for Experts, but also for Colonists thus check isFound
-				if (!GC.getUnitInfo(eUnit).LbD_canBecomeExpert() && !GC.getUnitInfo(eUnit).LbD_canEscape() && !GC.getUnitInfo(eUnit).LbD_canGetFree() && GC.getUnitInfo(eUnit).isFound())
+				// Casual 0.24: no experts whose trade is off in the "Simple" economy
+				if (!CasualEconomy::isExpertDisabled(eUnit) && !GC.getUnitInfo(eUnit).LbD_canBecomeExpert() && !GC.getUnitInfo(eUnit).LbD_canEscape() && !GC.getUnitInfo(eUnit).LbD_canGetFree() && GC.getUnitInfo(eUnit).isFound())
 				{
 					eBestUnitClass = iI;
 					iBestLastCompareValue = iUnitClassCompareRand;

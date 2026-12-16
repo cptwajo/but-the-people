@@ -387,3 +387,19 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Leiste auf 32:9 | CvMainInterface.py (HUD_WIDTH, HUD_X) | über die ganze Breite | auf 16:9 begrenzt und mittig, ab 1,8:1 |
 | Zwischenspeicher | CvGame.cpp, CvPlayerAI.cpp, CvCity.cpp, CvPlayer.cpp, CvUnit.cpp | Wegsuche, Haltung, Ranglisten und Kulturwerte konnten nach dem Laden von den anderen Rechnern abweichen | werden auf allen Rechnern beim Rundenwechsel gleich erneuert |
 | Build | CasualVersion.h | CASUAL_DLL_BUILD 1370 | 1400 |
+
+### Version 0.24
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Silberrausch | CasualDynamics.cpp/.h (doSilver), CIV4GameText_Casual_Dynamics.xml | Vorkommen leer nach 240–360 Silber, mit Experten oft vor der Hälfte der Partie | leer nach 60–80 % der geplanten Runden (S: 66–88, M: 96–128, L: 144–192), mindestens 30 Runden nach Abbaubeginn; +50 % in den ersten 20 Runden; Warnung 12 Runden vorher (Werte für M); Spielstandformat 2, Format 1 lädt weiter |
+| Automatisches Laden für Europa | CvSelectionGroupAI.cpp | wählte nach Menge | wählt nach heutigem Europapreis je Laderaum; die Ware des Kronauftrags zuerst; kleine Ladung erlaubt, wenn sie den Auftrag erfüllt |
+| Kronauftrag über Silber | CasualDynamics.cpp (orderTurns) | rechnete mit voller Förderung bis zum Ende der Frist | nur solange ein Vorkommen der Spieler noch reicht |
+| Beförderung und Automatik | CvUnit.cpp (setPromotionReady) | eine bereitstehende Beförderung schaltete die Automatik ab, das Schiff wartete beladen in Europa | Schiffe und Wagen mit festen Routen fahren weiter, die Beförderung bleibt wählbar |
+| Abholen in Nebenkolonien | CasualDashboard.py (shippedOn) | aus, sobald die Hauptstadt die Ware ausführt, auch nur nach Europa | nur aus, wenn eine andere eigene Kolonie die Ware einführt |
+| Segel- und Ladehinweise | CasualDashboard.py, CyCity (hasCasualEuropeShip), CySelectionGroup (hasCasualEuropeRoute) | automatische Schiffe wurden mitgezählt | Kolonien und Schiffe mit automatischer Europaroute bleiben außen vor; Kronauftrag und angekündigter Preis stehen dabei |
+| Hinweise zu Silber und Arbeitsplätzen | CasualDashboard.py (idleWorkers, silverTurns, cityPlan) | keine Meldung bei erschöpftem Feld oder leerer Werkstatt | Meldung für stillstehende Arbeiter; kein Rat zu Silberexperten ab 25 Runden vor dem Ende; neuer Rollenvorschlag, wenn eine Bergstadt nichts mehr abbaut |
+| Einfache Wirtschaft | CasualDashboard.py (professionOff), CvPlayer.cpp (getEuropeUnitBuyPrice) | Nachschub für abgeschaltete Berufe, gesperrte Experten in Europa käuflich | beides aus |
+| Siedlungsplan | CasualEconomy.cpp (evaluateSite) | rechnete mit unentdeckten Feldern | nur mit Feldern, die das Team gesehen hat |
+| Texte | CIV4GameText_Casual_Dynamics.xml, CIV4GameText_Casual_Lagebild.xml | – | Optionsprüfung nennt die vier neuen Systeme, erste Ladung erklärt die Route, Auftrag zeigt den eigenen Bestand |
+| Build | CasualVersion.h | CASUAL_DLL_BUILD 1400 | 1450 |

@@ -12746,7 +12746,8 @@ void CvUnit::setPromotionReady(bool bNewValue)
 	{
 		m_bPromotionReady = bNewValue;
 
-		if (m_bPromotionReady)
+		// Casual 0.24: ships and wagons of human players with assigned routes keep sailing; the promotion waits
+		if (m_bPromotionReady && !(isHuman() && getGroup()->getAutomateType() == AUTOMATE_TRANSPORT_ROUTES))
 		{
 			getGroup()->setAutomateType(NO_AUTOMATE);
 			getGroup()->clearMissionQueue();

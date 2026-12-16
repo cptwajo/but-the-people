@@ -163,11 +163,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_SELL_DO</Tag>
-		<English>Put your ship in the colony and drag goods onto it in the colony screen. Sail to Europe, then drag the goods onto the market in the Europe screen (F2).</English>
-		<French>Put your ship in the colony and drag goods onto it in the colony screen. Sail to Europe, then drag the goods onto the market in the Europe screen (F2).</French>
-		<German>Stell dein Schiff in die Kolonie und zieh im Kolonie-Bildschirm Waren darauf. Segle nach Europa und zieh die Waren im Europa-Bildschirm (F2) auf den Markt.</German>
-		<Italian>Put your ship in the colony and drag goods onto it in the colony screen. Sail to Europe, then drag the goods onto the market in the Europe screen (F2).</Italian>
-		<Spanish>Put your ship in the colony and drag goods onto it in the colony screen. Sail to Europe, then drag the goods onto the market in the Europe screen (F2).</Spanish>
+		<English>Put your ship in the colony and drag goods onto it in the colony screen. Sail to Europe, then drag the goods onto the market in the Europe screen (F2). Later this runs on its own: select the ship, press R and give it a route from the colony to Europe.</English>
+		<French>Put your ship in the colony and drag goods onto it in the colony screen. Sail to Europe, then drag the goods onto the market in the Europe screen (F2). Later this runs on its own: select the ship, press R and give it a route from the colony to Europe.</French>
+		<German>Stell dein Schiff in die Kolonie und zieh im Kolonie-Bildschirm Waren darauf. Segle nach Europa und zieh die Waren im Europa-Bildschirm (F2) auf den Markt. Später geht das von selbst: Wähl das Schiff, drück R und gib ihm eine Route von der Kolonie nach Europa.</German>
+		<Italian>Put your ship in the colony and drag goods onto it in the colony screen. Sail to Europe, then drag the goods onto the market in the Europe screen (F2). Later this runs on its own: select the ship, press R and give it a route from the colony to Europe.</Italian>
+		<Spanish>Put your ship in the colony and drag goods onto it in the colony screen. Sail to Europe, then drag the goods onto the market in the Europe screen (F2). Later this runs on its own: select the ship, press R and give it a route from the colony to Europe.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_SELL_WHY</Tag>
@@ -956,11 +956,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_OPTIONS_REC</Tag>
-		<English>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination and industrialisation end it early). For that balance start a new game with them; otherwise just keep it in mind.</English>
-		<French>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination and industrialisation end it early). For that balance start a new game with them; otherwise just keep it in mind.</French>
-		<German>Laut Casual-Einstellungsblatt (MEHRSPIELER.md) an: Fairer Start, Aufgedeckte Karte, Ureinwohner im Landesinneren, Kleineres Königliches Expeditionskorps, Keine Wilden Tiere an Land / im Wasser; aus: Keine Zufallsereignisse; Sieg: nur Unabhängigkeit (der Zeitsieg beendet das Spiel am Rundenlimit, Vorherrschaft und Industrialisierung beenden es vorzeitig). Für diese Balance starte ein neues Spiel damit; sonst behalte es einfach im Hinterkopf.</German>
-		<Italian>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination and industrialisation end it early). For that balance start a new game with them; otherwise just keep it in mind.</Italian>
-		<Spanish>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination and industrialisation end it early). For that balance start a new game with them; otherwise just keep it in mind.</Spanish>
+		<English>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals, Crown Orders, Market Cycles, Silver Rush, Shared Milestones; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination and industrialisation end it early). For that balance start a new game with them; otherwise just keep it in mind.</English>
+		<French>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals, Crown Orders, Market Cycles, Silver Rush, Shared Milestones; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination and industrialisation end it early). For that balance start a new game with them; otherwise just keep it in mind.</French>
+		<German>Laut Casual-Einstellungsblatt (MEHRSPIELER.md) an: Fairer Start, Aufgedeckte Karte, Ureinwohner im Landesinneren, Kleineres Königliches Expeditionskorps, Keine Wilden Tiere an Land / im Wasser, Kronaufträge, Marktschwankungen, Silberrausch, Gemeinsame Meilensteine; aus: Keine Zufallsereignisse; Sieg: nur Unabhängigkeit (der Zeitsieg beendet das Spiel am Rundenlimit, Vorherrschaft und Industrialisierung beenden es vorzeitig). Für diese Balance starte ein neues Spiel damit; sonst behalte es einfach im Hinterkopf.</German>
+		<Italian>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals, Crown Orders, Market Cycles, Silver Rush, Shared Milestones; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination and industrialisation end it early). For that balance start a new game with them; otherwise just keep it in mind.</Italian>
+		<Spanish>Casual setup sheet (MEHRSPIELER.md), on: Fair Start, Revealed Map, Natives inland, Reduced REF, No wild land / sea animals, Crown Orders, Market Cycles, Silver Rush, Shared Milestones; off: No random events; victory: only Independence (time victory ends the game at the turn limit, domination and industrialisation end it early). For that balance start a new game with them; otherwise just keep it in mind.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_NOT_CASUAL_REC</Tag>

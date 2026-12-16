@@ -1162,6 +1162,11 @@ namespace CasualEconomy
 				{
 					continue;
 				}
+				// Casual 0.24: advice for a new colony uses only land the team has seen
+				if (bCheck && !pLoopPlot->isRevealed(kPlayer.getTeam(), false))
+				{
+					continue;
+				}
 				// Casual: founding buys only the inner ring from the natives (CvUnit::doFound) and a
 				// citizen works only plots of its owner (CvPlot), so foreign plots beyond radius 1 -
 				// native land included - are not part of the work area

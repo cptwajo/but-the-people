@@ -4724,7 +4724,7 @@ int CvUnitAI::AI_getCostDifferenceFreeVsSlave() const
 			// Find the cheapeast european unit that cannot escape
 			if (kUnitInfo.getDefaultUnitAIType() == UNITAI_COLONIST && kUnitInfo.getEuropeCost() > 0 && !kUnitInfo.LbD_canEscape())
 			{
-				if (kOwner.getEuropeUnitBuyPrice(eLoopUnit) < iEuropeMin)
+				if (kOwner.getEuropeUnitBuyPrice(eLoopUnit) >= 0 && kOwner.getEuropeUnitBuyPrice(eLoopUnit) < iEuropeMin)	// Casual 0.24: -1 = not for sale
 				{
 					iEuropeMin = kOwner.getEuropeUnitBuyPrice(eLoopUnit);
 				}

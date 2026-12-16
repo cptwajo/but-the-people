@@ -52,9 +52,9 @@ public:
 		KEY_ORDER_UNIT = 16,		// UnitClassTypes of the expert reward
 		KEY_SILVER_COUNT = 20,
 		KEY_SILVER_PLOT = 21,
-		KEY_SILVER_LEFT = 22,
-		KEY_SILVER_TOTAL = 23,
-		KEY_SILVER_RUSH = 24,
+		KEY_SILVER_TURNS = 22,		// turns until it is exhausted
+		KEY_SILVER_WARN = 23,		// 1: warning sent
+		KEY_SILVER_RUSH = 24,		// turns with extra silver left
 		KEY_MILESTONE_COUNT = 30,
 		KEY_MILESTONE_TURN = 31,	// -1: not reached
 		KEY_MILESTONE_PROGRESS = 32,
@@ -69,6 +69,7 @@ public:
 
 	int getMarketPrice(YieldTypes eYield, int iBasePrice, bool bPlayerBuys) const;	// price with the running market event
 	int getValue(int iKey, int iIndex) const;
+	int getOpenOrder(YieldTypes eYield) const;	// amount of this good the crown still waits for, 0: none
 
 	void save(std::vector<int>& aiData) const;
 	void load(const std::vector<int>& aiData);
@@ -77,12 +78,13 @@ private:
 	struct SilverMine
 	{
 		int iPlot;
-		int iTotal;
-		int iLeft;
+		int iStart;	// turn in which a colony first worked it
+		int iEnd;	// turn in which it is exhausted
 		int iWarned;
 	};
 
 	void doMarket();
+	int orderTurns(YieldTypes eYield, int iDuration) const;
 	void doCrownOrder();
 	void doSilver();
 	void doMilestones();

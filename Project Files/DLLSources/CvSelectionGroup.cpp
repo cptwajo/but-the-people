@@ -3488,8 +3488,8 @@ bool CvSelectionGroup::isAutomated() const
 
 
 // Casual 0.23: true for ships of human players that follow hand-assigned transport routes of which at least one
-// leads to Europe. These ships sail, sell and come back on their own. Uses saved data only (automation, routes).
-bool CvSelectionGroup::hasCasualEuropeRoute() const
+// leads to Europe (pSource: from this colony). These ships sail, sell and come back on their own. Uses saved data only (automation, routes).
+bool CvSelectionGroup::hasCasualEuropeRoute(const CvCity* pSource) const
 {
 	if (getAutomateType() != AUTOMATE_TRANSPORT_ROUTES || !isHuman() || getDomainType() != DOMAIN_SEA)
 	{
@@ -3500,7 +3500,8 @@ bool CvSelectionGroup::hasCasualEuropeRoute() const
 	for (std::set<int>::const_iterator it = m_aTradeRoutes.begin(); it != m_aTradeRoutes.end(); ++it)
 	{
 		const CvTradeRoute* pRoute = kOwner.getTradeRoute(*it);
-		if (pRoute != NULL && pRoute->getDestinationCity().iID == CvTradeRoute::EUROPE_CITY_ID)
+		if (pRoute != NULL && pRoute->getDestinationCity().iID == CvTradeRoute::EUROPE_CITY_ID
+			&& (pSource == NULL || ::getCity(pRoute->getSourceCity()) == pSource))
 		{
 			return true;
 		}

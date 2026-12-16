@@ -385,6 +385,7 @@ public:
 	int /*CasualRoleTypes*/ getCasualRole() const;
 	int /*CasualRoleTypes*/ getCasualSuggestedRole() const;
 	int /*YieldTypes*/ getCasualMainYield() const;
+	bool hasCasualEuropeShip() const; // Casual 0.24
 	int getCasualForestPlots() const;
 	int getCasualMinForest() const;
 	int getCasualStatesmanFreeSlots() const;

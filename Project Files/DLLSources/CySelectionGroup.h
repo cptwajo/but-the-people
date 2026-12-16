@@ -71,6 +71,7 @@ public:
 	void setActivityType(int /*ActivityTypes*/ eNewValue);
 	int /*AutomateTypes*/ getAutomateType();
 	bool isAutomated();
+	bool hasCasualEuropeRoute(); // Casual 0.24
 	void setAutomateType(int /*AutomateTypes*/ eNewValue);
 	CyPlot* getPathFirstPlot();
 	CyPlot* getPathEndTurnPlot();

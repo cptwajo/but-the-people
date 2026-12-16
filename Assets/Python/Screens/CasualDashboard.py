@@ -162,7 +162,7 @@ def collectItems(iPlayer):
 					if not gc.getYieldInfo(iYield).isCargo() or city.isExport(iYield):
 						continue
 					# the capital sells this good itself: importing it would make a loop
-					if capital.isExport(iYield):
+					if shippedOn(player, capital, iYield):
 						continue
 					if netList[iYield] > 0:
 						surplus.append((netList[iYield], iYield))
@@ -238,6 +238,10 @@ def collectItems(iPlayer):
 			# enemies within two plots
 			if enemyNear(city, iPlayer, 2):
 				items.append((SEV_CRITICAL, sKey + "enemy", text("TXT_KEY_CASUAL_HINT_ENEMY", (szName,)), "TXT_KEY_CASUAL_HINT_ENEMY_REC", iCity))
+
+			# 0.24: people who stand idle: no input in the store, or the silver of the field is exhausted
+			for (szKey, szLine, szRec) in idleWorkers(city):
+				items.append((SEV_INFO, sKey + szKey, szLine, szRec, iCity))
 
 			# advisor: an expert doing another job (experts produce clearly more in their own trade)
 			expertNote = misplacedExpert(city)
@@ -481,6 +485,78 @@ def expertProfessions():
 	return g_expertProfessions
 
 
+def goodOff(iYield):
+	"""0.23: 'simple economy': the good has a price but nobody can make it."""
+	if iYield < 0 or not dynamicsOption("GAMEOPTION_SIMPLE_ECONOMY"):
+		return False
+	info = gc.getYieldInfo(iYield)
+	return info.isCargo() and info.getBuyPriceLow() > 0 and hasattr(gc.getGame(), "getCasualYieldValue") and casualYieldValue(iYield) <= 0
+
+
+def professionOff(iProfession):
+	info = gc.getProfessionInfo(iProfession)
+	return info.getNumYieldsProduced() > 0 and goodOff(info.getYieldsProduced(0))
+
+
+def hasSilverField(city):
+	"""A deposit that gives silver lies in the work area of the colony."""
+	iSilver = int(YieldTypes.YIELD_GOLD)
+	for i in range(gc.getNUM_CITY_PLOTS()):
+		plot = city.getCityIndexPlot(i)
+		if plot is None or plot.isNone():
+			continue
+		iBonus = plot.getBonusType()
+		if iBonus >= 0 and gc.getBonusInfo(iBonus).getYieldChange(iSilver) > 0:
+			return True
+	return False
+
+
+def silverTurns(city):
+	"""Turns until the last opened silver deposit of the colony is exhausted, -1: none opened or the option is off."""
+	iBest = -1
+	game = gc.getGame()
+	if not hasattr(game, "getCasualDynamics"):
+		return iBest
+	for i in range(game.getCasualDynamics(DYN_SILVER_COUNT, 0)):
+		plot = gc.getMap().plotByIndex(game.getCasualDynamics(DYN_SILVER_PLOT, i))
+		if plot is None or plot.isNone():
+			continue
+		working = plot.getWorkingCity()
+		if working is not None and not working.isNone() and working.getOwner() == city.getOwner() and working.getID() == city.getID():
+			iBest = max(iBest, game.getCasualDynamics(DYN_SILVER_TURNS, i))
+	return iBest
+
+
+def idleWorkers(city):
+	"""0.24: (key, line, recommendation) for workshops without any input and silver miners on an exhausted field."""
+	result = []
+	done = {}
+	iSilver = int(YieldTypes.YIELD_GOLD)
+	for i in range(city.getPopulation()):
+		unit = city.getPopulationUnitByIndex(i)
+		if not unit or unit.isNone():
+			continue
+		iProfession = unit.getProfession()
+		if iProfession < 0 or done.has_key(iProfession):
+			continue
+		done[iProfession] = 1
+		info = gc.getProfessionInfo(iProfession)
+		if not info.isCitizen():
+			continue
+		if info.isWorkPlot():
+			if professionMakes(iProfession, iSilver) and yieldMade(city, iSilver) <= 0 and not hasSilverField(city):
+				result.append(("nosilver", text("TXT_KEY_CASUAL_HINT_NO_SILVER", (city.getName(), info.getDescription())), "TXT_KEY_CASUAL_HINT_NO_SILVER_REC"))
+			continue
+		for j in range(info.getNumYieldsConsumed()):
+			iYield = info.getYieldsConsumed(j)
+			if iYield < 0 or not gc.getYieldInfo(iYield).isCargo():
+				continue
+			if city.getYieldStored(iYield) <= 0 and yieldMade(city, iYield) <= 0:
+				result.append(("idle" + str(iProfession), text("TXT_KEY_CASUAL_HINT_IDLE_WORK", (city.getName(), info.getDescription(), gc.getYieldInfo(iYield).getDescription())), "TXT_KEY_CASUAL_HINT_INPUT_REC"))
+				break
+	return result
+
+
 def misplacedExpert(city):
 	"""(unit description, profession description) of the first expert working outside his trade, or None."""
 	experts = expertProfessions()
@@ -492,6 +568,16 @@ def misplacedExpert(city):
 		if experts.has_key(iClass) and unit.getProfession() not in experts[iClass]:
 			iProfession = unit.getProfession()
 			if iProfession < 0:
+				continue
+			# 0.24: no hint when the expert cannot do his trade here (good switched off, silver exhausted)
+			bPossible = False
+			for iTrade in experts[iClass]:
+				if professionOff(iTrade):
+					continue
+				if professionMakes(iTrade, int(YieldTypes.YIELD_GOLD)) and not hasSilverField(city):
+					continue
+				bPossible = True
+			if not bPossible:
 				continue
 			return (gc.getUnitInfo(unit.getUnitType()).getDescription(), gc.getProfessionInfo(iProfession).getDescription())
 	return None
@@ -1508,6 +1594,7 @@ DASH_CITIES_TOGGLE = 31015	# fold the plan cards
 NUM_ROLES = 4	# 0 port, 1 forest, 2 plantation, 3 hunting and mining; -1 none
 ROLE_FOREST = 1
 ROLE_KEYS = ["TXT_KEY_CASUAL_ROLE_PORT", "TXT_KEY_CASUAL_ROLE_FOREST", "TXT_KEY_CASUAL_ROLE_PLANTATION", "TXT_KEY_CASUAL_ROLE_MINING"]
+ROLE_MINING = 3			# index in ROLE_KEYS
 ROLE_EMPHASIZE = ["EMPHASIZE_CASUAL_ROLE_PORT", "EMPHASIZE_CASUAL_ROLE_FOREST", "EMPHASIZE_CASUAL_ROLE_PLANTATION", "EMPHASIZE_CASUAL_ROLE_MINING"]
 MOD_CITIZENS = 0
 MOD_BUILD = 1
@@ -1540,6 +1627,7 @@ DECIDE_CARGO_GOLD = 300		# cargo for Europe is reported from this value on
 DECIDE_SAIL_GOLD = 500		# a port with goods worth this much (after tax) asks to load and sail (0.14)
 DECIDE_SAIL_RANGE = 2		# a ship this close counts as "in the port"
 DECIDE_CARGO_SKIP = ["YIELD_FOOD", "YIELD_HORSES", "YIELD_LUMBER", "YIELD_STONE", "YIELD_TOOLS", "YIELD_MUSKETS", "YIELD_CANNONS", "YIELD_BLADES"]
+DECIDE_SILVER_TURNS = 25	# 0.24: no expert and no silversmith for a deposit that is exhausted sooner
 DECIDE_CHAIN_MAX = 6		# a workshop processes about this much per turn
 
 g_bCitiesExpanded = True
@@ -1706,7 +1794,7 @@ def specialProfessions(specials):
 	result = []
 	for iProfession in range(gc.getNumProfessionInfos()):
 		info = gc.getProfessionInfo(iProfession)
-		if info.isCitizen() and specials.has_key(info.getSpecialBuilding()):
+		if info.isCitizen() and specials.has_key(info.getSpecialBuilding()) and not professionOff(iProfession):
 			result.append(iProfession)
 	return result
 
@@ -1850,6 +1938,19 @@ def otherExporter(player, iCity, iYield):
 	(other, iter) = player.firstCity(False)
 	while other:
 		if not other.isNone() and other.getID() != iCity and other.isExport(iYield):
+			return True
+		(other, iter) = player.nextCity(iter, False)
+	return False
+
+
+def shippedOn(player, capital, iYield):
+	"""0.24: the capital exports the good to another own colony; sending it to the capital too would make a loop.
+	An export to Europe only is the normal case and no reason to stop the collection."""
+	if not capital.isExport(iYield):
+		return False
+	(other, iter) = player.firstCity(False)
+	while other:
+		if not other.isNone() and other.getID() != capital.getID() and other.isImport(iYield):
 			return True
 		(other, iter) = player.nextCity(iter, False)
 	return False
@@ -2088,6 +2189,13 @@ def cityPlan(player, iPlayer, city, capital, iWagons, iSatellites, iShips):
 			triggers.append(text("TXT_KEY_CASUAL_CARD_T_ENEMY", ()))
 		if len(missing) > 0:
 			triggers.append(text("TXT_KEY_CASUAL_CARD_T_MISSING", ()))
+		# 0.24: a mining town that mines nothing any more (silver exhausted)
+		if iConfirmed == ROLE_MINING and iRole == iConfirmed and iSuggested >= 0 and iSuggested != iConfirmed and city.getPopulation() >= 3:
+			iMined = 0
+			for iYield in typeList(["YIELD_GOLD", "YIELD_FUR", "YIELD_ORE"]):
+				iMined += yieldMade(city, iYield)
+			if iMined <= 0:
+				triggers.append(text("TXT_KEY_CASUAL_CARD_T_ROLE", (roleName(iSuggested),)))
 		plan["running"] = len(triggers) == 0 and iRole == iConfirmed
 	return plan
 
@@ -2216,7 +2324,7 @@ def tradeTasks(player, city, capital, plan, sent):
 			if iYield in noHub or iYield in needs or not gc.getYieldInfo(iYield).isCargo():
 				continue
 			# never both ways, and never into a capital that ships the good on itself
-			if city.isImport(iYield) or capital.isExport(iYield):
+			if city.isImport(iYield) or shippedOn(player, capital, iYield):
 				continue
 			iKeep = PLAN_KEEP + max(0, yieldUsed(city, iYield))
 			if netList[iYield] <= 0 and city.getYieldStored(iYield) <= iKeep:
@@ -2607,15 +2715,46 @@ def biggestHolds(player):
 	return iHolds
 
 
+def autoEuropeShip(unit):
+	"""0.24: the ship sails to Europe and back on its own."""
+	try:
+		group = unit.getGroup()
+		return not group.isNone() and hasattr(group, "hasCasualEuropeRoute") and group.hasCasualEuropeRoute()
+	except:
+		return False
+
+
+def autoEuropeCity(city):
+	"""0.24: a ship carries goods from this colony to Europe on its own."""
+	return bool(cityInt(city, "hasCasualEuropeShip", False))
+
+
+def europeNews(city):
+	"""0.24: sentences about the crown order and an announced price change for goods in this colony, or ''."""
+	szNews = u""
+	game = gc.getGame()
+	if not hasattr(game, "getCasualDynamics"):
+		return szNews
+	get = game.getCasualDynamics
+	iTurn = game.getGameTurn()
+	iYield = get(DYN_ORDER_YIELD, 0)
+	if iYield >= 0 and city.getYieldStored(iYield) > 0 and get(DYN_ORDER_DELIVERED, 0) < get(DYN_ORDER_TARGET, 0):
+		szNews += u"\n" + text("TXT_KEY_CASUAL_DECIDE_ORDER", (city.getYieldStored(iYield), gc.getYieldInfo(iYield).getDescription(), max(0, get(DYN_ORDER_END, 0) - iTurn)))
+	iYield = get(DYN_MARKET_YIELD, 0)
+	if iYield >= 0 and city.getYieldStored(iYield) > 0 and iTurn < get(DYN_MARKET_START, 0):
+		szNews += u"\n" + text("TXT_KEY_CASUAL_DYN_SOON", (gc.getYieldInfo(iYield).getDescription(), u"%+d%%" % (get(DYN_MARKET_PERCENT, 0) - 100), get(DYN_MARKET_START, 0) - iTurn))
+	return szNews
+
+
 def decideCargo(iPlayer, player, capital):
 	"""Value of one shipload from the capital at today's Europe price, after tax."""
-	if capital is None or player.isInRevolution():
+	if capital is None or player.isInRevolution() or autoEuropeCity(capital):
 		return None
 	iHolds = biggestHolds(player)
 	iValue = cargoValue(player, capital, iHolds)
 	if iValue < DECIDE_CARGO_GOLD:
 		return None
-	return (text("TXT_KEY_CASUAL_DECIDE_CARGO_LINE", (capital.getName(), iValue)) + u"\n" + text("TXT_KEY_CASUAL_DECIDE_CARGO", (capital.getName(), iValue, iHolds)), capital.getX(), capital.getY())
+	return (text("TXT_KEY_CASUAL_DECIDE_CARGO_LINE", (capital.getName(), iValue)) + u"\n" + text("TXT_KEY_CASUAL_DECIDE_CARGO", (capital.getName(), iValue, iHolds)) + europeNews(capital), capital.getX(), capital.getY())
 
 
 def shipIdle(unit):
@@ -2651,7 +2790,7 @@ def decideSail(iPlayer, player, capital):
 	iOffMap = 0
 	(unit, iter) = player.firstUnit()
 	while unit:
-		if not unit.isNone() and unit.getDomainType() == DomainTypes.DOMAIN_SEA and unit.cargoSpace() > 0:
+		if not unit.isNone() and unit.getDomainType() == DomainTypes.DOMAIN_SEA and unit.cargoSpace() > 0 and not autoEuropeShip(unit):
 			if unit.getX() >= 0:
 				ships.append(unit)
 			else:
@@ -2664,7 +2803,7 @@ def decideSail(iPlayer, player, capital):
 	iBest = -1
 	(city, iter) = player.firstCity(False)
 	while city:
-		if not city.isNone() and city.isCoastal(iMinWater):
+		if not city.isNone() and city.isCoastal(iMinWater) and not autoEuropeCity(city):
 			(iTotal, iCapacity) = storageUse(city)
 			bFull = iCapacity > 0 and iTotal * 100 > iCapacity * PLAN_STORAGE_PCT
 			near = None
@@ -2692,14 +2831,14 @@ def decideSail(iPlayer, player, capital):
 			idle = ship
 			break
 	if idle is not None:
-		return (text("TXT_KEY_CASUAL_DECIDE_SAIL_LINE", (szName, iValue)) + u"\n" + text("TXT_KEY_CASUAL_DECIDE_SAIL", (szName, iValue, iTotal, iCapacity, idle.getName())), idle.getX(), idle.getY(), idle.getID())
+		return (text("TXT_KEY_CASUAL_DECIDE_SAIL_LINE", (szName, iValue)) + u"\n" + text("TXT_KEY_CASUAL_DECIDE_SAIL", (szName, iValue, iTotal, iCapacity, idle.getName())) + europeNews(city), idle.getX(), idle.getY(), idle.getID())
 	if near is not None:
 		szWhere = u"?"
 		(colony, iDist) = nearestColony(player, near.getX(), near.getY())
 		if colony is not None:
 			szWhere = colony.getName()
-		return (text("TXT_KEY_CASUAL_DECIDE_SAIL_LINE", (szName, iValue)) + u"\n" + text("TXT_KEY_CASUAL_DECIDE_SAIL_FAR", (szName, iValue, near.getName(), iNear, szWhere)), near.getX(), near.getY(), near.getID())
-	return (text("TXT_KEY_CASUAL_DECIDE_SAIL_LINE", (szName, iValue)) + u"\n" + text("TXT_KEY_CASUAL_DECIDE_SAIL_EUROPE", (szName, iValue)), city.getX(), city.getY(), -1)
+		return (text("TXT_KEY_CASUAL_DECIDE_SAIL_LINE", (szName, iValue)) + u"\n" + text("TXT_KEY_CASUAL_DECIDE_SAIL_FAR", (szName, iValue, near.getName(), iNear, szWhere)) + europeNews(city), near.getX(), near.getY(), near.getID())
+	return (text("TXT_KEY_CASUAL_DECIDE_SAIL_LINE", (szName, iValue)) + u"\n" + text("TXT_KEY_CASUAL_DECIDE_SAIL_EUROPE", (szName, iValue)) + europeNews(city), city.getX(), city.getY(), -1)
 
 
 def decideSite(iPlayer, player, capital):
@@ -2832,6 +2971,8 @@ def decideExpert(iPlayer, player, capital):
 	while city:
 		if not city.isNone():
 			iMain = cityInt(city, "getCasualMainYield", -1)
+			if iMain == int(YieldTypes.YIELD_GOLD) and 0 <= silverTurns(city) <= DECIDE_SILVER_TURNS:
+				iMain = -1
 			iValue = 0
 			if iMain >= 0:
 				iValue = casualYieldValue(iMain)
@@ -2877,6 +3018,8 @@ def decideChain(iPlayer, player, capital):
 	while city:
 		if not city.isNone():
 			iMain = cityInt(city, "getCasualMainYield", -1)
+			if iMain == int(YieldTypes.YIELD_GOLD) and 0 <= silverTurns(city) <= DECIDE_SILVER_TURNS:
+				iMain = -1
 			iOut = -1
 			if iMain >= 0:
 				iOut = chainOutput(iMain)
@@ -2943,7 +3086,7 @@ def collectDecisions(iPlayer):
 # 0.23: keys of CyGame.getCasualDynamics, see CasualDynamics.h (ValueKeys)
 DYN_MARKET_YIELD, DYN_MARKET_PERCENT, DYN_MARKET_START, DYN_MARKET_END = 0, 1, 2, 3
 DYN_ORDER_YIELD, DYN_ORDER_TARGET, DYN_ORDER_DELIVERED, DYN_ORDER_END, DYN_ORDER_REWARD, DYN_ORDER_AMOUNT, DYN_ORDER_UNIT = 10, 11, 12, 13, 14, 15, 16
-DYN_SILVER_COUNT, DYN_SILVER_PLOT, DYN_SILVER_LEFT, DYN_SILVER_TOTAL, DYN_SILVER_RUSH = 20, 21, 22, 23, 24
+DYN_SILVER_COUNT, DYN_SILVER_PLOT, DYN_SILVER_TURNS, DYN_SILVER_WARN, DYN_SILVER_RUSH = 20, 21, 22, 23, 24
 DYN_MILESTONE_COUNT, DYN_MILESTONE_TURN, DYN_MILESTONE_PROGRESS, DYN_MILESTONE_TARGET = 30, 31, 32, 33
 
 
@@ -2986,8 +3129,14 @@ def collectDynamics(iPlayer):
 			szColor = u"<color=120,230,120>"
 		elif iLeft <= 4:
 			szColor = u"<color=255,170,40>"
+		iStock = 0
+		(city, iter) = player.firstCity(False)
+		while city:
+			if not city.isNone():
+				iStock += city.getYieldStored(iYield)
+			(city, iter) = player.nextCity(iter, False)
 		lines.append((szColor, text("TXT_KEY_CASUAL_DYN_ORDER", (iDone, iTarget, szName, iLeft)),
-			text("TXT_KEY_CASUAL_DYN_ORDER_HELP", (iTarget, szName, iDone, orderRewardText(player), iLeft)), -1))
+			text("TXT_KEY_CASUAL_DYN_ORDER_HELP", (iTarget, szName, iDone, orderRewardText(player), iLeft)) + u"\n" + text("TXT_KEY_CASUAL_DYN_ORDER_STOCK", (iStock,)), -1))
 
 	iYield = get(DYN_MARKET_YIELD, 0)
 	if iYield >= 0 and player.canTradeWithEurope():
@@ -3012,20 +3161,25 @@ def collectDynamics(iPlayer):
 		city = plot.getWorkingCity()
 		if city is None or city.isNone():
 			continue
-		iLeft = get(DYN_SILVER_LEFT, i)
-		iTotal = get(DYN_SILVER_TOTAL, i)
+		iLeft = get(DYN_SILVER_TURNS, i)
+		iRush = get(DYN_SILVER_RUSH, i)
 		szColor = u"<color=200,200,200>"
-		if get(DYN_SILVER_RUSH, i) == 1:
+		szLine = text("TXT_KEY_CASUAL_DYN_SILVER", (city.getName(), iLeft))
+		if iRush > 0:
 			szColor = u"<color=120,230,120>"
-		elif iLeft * 4 <= iTotal:
+			szLine = text("TXT_KEY_CASUAL_DYN_SILVER_RUSH", (city.getName(), iLeft, iRush))
+		elif get(DYN_SILVER_WARN, i) == 1:
 			szColor = u"<color=255,170,40>"
-		lines.append((szColor, text("TXT_KEY_CASUAL_DYN_SILVER", (city.getName(), iLeft, iTotal)), text("TXT_KEY_CASUAL_DYN_SILVER_HELP", ()), iPlot))
+		lines.append((szColor, szLine, text("TXT_KEY_CASUAL_DYN_SILVER_HELP", ()), iPlot))
 
 	if dynamicsOption("GAMEOPTION_MILESTONES"):
 		szNext = u""
 		iBest = -1
 		szHelp = text("TXT_KEY_CASUAL_DYN_MILESTONE_HELP", ())
 		for i in range(get(DYN_MILESTONE_COUNT, 0)):
+			# 0.24: after independence nobody sells in Europe any more: open sales goals are over
+			if i in (2, 3) and player.isInRevolution() and get(DYN_MILESTONE_TURN, i) < 0:
+				continue
 			iTarget = max(1, get(DYN_MILESTONE_TARGET, i))
 			szGoal = text("TXT_KEY_CASUAL_MILESTONE_%d" % i, (iTarget,))
 			if get(DYN_MILESTONE_TURN, i) >= 0:

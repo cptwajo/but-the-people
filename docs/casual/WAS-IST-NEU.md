@@ -109,7 +109,7 @@ Vier neue Systeme für die Spielmitte. Alle gelten für alle menschlichen Spiele
 
 - **Kronaufträge:** Der König verlangt eine Ware, die ihr herstellt, in einer Frist. Es zählt, was alle Spieler in Europa verkaufen, abzüglich eurer Einkäufe derselben Ware. Geschafft: jeder bekommt Gold oder einen erfahrenen Siedler. Verfehlt: etwas höhere Steuern; ab der halben Menge bleibt die Strafe aus.
 - **Marktschwankungen:** Eine Ware wird in Europa für einige Runden teurer oder billiger. Die Ankündigung kommt 3 Runden vorher.
-- **Silberrausch:** Ein bearbeitetes Silbervorkommen bringt am Anfang mehr und ist irgendwann leer. Das Lagebild nennt den Rest.
+- **Silberrausch:** Ein bearbeitetes Silbervorkommen bringt am Anfang mehr und ist im letzten Teil der Partie leer (Zeitpunkt: siehe 0.24).
 - **Gemeinsame Meilensteine:** Sieben Ziele (zum Beispiel zweite Kolonie, Handelsmenge, Freiheitsglocken) mit Belohnung für alle.
 
 Außerdem:
@@ -119,6 +119,13 @@ Außerdem:
 - **Option „Bekannte Küste“** (voreingestellt aus): Meer und Küstenland sind von Anfang an aufgedeckt, Dörfer und Ruinen nicht. Wirkt nur, wenn „Aufgedeckte Karte“ aus ist.
 - **Faire Streifen:** Das erste Dorf liegt in jedem Streifen genau 6 Felder entfernt.
 - **Sehr breite Monitore (32:9):** Leisten und Knöpfe bleiben in der Mitte statt an den Rändern.
+
+### Neu in 0.24
+
+- **Silber** reicht jetzt bis weit in die Partie: Ein Vorkommen ist nach 60 bis 80 Prozent der geplanten Runden leer (Casual S etwa Runde 66–88, M 96–128, L 144–192), egal wie schnell ihr abbaut. Die ersten Runden bringen die Hälfte mehr. Das Lagebild zählt die Runden herunter und warnt vorher.
+- **Automatische Schiffe** laden zuerst die Ware des Kronauftrags, danach die mit dem besten Preis.
+- **Lagebild:** meldet stillstehende Werkstätten und erschöpfte Silberfelder, nennt beim Laden den laufenden Kronauftrag und angekündigte Preise und lässt automatische Schiffe in Ruhe.
+- **Abholen aus Nebenkolonien** klappt jetzt auch, wenn die Hauptstadt die Ware nach Europa verkauft.
 
 ## 3. Was gleich bleibt
 

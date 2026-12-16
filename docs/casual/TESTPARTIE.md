@@ -35,6 +35,7 @@ Kurzanleitung für eine Testpartie, allein oder zu mehreren. Ziel: sehen, ob die
 
 - **Auftrag der Krone, Markt, Silber, nächstes Ziel** stehen als Zeilen im Lagebild; Maus darauf zeigt die Regeln.
 - **Automatischer Verkauf:** In der Kolonie Waren für die Ausfuhr markieren, Schiff wählen, Taste R, Route Kolonie → Europa ankreuzen. Fährt es von selbst, verkauft es, kommt es zurück?
+- **Silber** (0.24): Läuft es zur angezeigten Runde aus, und passt der Zeitpunkt?
 - Fragen: Sind die Aufträge zu schaffen? Ist die Belohnung zu groß oder zu klein? Bemerkt ihr die Marktänderungen rechtzeitig?
 - **Mehrspieler:** Erscheint die rote Meldung „nicht synchron“, bitte Runde und letzte Aktion notieren und wie in `MEHRSPIELER.md` vorgehen.
 

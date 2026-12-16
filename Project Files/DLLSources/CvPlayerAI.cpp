@@ -16490,7 +16490,7 @@ bool CvPlayerAI::AI_shouldHurryUnit() const
 			// Find the cheapest European unit suitable for any profession that is for sale which cannot escape
 			if (kUnitInfo.getDefaultUnitAIType() == UNITAI_COLONIST && kUnitInfo.getEuropeCost() > 0 && !kUnitInfo.LbD_canEscape())
 			{
-				if (getEuropeUnitBuyPrice(eLoopUnit) < iEuropeMinBuyCost)
+				if (getEuropeUnitBuyPrice(eLoopUnit) >= 0 && getEuropeUnitBuyPrice(eLoopUnit) < iEuropeMinBuyCost)	// Casual 0.24: -1 = not for sale
 				{
 					iEuropeMinBuyCost = getEuropeUnitBuyPrice(eLoopUnit);
 				}

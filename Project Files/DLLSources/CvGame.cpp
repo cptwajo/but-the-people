@@ -2219,7 +2219,7 @@ namespace
 			// Casual: the last search found no capital site - wait for new cities or a few turns
 			const int iTurn = GC.getGameINLINE().getGameTurn();
 			if (s_aiCasualNoSiteKey[ePlayer] == s_iCasualPlanKey && s_aiCasualNoSiteTurn[ePlayer] >= 0
-				&& iTurn >= s_aiCasualNoSiteTurn[ePlayer] && iTurn - s_aiCasualNoSiteTurn[ePlayer] < CASUAL_PLAN_NO_SITE_RETRY_TURNS)
+				&& iTurn >= s_aiCasualNoSiteTurn[ePlayer] && iTurn - s_aiCasualNoSiteTurn[ePlayer] < (GC.getGameINLINE().isOption(GAMEOPTION_REVEAL_MAP) ? CASUAL_PLAN_NO_SITE_RETRY_TURNS : 1))	// Casual 0.24: an unknown map changes every turn
 			{
 				return;
 			}

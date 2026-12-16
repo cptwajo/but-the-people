@@ -947,6 +947,15 @@ static bool casualWarehouseNearlyFull(const CvCity* pCity)
 	return pCity != NULL && pCity->getTotalYieldStored() * 100 >= pCity->getMaxYieldCapacity() * 85;
 }
 
+// Casual 0.24: this load (with what is on board already) is enough to meet the running crown order and can arrive
+// in time, so it goes to Europe even if it is small
+static bool casualCompletesOrder(YieldTypes eYield, int iAmount, int iOnBoard = 0)
+{
+	const CvGame& kGame = GC.getGameINLINE();
+	const int iOpen = kGame.getCasualDynamics().getOpenOrder(eYield) - iOnBoard;
+	return iOpen > 0 && iAmount >= iOpen && kGame.getCasualDynamics().getValue(CasualDynamics::KEY_ORDER_END, 0) - kGame.getGameTurn() >= 3;
+}
+
 // Casual 0.23: automatic trips to Europe for ships of human players (hand-assigned route to Europe).
 // Everything here reads saved game data only and uses no random numbers, so all computers decide the same.
 
@@ -1026,11 +1035,12 @@ int CvSelectionGroupAI::casualEuropeAvailable(const CvCity* pSourceCity) const
 			continue;
 		}
 		int iAmount = pSourceCity->getExportAvailable(eYield);
+		const bool bCompletesOrder = casualCompletesOrder(eYield, iAmount);
 		while (iAmount > 0)
 		{
 			// the same rule as for loading: colonies with a role do not load less than half a hold
 			// (unless the warehouse is nearly full)
-			if (!bNearlyFull && casualRouteHasRole(pRoute) && casualLoadTooSmall(eYield, iAmount))
+			if (!bNearlyFull && casualRouteHasRole(pRoute) && casualLoadTooSmall(eYield, iAmount) && !bCompletesOrder)
 			{
 				break;
 			}
@@ -1514,13 +1524,13 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 			// Casual: a role route is not worth a trip below half a cargo slot (tools and weapons excepted)
 			// Casual 0.23: goods for Europe from a nearly full warehouse are excepted too
 			if (bCasualRules && (iAmount > 0) && casualRouteHasRole(routes[i]) && casualLoadTooSmall(eYield, iAmount)
-				&& !(bCasualEuropeRoute && casualWarehouseNearlyFull(pSourceCity)))
+				&& !(bCasualEuropeRoute && (casualWarehouseNearlyFull(pSourceCity) || casualCompletesOrder(eYield, iAmount))))
 			{
 				iAmount = 0;
 			}
 
 			// Casual 0.23: no trip to Europe with a nearly empty ship
-			if (bCasualEuropeRoute && (iAmount > 0) && !isFull()
+			if (bCasualEuropeRoute && (iAmount > 0) && !isFull() && !casualCompletesOrder(eYield, iAmount)
 				&& (iCasualEuropeCargo + casualEuropeAvailable(pSourceCity) < casualEuropeThreshold(pSourceCity)))
 			{
 				iAmount = 0;
@@ -1533,7 +1543,11 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 				int iExportValue = kOwner.AI_transferYieldValue(routes[i]->getSourceCity(), routes[i]->getYield(), -iAmount);
 				int iImportValue = kOwner.AI_transferYieldValue(routes[i]->getDestinationCity(), routes[i]->getYield(), iAmount);
 				int iRouteValue = (iExportValue + iImportValue + 2 * std::min(iExportValue, iImportValue)) / 4;
-
+				// Casual 0.24: the good of the running crown order goes first
+				if (bCasualEuropeRoute && GC.getGameINLINE().getCasualDynamics().getOpenOrder(eYield) > 0)
+				{
+					iRouteValue *= 3;
+				}
 
 				if (pSourceCity == pPlotCity)
 				{
@@ -1680,7 +1694,8 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 					}
 
 					// Casual: do not start loading a role route below half a cargo slot (tools and weapons excepted)
-					if (bCasualRules && !bCasualClearWarehouse && (iAmount > 0) && casualRouteHasRole(routes[i]) && casualLoadTooSmall(eYield, iAmount))
+					if (bCasualRules && !bCasualClearWarehouse && (iAmount > 0) && casualRouteHasRole(routes[i]) && casualLoadTooSmall(eYield, iAmount)
+						&& !(bCasualEurope && kBestDestination == kEurope && casualCompletesOrder(eYield, iAmount, aiYieldsLoaded[eYield])))
 					{
 						iAmount = 0;
 					}
@@ -1691,6 +1706,18 @@ bool CvSelectionGroupAI::AI_tradeRoutes()
 						int iExportValue = kOwner.AI_transferYieldValue(routes[i]->getSourceCity(), routes[i]->getYield(), -iAmount);
 						int iImportValue = kOwner.AI_transferYieldValue(routes[i]->getDestinationCity(), routes[i]->getYield(), iAmount);
 						int iRouteValue = (iExportValue + iImportValue + 2 * std::min(iExportValue, iImportValue)) / 4;
+						// Casual 0.24: for Europe the holds go to the goods that bring the most gold today (one hold
+						// each time), the good of the running crown order first
+						if (bCasualEurope && kBestDestination == kEurope)
+						{
+							const PlayerTypes eKing = kOwner.getParent();
+							const int iPrice = (eKing != NO_PLAYER) ? GET_PLAYER(eKing).getYieldBuyPrice(eYield) : 1;
+							iRouteValue = std::min(iAmount, GC.getGameINLINE().getCargoYieldCapacity()) * std::max(1, iPrice);
+							if (GC.getGameINLINE().getCasualDynamics().getOpenOrder(eYield) > aiYieldsLoaded[eYield])
+							{
+								iRouteValue *= 3;
+							}
+						}
 
 						if (iRouteValue > iBestRouteValue)
 						{

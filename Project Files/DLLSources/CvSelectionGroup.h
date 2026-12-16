@@ -142,7 +142,7 @@ public:
 
 	AutomateTypes getAutomateType() const;
 	bool isAutomated() const;
-	bool hasCasualEuropeRoute() const; // Casual 0.23: human ship with an assigned transport route to Europe
+	bool hasCasualEuropeRoute(const CvCity* pSource = NULL) const; // Casual 0.23: human ship with an assigned transport route to Europe
 	void setAutomateType(AutomateTypes eNewValue);
 
 	// FAStarNode* getPathLastNode() const; // disabled by K-Mod. Use path_finder methods instead.

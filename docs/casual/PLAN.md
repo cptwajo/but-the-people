@@ -98,7 +98,7 @@ BTP bringt schon 467 Ereignis-Auslöser aus We The People mit; darauf bauen sech
 | Ereignisse mit Wahl | Sturm, Missernte, Flüchtlinge, Schmuggler | Aus den 467 Auslösern auswählen, Häufigkeit in der Spielmitte erhöhen (XML) |
 | Rivalen und Piraten | KI-Kolonialmacht konkurriert; Piraten ab der Ausbauphase | Vorhandene KI und Piraten, Schwierigkeitsstufe (XML) |
 
-**Stand 0.23 (16.12.2026):** Gebaut, jeweils als Spieloption: Kronaufträge, Marktschwankungen, Silberrausch, gemeinsame Meilensteine (voreingestellt an), „Bekannte Küste“ und „Einfache Wirtschaft“ (voreingestellt aus). Dazu automatischer Verkauf in Europa, Leiste auf 32:9 begrenzt, erstes Dorf 6 Felder entfernt und mehrere Zwischenspeicher an Rundenwechsel und Laden angeglichen. Noch offen: Test mit 4 Rechnern, Anzeige auf einem echten 32:9-Monitor, Regeln nach einem Wechsel zwischen Mensch und KI mitten in der Partie (siehe NIGHTLOG).
+**Stand 0.24 (16.12.2026):** Silber endet nach 60–80 % der geplanten Runden, automatische Schiffe laden nach Auftrag und Preis, Lagebild berücksichtigt die neuen Systeme. **Stand 0.23 (16.12.2026):** Gebaut, jeweils als Spieloption: Kronaufträge, Marktschwankungen, Silberrausch, gemeinsame Meilensteine (voreingestellt an), „Bekannte Küste“ und „Einfache Wirtschaft“ (voreingestellt aus). Dazu automatischer Verkauf in Europa, Leiste auf 32:9 begrenzt, erstes Dorf 6 Felder entfernt und mehrere Zwischenspeicher an Rundenwechsel und Laden angeglichen. Noch offen: Test mit 4 Rechnern, Anzeige auf einem echten 32:9-Monitor, Regeln nach einem Wechsel zwischen Mensch und KI mitten in der Partie (siehe NIGHTLOG).
 
 ## Warenset Casual
 

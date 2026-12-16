@@ -11,6 +11,8 @@
 #include "CvGlobals.h"
 #include "DesyncMonitor.h"
 #include "CasualEconomy.h"
+#include "CvPlayerAI.h"
+#include "CvSelectionGroup.h"
 
 CvCity* CyCity::pointer(AssertCallerData data)
 {
@@ -1677,6 +1679,24 @@ int /*YieldTypes*/ CyCity::getCasualMainYield() const
 	YieldTypes eMain = NO_YIELD;
 	CasualEconomy::suggestRole(m_pCity, &eMain);
 	return eMain;
+}
+
+bool CyCity::hasCasualEuropeShip() const
+{
+	if (m_pCity == NULL)
+	{
+		return false;
+	}
+	const CvPlayer& kOwner = GET_PLAYER(m_pCity->getOwnerINLINE());
+	int iLoop;
+	for (CvSelectionGroup* pGroup = kOwner.firstSelectionGroup(&iLoop); pGroup != NULL; pGroup = kOwner.nextSelectionGroup(&iLoop))
+	{
+		if (pGroup->hasCasualEuropeRoute(m_pCity))
+		{
+			return true;
+		}
+	}
+	return false;
 }
 
 int CyCity::getCasualForestPlots() const

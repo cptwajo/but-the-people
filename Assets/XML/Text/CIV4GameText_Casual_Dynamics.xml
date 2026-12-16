@@ -43,11 +43,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_SILVER_RUSH_HELP</Tag>
-		<English>A silver deposit gives half as much silver again at first, but it runs out: after about 240 to 360 silver (speed Casual) the deposit is gone. You get a warning when a quarter is left. The square and its mine stay.</English>
-		<French>A silver deposit gives half as much silver again at first, but it runs out: after about 240 to 360 silver (speed Casual) the deposit is gone. You get a warning when a quarter is left. The square and its mine stay.</French>
-		<German>Ein Silbervorkommen liefert am Anfang anderthalbmal so viel Silber, ist aber endlich: Nach etwa 240 bis 360 Silber (Geschwindigkeit Casual) ist das Vorkommen erschöpft. Ist nur noch ein Viertel übrig, wirst du gewarnt. Das Feld und die Mine bleiben.</German>
-		<Italian>A silver deposit gives half as much silver again at first, but it runs out: after about 240 to 360 silver (speed Casual) the deposit is gone. You get a warning when a quarter is left. The square and its mine stay.</Italian>
-		<Spanish>A silver deposit gives half as much silver again at first, but it runs out: after about 240 to 360 silver (speed Casual) the deposit is gone. You get a warning when a quarter is left. The square and its mine stay.</Spanish>
+		<English>A silver deposit gives half as much silver again in the first 20 turns after you start to work it, but it runs out late in the game: after about 60 to 80 percent of the planned turns (speed Casual: between turn 96 and 128). A deposit opened late lasts at least 30 turns. You get a warning about 12 turns ahead. The square and its mine stay. All numbers are for speed Casual; Casual S and L are shorter and longer.</English>
+		<French>A silver deposit gives half as much silver again in the first 20 turns after you start to work it, but it runs out late in the game: after about 60 to 80 percent of the planned turns (speed Casual: between turn 96 and 128). A deposit opened late lasts at least 30 turns. You get a warning about 12 turns ahead. The square and its mine stay. All numbers are for speed Casual; Casual S and L are shorter and longer.</French>
+		<German>Ein Silbervorkommen liefert in den ersten 20 Runden nach Beginn des Abbaus anderthalbmal so viel Silber. Es ist aber endlich: Nach etwa 60 bis 80 Prozent der geplanten Runden ist es erschöpft (Geschwindigkeit Casual: zwischen Runde 96 und 128). Ein spät erschlossenes Vorkommen hält mindestens 30 Runden. Etwa 12 Runden vorher wirst du gewarnt. Das Feld und die Mine bleiben. Alle Zahlen gelten für die Geschwindigkeit Casual; bei Casual S ist alles kürzer, bei Casual L länger.</German>
+		<Italian>A silver deposit gives half as much silver again in the first 20 turns after you start to work it, but it runs out late in the game: after about 60 to 80 percent of the planned turns (speed Casual: between turn 96 and 128). A deposit opened late lasts at least 30 turns. You get a warning about 12 turns ahead. The square and its mine stay. All numbers are for speed Casual; Casual S and L are shorter and longer.</Italian>
+		<Spanish>A silver deposit gives half as much silver again in the first 20 turns after you start to work it, but it runs out late in the game: after about 60 to 80 percent of the planned turns (speed Casual: between turn 96 and 128). A deposit opened late lasts at least 30 turns. You get a warning about 12 turns ahead. The square and its mine stay. All numbers are for speed Casual; Casual S and L are shorter and longer.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMEOPTION_MILESTONES</Tag>
@@ -163,19 +163,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_SILVER_RUSH</Tag>
-		<English>Silver rush near %s1: the deposit holds about %d2 silver. At first it gives %d3%% more.</English>
-		<French>Silver rush near %s1: the deposit holds about %d2 silver. At first it gives %d3%% more.</French>
-		<German>Silberrausch bei %s1: Das Vorkommen birgt etwa %d2 Silber. Am Anfang liefert es %d3%% mehr.</German>
-		<Italian>Silver rush near %s1: the deposit holds about %d2 silver. At first it gives %d3%% more.</Italian>
-		<Spanish>Silver rush near %s1: the deposit holds about %d2 silver. At first it gives %d3%% more.</Spanish>
+		<English>Silver rush near %s1: for %d2 turns the deposit gives %d3%% more silver. It will be exhausted in about %d4 turns.</English>
+		<French>Silver rush near %s1: for %d2 turns the deposit gives %d3%% more silver. It will be exhausted in about %d4 turns.</French>
+		<German>Silberrausch bei %s1: %d2 Runden lang liefert das Vorkommen %d3%% mehr Silber. In etwa %d4 Runden ist es erschöpft.</German>
+		<Italian>Silver rush near %s1: for %d2 turns the deposit gives %d3%% more silver. It will be exhausted in about %d4 turns.</Italian>
+		<Spanish>Silver rush near %s1: for %d2 turns the deposit gives %d3%% more silver. It will be exhausted in about %d4 turns.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_SILVER_LOW</Tag>
-		<English>The silver near %s1 is running out: about %d2 left, enough for %d3 turns.</English>
-		<French>The silver near %s1 is running out: about %d2 left, enough for %d3 turns.</French>
-		<German>Das Silber bei %s1 geht zu Ende: noch etwa %d2, das reicht für %d3 Runden.</German>
-		<Italian>The silver near %s1 is running out: about %d2 left, enough for %d3 turns.</Italian>
-		<Spanish>The silver near %s1 is running out: about %d2 left, enough for %d3 turns.</Spanish>
+		<English>The silver near %s1 is running out: the deposit lasts another %d2 turns. Plan another job for the miner.</English>
+		<French>The silver near %s1 is running out: the deposit lasts another %d2 turns. Plan another job for the miner.</French>
+		<German>Das Silber bei %s1 geht zu Ende: Das Vorkommen reicht noch %d2 Runden. Such schon eine andere Arbeit für den Bergmann.</German>
+		<Italian>The silver near %s1 is running out: the deposit lasts another %d2 turns. Plan another job for the miner.</Italian>
+		<Spanish>The silver near %s1 is running out: the deposit lasts another %d2 turns. Plan another job for the miner.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_SILVER_EMPTY</Tag>
@@ -259,11 +259,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DYN_ORDER_HELP</Tag>
-		<English>All players together deliver %d1 %s2 to Europe; %d3 are there already. Every sale in Europe counts; purchases of this good are subtracted.[NEWLINE]Reward: %s4.[NEWLINE]Less than half in %d5 turns: tax 2 points higher for everyone.</English>
-		<French>All players together deliver %d1 %s2 to Europe; %d3 are there already. Every sale in Europe counts; purchases of this good are subtracted.[NEWLINE]Reward: %s4.[NEWLINE]Less than half in %d5 turns: tax 2 points higher for everyone.</French>
-		<German>Alle Spieler liefern zusammen %d1 %s2 nach Europa; %d3 sind schon dort. Jeder Verkauf in Europa zählt, Einkäufe dieser Ware werden abgezogen.[NEWLINE]Belohnung: %s4.[NEWLINE]Kommt in %d5 Runden weniger als die Hälfte zusammen, steigt die Steuer für alle um 2 Punkte.</German>
-		<Italian>All players together deliver %d1 %s2 to Europe; %d3 are there already. Every sale in Europe counts; purchases of this good are subtracted.[NEWLINE]Reward: %s4.[NEWLINE]Less than half in %d5 turns: tax 2 points higher for everyone.</Italian>
-		<Spanish>All players together deliver %d1 %s2 to Europe; %d3 are there already. Every sale in Europe counts; purchases of this good are subtracted.[NEWLINE]Reward: %s4.[NEWLINE]Less than half in %d5 turns: tax 2 points higher for everyone.</Spanish>
+		<English>All players together deliver %d1 %s2 to Europe; %d3 are there already. Every sale in Europe counts; purchases of this good are subtracted.[NEWLINE]Reward: %s4.[NEWLINE]Less than half in %d5 turns: tax 2 points higher for everyone.[NEWLINE]Ships with a route to Europe load this good first. Workshops still process it; move the workers if you need it raw.</English>
+		<French>All players together deliver %d1 %s2 to Europe; %d3 are there already. Every sale in Europe counts; purchases of this good are subtracted.[NEWLINE]Reward: %s4.[NEWLINE]Less than half in %d5 turns: tax 2 points higher for everyone.[NEWLINE]Ships with a route to Europe load this good first. Workshops still process it; move the workers if you need it raw.</French>
+		<German>Alle Spieler liefern zusammen %d1 %s2 nach Europa; %d3 sind schon dort. Jeder Verkauf in Europa zählt, Einkäufe dieser Ware werden abgezogen.[NEWLINE]Belohnung: %s4.[NEWLINE]Kommt in %d5 Runden weniger als die Hälfte zusammen, steigt die Steuer für alle um 2 Punkte.[NEWLINE]Schiffe mit einer Route nach Europa laden diese Ware zuerst. Werkstätten verarbeiten sie aber weiter; setz die Arbeiter um, wenn du sie roh brauchst.</German>
+		<Italian>All players together deliver %d1 %s2 to Europe; %d3 are there already. Every sale in Europe counts; purchases of this good are subtracted.[NEWLINE]Reward: %s4.[NEWLINE]Less than half in %d5 turns: tax 2 points higher for everyone.[NEWLINE]Ships with a route to Europe load this good first. Workshops still process it; move the workers if you need it raw.</Italian>
+		<Spanish>All players together deliver %d1 %s2 to Europe; %d3 are there already. Every sale in Europe counts; purchases of this good are subtracted.[NEWLINE]Reward: %s4.[NEWLINE]Less than half in %d5 turns: tax 2 points higher for everyone.[NEWLINE]Ships with a route to Europe load this good first. Workshops still process it; move the workers if you need it raw.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DYN_SOON</Tag>
@@ -299,19 +299,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DYN_SILVER</Tag>
-		<English>Silver near %s1: %d2 of %d3 left</English>
-		<French>Silver near %s1: %d2 of %d3 left</French>
-		<German>Silber bei %s1: noch %d2 von %d3</German>
-		<Italian>Silver near %s1: %d2 of %d3 left</Italian>
-		<Spanish>Silver near %s1: %d2 of %d3 left</Spanish>
+		<English>Silver near %s1: %d2 turns left</English>
+		<French>Silver near %s1: %d2 turns left</French>
+		<German>Silber bei %s1: noch %d2 Runden</German>
+		<Italian>Silver near %s1: %d2 turns left</Italian>
+		<Spanish>Silver near %s1: %d2 turns left</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DYN_SILVER_HELP</Tag>
-		<English>A silver deposit is finite. While more than two thirds are left, the colony gets half as much silver on top each turn. When it is empty, the square gives no more silver; then give the miner another job.[NEWLINE]Click: show the square.</English>
-		<French>A silver deposit is finite. While more than two thirds are left, the colony gets half as much silver on top each turn. When it is empty, the square gives no more silver; then give the miner another job.[NEWLINE]Click: show the square.</French>
-		<German>Ein Silbervorkommen ist endlich. Solange mehr als zwei Drittel übrig sind, bekommt die Kolonie jede Runde die Hälfte obendrauf. Ist es leer, gibt das Feld kein Silber mehr; gib dem Bergmann dann eine andere Arbeit.[NEWLINE]Klick: zeigt das Feld.</German>
-		<Italian>A silver deposit is finite. While more than two thirds are left, the colony gets half as much silver on top each turn. When it is empty, the square gives no more silver; then give the miner another job.[NEWLINE]Click: show the square.</Italian>
-		<Spanish>A silver deposit is finite. While more than two thirds are left, the colony gets half as much silver on top each turn. When it is empty, the square gives no more silver; then give the miner another job.[NEWLINE]Click: show the square.</Spanish>
+		<English>A silver deposit runs out late in the game, no matter how much you mine. In the first turns the colony gets half as much silver on top. When the deposit is empty, the square gives hardly any silver; then give the miner another job.[NEWLINE]Click: show the square.</English>
+		<French>A silver deposit runs out late in the game, no matter how much you mine. In the first turns the colony gets half as much silver on top. When the deposit is empty, the square gives hardly any silver; then give the miner another job.[NEWLINE]Click: show the square.</French>
+		<German>Ein Silbervorkommen ist im letzten Teil der Partie erschöpft, egal wie viel du abbaust. In den ersten Runden bekommt die Kolonie die Hälfte obendrauf. Ist es leer, gibt das Feld kaum noch Silber; gib dem Bergmann dann eine andere Arbeit.[NEWLINE]Klick: zeigt das Feld.</German>
+		<Italian>A silver deposit runs out late in the game, no matter how much you mine. In the first turns the colony gets half as much silver on top. When the deposit is empty, the square gives hardly any silver; then give the miner another job.[NEWLINE]Click: show the square.</Italian>
+		<Spanish>A silver deposit runs out late in the game, no matter how much you mine. In the first turns the colony gets half as much silver on top. When the deposit is empty, the square gives hardly any silver; then give the miner another job.[NEWLINE]Click: show the square.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_DYN_MILESTONE</Tag>
@@ -328,5 +328,61 @@
 		<German>Ziele, die alle Spieler gemeinsam erreichen; die Belohnung in Klammern bekommt jeder:</German>
 		<Italian>Goals that all players reach together; everyone gets the reward in brackets:</Italian>
 		<Spanish>Goals that all players reach together; everyone gets the reward in brackets:</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DYN_SILVER_RUSH</Tag>
+		<English>Silver near %s1: %d2 turns left, +50%% for %d3 turns</English>
+		<French>Silver near %s1: %d2 turns left, +50%% for %d3 turns</French>
+		<German>Silber bei %s1: noch %d2 Runden, davon %d3 mit +50%%</German>
+		<Italian>Silver near %s1: %d2 turns left, +50%% for %d3 turns</Italian>
+		<Spanish>Silver near %s1: %d2 turns left, +50%% for %d3 turns</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DYN_ORDER_STOCK</Tag>
+		<English>In your colonies: %d1.</English>
+		<French>In your colonies: %d1.</French>
+		<German>In deinen Kolonien lagern: %d1.</German>
+		<Italian>In your colonies: %d1.</Italian>
+		<Spanish>In your colonies: %d1.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_DECIDE_ORDER</Tag>
+		<English>Crown order: %d1 %s2 are stored here, %d3 turns left.</English>
+		<French>Crown order: %d1 %s2 are stored here, %d3 turns left.</French>
+		<German>Kronauftrag: Hier lagern %d1 %s2, noch %d3 Runden Zeit.</German>
+		<Italian>Crown order: %d1 %s2 are stored here, %d3 turns left.</Italian>
+		<Spanish>Crown order: %d1 %s2 are stored here, %d3 turns left.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_NO_SILVER</Tag>
+		<English>%s1: the silver is exhausted, %s2 finds nothing</English>
+		<French>%s1: the silver is exhausted, %s2 finds nothing</French>
+		<German>%s1: Silber erschöpft, %s2 findet nichts mehr</German>
+		<Italian>%s1: the silver is exhausted, %s2 finds nothing</Italian>
+		<Spanish>%s1: the silver is exhausted, %s2 finds nothing</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_IDLE_WORK</Tag>
+		<English>%s1: %s2 stands idle, no %s3</English>
+		<French>%s1: %s2 stands idle, no %s3</French>
+		<German>%s1: %s2 steht still, es fehlt: %s3</German>
+		<Italian>%s1: %s2 stands idle, no %s3</Italian>
+		<Spanish>%s1: %s2 stands idle, no %s3</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_CARD_T_ROLE</Tag>
+		<English>nothing left to mine, new proposal: %s1</English>
+		<French>nothing left to mine, new proposal: %s1</French>
+		<German>nichts mehr abzubauen, neuer Vorschlag: %s1</German>
+		<Italian>nothing left to mine, new proposal: %s1</Italian>
+		<Spanish>nothing left to mine, new proposal: %s1</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_HINT_NO_SILVER_REC</Tag>
+		<English>Give the miner another job in the colony screen.</English>
+		<French>Give the miner another job in the colony screen.</French>
+		<German>Gib dem Bergmann im Kolonie-Bildschirm eine andere Arbeit.</German>
+		<Italian>Give the miner another job in the colony screen.</Italian>
+		<Spanish>Give the miner another job in the colony screen.</Spanish>
 	</TEXT>
 </Civ4GameText>

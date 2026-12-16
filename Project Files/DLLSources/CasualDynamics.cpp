@@ -46,11 +46,12 @@ namespace
 	const int NUM_ORDER_EXPERTS = sizeof(ORDER_EXPERTS) / sizeof(ORDER_EXPERTS[0]);
 
 	// silver rush
-	const int SILVER_RESERVE = 240;
-	const int SILVER_RESERVE_RAND = 121;
-	const int SILVER_RUSH_LEFT_PERCENT = 67;	// rush while more than two thirds are left
+	const int SILVER_END_PERCENT = 60;			// an opened deposit runs out after 60 to 80 percent of the planned turns
+	const int SILVER_END_PERCENT_RAND = 21;
+	const int SILVER_MIN_TURNS = 30;			// but a deposit opened late still lasts this long
+	const int SILVER_RUSH_TURNS = 20;			// extra silver in the first turns
 	const int SILVER_RUSH_BONUS_PERCENT = 50;
-	const int SILVER_WARN_PERCENT = 25;
+	const int SILVER_WARN_TURNS = 12;
 
 	// milestones
 	const int MILESTONE_COLONIES_PER_PLAYER = 2;
@@ -63,12 +64,35 @@ namespace
 	const int MILESTONE_TOOLS = 50;
 	const int MILESTONE_TAX_CUT = 3;
 
-	const int SAVE_VERSION = 1;
+	const int SAVE_VERSION = 2;	// 2: silver deposits end at a date (1: after an amount)
 
 	int speedTurns(int iTurns)
 	{
 		const int iPercent = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getTrainPercent();
 		return std::max(1, (iTurns * iPercent + BASE_TRAIN_PERCENT / 2) / BASE_TRAIN_PERCENT);
+	}
+
+	// length of the game as planned by its speed (110, 160, 240 turns); the game may go on longer
+	int plannedTurns()
+	{
+		const CvGameSpeedInfo& kSpeed = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType());
+		int iTurns = 0;
+		for (int i = 0; i < kSpeed.getNumTurnIncrements(); ++i)
+		{
+			iTurns += kSpeed.getGameTurnInfo(i).iNumGameTurnsPerIncrement;
+		}
+		return iTurns;
+	}
+
+	// mineral deposits that also give ore do not count, they stay
+	bool isSilverDeposit(const CvPlot* pPlot)
+	{
+		if (pPlot->getBonusType() == NO_BONUS)
+		{
+			return false;
+		}
+		const CvBonusInfo& kBonus = GC.getBonusInfo(pPlot->getBonusType());
+		return kBonus.getYieldChange(YIELD_GOLD) > 0 && kBonus.getYieldChange(YIELD_ORE) <= 0;
 	}
 
 	// the humans who play together; players who declared independence have no king any more
@@ -383,6 +407,26 @@ void CasualDynamics::doMarket()
 // ---------------------------------------------------------------------------------
 // crown orders: the crown asks all players together for a good
 
+// Casual 0.24: turns whose production can still arrive in time; silver only as long as a deposit of the players lasts
+int CasualDynamics::orderTurns(YieldTypes eYield, int iDuration) const
+{
+	const int iTurns = std::max(1, iDuration - ORDER_TRAVEL_TURNS);
+	if (eYield != YIELD_GOLD || m_aMines.empty())
+	{
+		return iTurns;
+	}
+	int iBest = 0;
+	for (uint i = 0; i < m_aMines.size(); ++i)
+	{
+		const CvPlot* pPlot = GC.getMap().plotByIndexINLINE(m_aMines[i].iPlot);
+		if (pPlot != NULL && pPlot->getOwnerINLINE() != NO_PLAYER && GET_PLAYER(pPlot->getOwnerINLINE()).isHuman())
+		{
+			iBest = std::max(iBest, m_aMines[i].iEnd - GC.getGameINLINE().getGameTurn());
+		}
+	}
+	return std::min(iTurns, iBest);
+}
+
 void CasualDynamics::doCrownOrder()
 {
 	CvGame& kGame = GC.getGameINLINE();
@@ -426,7 +470,7 @@ void CasualDynamics::doCrownOrder()
 	std::vector<TeamGood> aOrders;
 	for (uint i = 0; i < aGoods.size(); ++i)
 	{
-		if (aGoods[i].iStock + aGoods[i].iNet * std::max(1, iDuration - ORDER_TRAVEL_TURNS) >= ORDER_MIN * 3 / 2)
+		if (aGoods[i].iStock + aGoods[i].iNet * orderTurns(aGoods[i].eYield, iDuration) >= ORDER_MIN * 3 / 2)
 		{
 			aOrders.push_back(aGoods[i]);
 		}
@@ -438,7 +482,7 @@ void CasualDynamics::doCrownOrder()
 	}
 
 	const TeamGood kGood = aOrders[kGame.getSorenRandNum(aOrders.size(), "Casual crown order good")];
-	int iTarget = kGood.iStock * ORDER_STOCK_PERCENT / 100 + kGood.iNet * std::max(1, iDuration - ORDER_TRAVEL_TURNS) * ORDER_PRODUCTION_PERCENT / 100;
+	int iTarget = kGood.iStock * ORDER_STOCK_PERCENT / 100 + kGood.iNet * orderTurns(kGood.eYield, iDuration) * ORDER_PRODUCTION_PERCENT / 100;
 	iTarget = iTarget / ORDER_STEP * ORDER_STEP;
 	iTarget = std::min(iTarget, ORDER_MAX_PER_PLAYER * iPlayers);
 	iTarget = std::max(iTarget, ORDER_MIN);
@@ -559,11 +603,12 @@ void CasualDynamics::finishOrder(bool bSuccess)
 }
 
 // ---------------------------------------------------------------------------------
-// silver rush: a worked silver deposit pays extra at first, then runs out
+// silver rush: a silver deposit pays extra in the first turns and runs out late in the game
 
 void CasualDynamics::doSilver()
 {
 	CvGame& kGame = GC.getGameINLINE();
+	const int iTurn = kGame.getGameTurn();
 	for (PlayerTypes ePlayer = FIRST_PLAYER; ePlayer < NUM_PLAYER_TYPES; ++ePlayer)
 	{
 		const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
@@ -581,13 +626,9 @@ void CasualDynamics::doSilver()
 			for (CityPlotTypes eCityPlot = FIRST_CITY_PLOT; eCityPlot < NUM_CITY_PLOTS; ++eCityPlot)
 			{
 				CvPlot* pPlot = pCity->getCityIndexPlot(eCityPlot);
-				if (pPlot == NULL || pPlot->getBonusType() == NO_BONUS || GC.getBonusInfo(pPlot->getBonusType()).getYieldChange(YIELD_GOLD) <= 0)
+				if (pPlot == NULL || !isSilverDeposit(pPlot))
 				{
 					continue;
-				}
-				if (GC.getBonusInfo(pPlot->getBonusType()).getYieldChange(YIELD_ORE) > 0)
-				{
-					continue;	// mineral deposits stay, they also give ore
 				}
 				if (!pCity->isPlotProducingYields(pPlot))
 				{
@@ -627,43 +668,62 @@ void CasualDynamics::doSilver()
 				{
 					SilverMine kNew;
 					kNew.iPlot = iPlot;
-					kNew.iTotal = speedTurns(SILVER_RESERVE + kGame.getSorenRandNum(SILVER_RESERVE_RAND, "Casual silver reserve"));
-					kNew.iLeft = kNew.iTotal;
+					kNew.iStart = iTurn;
+					const int iPercent = SILVER_END_PERCENT + kGame.getSorenRandNum(SILVER_END_PERCENT_RAND, "Casual silver deposit end");
+					kNew.iEnd = std::max(kGame.getStartTurn() + plannedTurns() * iPercent / 100, iTurn + speedTurns(SILVER_MIN_TURNS));
 					kNew.iWarned = 0;
 					m_aMines.push_back(kNew);
 					iMine = m_aMines.size() - 1;
 					if (kPlayer.isHuman())
 					{
-						tellPlayer(ePlayer, gDLL->getText("TXT_KEY_CASUAL_SILVER_RUSH", pCity->getNameKey(), kNew.iTotal, SILVER_RUSH_BONUS_PERCENT), COLOR_YELLOW, pPlot);
+						tellPlayer(ePlayer, gDLL->getText("TXT_KEY_CASUAL_SILVER_RUSH", pCity->getNameKey(), speedTurns(SILVER_RUSH_TURNS), SILVER_RUSH_BONUS_PERCENT, kNew.iEnd - iTurn), COLOR_YELLOW, pPlot);
 					}
 				}
-
-				SilverMine& kMine = m_aMines[iMine];
-				if (kMine.iLeft * 100 > kMine.iTotal * SILVER_RUSH_LEFT_PERCENT)
+				if (iTurn < m_aMines[iMine].iStart + speedTurns(SILVER_RUSH_TURNS))
 				{
-					pCity->changeYieldStored(YIELD_GOLD, std::max(1, iYield * SILVER_RUSH_BONUS_PERCENT / 100));
-				}
-				kMine.iLeft -= iYield;
-				if (kMine.iLeft <= 0)
-				{
-					if (kPlayer.isHuman())
-					{
-						tellPlayer(ePlayer, gDLL->getText("TXT_KEY_CASUAL_SILVER_EMPTY", pCity->getNameKey()), COLOR_RED, pPlot);
-					}
-					m_aMines.erase(m_aMines.begin() + iMine);
-					pPlot->setBonusType(NO_BONUS);
-					pCity->AI_setAssignWorkDirty(true);
-				}
-				else if (kMine.iWarned == 0 && kMine.iLeft * 100 <= kMine.iTotal * SILVER_WARN_PERCENT)
-				{
-					kMine.iWarned = 1;
-					if (kPlayer.isHuman())
-					{
-						tellPlayer(ePlayer, gDLL->getText("TXT_KEY_CASUAL_SILVER_LOW", pCity->getNameKey(), kMine.iLeft, std::max(1, kMine.iLeft / iYield)), COLOR_YELLOW, pPlot);
-					}
+					pCity->changeYieldStored(YIELD_GOLD, std::max(1, (iYield * SILVER_RUSH_BONUS_PERCENT + 50) / 100));
 				}
 			}
 		}
+	}
+
+	// an opened deposit runs out on its date, whether it is worked at the moment or not
+	for (uint i = 0; i < m_aMines.size(); )
+	{
+		SilverMine& kMine = m_aMines[i];
+		CvPlot* pPlot = GC.getMap().plotByIndexINLINE(kMine.iPlot);
+		if (pPlot == NULL || !isSilverDeposit(pPlot))
+		{
+			m_aMines.erase(m_aMines.begin() + i);	// gone for another reason, for example an event
+			continue;
+		}
+		const int iLeft = kMine.iEnd - iTurn;
+		CvCity* pCity = pPlot->getWorkingCity();
+		const PlayerTypes eOwner = pPlot->getOwnerINLINE();
+		const bool bTell = pCity != NULL && eOwner != NO_PLAYER && GET_PLAYER(eOwner).isHuman();
+		if (iLeft <= 0)
+		{
+			if (bTell)
+			{
+				tellPlayer(eOwner, gDLL->getText("TXT_KEY_CASUAL_SILVER_EMPTY", pCity->getNameKey()), COLOR_RED, pPlot);
+			}
+			m_aMines.erase(m_aMines.begin() + i);
+			pPlot->setBonusType(NO_BONUS);
+			if (pCity != NULL)
+			{
+				pCity->AI_setAssignWorkDirty(true);
+			}
+			continue;
+		}
+		if (kMine.iWarned == 0 && iLeft <= speedTurns(SILVER_WARN_TURNS))
+		{
+			kMine.iWarned = 1;
+			if (bTell)
+			{
+				tellPlayer(eOwner, gDLL->getText("TXT_KEY_CASUAL_SILVER_LOW", pCity->getNameKey(), iLeft), COLOR_YELLOW, pPlot);
+			}
+		}
+		++i;
 	}
 }
 
@@ -810,6 +870,11 @@ void CasualDynamics::giveMilestone(int iMilestone)
 // ---------------------------------------------------------------------------------
 // display and savegame
 
+int CasualDynamics::getOpenOrder(YieldTypes eYield) const
+{
+	return (eYield != NO_YIELD && m_iOrderYield == eYield) ? std::max(0, m_iOrderTarget - m_iOrderDelivered) : 0;
+}
+
 int CasualDynamics::getValue(int iKey, int iIndex) const
 {
 	switch (iKey)
@@ -834,9 +899,9 @@ int CasualDynamics::getValue(int iKey, int iIndex) const
 		switch (iKey)
 		{
 		case KEY_SILVER_PLOT: return kMine.iPlot;
-		case KEY_SILVER_LEFT: return kMine.iLeft;
-		case KEY_SILVER_TOTAL: return kMine.iTotal;
-		case KEY_SILVER_RUSH: return (kMine.iLeft * 100 > kMine.iTotal * SILVER_RUSH_LEFT_PERCENT) ? 1 : 0;
+		case KEY_SILVER_TURNS: return std::max(0, kMine.iEnd - GC.getGameINLINE().getGameTurn() + 1);	// with the running turn
+		case KEY_SILVER_WARN: return kMine.iWarned;
+		case KEY_SILVER_RUSH: return std::max(0, kMine.iStart + speedTurns(SILVER_RUSH_TURNS) - GC.getGameINLINE().getGameTurn());
 		}
 	}
 	if (iKey >= KEY_MILESTONE_TURN && iKey <= KEY_MILESTONE_TARGET && iIndex >= 0 && iIndex < NUM_MILESTONES)
@@ -884,8 +949,8 @@ void CasualDynamics::save(std::vector<int>& aiData) const
 	for (uint i = 0; i < m_aMines.size(); ++i)
 	{
 		aiData.push_back(m_aMines[i].iPlot);
-		aiData.push_back(m_aMines[i].iTotal);
-		aiData.push_back(m_aMines[i].iLeft);
+		aiData.push_back(m_aMines[i].iStart);
+		aiData.push_back(m_aMines[i].iEnd);
 		aiData.push_back(m_aMines[i].iWarned);
 	}
 }
@@ -894,7 +959,7 @@ void CasualDynamics::load(const std::vector<int>& aiData)
 {
 	reset();
 	const uint uiFixed = 17;	// everything before the milestone turns, including their number
-	if (aiData.size() < uiFixed || aiData[0] != SAVE_VERSION)
+	if (aiData.size() < uiFixed || aiData[0] < 1 || aiData[0] > SAVE_VERSION)
 	{
 		return;	// savegame from before 0.23
 	}
@@ -935,13 +1000,17 @@ void CasualDynamics::load(const std::vector<int>& aiData)
 	{
 		return;
 	}
+	if (aiData[0] < 2)
+	{
+		return;	// build 1400 and older: the deposits counted amounts, they get their date when they are worked next
+	}
 	const int iMines = aiData[i++];
 	for (int j = 0; j < iMines && i + 3 < aiData.size(); ++j)
 	{
 		SilverMine kMine;
 		kMine.iPlot = aiData[i++];
-		kMine.iTotal = aiData[i++];
-		kMine.iLeft = aiData[i++];
+		kMine.iStart = aiData[i++];
+		kMine.iEnd = aiData[i++];
 		kMine.iWarned = aiData[i++];
 		m_aMines.push_back(kMine);
 	}

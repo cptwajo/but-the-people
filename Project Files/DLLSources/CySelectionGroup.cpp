@@ -244,6 +244,11 @@ bool CySelectionGroup::isAutomated()
 	return m_pSelectionGroup ? m_pSelectionGroup->isAutomated() : false;
 }
 
+bool CySelectionGroup::hasCasualEuropeRoute()
+{
+	return m_pSelectionGroup ? m_pSelectionGroup->hasCasualEuropeRoute() : false;
+}
+
 void CySelectionGroup::setAutomateType(int /*AutomateTypes*/ eNewValue)
 {
 	if (m_pSelectionGroup)
