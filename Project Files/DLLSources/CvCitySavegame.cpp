@@ -614,7 +614,7 @@ void CvCity::read(CvSavegameReader reader)
 	}
 
 	UpdateBuildingAffectedCache(); // building affected cache - Nightinggale
-	this->setAutoThresholdCache(); // transport feeder - Nightinggale
+	this->casualRebuildThresholds(); // transport feeder - Nightinggale
 	cache_storageLossTradeValues_usingRawData(); //caching storage loss trade values
 
 }
@@ -708,10 +708,6 @@ void CvCity::write(CvSavegameWriter writer)
 	writer.Write(CitySave_YieldStored, m_em_iYieldStored);
 	writer.Write(CitySave_YieldRushed, m_em_iYieldRushed);
 
-	writer.Write(CitySave_BaseYieldRank, m_em_iBaseYieldRank);
-	writer.Write(CitySave_BaseYieldRankValid, m_em_bBaseYieldRankValid);
-	writer.Write(CitySave_YieldRank, m_em_iYieldRank);
-	writer.Write(CitySave_YieldRankValid, m_em_bYieldRankValid);
 
 
 	writer.Write(CitySave_BuildingProduction, m_em_iBuildingProduction);

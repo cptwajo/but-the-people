@@ -1,4 +1,5 @@
 #include "CvGameCoreDLL.h"
+#include "CasualSyncTrace.h"
 #include "CvGameCoreUtils.h"
 #include <algorithm>
 #include "CvUnit.h"
@@ -2477,6 +2478,9 @@ void postLoadGameFixes()
 
 #endif
 	GC.getGameINLINE().postLoadFixes();
+
+	GC.getGameINLINE().casualCheckHumansOnce();
+	CasualSyncTrace::reset();
 
 	GC.getGameINLINE().initPassthroughYieldCache();
 }

@@ -594,9 +594,11 @@ public:
 	int getCityHappiness() const;
 	void setCityHappiness(int iValue);
 	void updateCityHappiness();
+	int calculateCityHappiness() const;
 	int getCityUnHappiness() const;
 	void setCityUnHappiness(int iValue);
 	void updateCityUnHappiness();
+	int calculateCityUnHappiness() const;
 
 	int getUnhappinessFromPopulation() const;
 	int getUnhappinessFromCrime() const;
@@ -623,9 +625,11 @@ public:
 	int getCityLaw() const;
 	void setCityLaw(int iValue);
 	void updateCityLaw();
+	int calculateCityLaw() const;
 	int getCityCrime() const;
 	void setCityCrime(int iValue);
 	void updateCityCrime();
+	int calculateCityCrime() const;
 
 	int getLawFromCityDefenders() const;
 	int getLawFromCrosses() const;
@@ -1000,6 +1004,9 @@ public:
 	// WARNING: setAutoThresholdCache will cause desyncs if not called by all computers in MP in sync
 	void setAutoThresholdCache(YieldTypes eYield);
 	void setAutoThresholdCache();
+	void casualRefreshStorageLossCache();
+	void casualRebuildThresholds();
+	void casualUpdatePlotYields();
 
 	bool isEuropeAccessable() const; // WTP, ray, fix for SailTo - for the City
 
@@ -1008,6 +1015,7 @@ public:
 	int getSlaveWorkerProductionBonus() const;
 	//WTP, ray, Slave Hunter and Slave Master
 	void updateSlaveWorkerProductionBonus(int iBonus = 0);
+	int calculateSlaveWorkerProductionBonus(int iBonus = 0) const;
 	int getExportAvailable(YieldTypes eYield) const;
 
 protected:

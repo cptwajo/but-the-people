@@ -11,6 +11,7 @@
 #include "CvSavegame.h"
 
 #include "ThreadOverview.h"
+#include "CasualSyncTrace.h"
 
 #define RANDOM_A      (1103515245)
 #define RANDOM_C      (12345)
@@ -18,6 +19,7 @@
 
 CvRandom::CvRandom()
 	: m_bSynced(false)
+	, m_bTraced(false)
 {
 #ifdef WITH_RANDOM_LOGGING
 	m_bIsSorenRand = false;
@@ -33,6 +35,9 @@ CvRandom::~CvRandom()
 
 bool CvRandom::isSorenRand() const
 {
+#if !GLOBAL_DEFINE_USE_OOS_LOGGING
+	return false;	// Casual: writeLog does nothing then, do not format two strings per roll for it
+#else
 	// avoid crashing during init
 	// also don't log random stuff, which won't cause desyncs
 	if (!GC.IsGraphicsInitialized() || gDLL->isGameInitializing() || !m_bSynced)
@@ -50,6 +55,7 @@ bool CvRandom::isSorenRand() const
 	return m_bIsSorenRand;
 #else
 	return false;
+#endif
 #endif
 }
 
@@ -178,8 +184,9 @@ void CvRandom::reset(unsigned long ulSeed)
 	// Uninit class
 	uninit();
 
+	// Casual: a new seed does not change what the generator is used for. Clearing m_bSynced here
+	// switched the checks and the log off for good, because they are only set once in CvGame::CvGame.
 	m_ulRandomSeed = ulSeed;
-	m_bSynced = false;
 
 	/// random network fix - start - Nightinggale
 	std::srand(m_ulRandomSeed);
@@ -216,6 +223,11 @@ unsigned short CvRandom::get(unsigned short usNum, char const* pszLog)
 		CvString szLog;
 		szLog.Format("%s, %llu, %d", pszLog, getSeed(), usNum);
 		writeLog(szLog);
+	}
+
+	if (m_bTraced)
+	{
+		CasualSyncTrace::add(pszLog, (int)m_ulRandomSeed, usNum);
 	}
 
 	m_ulRandomSeed = ((RANDOM_A * m_ulRandomSeed) + RANDOM_C);
@@ -304,6 +316,14 @@ int CvRandom::pickValue(AssertCallerData assertData, std::vector<int>& aWeights,
 
 void CvRandom::shuffleArray(std::vector<int>& aNumbers, char const* pszLog)
 {
+	// Casual: one line in the sync trace for the whole shuffle (updateMoves shuffles every slice)
+	const bool bTraced = m_bTraced;
+	if (bTraced)
+	{
+		CasualSyncTrace::add(pszLog != NULL ? pszLog : "shuffle", (int)m_ulRandomSeed, aNumbers.size());
+		m_bTraced = false;
+	}
+
 	for (uint iI = 0; iI < aNumbers.size(); iI++)
 	{
 		int iJ = (get(aNumbers.size() - iI, pszLog) + iI);
@@ -315,6 +335,8 @@ void CvRandom::shuffleArray(std::vector<int>& aNumbers, char const* pszLog)
 			aNumbers[iJ] = iTemp;
 		}
 	}
+
+	m_bTraced = bTraced;
 }
 
 void CvRandom::shuffleSequence(std::vector<int>& aNumbers, char const* pszLog)
@@ -330,7 +352,6 @@ void CvRandom::shuffleSequence(std::vector<int>& aNumbers, char const* pszLog)
 void CvRandom::reseed(unsigned long ulNewValue)
 {
 	m_ulRandomSeed = ulNewValue;
-	m_bSynced = false;
 	/// random network fix - start - Nightinggale
 	std::srand(m_ulRandomSeed);
 	/// random network fix - end - Nightinggale

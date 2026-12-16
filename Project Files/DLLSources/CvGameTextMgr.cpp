@@ -6350,8 +6350,7 @@ void CvGameTextMgr::setUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit, bool
 				if (GC.getUnitInfo(eUnit).getYieldChange(eYield) > 0)
 				{
 					// WTP, ray, since it is cached / recalculated it needs to be recalculated here
-					pCity->updateSlaveWorkerProductionBonus();
-					iModifier = iModifier + pCity->getSlaveWorkerProductionBonus();
+					iModifier = iModifier + pCity->calculateSlaveWorkerProductionBonus();
 				}
 			}
 			//WTP, ray, Slave Hunter and Slave Master - END
@@ -8990,9 +8989,7 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 				int Modifier = 100; 
 				
 				// WTP, ray, since it is cached / recalculated it needs to be recalculated here
-				city.updateSlaveWorkerProductionBonus();
-
-				int iSlaveWorkerProductionBonus = city.getSlaveWorkerProductionBonus(); 
+				const int iSlaveWorkerProductionBonus = city.calculateSlaveWorkerProductionBonus(); 
 				if (NULL != pUnit && pUnit->getUnitInfo().LbD_canEscape() && iSlaveWorkerProductionBonus > 0)
 				{
 					Modifier += iSlaveWorkerProductionBonus;
@@ -9349,8 +9346,7 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 		szBuffer.append(SEPARATOR);
 		szBuffer.append(NEWLINE);
 
-		city.updateCityHappiness();
-		int iTotalCityHappiness = city.getCityHappiness();
+		int iTotalCityHappiness = city.calculateCityHappiness();
 		szBuffer.append(gDLL->getText("TXT_KEY_TOTAL_CITY_HAPPINESS", info.getTextKeyWide(), iTotalCityHappiness, info.getChar()));
 	}
 	else if (eYieldType == YIELD_UNHAPPINESS)
@@ -9405,8 +9401,7 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 		szBuffer.append(SEPARATOR);
 		szBuffer.append(NEWLINE);
 
-		city.updateCityUnHappiness();
-		int iTotalCityUnHappiness = city.getCityUnHappiness();
+		int iTotalCityUnHappiness = city.calculateCityUnHappiness();
 		szBuffer.append(gDLL->getText("TXT_KEY_TOTAL_CITY_UNHAPPINESS", info.getTextKeyWide(), iTotalCityUnHappiness, info.getChar()));
 	}
 	// WTP, ray, Happiness - END
@@ -9432,8 +9427,7 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 		szBuffer.append(SEPARATOR);
 		szBuffer.append(NEWLINE);
 
-		city.updateCityLaw();
-		int iTotalCityLaw = city.getCityLaw();
+		int iTotalCityLaw = city.calculateCityLaw();
 		szBuffer.append(gDLL->getText("TXT_KEY_TOTAL_CITY_LAW", info.getTextKeyWide(), iTotalCityLaw, info.getChar()));
 	}
 	else if (eYieldType == YIELD_CRIME)
@@ -9469,8 +9463,7 @@ void CvGameTextMgr::setYieldHelp(CvWStringBuffer &szBuffer, CvCity& city, YieldT
 		szBuffer.append(SEPARATOR);
 		szBuffer.append(NEWLINE);
 
-		city.updateCityCrime();
-		int iTotalCityCrime = city.getCityCrime();
+		int iTotalCityCrime = city.calculateCityCrime();
 		szBuffer.append(gDLL->getText("TXT_KEY_TOTAL_CITY_CRIME", info.getTextKeyWide(), iTotalCityCrime, info.getChar()));
 	}
 	// WTP, ray, Crime and Law - END

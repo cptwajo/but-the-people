@@ -72,6 +72,8 @@ void CvUnitAI::read(CvSavegameReader reader)
 	// This will ensure that all variables not included in the savegame will have default values
 	// read base class. It's always placed first because it also resets all the data
 	CvUnit::read(reader);
+	// Casual: CvUnit::read ends up in AI_reset, which sets the current turn. The default is not saved, so use it here.
+	m_iLastAIChangeTurn = defaultLastAIChangeTurn;
 
 	// loop read all the variables
 	// As long as each variable has a UnitSavegameVariables "header", order doesn't matter.

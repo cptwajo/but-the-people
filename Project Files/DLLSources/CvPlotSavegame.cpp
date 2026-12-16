@@ -254,6 +254,10 @@ void CvPlot::read(CvSavegameReader reader)
 	// This will ensure that all variables not included in the savegame will have default values
 	reset();
 
+	// Casual: 0 is not written to the save, but reset() sets MAX_SHORT. A loaded game had 32767 on all Europe plots
+	// where the running game has 0 (AI ship moves, isEuropeAccessable).
+	m_iDistanceToOcean = defaultDistanceToOcean;
+
 	CvString szClassName;
 	if (reader.isDebug())
 	{
@@ -374,6 +378,12 @@ void CvPlot::read(CvSavegameReader reader)
 			FAssertMsg(false, "Unhandled savegame enum");
 			break;
 		}
+	}
+
+	// Casual: repair saves written by a machine that had loaded the wrong value
+	if (isEurope())
+	{
+		m_iDistanceToOcean = 0;
 	}
 
 	// Loading done. Set up the cache (if any).

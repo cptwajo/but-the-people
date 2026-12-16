@@ -3320,7 +3320,13 @@ int CvPlayerAI::AI_getCloseBordersAttitude(PlayerTypes ePlayer)
 			iPercent += 40;
 		}
 
-		m_em_iCloseBordersAttitudeCache.set(ePlayer, ((GC.getLeaderHeadInfo(getPersonalityType()).getCloseBordersAttitudeChange() * iPercent) / 100));
+		const int iCloseBorders = (GC.getLeaderHeadInfo(getPersonalityType()).getCloseBordersAttitudeChange() * iPercent) / 100;
+		// Casual: the interface of one machine must not decide when the value is frozen
+		if (!CxDesyncMonitor::isCurrentlySync())
+		{
+			return iCloseBorders;
+		}
+		m_em_iCloseBordersAttitudeCache.set(ePlayer, iCloseBorders);
 	}
 
 	return m_em_iCloseBordersAttitudeCache.get(ePlayer);
@@ -3352,7 +3358,12 @@ int CvPlayerAI::AI_getStolenPlotsAttitude(PlayerTypes ePlayer)
 		}
 
 		// change attitude by stolen plots per city
-		m_em_iStolenPlotsAttitudeCache.set(ePlayer, GC.getLeaderHeadInfo(getPersonalityType()).getCloseBordersAttitudeChange() * iStolenPlots / std::max(getNumCities(), 1));
+		const int iStolenPlotsAttitude = GC.getLeaderHeadInfo(getPersonalityType()).getCloseBordersAttitudeChange() * iStolenPlots / std::max(getNumCities(), 1);
+		if (!CxDesyncMonitor::isCurrentlySync())	// Casual: as above
+		{
+			return iStolenPlotsAttitude;
+		}
+		m_em_iStolenPlotsAttitudeCache.set(ePlayer, iStolenPlotsAttitude);
 	}
 
 	return m_em_iStolenPlotsAttitudeCache.get(ePlayer);

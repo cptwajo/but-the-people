@@ -27,8 +27,9 @@ class CvTradeRoute;
 typedef std::list<CvTalkingHeadMessage> CvMessageQueue;
 typedef std::list<CvPopupInfo*> CvPopupQueue;
 typedef std::list<CvDiploParameters*> CvDiploQueue;
-typedef stdext::hash_map<int, int> CvTurnScoreMap;
-typedef stdext::hash_map<EventTypes, EventTriggeredData> CvEventMap;
+// Casual: std::map instead of hash_map, see CvIdVector.h
+typedef std::map<int, int> CvTurnScoreMap;
+typedef std::map<EventTypes, EventTriggeredData> CvEventMap;
 typedef std::vector< std::pair<UnitCombatTypes, PromotionTypes> > UnitCombatPromotionArray;
 typedef std::vector< std::pair<UnitClassTypes, PromotionTypes> > UnitClassPromotionArray;
 typedef std::vector< std::pair<CivilizationTypes, LeaderHeadTypes> > CivLeaderArray;
@@ -1270,6 +1271,8 @@ public:
 	// transport feeder - end - Nightinggale
 	void sortEuropeUnits();
 	void postLoadFixes();
+	void casualCheckHumanCaches();	// Casual: see CvPlayer.cpp
+	void casualRefreshCityCaches(bool bTurn);
 
 	// Clean this up
 	std::vector<std::vector<ProfessionTypes> > m_professionGroups;

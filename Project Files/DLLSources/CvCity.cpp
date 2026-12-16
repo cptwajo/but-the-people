@@ -1,6 +1,7 @@
 // city.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CasualSyncTrace.h"
 #include "CvGlobals.h"
 #include "CvCity.h"
 #include "CvArea.h"
@@ -528,6 +529,11 @@ void CvCity::doTurn()
 		if (!isNative())
 		{
 			updateSlaveWorkerProductionBonus(); // WTP, ray, since it is cached / recalculated it needs to be recalculated here
+			// Casual: market and tavern gold use these values. Refresh them first, so the screens show what is paid.
+			updateCityHappiness();
+			updateCityUnHappiness();
+			updateCityLaw();
+			updateCityCrime();
 		}
 		doYields();
 		doGrowth();
@@ -761,6 +767,8 @@ void CvCity::createCapableCaptain(UnitTypes eCapableCaptainUnit)
 
 void CvCity::doTask(TaskTypes eTask, int iData1, int iData2, bool bOption, bool bAlt, bool bShift, bool bCtrl)
 {
+	CasualSyncTrace::add("city task", getOwnerINLINE() * 1000 + eTask, getID(), iData1, iData2);
+
 	switch (eTask)
 	{
 	case TASK_RAZE:
@@ -1403,59 +1411,29 @@ int CvCity::findPopulationRank() const
 }
 
 
-int CvCity::findBaseYieldRateRank(YieldTypes eYield) const //note this function is not const
+int CvCity::findBaseYieldRateRank(YieldTypes eYield) const
 {
-	if (!m_em_bBaseYieldRankValid.get(eYield))
-	{
-		int iRate = getYieldRate(eYield);
-
-		int iRank = 1;
-
-		int iLoop;
-		CvCity* pLoopCity;
-		for (pLoopCity = GET_PLAYER(getOwnerINLINE()).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(getOwnerINLINE()).nextCity(&iLoop))
-		{
-			int iYieldRate = pLoopCity->getYieldRate(eYield);
-			if ((iYieldRate > iRate) || ((iYieldRate == iRate) && (pLoopCity->getID() < getID())))
-			{
-				iRank++;
-			}
-		}
-
-		m_em_bBaseYieldRankValid.set(eYield, true);
-		m_em_iBaseYieldRank.set(eYield,iRank);
-	}
-
-	return m_em_iBaseYieldRank.get(eYield);
+	return findYieldRateRank(eYield);
 }
 
-
-int CvCity::findYieldRateRank(YieldTypes eYield) const  //note this function is not const
+// Casual: no cache. The production popup filled it on one machine only, and it was even saved.
+int CvCity::findYieldRateRank(YieldTypes eYield) const
 {
-	if (!m_em_bYieldRankValid.get(eYield))
+	const int iRate = getYieldRate(eYield);
+	int iRank = 1;
+
+	int iLoop;
+	for (CvCity* pLoopCity = GET_PLAYER(getOwnerINLINE()).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(getOwnerINLINE()).nextCity(&iLoop))
 	{
-		int iRate = getYieldRate(eYield);
-
-		int iRank = 1;
-
-		int iLoop;
-		CvCity* pLoopCity;
-		for (pLoopCity = GET_PLAYER(getOwnerINLINE()).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(getOwnerINLINE()).nextCity(&iLoop))
+		const int iYieldRate = pLoopCity->getYieldRate(eYield);
+		if (iYieldRate > iRate || (iYieldRate == iRate && pLoopCity->getID() < getID()))
 		{
-			if ((pLoopCity->getYieldRate(eYield) > iRate) ||
-				((pLoopCity->getYieldRate(eYield) == iRate) && (pLoopCity->getID() < getID())))
-			{
-				iRank++;
-			}
+			iRank++;
 		}
-
-		m_em_bYieldRankValid.set(eYield, true);
-		m_em_iYieldRank.set(eYield, iRank);
 	}
 
-	return m_em_iYieldRank.get(eYield);
+	return iRank;
 }
-
 
 // Returns one of the upgrades...
 UnitTypes CvCity::allUpgradesAvailable(UnitTypes eUnit, int iUpgradeCount) const
@@ -5460,6 +5438,44 @@ void CvCity::cache_storageLossTradeValues_usingCachedData(BuildingTypes eBuildin
 	Description:
 		Assumes higher tier buildings have better stats than their lower tier replacements.
 */
+// Casual: setAutoThresholdCache also switches the saved stop import flag. It has a memory (stop at 100%, start again
+// below 75%), so a short recalculation with AI costs while a player joins could leave it switched over.
+void CvCity::casualRebuildThresholds()
+{
+	bool abStopAutoImport[NUM_YIELD_TYPES];
+	for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
+	{
+		abStopAutoImport[eYield] = m_em_bTradeStopAutoImport.get(eYield);
+	}
+	setAutoThresholdCache();
+	for (YieldTypes eYield = FIRST_YIELD; eYield < NUM_YIELD_TYPES; ++eYield)
+	{
+		m_em_bTradeStopAutoImport.set(eYield, abStopAutoImport[eYield]);
+	}
+}
+
+// Casual: livestock yields depend on the owner being human and on the stored amount
+void CvCity::casualUpdatePlotYields()
+{
+	FOREACH(CityPlot)
+	{
+		CvPlot* pLoopPlot = getCityIndexPlot(eLoopCityPlot);
+		if (pLoopPlot != NULL && pLoopPlot->getWorkingCity() == this)
+		{
+			pLoopPlot->updateYield(false);
+		}
+	}
+}
+
+// Casual: same condition as updateCacheStorageLossTradingValues
+void CvCity::casualRefreshStorageLossCache()
+{
+	if (!isNative())
+	{
+		cache_storageLossTradeValues_usingRawData();
+	}
+}
+
 void CvCity::cache_storageLossTradeValues_usingRawData()
 {
 	//Caching storage loss trade values for natives makes no sense, as they never do storage loss selling. But the check if this is a native city has to be done outside of this function.
@@ -10804,7 +10820,14 @@ void CvCity::setCityHappiness(int iValue)
 	m_iCityHappiness = iValue;
 }
 
+// Casual: calculate... only reads. Tooltips and screens must use it: update... stores the value, and when only the
+// machine of the looking player did that, the gold of the next turn (market, tavern) differed there.
 void CvCity::updateCityHappiness()
+{
+	setCityHappiness(calculateCityHappiness());
+}
+
+int CvCity::calculateCityHappiness() const
 {
 	int iTotalCityHappiness = 0;
 
@@ -10821,7 +10844,7 @@ void CvCity::updateCityHappiness()
 	iTotalCityHappiness += getHappinessFromDomesticDemandsFulfilled();
 	iTotalCityHappiness += getHappinessFromTreaties();
 
-	setCityHappiness(iTotalCityHappiness);
+	return std::max(0, iTotalCityHappiness);
 }
 
 int CvCity::getCityUnHappiness() const
@@ -10841,6 +10864,11 @@ void CvCity::setCityUnHappiness(int iValue)
 
 void CvCity::updateCityUnHappiness()
 {
+	setCityUnHappiness(calculateCityUnHappiness());
+}
+
+int CvCity::calculateCityUnHappiness() const
+{
 	int iTotalCityUnHappiness = 0;
 
 	// WTP, ray, trying to fix Rebel Rate Modifier on Happiness for Balancing - START
@@ -10854,7 +10882,7 @@ void CvCity::updateCityUnHappiness()
 	iTotalCityUnHappiness += getUnhappinessFromMissingDefense();
 	iTotalCityUnHappiness += getUnhappinessFromTaxRate();
 
-	setCityUnHappiness(iTotalCityUnHappiness);
+	return std::max(0, iTotalCityUnHappiness);
 }
 
 // specific computation methods for factors of Unhappiness
@@ -11375,6 +11403,11 @@ void CvCity::setCityLaw(int iValue)
 
 void CvCity::updateCityLaw()
 {
+	setCityLaw(calculateCityLaw());
+}
+
+int CvCity::calculateCityLaw() const
+{
 	int iTotalCityLaw = 0;
 
 	//iTotalCityLaw += getBaseRawYieldProduced(YIELD_LAW);
@@ -11382,7 +11415,7 @@ void CvCity::updateCityLaw()
 	iTotalCityLaw += getLawFromCityDefenders();
 	iTotalCityLaw += getLawFromCrosses();
 
-	setCityLaw(iTotalCityLaw);
+	return std::max(0, iTotalCityLaw);
 }
 
 int CvCity::getCityCrime() const
@@ -11402,6 +11435,11 @@ void CvCity::setCityCrime(int iValue)
 
 void CvCity::updateCityCrime()
 {
+	setCityCrime(calculateCityCrime());
+}
+
+int CvCity::calculateCityCrime() const
+{
 	int iTotalCityCrime = 0;
 
 	iTotalCityCrime += yields().getBaseRawYieldProduced(YIELD_CRIME); // should not exist but in case it ever does
@@ -11412,7 +11450,7 @@ void CvCity::updateCityCrime()
 	int iCrimeModifierFromOverflow = getCrimBonusFactorFromOverflow();
 	iTotalCityCrime = iTotalCityCrime * (100 + iCrimeModifierFromOverflow) / 100;
 
-	setCityCrime(iTotalCityCrime);
+	return std::max(0, iTotalCityCrime);
 }
 
 // specific methods
@@ -14181,6 +14219,17 @@ void CvCity::updateSlaveWorkerProductionBonus(int iBonus)
 		return;
 	}
 
+	m_iSlaveWorkerProductionBonus = calculateSlaveWorkerProductionBonus(iBonus);
+}
+
+// Casual: for tooltips, see calculateCityHappiness
+int CvCity::calculateSlaveWorkerProductionBonus(int iBonus) const
+{
+	if (isNative())
+	{
+		return m_iSlaveWorkerProductionBonus;
+	}
+
 	int iSlaveWorkerProductionBonus = iBonus;
 	int iMaxSlaveWorkerProductionBonusPerCity = GC.getMAX_SLAVE_WORKER_PRODUCTION_BONUS_PER_CITY();
 
@@ -14201,7 +14250,7 @@ void CvCity::updateSlaveWorkerProductionBonus(int iBonus)
 		iSlaveWorkerProductionBonus = iMaxSlaveWorkerProductionBonusPerCity;
 	}
 
-	m_iSlaveWorkerProductionBonus = iSlaveWorkerProductionBonus;
+	return iSlaveWorkerProductionBonus;
 }
 //WTP, ray, Slave Hunter and Slave Master - END
 

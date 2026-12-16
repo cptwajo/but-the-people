@@ -34,3 +34,8 @@ casual-version.txt
 
 __pycache__/
 *.pyc
+
+# Multiplayer debug files written into the mod folder
+/Sync trace player *
+/Desync log for player *
+/Desync save for player *

@@ -578,7 +578,11 @@ protected:
 	CvPlot* getAnyEuropePlot() const;
 
 	void testNetworkOOS();
+public:
+	void casualCheckHumansOnce() { m_bCasualCheckHumans = true; }
+protected:
 	int m_iLastNetworkOOSTurn; // no save
+	bool m_bCasualCheckHumans; // no save
 };
 
 #endif

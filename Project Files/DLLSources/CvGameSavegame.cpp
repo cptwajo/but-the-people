@@ -248,6 +248,7 @@ void CvGame::resetSavedData(HandicapTypes eHandicap, bool bConstructorCall)
 	m_aszGreatAdmiralBorn.clear();
 	m_aszShipNamed.clear();
 	m_deals.removeAll();
+	m_deals.setCurrentID(FLTA_MAX_BUCKETS);	// Casual: no ID counter from the previously loaded game
 	m_mapRand.reset();
 	m_sorenRand.reset();
 	clearReplayMessageMap();

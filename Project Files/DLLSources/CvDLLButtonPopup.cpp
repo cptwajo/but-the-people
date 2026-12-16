@@ -372,6 +372,7 @@ class PopupButtonContainer<BUTTONPOPUP_NETWORK_OOS_MENU>
 	{
 		BUTTOM_TEST_canDoEvent,
 		BUTTON_TEST_canDoGoody,
+		BUTTON_WRITE_DESYNC_LOG,
 	};
 public:
 	static bool launch(CvPopup* pPopup, CvPopupInfo &info)
@@ -385,6 +386,9 @@ public:
 		{
 			gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, "CvUnit::canDoGoody", 0, BUTTON_TEST_canDoGoody);
 		}
+
+		// Casual: also without an OOS, to compare the state of all machines (the main menu only offers it during an OOS)
+		gDLL->getInterfaceIFace()->popupAddGenericButton(pPopup, gDLL->getText("TXT_KEY_DEBUG_DESYNC_LOG_BUTTON"), 0, BUTTON_WRITE_DESYNC_LOG);
 
 		gDLL->getInterfaceIFace()->popupLaunch(pPopup, true, POPUPSTATE_IMMEDIATE);
 
@@ -419,6 +423,10 @@ public:
 					}
 				}
 			}
+			break;
+		case BUTTON_WRITE_DESYNC_LOG:
+			gDLL->sendPlayerAction(ePlayer, PLAYER_ACTION_NETWORK_DESYNC_LOG_WRITE, -1, -1, -1);
+			break;
 		}
 	}
 };

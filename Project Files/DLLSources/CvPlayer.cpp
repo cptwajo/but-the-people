@@ -37,6 +37,7 @@
 #include "CvSavegame.h"
 #include "BetterBTSAI.h"
 #include "CasualEconomy.h"
+#include "CasualSyncTrace.h"
 
 #include <algorithm>
 #include <numeric>
@@ -634,6 +635,14 @@ void CvPlayer::initImmigration()
 // Also replace any unit, which is no longer able to be available on the dock.
 void CvPlayer::verifyImmigration()
 {
+	// Casual: only colonies have docks. CvPlayer::read called this for the Church and the wild animals as well:
+	// each rolled one immigrant from the synced random generator. Only the machine that loads did that, so a
+	// player who joined a running game was out of sync at once, every time.
+	if (getParent() == NO_PLAYER)
+	{
+		return;
+	}
+
 	FAssert(!this->isEurope());
 	FAssert(!this->isNative());
 
@@ -2076,6 +2085,48 @@ void CvPlayer::updateHuman()
 	// cache CvPlayer::getYieldEquipmentAmount - start - Nightinggale
 	Update_cache_YieldEquipmentAmount();
 	// cache CvPlayer::getYieldEquipmentAmount - Nightinggale
+
+	if (GC.getGameINLINE().isFinalInitialized())
+	{
+		casualCheckHumanCaches();
+	}
+}
+
+// Casual: the CivEffect cache and some city caches differ between human and AI players. While a player joins a
+// running game, the own slot is still open and counts as AI until the game is active. The joining machine kept
+// the AI values (no draining of marsh, for example), all others had the human ones.
+void CvPlayer::casualCheckHumanCaches()
+{
+	if (getCivilizationType() == NO_CIVILIZATION || CivEffect().isCacheForHuman() == isHuman())
+	{
+		return;
+	}
+	CivEffect().rebuildCivEffectCache();
+	casualRefreshCityCaches(false);
+}
+
+// bTurn: called at the same moment on every machine
+void CvPlayer::casualRefreshCityCaches(bool bTurn)
+{
+	if (GC.getMap().plotByIndexINLINE(0) == NULL)	// the map is already gone while a game is closed
+	{
+		return;
+	}
+	int iLoop;
+	for (CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
+	{
+		pLoopCity->UpdateBuildingAffectedCache();
+		if (bTurn)
+		{
+			pLoopCity->setAutoThresholdCache();
+		}
+		else
+		{
+			pLoopCity->casualRebuildThresholds();
+		}
+		pLoopCity->casualRefreshStorageLossCache();
+		pLoopCity->casualUpdatePlotYields();
+	}
 }
 
 bool CvPlayer::isNative() const
@@ -7708,6 +7759,7 @@ void CvPlayer::setGold(int iNewValue)
 {
 	if (getGold() != iNewValue)
 	{
+		CasualSyncTrace::add("gold", getID(), m_iGold, iNewValue);
 		m_iGold = iNewValue;
 		OOS_LOG_3("set gold", getID(), m_iGold);
 
@@ -9854,6 +9906,17 @@ void CvPlayer::changeProfessionCombatChange(ProfessionTypes eIndex, int iChange)
 			m_aEuropeUnits[i]->processProfession(m_aEuropeUnits[i]->getProfession(), -1, false);
 		}
 
+		// Casual: also the units in Africa and Port Royal, as loading a savegame does
+		for (uint i = 0; i < m_aAfricaUnits.size(); ++i)
+		{
+			m_aAfricaUnits[i]->processProfession(m_aAfricaUnits[i]->getProfession(), -1, false);
+		}
+
+		for (uint i = 0; i < m_aPortRoyalUnits.size(); ++i)
+		{
+			m_aPortRoyalUnits[i]->processProfession(m_aPortRoyalUnits[i]->getProfession(), -1, false);
+		}
+
 		for (CvCity* pCity = firstCity(&iLoop); pCity != NULL; pCity = nextCity(&iLoop))
 		{
 			for (int i = 0; i < pCity->getPopulation(); ++i)
@@ -9876,6 +9939,16 @@ void CvPlayer::changeProfessionCombatChange(ProfessionTypes eIndex, int iChange)
 		for (uint i = 0; i < m_aEuropeUnits.size(); ++i)
 		{
 			m_aEuropeUnits[i]->processProfession(m_aEuropeUnits[i]->getProfession(), 1, false);
+		}
+
+		for (uint i = 0; i < m_aAfricaUnits.size(); ++i)
+		{
+			m_aAfricaUnits[i]->processProfession(m_aAfricaUnits[i]->getProfession(), 1, false);
+		}
+
+		for (uint i = 0; i < m_aPortRoyalUnits.size(); ++i)
+		{
+			m_aPortRoyalUnits[i]->processProfession(m_aPortRoyalUnits[i]->getProfession(), 1, false);
 		}
 
 		for (CvCity* pCity = firstCity(&iLoop); pCity != NULL; pCity = nextCity(&iLoop))
@@ -14669,6 +14742,7 @@ EventTriggeredData* CvPlayer::initTriggeredData(EventTriggerTypes eEventTrigger,
 		{
 			if (!isPlayable())
 			{
+				deleteEventTriggered(pTriggerData->getID());	// Casual: do not leave it in the list forever
 				return NULL;
 			}
 		}
@@ -14676,6 +14750,7 @@ EventTriggeredData* CvPlayer::initTriggeredData(EventTriggerTypes eEventTrigger,
 		{
 			if (!isHuman())
 			{
+				deleteEventTriggered(pTriggerData->getID());	// Casual: do not leave it in the list forever
 				return NULL;
 			}
 		}
@@ -14685,6 +14760,7 @@ EventTriggeredData* CvPlayer::initTriggeredData(EventTriggerTypes eEventTrigger,
 			const CvEventInfo& kEvent = GC.getEventInfo(eEvent);
 			if (GC.getGameINLINE().getSorenRandNum(1000, "(c) TAC 2010 Events") >= kEvent.getGenericParameter(3))
 			{
+				deleteEventTriggered(pTriggerData->getID());	// Casual: do not leave it in the list forever
 				return NULL;
 			}
 		}
@@ -14703,7 +14779,7 @@ EventTriggeredData* CvPlayer::initTriggeredData(EventTriggerTypes eEventTrigger,
 				return NULL;
 			}
 
-			Coordinates coord (pTriggerData->m_iPlotX, pTriggerData->m_iPlotX);
+			Coordinates coord (pTriggerData->m_iPlotX, pTriggerData->m_iPlotY);
 
 			// python may change pTriggerData
 			pCity = getCity(pTriggerData->m_iCityId);
@@ -14766,13 +14842,16 @@ EventTriggeredData* CvPlayer::initTriggeredData(EventTriggerTypes eEventTrigger,
 		pTriggerData->m_szGlobalText.clear();
 	}
 
+	// add random numbers in sync for use in async later
+	// Casual: before firing. An AI player applies the event at once, which deletes pTriggerData.
+	pTriggerData->setRandomNumbers();
+
 	if (bFire)
 	{
+		const int iTriggerId = pTriggerData->getID();
 		trigger(*pTriggerData);
+		return getEventTriggered(iTriggerId);
 	}
-
-	// add random numbers in sync for use in async later
-	pTriggerData->setRandomNumbers();
 
 	return pTriggerData;
 }
@@ -18799,6 +18878,7 @@ int CvPlayer::getSellToEuropeProfit(YieldTypes eYield, int iAmount) const
 void CvPlayer::doAction(PlayerActionTypes eAction, int iData1, int iData2, int iData3)
 {
 	CxDesyncMonitor DesyncMarker(CxDesyncMonitor::TYPE_NETWORK_RECEIVE);
+	CasualSyncTrace::add("action", getID() * 1000 + eAction, iData1, iData2, iData3);
 
 	switch (eAction)
 	{
@@ -23324,20 +23404,20 @@ void CvPlayer::applyBargainOutcome(PlayerTypes eColonialPlayer, int iTradeBanTim
 {
 	FAssert(this->isNative());
 
+	// Casual: the trade ban and the attitude are part of the synced game. They used to change on the machine of the
+	// bargaining player as soon as the button was clicked and on the others when the message arrived. Now only the
+	// offer itself (read by nothing but the own diplomacy screen) is set at once, the rest by the message for all.
 	if (!CxDesyncMonitor::isCurrentlySync())
 	{
+		m_em_bWillingToBargain.set(eColonialPlayer, bWillingToTrade);
 		gDLL->sendPlayerAction(getID(), PLAYER_ACTION_UPDATE_NATIVE_BARGAIN_EFFECT, eColonialPlayer, iTradeBanTimer, bWillingToTrade);
-	}
-	else if (CxDesyncMonitor::isNetworkReceive())
-	{
-		if (eColonialPlayer == GC.getGameINLINE().getActivePlayer())
-		{
-			// data is already applied when transmitting
-			return;
-		}
+		return;
 	}
 
-	m_em_bWillingToBargain.set(eColonialPlayer, bWillingToTrade);
+	if (!CxDesyncMonitor::isNetworkReceive() || eColonialPlayer != GC.getGameINLINE().getActivePlayer())
+	{
+		m_em_bWillingToBargain.set(eColonialPlayer, bWillingToTrade);
+	}
 	if (!bWillingToTrade && iTradeBanTimer > 0)
 	{
 		m_em_iTimeNoTrade.set(eColonialPlayer, iTradeBanTimer);
@@ -25452,6 +25532,8 @@ void logProfessionGroups(const std::vector<std::vector<ProfessionTypes> >& profe
 
 void CvPlayer::postLoadFixes()
 {
+	updateHuman();
+
 	checkPower(true);
 
 	// prepare list of city professions (aka citizens)

@@ -672,6 +672,7 @@ void CvPlayer::resetSavedData(PlayerTypes eID, bool bConstructorCall)
 	m_groupCycle.clear();
 	m_aszCityNames.clear();
 	m_cities.removeAll();
+	m_cities.setCurrentID(FLTA_MAX_BUCKETS);	// Casual: no ID counter from the previously loaded game
 	m_tradeRoutes.reset();
 	m_units.reset();
 
@@ -698,7 +699,9 @@ void CvPlayer::resetSavedData(PlayerTypes eID, bool bConstructorCall)
 
 	m_aTradeGroups.reset();
 	m_selectionGroups.removeAll();
+	m_selectionGroups.setCurrentID(FLTA_MAX_BUCKETS);
 	m_eventsTriggered.removeAll();
+	m_eventsTriggered.setCurrentID(FLTA_MAX_BUCKETS);
 	clearMessages();
 	clearPopups();
 	clearDiplomacy();

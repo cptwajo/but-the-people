@@ -13,6 +13,7 @@
 #include "CvTradeRoute.h"
 // Casual: city roles for the transport rules in AI_tradeRoutes
 #include "CasualEconomy.h"
+#include "CasualSyncTrace.h"
 #include <algorithm>
 //TAC Whaling, ray
 #include "CvDLLInterfaceIFaceBase.h"
@@ -190,6 +191,7 @@ bool CvSelectionGroupAI::AI_update()
 	while ((m_bGroupAttack && !bFailedAlreadyFighting) || readyToMove())
 	{
 		iTempHack++;
+		CasualSyncTrace::add("group AI", getOwnerINLINE(), getID(), getX(), getY());
 		if (iTempHack > 100)
 		{
 			FAssert(false);

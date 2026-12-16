@@ -403,3 +403,28 @@ Jede Änderung gegenüber BTP (Basis: Commit 05be9857 vom 20.10.2026) mit Datei 
 | Siedlungsplan | CasualEconomy.cpp (evaluateSite) | rechnete mit unentdeckten Feldern | nur mit Feldern, die das Team gesehen hat |
 | Texte | CIV4GameText_Casual_Dynamics.xml, CIV4GameText_Casual_Lagebild.xml | – | Optionsprüfung nennt die vier neuen Systeme, erste Ladung erklärt die Route, Auftrag zeigt den eigenen Bestand |
 | Build | CasualVersion.h | CASUAL_DLL_BUILD 1400 | 1450 |
+
+### Version 0.25
+
+Nur Mehrspieler: Ursachen für „Out of Sync“ (OOS) behoben. Regeln und Werte sind unverändert. Alle Spieler brauchen diese Version.
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Beitreten und Laden | CvPlayer.cpp (verifyImmigration) | beim Laden würfelte der beitretende Rechner Auswanderer für Kirche und wilde Tiere aus, die anderen nicht: OOS sofort | nur noch für Spieler mit König |
+| Eigener Platz beim Beitreten | CvPlayer.cpp (casualCheckHumanCaches, casualRefreshCityCaches), CvPlayerCivEffect.cpp, CvGame.cpp, CvCity.cpp (casualRebuildThresholds, casualUpdatePlotYields, casualRefreshStorageLossCache) | der eigene Platz gilt beim Laden kurz als KI; Boni, Lagergrenzen und Felderträge blieben auf KI-Werten | werden neu berechnet, sobald der Platz als Mensch gilt, und bei jedem Rundenwechsel auf allen Rechnern |
+| Nummern von Ereignissen, Kolonien, Einheiten | CvSavegame.h, CvIdVector.h, CvPlayerSavegame.cpp, CvGameSavegame.cpp | war eine Liste beim Speichern leer, fehlte ihr Nummernzähler; der Beitretende vergab andere Nummern und seine Antwort auf ein Ereignis kam bei den anderen nicht an | Zähler wird immer gespeichert; Spielstände aus 0.24 laden weiter |
+| Reihenfolge der Einheiten | CvIdVector.h, CvPlayer.h | Reihenfolge hing von der Vorgeschichte des Rechners ab (hash_map) | nach Nummer (std::map) |
+| Stadtansicht und Tooltips | CvCity.cpp/.h, CyCity.cpp, CvGameTextMgr.cpp, CvDLLWidgetData.cpp, CvMainInterface.py | schrieben Zufriedenheit, Ordnung und Kriminalität nur auf dem eigenen Rechner in die Kolonie | rechnen nur noch für die Anzeige; die Kolonie aktualisiert ihre Werte beim Rundenwechsel |
+| Rang einer Kolonie | CvCity.cpp (findYieldRateRank) | Zwischenspeicher, den die Bauauswahl auf einem Rechner füllte | ohne Zwischenspeicher |
+| Haltung und Nachbarschaft | CvPlayerAI.cpp, CvCityAI.cpp | Anzeige füllte Zwischenspeicher der KI | nur noch die gemeinsame Berechnung |
+| Feilschen mit Häuptling und König | CvPlayer.cpp (applyBargainOutcome) | Handelsverbot und Haltung zuerst nur auf dem eigenen Rechner | auf allen Rechnern mit der Netznachricht |
+| Lehrer in der Kolonie | CvUnit.cpp | Liste des Spielers am Bildschirm | Liste des Besitzers |
+| Kleinere Ladewerte | CvPlot.cpp, CvPlotSavegame.cpp, CvPlayerAISavegame.cpp | drei Werte nach dem Laden unbestimmt | fester Anfangswert |
+| Ereignisse der KI | CvPlayer.cpp (initTriggeredData) | griff nach dem Ereignis auf schon gelöschten Speicher zu: zufällig viele Würfe je Rechner, auch Absturz möglich | Würfe vor dem Auslösen |
+| Alter der KI-Entscheidung | CvUnitAISavegame.cpp (m_iLastAIChangeTurn) | Wert 0 wurde nach dem Laden zur aktuellen Runde | bleibt 0 |
+| Staatsform „Recht auf Waffen“ | CvPlayer.cpp (changeProfessionCombatChange) | Einheiten in Afrika und Port Royal bekamen den Bonus erst nach dem Laden | sofort |
+| Ereignisliste | CvPlayer.cpp (initTriggeredData) | verworfene Ereignisse blieben für immer in der Liste | werden gelöscht |
+| Prüfsumme je Runde | CvGame.cpp, CvRandom.cpp/.h | Teile der Prüfsumme hoben sich auf, Abweichungen fielen spät auf | jede Abweichung fällt innerhalb weniger Sekunden auf |
+| Flugschreiber | CasualSyncTrace.cpp/.h | – | beim ersten OOS schreibt jeder Rechner „Sync trace player N slice S.txt“ in den Mod-Ordner: die letzten 65 536 gemeinsamen Ereignisse |
+| Zustandsprotokoll | CvDLLButtonPopup.cpp, CvSavegame.cpp | nur während eines OOS; ein Logname für alle | jederzeit mit Strg+Umschalt+N → „Generate OOS debug log“; Datei „GameStateDump player N.log“ je Spieler |
+| Build | CasualVersion.h | CASUAL_DLL_BUILD 1450 | 1460 |

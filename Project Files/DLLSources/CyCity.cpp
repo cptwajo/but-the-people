@@ -1358,7 +1358,7 @@ bool CyCity::isBarbarianUnitOnAdjacentPlotOfCity(int iUnitClass) const
 // WTP, ray, Happiness - START
 int CyCity::getCityHappiness() const
 {
-	return m_pCity ? m_pCity->getCityHappiness() : -1;
+	return m_pCity ? m_pCity->calculateCityHappiness() : -1;
 }
 
 void CyCity::setCityHappiness(int iValue)
@@ -1371,15 +1371,13 @@ void CyCity::setCityHappiness(int iValue)
 
 void CyCity::updateCityHappiness()
 {
-	if (m_pCity)
-	{
-		pointer(CREATE_ASSERT_DATA)->updateCityHappiness();
-	}
+	// Casual: nothing to do, getCityHappiness always returns the current value. Screens called this and changed the game
+	// on one machine only.
 }
 
 int CyCity::getCityUnHappiness() const
 {
-	return m_pCity ? m_pCity->getCityUnHappiness() : -1;
+	return m_pCity ? m_pCity->calculateCityUnHappiness() : -1;
 }
 
 void CyCity::setCityUnHappiness(int iValue)
@@ -1392,10 +1390,8 @@ void CyCity::setCityUnHappiness(int iValue)
 
 void CyCity::updateCityUnHappiness()
 {
-	if (m_pCity)
-	{
-		pointer(CREATE_ASSERT_DATA)->updateCityUnHappiness();
-	}
+	// Casual: nothing to do, getCityUnHappiness always returns the current value. Screens called this and changed the game
+	// on one machine only.
 }
 
 int CyCity::getHappinessFromCrosses() const
@@ -1472,7 +1468,7 @@ int CyCity::getUnhappinessFromTaxRate() const
 // WTP, ray, Crime and Law - START
 int CyCity::getCityLaw() const
 {
-	return m_pCity ? m_pCity->getCityLaw() : -1;
+	return m_pCity ? m_pCity->calculateCityLaw() : -1;
 }
 
 void CyCity::setCityLaw(int iValue)
@@ -1485,15 +1481,13 @@ void CyCity::setCityLaw(int iValue)
 
 void CyCity::updateCityLaw()
 {
-	if (m_pCity)
-	{
-		pointer(CREATE_ASSERT_DATA)->updateCityLaw();
-	}
+	// Casual: nothing to do, getCityLaw always returns the current value. Screens called this and changed the game
+	// on one machine only.
 }
 
 int CyCity::getCityCrime() const
 {
-	return m_pCity ? m_pCity->getCityCrime() : -1;
+	return m_pCity ? m_pCity->calculateCityCrime() : -1;
 }
 
 void CyCity::setCityCrime(int iValue)
@@ -1506,10 +1500,8 @@ void CyCity::setCityCrime(int iValue)
 
 void CyCity::updateCityCrime()
 {
-	if (m_pCity)
-	{
-		pointer(CREATE_ASSERT_DATA)->updateCityCrime();
-	}
+	// Casual: nothing to do, getCityCrime always returns the current value. Screens called this and changed the game
+	// on one machine only.
 }
 
 int CyCity::getLawFromCityDefenders() const

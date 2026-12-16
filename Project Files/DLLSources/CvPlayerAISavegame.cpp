@@ -163,7 +163,7 @@ void CvPlayerAI::AI_resetSavedData()
 	m_distanceMap.clear();
 	m_iDistanceMapDistance = defaultDistanceMapDistance;
 	m_iAttackOddsChange = defaultAttackOddsChange;
-	m_iExtraGoldTarget,defaultExtraGoldTarget;
+	m_iExtraGoldTarget = defaultExtraGoldTarget;
 	m_iAveragesCacheTurn = defaultAveragesCacheTurn;
 	m_eNextBuyUnit = defaultNextBuyUnit;
 	m_eNextBuyUnitAI = defaultNextBuyUnitAI;

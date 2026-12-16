@@ -917,7 +917,10 @@ void CvSavegameWriter::Log(const char* name, const char* value) const
 
 const char* CvSavegameWriter::getLogFile() const
 {
-	return "GameStateDump.log";
+	// Casual: one file per player, else several instances on one computer write into the same file
+	static CvString szName;
+	szName = CvString::format("GameStateDump player %d.log", GC.getGameINLINE().getActivePlayer());
+	return szName.c_str();
 }
 
 

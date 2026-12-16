@@ -1,6 +1,7 @@
 // unit.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CasualSyncTrace.h"
 #include "CvUnit.h"
 #include "CvArea.h"
 #include "CvPlot.h"
@@ -2807,6 +2808,8 @@ void CvUnit::doCommand(CommandTypes eCommand, int iData1, int iData2)
 	bool bCycle;
 
 	bCycle = false;
+
+	CasualSyncTrace::add("command", getOwnerINLINE() * 1000 + eCommand, getID(), iData1, iData2);
 
 	FAssert(getOwnerINLINE() != NO_PLAYER);
 
@@ -14619,7 +14622,8 @@ void CvUnit::setYieldStored(int iYieldAmount)
 						if (isHuman())
 						{
 							// Teacher List - start - Nightinggale
-							CvPlayer& kPlayer = GET_PLAYER(GC.getGameINLINE().getActivePlayer());
+							// Casual: kPlayer is the owner from above. It was the active player here, which is somebody else on
+							// every machine: different gold, different list, different random roll.
 							std::vector<UnitTypes> ordered_units;
 							// make a list of ordered units, where the owner can affort training them.
 							for (UnitTypes eUnitType = FIRST_UNIT; eUnitType < NUM_UNIT_TYPES; ++eUnitType)

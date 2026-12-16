@@ -39,7 +39,7 @@ Jeder doppelklickt `Casual-Pruefsumme.bat` im Mod-Ordner (`Mods\ButThePeople\`);
 5. Erste Runde beenden: Kommt kein OOS, sind die DLLs gleich.
 6. Alle 10 Runden speichern, Name mit Rundennummer (z. B. `Koop-R040`).
 7. Bei OOS: sofort speichern, Esc → „Generate OOS debug log“, dann von allen die Desync-Logs und den Ordner `Logs` einsammeln.
-8. Danach laden alle neu, nie nur einer.
+8. Danach laden alle neu.
 9. Fällt jemand raus, übernimmt die KI: nach der Rückkehr Bauliste und Rollen im Lagebild prüfen.
 10. Vor der Unabhängigkeit: Schiffe heimholen, Musketen und Soldaten in die Kolonien.
 
@@ -124,7 +124,10 @@ Das Lagebild zeigt ab 30 % Rebellen im Team den Abschnitt „Unabhängigkeit“ 
 
 ## 5. Wenn etwas schiefgeht
 
-- **„Out of Sync“ (OOS, rote Meldung „läuft nicht mehr synchron“):** Der Gastgeber speichert sofort, dann laden **alle** den Stand neu (nicht nur der betroffene Spieler; ein einzelner Neubeitritt kann den Fehler wiederholen). Für die Fehlersuche vorher bei **allen** in `CivilizationIV.ini` (Ordner `Dokumente\My Games\Civilization IV Colonization\`) `LoggingEnabled = 1`, `SynchLog = 1` und `RandLog = 1` setzen. Nach einer Meldung: Esc → „Generate OOS debug log“, dann von jedem Rechner den Ordner `Logs` und die Datei „Desync log for player N.txt“ schicken. Diese Datei liegt **im Mod-Ordner** (`…\Mods\ButThePeople\`), nicht im Log-Ordner. Sie enthält je Kolonie auch Rollen (Schwerpunkte), Import/Export, Lagerhaltung, Importgrenze, Zubringer-Einstellungen, automatische Produktion und die Länge der Bauliste.
+- **„Out of Sync“ (OOS, rote Meldung „läuft nicht mehr synchron“):** Der Gastgeber speichert sofort, dann laden **alle** den Stand neu. Seit 0.25 sollte auch ein einzelner Neubeitritt funktionieren; hilft er nicht, alle neu laden. Für die Fehlersuche vorher bei **allen** in `CivilizationIV.ini` (Ordner `Dokumente\My Games\Civilization IV Colonization\`) `LoggingEnabled = 1`, `SynchLog = 1` und `RandLog = 1` setzen. Nach einer Meldung: Esc → „Generate OOS debug log“, dann von jedem Rechner den Ordner `Logs` und die Datei „Desync log for player N.txt“ schicken. Diese Datei liegt **im Mod-Ordner** (`…\Mods\ButThePeople\`), nicht im Log-Ordner. Sie enthält je Kolonie auch Rollen (Schwerpunkte), Import/Export, Lagerhaltung, Importgrenze, Zubringer-Einstellungen, automatische Produktion und die Länge der Bauliste.
+- **Flugschreiber (seit 0.25):** Beim ersten OOS legt jeder Rechner von selbst die Datei „Sync trace player N slice S.txt“ in den Mod-Ordner. Bitte von allen einsammeln; die erste unterschiedliche Zeile zeigt, was die Rechner auseinandergebracht hat. Ein Eintrag je geladener Partie, alte Dateien dürfen gelöscht werden.
+- **Zustand ohne OOS vergleichen (seit 0.25):** Strg+Umschalt+N → „Generate OOS debug log“ schreibt auf allen Rechnern im selben Moment den ganzen Spielzustand (Mod-Ordner und `Logs\GameStateDump player N.log`). Unterschiedlich sein darf nur „TalkingHeadMessageSave_Shown“.
+- **Platz im Ladebildschirm wieder verlassen:** Geht ein Spieler zurück, nachdem er beim Laden einen bisherigen KI-Platz gewählt hat, sehen die Rechner diesen Platz verschieden und die Partie bleibt stehen. Dann bricht der Gastgeber ab und lädt neu. Wer einen KI-Platz übernehmen will, steigt besser ins laufende Spiel ein.
 - **Desync-Logs auswerten:** Die vier Dateien „Desync log for player N.txt“ nebeneinanderlegen und vergleichen (z. B. mit einem Diff-Programm). Die erste Zeile, die sich unterscheidet, nennt das Objekt (Kolonie, Einheit, Spieler), bei dem die Rechner auseinanderlaufen; diese Zeile mit dem Spielstand zur Fehlersuche weitergeben.
 - **OOS gleich in der ersten Runde:** Meist läuft ein Rechner mit einer anderen DLL. „Build …“ oben im Lagebild auf allen vier Rechnern vergleichen.
 - **Beitritt geht nicht / andere Version:** Snapshot-Nummer vergleichen, beide Ordner neu entpacken.
@@ -133,4 +136,6 @@ Das Lagebild zeigt ab 30 % Rebellen im Team den Abschnitt „Unabhängigkeit“ 
 ## Stand der Tests
 
 - Hotseat mit 2 Menschen und 1 KI auf einem Rechner: Spielerwechsel, Lagebild und Markierungen laufen, keine Python-Fehler.
-- Echte Online-Partie mit zwei Rechnern: **noch nicht getestet** – das ist die Testpartie.
+- Testpartie mit mehreren Rechnern am 16.12.2026 (0.24): ein Spieler sofort OOS, die übrigen nach etwa zehn Minuten. Ursachen in 0.25 behoben.
+- 0.25, drei Spielinstanzen auf einem Rechner (LAN): gemeinsam laden, verlassen und wieder beitreten, dritter Spieler steigt auf einem KI-Platz ein, danach sieben Runden mit Bauwahl, Stadtansicht und Königsforderung. Kein OOS; der ganze Spielzustand war auf allen drei Instanzen gleich.
+- Mit mehreren echten Rechnern ist 0.25 **noch nicht getestet**.

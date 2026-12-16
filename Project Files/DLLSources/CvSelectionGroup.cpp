@@ -1,6 +1,7 @@
 // selectionGroup.cpp
 
 #include "CvGameCoreDLL.h"
+#include "CasualSyncTrace.h"
 #include "CvGlobals.h"
 #include "CvSelectionGroup.h"
 #include "CvGameAI.h"
@@ -424,6 +425,8 @@ void CvSelectionGroup::pushMission(MissionTypes eMission, int iData1, int iData2
 	PROFILE_FUNC();
 
 	MissionData mission;
+
+	CasualSyncTrace::add("mission", getOwnerINLINE() * 1000 + eMission, getID(), iData1, iData2);
 
 	FAssert(getOwnerINLINE() != NO_PLAYER);
 

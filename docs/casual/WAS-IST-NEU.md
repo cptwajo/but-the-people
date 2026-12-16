@@ -127,6 +127,10 @@ Außerdem:
 - **Lagebild:** meldet stillstehende Werkstätten und erschöpfte Silberfelder, nennt beim Laden den laufenden Kronauftrag und angekündigte Preise und lässt automatische Schiffe in Ruhe.
 - **Abholen aus Nebenkolonien** klappt jetzt auch, wenn die Hauptstadt die Ware nach Europa verkauft.
 
+### Neu in 0.25
+
+- **Mehrspieler:** Mehrere Ursachen für „Out of Sync“ sind behoben: beim Beitreten, beim Laden, bei Ereignissen und durch die geöffnete Stadtansicht. Alle müssen die neue Version installieren.
+
 ## 3. Was gleich bleibt
 
 Regeln, Einheiten, Gründerväter, KI und Unabhängigkeitskrieg sind die von BTP. Casual ändert vor allem Tempo, Startbedingungen und Bedienung, nicht das Spielprinzip.

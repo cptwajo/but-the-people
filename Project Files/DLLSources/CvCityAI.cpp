@@ -4,6 +4,7 @@
 #include "CvGlobals.h"
 #include "CvGameCoreUtils.h"
 #include "CvCityAI.h"
+#include "DesyncMonitor.h"
 #include "CvGameAI.h"
 #include "CvPlot.h"
 #include "CvArea.h"
@@ -6415,7 +6416,8 @@ void CvCityAI::AI_cachePlayerCloseness(int iMaxDistance) const
 		}
 	}
 
-	m_iCachePlayerClosenessTurn = GC.getGame().getGameTurn();
+	// Casual: filled by the interface of one machine it does not count as this turn's value
+	m_iCachePlayerClosenessTurn = CxDesyncMonitor::isCurrentlySync() ? GC.getGame().getGameTurn() : -1;
 	m_iCachePlayerClosenessDistance = iMaxDistance;
 }
 

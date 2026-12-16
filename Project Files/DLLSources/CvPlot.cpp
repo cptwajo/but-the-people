@@ -10490,7 +10490,12 @@ void CvPlot::postLoadFixes(int iStep)
 	case 0:
 		// set cache, which doesn't rely on cache from other plirs
 		m_em_iVisibilityCount.reset();
-		
+		// Casual: updateSight(true) counts this one again as well, without the reset it doubled with every load
+		for (TeamTypes eTeam = FIRST_TEAM; eTeam < NUM_TEAM_TYPES; ++eTeam)
+		{
+			m_em2_iInvisibleVisibilityCount[eTeam].reset();
+		}
+
 		setSeeFromLevelCache();
 		setSeeThroughLevelCache();
 		setPlotVisibilityCache();

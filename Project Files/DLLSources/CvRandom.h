@@ -47,6 +47,7 @@ public:
 	unsigned long peek() const;
 
 	void setSyncedStatus(bool bNewSetting);
+	void setTraced(bool bNewSetting) { m_bTraced = bNewSetting; } // Casual: see CasualSyncTrace.h
 
 	bool hasContent() const { return true; } // for EnumMap savegame compatibility
 
@@ -61,6 +62,7 @@ protected:
 
 	unsigned long m_ulRandomSeed;
 	bool m_bSynced;
+	bool m_bTraced;
 #ifdef WITH_RANDOM_LOGGING
 	bool m_bIsSorenRand;
 #endif

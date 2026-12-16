@@ -81,6 +81,8 @@ private:
 	CacheArray2D        <char> m_ja_iCacheFreePromotionsForUnitClasses;
 
 	mutable CivEffectArray<short> m_ja_iHasCivEffectCache;
+	bool m_bCacheForHuman;
+	bool m_bRebuilding;
 
 	// warning: it does indeed update the cache, hence writing to m_ba_HasCivEffectCache
 	// It's const for everything else. This means const CvPlayerAI references can read the cache and update it if needed.
@@ -90,6 +92,7 @@ private:
 public:
 	void resetCivEffectCache();
 	void rebuildCivEffectCache();
+	bool isCacheForHuman() const { return m_bCacheForHuman; }	// Casual: see CvPlayer::casualCheckHumanCaches
 	void applyCivEffect(const CivEffectInfo& kCivEffect, int iChange, bool bForceUpdateCache);
 };
 

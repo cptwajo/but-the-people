@@ -778,7 +778,9 @@ template<class T1,class T2>
 template<class T>
 inline void CvSavegameWriter::Write(SavegameVariableTypes eType, FFreeListTrashArray<T>& array)
 {
-	if (array.getCount() > 0)
+	// Casual: an empty list still has its ID counter and free slots. Without them a player who joined later gave
+	// the next event (city, deal, group) another ID than everybody else, and the answer to the event got lost.
+	if (array.getCount() > 0 || array.getLastIndex() != FFreeList::INVALID_INDEX || array.getCurrentID() != FLTA_MAX_BUCKETS)
 	{
 		Write(eType);
 		WriteStreamableFFreeListTrashArray(array, *this);
@@ -788,7 +790,7 @@ inline void CvSavegameWriter::Write(SavegameVariableTypes eType, FFreeListTrashA
 template<class T>
 inline void CvSavegameWriter::Write(SavegameVariableTypes eType, CvIdVector<T>& vec)
 {
-	if (vec.size() > 0)
+	if (vec.size() > 0 || vec.getNextId() != 0)	// Casual: keep the ID counter of an empty list
 	{
 		Write(eType);
 		vec.Write(this);

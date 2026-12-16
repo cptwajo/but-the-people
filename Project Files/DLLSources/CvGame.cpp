@@ -24,6 +24,7 @@
 #include "CyPlot.h"
 #include "CvGameTextMgr.h"
 #include "CasualEconomy.h"
+#include "CasualSyncTrace.h"
 #include "CasualVersion.h" // Casual: DLL build number for the sync checksum
 #include "DesyncMonitor.h"
 
@@ -47,6 +48,7 @@ CvGame::CvGame()
 {
 	m_sorenRand.setSorenRand();
 	m_sorenRand.setSyncedStatus(true);
+	m_sorenRand.setTraced(true);
 	m_mapRand.setSyncedStatus(true);
 
 	// the async randoms should be allocated at all times
@@ -593,6 +595,9 @@ void CvGame::regenerateMap()
 
 void CvGame::uninit()
 {
+	m_bFinalInitialized = false;	// Casual: no cache updates while a game is closed
+	m_bCasualCheckHumans = false;
+
 	m_aszDestroyedCities.clear();
 	m_aszGreatGeneralBorn.clear();
 	m_aszGreatAdmiralBorn.clear(); // R&R, ray, Great Admirals - START
@@ -1368,6 +1373,17 @@ int CvGame::getTeamClosenessScore(int** aaiDistances, int* aiStartingLocs)
 void CvGame::update()
 {
 	MOD_PROFILE("CvGame::update");
+
+	if (m_bCasualCheckHumans && isFinalInitialized() && gDLL->isGameActive())
+	{
+		// Casual: an open slot counts as human only while the game is active, which it is not yet during loading. The
+		// joining machine kept the slots of absent players as AI until something changed in that slot.
+		m_bCasualCheckHumans = false;
+		for (PlayerTypes ePlayer = FIRST_PLAYER; ePlayer < NUM_PLAYER_TYPES; ++ePlayer)
+		{
+			GET_PLAYER(ePlayer).updateHuman();
+		}
+	}
 
 	if (!gDLL->GetWorldBuilderMode() || isInAdvancedStart())
 	{
@@ -7911,7 +7927,9 @@ int CvGame::calculateSyncChecksum(CvString* pLogString) const
 		{
 			iMultiplier = getPlayerScore((PlayerTypes)iI);
 
-			switch (getTurnSlice() % 4)
+			// Casual: / 4, because the network compares only every 4th slice. With % 4 alone it was the same part
+			// every time and three of the four were never compared.
+			switch ((getTurnSlice() / 4) % 4)
 			{
 			case 0:
 				iMultiplier += (kPlayer.getTotalPopulation() * 543271);
@@ -7969,10 +7987,10 @@ int CvGame::calculateSyncChecksum(CvString* pLogString) const
 				break;
 			}
 
-			if (iMultiplier != 0)
-			{
-				iValue *= iMultiplier;
-			}
+			// Casual: the original multiplied all values together. Most factors are even, so the product was
+			// usually 0 and the checksum was blind for minutes: an OOS showed up long after its cause. An odd
+			// factor plus the value itself loses nothing, every difference shows in the same slice.
+			iValue = iValue * 16777619 + iMultiplier;
 		}
 	}
 
@@ -8520,7 +8538,15 @@ void CvGame::doUpdateCacheOnTurn()
 		GC.getMap().resetPathDistance();
 		for (PlayerTypes ePlayer = FIRST_PLAYER; ePlayer < NUM_PLAYER_TYPES; ++ePlayer)
 		{
-			GET_PLAYER(ePlayer).invalidateYieldRankCache();
+			CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
+			kPlayer.invalidateYieldRankCache();
+			if (kPlayer.isAlive())
+			{
+				// Casual 0.25: loading a save calculates these anew, a running game only changes them step by step
+				kPlayer.updateHuman();
+				kPlayer.checkPower(true);
+				kPlayer.casualRefreshCityCaches(true);
+			}
 		}
 	}
 }
@@ -8978,5 +9004,6 @@ void CvGame::testNetworkOOS()
 	// OOS detected
 	m_iLastNetworkOOSTurn = core.getGameTurn();
 
-	// todo: whatever code we want to execute once per turn when an OOS is detected
+	// Casual: every machine sees the OOS in the same slice, so the files of all players fit together
+	CasualSyncTrace::write();
 }

@@ -4,8 +4,11 @@
 class CvSavegameReader;
 class CvSavegameWriter;
 
+// Casual: std::map instead of hash_map. The order of a hash_map depends on its history: it grows with the units
+// but does not shrink when they are gone, and loading a save builds it anew. A player who joined later went through
+// the same units in a different order (firstUnit/nextUnit), so the same random rolls hit different units.
 template<class T>
-class CvIdVector : public stdext::hash_map<int, T*>
+class CvIdVector : public std::map<int, T*>
 {
 public:
 	CvIdVector();
@@ -16,6 +19,7 @@ public:
 	T* addNew();
 	T* getById(int iId) const;
 	bool removeById(int iId);
+	int getNextId() const { return m_iNextId; }
 
 	void Read(FDataStreamBase* pStream);
 	void Write(FDataStreamBase* pStream) const;
