@@ -88,10 +88,13 @@ bool KmodPathFinder::ValidateNodeMap()
 				realloc(node_data, sizeof(*node_data)*map_width*map_height));
 		if(new_node_data == NULL) {
 			free(node_data);
-			FAssertMsg(new_node_data != NULL, "Failed to re-allocate memory");
+			node_data = NULL;
+			map_width = map_height = 0;
+			FAssertMsg(false, "Failed to re-allocate memory");
+			return false;
 		}
-		else node_data = new_node_data; // </advc>
-		end_node = NULL;
+		node_data = new_node_data; // </advc>
+		Reset(); // Casual: the new memory is not empty
 	}
 	return true;
 }
@@ -308,7 +311,10 @@ void KmodPathFinder::SetSettings(const CvPathSettings& new_settings)
 
 void KmodPathFinder::Reset()
 {
-	memset(&node_data[0], 0, sizeof(*node_data)*map_width*map_height);
+	if (node_data != NULL)
+	{
+		memset(&node_data[0], 0, sizeof(*node_data)*map_width*map_height);
+	}
 	open_list.clear();
 	end_node = NULL;
 	// settings is set separately.

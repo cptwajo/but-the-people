@@ -1008,6 +1008,12 @@ void CvSelectionGroup::continueMission(int iSteps)
 		return;
 	}
 
+	if (isHuman())
+	{
+		// Casual: the interface of the owner may have searched paths for this group, the other computers did not
+		path_finder.Reset();
+	}
+
 	bDone = false;
 	bAction = false;
 

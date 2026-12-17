@@ -1672,7 +1672,7 @@ bool CvPlayer::isCityNameValid(const CvWString& szName, bool bTestDestroyed) con
 			CvPlayer& kLoopPlayer = GET_PLAYER((PlayerTypes)iPlayer);
 			for (pLoopCity = kLoopPlayer.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kLoopPlayer.nextCity(&iLoop))
 			{
-				if (pLoopCity->getName() == gDLL->getText(szName))
+				if (szName.compare(pLoopCity->getNameKey()) == 0) // Casual: the key, not the text (game language differs between the players)
 				{
 					return false;
 				}
@@ -1683,7 +1683,7 @@ bool CvPlayer::isCityNameValid(const CvWString& szName, bool bTestDestroyed) con
 	{
 		for (pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 		{
-			if (pLoopCity->getName() == gDLL->getText(szName))
+			if (szName.compare(pLoopCity->getNameKey()) == 0) // Casual: see above
 			{
 				return false;
 			}
@@ -3520,7 +3520,7 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 	case DIPLOEVENT_REFUSE_TAX_RATE:
 		{
 			AI_changeMemoryCount(ePlayer, MEMORY_REFUSED_TAX, 1);
-			CvPlayer& kPlayer = *getColonyPlayer();
+			CvPlayer& kPlayer = GET_PLAYER(ePlayer); // Casual: two players may have the same king
 			YieldTypes eYield = (YieldTypes) iData1;
 			kPlayer.setYieldEuropeTradable(eYield, false);
 			// R&R, ray, Improvements to Tax Mechanism - START
@@ -5423,25 +5423,26 @@ void CvPlayer::disband(CvCity* pCity, bool bAbandon)
 	}
 
 
+	// Casual: kill() deletes the city. Reading it afterwards gave random values (crash, out of sync in MP)
+	const CvWString szNameKey = pCity->getNameKey();
+	CvPlot* const pCityPlot = pCity->plot();
+	const PlayerTypes eCityOwner = pCity->getOwnerINLINE();
+
 	pCity->kill();
 
 
 	// Early exit in case the city was razed
 	if (!bAbandon)
 	{
-		GC.getGameINLINE().addDestroyedCityName(pCity->getNameKey());
+		GC.getGameINLINE().addDestroyedCityName(szNameKey);
 		return;
 	}
-
-	CvPlot* const pCityPlot = pCity->plot();
 
 	// No ruins for a city that was voluntarily abandoned
 	pCityPlot->setImprovementType(NO_IMPROVEMENT);
 
 	// Loop through all the plots of the city and subtract the free culture that the city itself added.
 	// Culture added by buildings will be kept
-
-	const PlayerTypes eCityOwner = pCity->getOwnerINLINE();
 
 	// TODO: What about civs that get free culture producing buildings?
 	if (pCityPlot->getCulture(eCityOwner) >= GC.getDefineINT("FREE_CITY_CULTURE"))
@@ -19807,6 +19808,10 @@ ProfessionTypes CvPlayer::getRevolutionEuropeProfession(int i) const
 
 void CvPlayer::addRevolutionEuropeUnit(UnitTypes eUnit, ProfessionTypes eProfession)
 {
+	if (eUnit == NO_UNIT)
+	{
+		return;
+	}
 	m_aEuropeRevolutionUnits.push_back(std::make_pair(eUnit, eProfession));
 }
 

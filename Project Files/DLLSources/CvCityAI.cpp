@@ -4053,6 +4053,22 @@ void CvCityAI::AI_swapUnits(CvUnit* pUnitA, CvUnit* pUnitB)
 	pUnitA->setProfession(NO_PROFESSION);
 	pUnitB->setProfession(NO_PROFESSION);
 
+	// Casual: a swap that is not possible used to loop forever
+	if (!pUnitA->canHaveProfession(eProfessionB, false) || !pUnitB->canHaveProfession(eProfessionA, false))
+	{
+		pUnitA->setProfession(eProfessionA);
+		if (pPlotA != NULL)
+		{
+			setUnitWorkingPlot(pPlotA, pUnitA->getID());
+		}
+		pUnitB->setProfession(eProfessionB);
+		if (pPlotB != NULL)
+		{
+			setUnitWorkingPlot(pPlotB, pUnitB->getID());
+		}
+		return;
+	}
+
 	const bool bResA = pUnitA->setProfession(eProfessionB);
 	if (pPlotB != NULL)
 	{
@@ -4060,11 +4076,6 @@ void CvCityAI::AI_swapUnits(CvUnit* pUnitA, CvUnit* pUnitB)
 	}
 
 	const bool bResB = pUnitB->setProfession(eProfessionA);
-
-	while (!bResB)
-	{
-		const bool bRes = pUnitB->setProfession(eProfessionA);
-	}
 
 	if (pPlotA != NULL)
 	{

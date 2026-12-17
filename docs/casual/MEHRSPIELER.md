@@ -124,6 +124,8 @@ Das Lagebild zeigt ab 30 % Rebellen im Team den Abschnitt „Unabhängigkeit“ 
 
 ## 5. Wenn etwas schiefgeht
 
+Ablauf für den Abend mit allen Schritten im Notfall: `TESTPLAN-MEHRSPIELER.md`.
+
 - **„Out of Sync“ (OOS, rote Meldung „läuft nicht mehr synchron“):** Der Gastgeber speichert sofort, dann laden **alle** den Stand neu. Seit 0.25 sollte auch ein einzelner Neubeitritt funktionieren; hilft er nicht, alle neu laden. Für die Fehlersuche vorher bei **allen** in `CivilizationIV.ini` (Ordner `Dokumente\My Games\Civilization IV Colonization\`) `LoggingEnabled = 1`, `SynchLog = 1` und `RandLog = 1` setzen. Nach einer Meldung: Esc → „Generate OOS debug log“, dann von jedem Rechner den Ordner `Logs` und die Datei „Desync log for player N.txt“ schicken. Diese Datei liegt **im Mod-Ordner** (`…\Mods\ButThePeople\`), nicht im Log-Ordner. Sie enthält je Kolonie auch Rollen (Schwerpunkte), Import/Export, Lagerhaltung, Importgrenze, Zubringer-Einstellungen, automatische Produktion und die Länge der Bauliste.
 - **Flugschreiber (seit 0.25):** Beim ersten OOS legt jeder Rechner von selbst die Datei „Sync trace player N slice S.txt“ in den Mod-Ordner. Bitte von allen einsammeln; die erste unterschiedliche Zeile zeigt, was die Rechner auseinandergebracht hat. Ein Eintrag je geladener Partie, alte Dateien dürfen gelöscht werden.
 - **Zustand ohne OOS vergleichen (seit 0.25):** Strg+Umschalt+N → „Generate OOS debug log“ schreibt auf allen Rechnern im selben Moment den ganzen Spielzustand (Mod-Ordner und `Logs\GameStateDump player N.log`). Unterschiedlich sein darf nur „TalkingHeadMessageSave_Shown“.
@@ -138,4 +140,5 @@ Das Lagebild zeigt ab 30 % Rebellen im Team den Abschnitt „Unabhängigkeit“ 
 - Hotseat mit 2 Menschen und 1 KI auf einem Rechner: Spielerwechsel, Lagebild und Markierungen laufen, keine Python-Fehler.
 - Testpartie mit mehreren Rechnern am 16.12.2026 (0.24): ein Spieler sofort OOS, die übrigen nach etwa zehn Minuten. Ursachen in 0.25 behoben.
 - 0.25, drei Spielinstanzen auf einem Rechner (LAN): gemeinsam laden, verlassen und wieder beitreten, dritter Spieler steigt auf einem KI-Platz ein, danach mehrere Runden mit Bauwahl, Stadtansicht, Gründervater und Königsforderung. Kein OOS; der ganze Spielzustand war auf allen drei Instanzen gleich.
-- Mit mehreren echten Rechnern ist 0.25 **noch nicht getestet**.
+- 0.25 (Build 1461), Dauertests mit einer Prüf-DLL und 2 bis 3 Instanzen auf einem Rechner: rund 770 Runden mit zufälligen Befehlen, Zustand jede Runde gleich. Einmal brach die Verbindung ohne OOS ab (Ursache offen); dann wie in `TESTPLAN-MEHRSPIELER.md` wieder beitreten.
+- Mit mehreren echten Rechnern ist 0.25 **noch nicht getestet**. Ablauf dafür: `TESTPLAN-MEHRSPIELER.md`.

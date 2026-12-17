@@ -1727,7 +1727,8 @@ bool CvProfessionInfo::isFreePromotion(int i) const
 // R&R, ray , MYCP partially based on code of Aymerick - START
 int CvProfessionInfo::getYieldsProduced(int i) const
 {
-	return m_aiYieldsProduced[i];
+	// Casual: most professions have only one yield, reading a second one returned random memory (out of sync in MP)
+	return i >= 0 && i < (int)m_aiYieldsProduced.size() ? m_aiYieldsProduced[i] : NO_YIELD;
 }
 
 int CvProfessionInfo::getNumYieldsProduced() const
@@ -1736,7 +1737,7 @@ int CvProfessionInfo::getNumYieldsProduced() const
 }
 int CvProfessionInfo::getYieldsConsumed(int i) const
 {
-	return m_aiYieldsConsumed[i];
+	return i >= 0 && i < (int)m_aiYieldsConsumed.size() ? m_aiYieldsConsumed[i] : NO_YIELD;	// Casual: see getYieldsProduced
 }
 
 int CvProfessionInfo::getNumYieldsConsumed() const

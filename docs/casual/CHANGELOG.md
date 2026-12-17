@@ -430,4 +430,13 @@ Nur Mehrspieler: Ursachen für „Out of Sync“ (OOS) behoben. Regeln und Werte
 | Prüfsumme je Runde | CvGame.cpp, CvRandom.cpp/.h | Teile der Prüfsumme hoben sich auf, Abweichungen fielen spät auf | jede Abweichung fällt innerhalb weniger Sekunden auf |
 | Flugschreiber | CasualSyncTrace.cpp/.h | – | beim ersten OOS schreibt jeder Rechner „Sync trace player N slice S.txt“ in den Mod-Ordner: die letzten 65 536 gemeinsamen Ereignisse |
 | Zustandsprotokoll | CvDLLButtonPopup.cpp, CvSavegame.cpp | nur während eines OOS; ein Logname für alle | jederzeit mit Strg+Umschalt+N → „Generate OOS debug log“; Datei „GameStateDump player N.log“ je Spieler |
-| Build | CasualVersion.h | CASUAL_DLL_BUILD 1450 | 1460 |
+| Zweite Ware eines Berufs | CvInfos.cpp (getYieldsProduced, getYieldsConsumed) | Berufe mit nur einer Ware: die Frage nach der zweiten las zufälligen Speicher, auf jedem Rechner etwas anderes. Folge: andere Bürgerverteilung und Bauwahl (Automatik und KI), OOS meist erst Dutzende Runden später. Fehler aus BTP/WTP | Antwort „keine Ware“ |
+| Kolonie aufgeben oder zerstören | CvPlayer.cpp (disband) | las Feld, Besitzer und Name aus der schon gelöschten Kolonie: Absturz oder OOS. Fehler aus BTP/WTP | Werte vor dem Löschen merken |
+| Wegsuche | CvGame.cpp (update), CvSelectionGroup.cpp (continueMission), KmodPathFinder.cpp | Wegdaten, die nur die Anzeige eines Spielers gesucht hatte, konnten in den Spielzug geraten | werden vorher verworfen |
+| Mehrere Prozessorkerne | ThreadOverview.h | MULTICORE an: Ergebnis hing von der Reihenfolge der Rechenfäden ab | aus |
+| Unterschiedliche Spielsprache | CvPlayer.cpp (isCityNameValid), CvGame.cpp (isDestroyedCityName), CvUnit.cpp | Namen von Kolonien und Generälen wurden als übersetzter Text verglichen und gespeichert | Vergleich über den Textschlüssel |
+| Steuererhöhung abgelehnt | CvPlayer.cpp (DIPLOEVENT_REFUSE_TAX_RATE) | traf den ersten Spieler mit diesem König | trifft den Spieler, der abgelehnt hat |
+| Bürgertausch der KI | CvCityAI.cpp (AI_swapUnits) | konnte endlos laufen (Spiel hängt) | bricht ab und stellt die alte Verteilung her |
+| Negativer Lagerbestand | CvCity.cpp (setYieldStored) | Meldungsfenster hielt die Partie für alle an | im Netzspiel kein Fenster, Bestand 0 |
+| Einheiten ohne Feld, leere Einheitenart | CvUnit.cpp (canDefend, writeDesyncLog), CvPlayer.cpp (addRevolutionEuropeUnit) | Absturz möglich | abgefangen |
+| Build | CasualVersion.h | CASUAL_DLL_BUILD 1450 | 1461 |

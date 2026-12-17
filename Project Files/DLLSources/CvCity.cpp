@@ -4779,7 +4779,12 @@ void CvCity::setYieldStored(YieldTypes eYield, int iValue)
 		CvString szDesc(gDLL->getText("TXT_KEY_ERROR_NEGATIVE_YIELD_STORAGE_DESC"));
 		CvString szTitle(gDLL->getText("TXT_KEY_ERROR_NEGATIVE_YIELD_STORAGE_TITLE"));
 
-		gDLL->MessageBox(szDesc.c_str(), szTitle.c_str());
+		// Casual: the window would stop the game of everybody in a network game
+		if (!GC.getGameINLINE().isNetworkMultiPlayer())
+		{
+			gDLL->MessageBox(szDesc.c_str(), szTitle.c_str());
+		}
+		iValue = 0;
 	}
 
 	int iChange = iValue - getYieldStored(eYield);

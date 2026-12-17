@@ -1387,6 +1387,9 @@ void CvGame::update()
 
 	if (!gDLL->GetWorldBuilderMode() || isInAdvancedStart())
 	{
+		// Casual: forget paths which only the interface of one player has searched
+		CvSelectionGroup::path_finder.Reset();
+
 		sendPlayerOptions();
 
 		// sample generic event
@@ -2832,7 +2835,8 @@ void CvGame::updateColoredPlots()
 		if (!(GET_PLAYER(getActivePlayer()).isOption(PLAYEROPTION_NO_UNIT_RECOMMENDATIONS)))
 		{
 			// Kludgy but necessary to prevent fishing boats from highlighting the best build recommendations
-			if (pHeadSelectedUnit->workRate(true) > 0 && pHeadSelectedUnit->getDomainType() == DOMAIN_LAND)
+			// Casual: not for automated units, they would use the path finder of the game
+			if (pHeadSelectedUnit->workRate(true) > 0 && pHeadSelectedUnit->getDomainType() == DOMAIN_LAND && !pHeadSelectedUnit->getGroup()->AI_isControlled())
 			{
 				if (pHeadSelectedUnit->plot()->getOwnerINLINE() == pHeadSelectedUnit->getOwnerINLINE())
 				{
@@ -6510,7 +6514,7 @@ bool CvGame::isDestroyedCityName(const CvWString& szName) const
 
 	for (it = m_aszDestroyedCities.begin(); it != m_aszDestroyedCities.end(); ++it)
 	{
-		if (gDLL->getText(*it) == gDLL->getText(szName))
+		if (*it == szName) // Casual: the key, not the text (game language differs between the players)
 		{
 			return true;
 		}

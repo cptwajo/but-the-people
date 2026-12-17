@@ -248,7 +248,8 @@ void CvUnit::init(int iID, UnitTypes eUnit, ProfessionTypes eProfession, UnitAIT
 			for (iI = 0; iI < iNumNames; iI++)
 			{
 				int iIndex = (iI + iOffset) % iNumNames;
-				CvWString szName = gDLL->getText(m_pUnitInfo->getUnitNames(iIndex));
+				// Casual: store the key, every player shows the name in the own language
+				CvWString szName = m_pUnitInfo->getUnitNames(iIndex);
 				if (!GC.getGameINLINE().isGreatGeneralBorn(szName))
 				{
 					setName(szName);
@@ -396,7 +397,7 @@ void CvUnit::convert(CvUnit* pUnit, bool bKill)
 	int iOurModifier = std::max(1, 100 + GET_PLAYER(getOwnerINLINE()).getLevelExperienceModifier());
 	setExperience(std::max(0, (pUnit->getExperience() * iOurModifier) / iOldModifier));
 
-	setName(pUnit->getNameNoDesc());
+	setName(pUnit->m_szName);
 	setLeaderUnitType(pUnit->getLeaderUnitType());
 	if (bKill)
 	{
@@ -1863,7 +1864,7 @@ void CvUnit::updateCombat(bool bQuick)
 					//to represent remaining crewmen after deaths and capture.
 					pkCapturedUnitAfterSeaFight->setExperience(std::max(0, (pDefender->getExperience() / 2)));
 
-					pkCapturedUnitAfterSeaFight->setName(pDefender->getNameNoDesc());
+					pkCapturedUnitAfterSeaFight->setName(pDefender->m_szName);
 					//pkCapturedUnitAfterSeaFight->setLeaderUnitType(pDefender->getLeaderUnitType());
 					//for (int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
 					//{
@@ -1912,7 +1913,7 @@ void CvUnit::updateCombat(bool bQuick)
 					//to represent remaining crewmen after deaths and capture.
 					pkCapturedUnitAfterSeaFight->setExperience(std::max(0, (pDefender->getExperience() / 2)));
 
-					pkCapturedUnitAfterSeaFight->setName(pDefender->getNameNoDesc());
+					pkCapturedUnitAfterSeaFight->setName(pDefender->m_szName);
 					//pkCapturedUnitAfterSeaFight->setLeaderUnitType(pDefender->getLeaderUnitType());
 					//for (int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
 					//{
@@ -9739,6 +9740,10 @@ bool CvUnit::canDefend(const CvPlot* pPlot) const
 	if (pPlot == NULL)
 	{
 		pPlot = plot();
+		if (pPlot == NULL)
+		{
+			return false; // Casual: in Europe or on the way
+		}
 	}
 
 	if (!canFight())
@@ -13217,7 +13222,7 @@ const CvWString CvUnit::getName(uint uiForm) const
 		return m_pUnitInfo->getDescription(uiForm);
 	}
 
-	szBuffer.Format(L"%s (%s)", m_szName.GetCString(), m_pUnitInfo->getDescription(uiForm));
+	szBuffer.Format(L"%s (%s)", getNameNoDesc().GetCString(), m_pUnitInfo->getDescription(uiForm));
 
 	return szBuffer;
 }
@@ -13238,6 +13243,11 @@ const wchar* CvUnit::getNameKey() const
 
 const CvWString CvUnit::getNameNoDesc() const
 {
+	// Casual: names given by the game are text keys
+	if (m_szName.compare(0, 8, L"TXT_KEY_") == 0)
+	{
+		return gDLL->getText(m_szName);
+	}
 	return m_szName.GetCString();
 }
 
@@ -17037,10 +17047,11 @@ int CvUnit::getRemainingMovesAfterPFMoves(int iPFMoves) const
 
 void CvUnit::writeDesyncLog(FILE* f) const
 {
-	fprintf(f, "\tUnit %d (%d,%d) %S\n", getID(), plot()->getX_INLINE(), plot()->getY_INLINE(), getName().c_str());
+	// Casual: units in Europe or on the way have no plot
+	fprintf(f, "\tUnit %d (%d,%d) %S\n", getID(), getX_INLINE(), getY_INLINE(), getName().c_str());
 	if (m_bAllowDangerousPath)
 	{
-		fprintf(f, "\t\t%Dangerous paths allowed\n");
+		fprintf(f, "\t\tDangerous paths allowed\n");
 	}
 }
 
