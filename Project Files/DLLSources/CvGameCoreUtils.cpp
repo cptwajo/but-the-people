@@ -2549,17 +2549,3 @@ CvWString getStrategyString(StrategyTypes eStrategy)
 	return szString;
 }
 
-bool generatePathForHypotheticalUnit(const CvPlot* pFrom, const CvPlot* pTo, PlayerTypes ePlayer, UnitTypes eUnit, int iFlags, int iMaxTurns)
-{
-	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
-	const int iPower = kPlayer.getPower();
-	const int iAssets = kPlayer.getAssets();
-	PROFILE_FUNC();
-	CvUnit* const pTempUnit = kPlayer.getOrCreateTempUnit(eUnit, pFrom->getX(), pFrom->getY());
-	pTempUnit->finishMoves();
-	const bool bResult = pTempUnit->generatePath(pTo, iFlags, false, NULL, iMaxTurns, /*bUseTempFinder*/true);
-	kPlayer.releaseTempUnit();
-	return bResult;
-	FAssert(iPower == kPlayer.getPower());
-	FAssert(iAssets == kPlayer.getAssets());
-}

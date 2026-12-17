@@ -1153,10 +1153,7 @@ void CvDLLWidgetData::doPlotList(const CvWidgetDataStruct &widgetDataStruct)
 			{
 				gDLL->getInterfaceIFace()->selectGroup(pUnit, gDLL->shiftKey(), gDLL->ctrlKey(), gDLL->altKey());
 			}
-			else
-			{
-				pUnit->joinCity();
-			}
+			// Casual: no pUnit->joinCity() here. It would change the game on this machine only.
 		}
 	}
 }

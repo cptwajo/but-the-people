@@ -129,7 +129,7 @@ Außerdem:
 
 ### Neu in 0.25
 
-- **Mehrspieler:** Mehrere Ursachen für „Out of Sync“ sind behoben: beim Beitreten, beim Laden, bei Ereignissen und durch die geöffnete Stadtansicht. Alle müssen die neue Version installieren.
+- **Mehrspieler:** Mehrere Ursachen für „Out of Sync“ sind behoben: beim Beitreten, beim Laden, bei Ereignissen, durch das Baufenster, durch die geöffnete Stadtansicht und bei der automatischen Bürgerverteilung. Alle müssen die neue Version installieren.
 
 ## 3. Was gleich bleibt
 

@@ -1114,7 +1114,7 @@ void CvPlayerAI::AI_assignWorkingPlots()
 	if (cities.empty())
 		return;
 
-	// Enable pop ejection deferral only when processing all cities concurrently
+	// Enable pop ejection deferral only when processing all cities
 	FAssert(g_pDeferredPopEjectQ == NULL);
 
 	DeferredPopEjectQueue ejectQ;
@@ -1122,12 +1122,10 @@ void CvPlayerAI::AI_assignWorkingPlots()
 
 	ApplyAssignWorkingPlots body(cities);
 
-	const int iGrainSize = 1;
-	Threads::parallel_for(
-		tbb::blocked_range<size_t>(0, cities.size(), iGrainSize),
-		body,
-		tbb::auto_partitioner()
-	);
+	// Casual: one city after the other. A city which removes a citizen marks all cities of the player dirty and
+	// creates a selection group. In parallel the order depended on the thread timing of each machine: out of sync.
+	// Finding the best job of a citizen is still parallel, it only reads.
+	body(tbb::blocked_range<size_t>(0, cities.size()));
 
 	g_pDeferredPopEjectQ = NULL;
 

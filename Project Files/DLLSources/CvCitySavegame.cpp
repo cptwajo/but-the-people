@@ -669,14 +669,12 @@ void CvCity::write(CvSavegameWriter writer)
 	writer.Write(CitySave_DomesticDemandEventDemandModifier, m_iDomesticDemandEventDemandModifier, defaultDomesticDemandEventDemandModifier); // WTP, ray Domestic Market Events - START
 	writer.Write(CitySave_TeachUnitMultiplier, m_iTeachUnitMultiplier, defaultTeachUnitMultiplier);
 	writer.Write(CitySave_EducationThresholdMultiplier, m_iEducationThresholdMultiplier, defaultEducationThresholdMultiplier);
-	writer.Write(CitySave_PopulationRank, m_iPopulationRank, defaultPopulationRank);
 
 	writer.Write(CitySave_StirredUp, m_bStirredUp, defaultStirredUp); // R&R, ray , Stirring Up Natives
 	writer.Write(CitySave_NeverLost, m_bNeverLost, defaultNeverLost);
 	writer.Write(CitySave_Bombarded, m_bBombarded, defaultBombarded);
 	writer.Write(CitySave_ProductionAutomated, m_bProductionAutomated, defaultProductionAutomated);
 	writer.Write(CitySave_WallOverride, m_bWallOverride, defaultWallOverride);
-	writer.Write(CitySave_PopulationRankValid, m_bPopulationRankValid, defaultPopulationRankValid);
 	writer.Write(CitySave_HasHurried, m_bHasHurried, defaultHasHurried);
 
 	writer.Write(CitySave_Owner, m_eOwner, defaultOwner);

@@ -1385,29 +1385,22 @@ int CvCity::professionCount(ProfessionTypes eProfession) const
 	return iCount;
 }
 
+// Casual: always calculated. The cache was filled on demand, also by local queries, and was not reset when a city was lost.
 int CvCity::findPopulationRank() const
 {
-	if (!m_bPopulationRankValid)
+	int iRank = 1;
+
+	int iLoop;
+	for (CvCity* pLoopCity = GET_PLAYER(getOwnerINLINE()).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(getOwnerINLINE()).nextCity(&iLoop))
 	{
-		int iRank = 1;
-
-		int iLoop;
-		CvCity* pLoopCity;
-		for (pLoopCity = GET_PLAYER(getOwnerINLINE()).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(getOwnerINLINE()).nextCity(&iLoop))
+		if ((pLoopCity->getPopulation() > getPopulation()) ||
+			((pLoopCity->getPopulation() == getPopulation()) && (pLoopCity->getID() < getID())))
 		{
-			if ((pLoopCity->getPopulation() > getPopulation()) ||
-				((pLoopCity->getPopulation() == getPopulation()) && (pLoopCity->getID() < getID())))
-			{
-				iRank++;
-			}
+			iRank++;
 		}
-
-		// shenanigans are to get around the const check
-		m_bPopulationRankValid = true;
-		m_iPopulationRank = iRank;
 	}
 
-	return m_iPopulationRank;
+	return iRank;
 }
 
 

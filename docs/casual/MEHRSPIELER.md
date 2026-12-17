@@ -137,5 +137,5 @@ Das Lagebild zeigt ab 30 % Rebellen im Team den Abschnitt „Unabhängigkeit“ 
 
 - Hotseat mit 2 Menschen und 1 KI auf einem Rechner: Spielerwechsel, Lagebild und Markierungen laufen, keine Python-Fehler.
 - Testpartie mit mehreren Rechnern am 16.12.2026 (0.24): ein Spieler sofort OOS, die übrigen nach etwa zehn Minuten. Ursachen in 0.25 behoben.
-- 0.25, drei Spielinstanzen auf einem Rechner (LAN): gemeinsam laden, verlassen und wieder beitreten, dritter Spieler steigt auf einem KI-Platz ein, danach sieben Runden mit Bauwahl, Stadtansicht und Königsforderung. Kein OOS; der ganze Spielzustand war auf allen drei Instanzen gleich.
+- 0.25, drei Spielinstanzen auf einem Rechner (LAN): gemeinsam laden, verlassen und wieder beitreten, dritter Spieler steigt auf einem KI-Platz ein, danach mehrere Runden mit Bauwahl, Stadtansicht, Gründervater und Königsforderung. Kein OOS; der ganze Spielzustand war auf allen drei Instanzen gleich.
 - Mit mehreren echten Rechnern ist 0.25 **noch nicht getestet**.

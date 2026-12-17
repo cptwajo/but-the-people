@@ -21,6 +21,7 @@
 
 #include "CvSavegame.h"
 #include <algorithm>
+#include <set>
 #include "BetterBTSAI.h"
 
 #include "TBB.h"
@@ -1047,27 +1048,90 @@ BuildingTypes CvCityAI::AI_bestBuilding(int iFocusFlags, int iMaxTurns, bool bAs
 }
 
 /// <summary>Determine if there's a coastal route to another city. Both cities must be in different areas (cannot share continent/island)</summary>
+// Casual: own search over the water plots instead of a path for a hypothetical unit. The latter created a hidden unit.
+// The production popup calls this on one machine only, so that machine used up a unit and a group ID: out of sync.
+// This only reads the game state.
 bool CvCityAI::AI_hasCoastalRoute() const
 {
+	const CvArea* const pWaterArea = waterArea();
+	const UnitTypes eShipUnit = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_SMALL_COASTAL_SHIP);
+	if (pWaterArea == NULL || eShipUnit == NO_UNIT)
+	{
+		return false;
+	}
+
 	const CvPlayerAI& kOwner = GET_PLAYER(getOwnerINLINE());
-	const int iMaxTurns = AI_getTransportMaxTurns(UNITCLASS_SMALL_COASTAL_SHIP);
+	const CvMap& kMap = GC.getMap();
+
+	std::set<int> targets;
 	int iLoop;
 	for (CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
 	{
-		if (pLoopCity != this)
+		if (pLoopCity != this && pLoopCity->waterArea() == pWaterArea)
 		{
-			// Determine if these cities share a common water area
-			if (waterArea() == pLoopCity->waterArea())
-			{
-				static const UnitTypes eShipUnit = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_SMALL_COASTAL_SHIP);
-				FAssert(eShipUnit != NO_UNIT);
+			targets.insert(kMap.plotNum(pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE()));
+		}
+	}
+	if (targets.empty())
+	{
+		return false;
+	}
 
-				// Check if there's a coastal / cultural route between the cities
-				const bool found = generatePathForHypotheticalUnit(plot(), pLoopCity->plot(), getOwnerINLINE(), eShipUnit, MOVE_SAFE_TERRITORY, iMaxTurns);
-				if (found)
+	const CvUnitInfo& kShip = GC.getUnitInfo(eShipUnit);
+	const int iMaxSteps = AI_getTransportMaxTurns(UNITCLASS_SMALL_COASTAL_SHIP) * kShip.getMoves();
+
+	std::set<int> visited;
+	std::vector<const CvPlot*> current(1, plot());
+	visited.insert(kMap.plotNum(getX_INLINE(), getY_INLINE()));
+
+	for (int iStep = 0; iStep < iMaxSteps && !current.empty(); ++iStep)
+	{
+		std::vector<const CvPlot*> next;
+		for (size_t i = 0; i < current.size(); ++i)
+		{
+			const CvPlot* const pFrom = current[i];
+			for (int iDirection = 0; iDirection < NUM_DIRECTION_TYPES; ++iDirection)
+			{
+				const CvPlot* const pTo = plotDirection(pFrom->getX_INLINE(), pFrom->getY_INLINE(), (DirectionTypes)iDirection);
+				if (pTo == NULL)
+				{
+					continue;
+				}
+				const int iPlot = kMap.plotNum(pTo->getX_INLINE(), pTo->getY_INLINE());
+				if (visited.count(iPlot) != 0)
+				{
+					continue;
+				}
+				if (targets.count(iPlot) != 0)
+				{
 					return true;
+				}
+				if (!pTo->isWater() || !pTo->isRevealed(getTeam(), false) || pTo->getTurnDamage() > 0)
+				{
+					continue;
+				}
+				if (pTo->isOwned() && pTo->getTeam() != getTeam())
+				{
+					continue;
+				}
+				// ships can enter impassable terrain inside their own borders
+				if (pTo->getTeam() != getTeam() && (kShip.getTerrainImpassable(pTo->getTerrainType())
+					|| (pTo->getFeatureType() != NO_FEATURE && kShip.getFeatureImpassable(pTo->getFeatureType()))))
+				{
+					continue;
+				}
+				// ships cannot cross an isthmus
+				if (pFrom->isWater()
+					&& !kMap.plotINLINE(pFrom->getX_INLINE(), pTo->getY_INLINE())->isWater()
+					&& !kMap.plotINLINE(pTo->getX_INLINE(), pFrom->getY_INLINE())->isWater())
+				{
+					continue;
+				}
+				visited.insert(iPlot);
+				next.push_back(pTo);
 			}
 		}
+		current.swap(next);
 	}
 
 	return false;

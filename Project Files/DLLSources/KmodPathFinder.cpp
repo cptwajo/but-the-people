@@ -53,6 +53,8 @@ KmodPathFinder::KmodPathFinder() :
 	start_x(0),
 	start_y(0),
 	end_node(0),
+	m_iGroupOwner(-1),
+	m_iGroupID(-1),
 	map_width(0),
 	map_height(0),
 	node_data(0)
@@ -253,8 +255,12 @@ void KmodPathFinder::SetSettings(const CvPathSettings& new_settings)
 	// some flags are not relevant to pathfinder. We should try to strip those out to avoid unnecessary resets.
 	int relevant_flags = ~(MOVE_DIRECT_ATTACK | MOVE_SINGLE_ATTACK | MOVE_NO_ATTACK | MOVE_DIRECT_RAID); // any bar these
 
-	if (settings.pGroup != new_settings.pGroup)
+	const int iGroupOwner = new_settings.pGroup != NULL ? new_settings.pGroup->getOwnerINLINE() : -1;
+	const int iGroupID = new_settings.pGroup != NULL ? new_settings.pGroup->getID() : -1;
+	if (settings.pGroup != new_settings.pGroup || iGroupOwner != m_iGroupOwner || iGroupID != m_iGroupID)
 	{
+		m_iGroupOwner = iGroupOwner;
+		m_iGroupID = iGroupID;
 		Reset();
 	}
 	else if ((settings.iFlags & relevant_flags) != (new_settings.iFlags & relevant_flags))

@@ -69,6 +69,9 @@ protected:
 	int start_x, start_y;
 	FAStarNode* end_node;
 	CvPathSettings settings;
+	// Casual: identify the group by owner and ID too, a new group can get the address of a deleted one
+	int m_iGroupOwner;
+	int m_iGroupID;
 	int map_width, map_height;
 
 	static int admissible_scaled_weight;
