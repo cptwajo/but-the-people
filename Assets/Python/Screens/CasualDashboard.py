@@ -28,8 +28,10 @@ ROUTE_SKIP_YIELDS = (YieldTypes.YIELD_FOOD, YieldTypes.YIELD_HORSES, YieldTypes.
 ROUTE_KEEP = 20		# maintain level the supplier keeps when it had none, so its own workshops keep running
 
 # build suggestion: first of these the colony can build (order of the Casual roadmap)
-SUGGEST_BUILDINGS = ["BUILDING_WAREHOUSE", "BUILDING_DOCK", "BUILDING_LUMBER_MILL", "BUILDING_PRINTING_PRESS",
-	"BUILDING_SCHOOLHOUSE", "BUILDING_STOCKADE", "BUILDING_WAREHOUSE_EXPANSION", "BUILDING_BLACKSMITH_SHOP", "BUILDING_NEWSPAPER"]
+# 0.26: hammers, tools, borders (culture), then the rest - the same order as the automatic production in the DLL
+SUGGEST_BUILDINGS = ["BUILDING_WAREHOUSE", "BUILDING_DOCK", "BUILDING_TOWNHALL", "BUILDING_LUMBER_MILL", "BUILDING_BLACKSMITH_HOUSE",
+	"BUILDING_MARKET", "BUILDING_STOCKADE", "BUILDING_PRINTING_PRESS", "BUILDING_SCHOOLHOUSE", "BUILDING_CITYHALL", "BUILDING_CHURCH",
+	"BUILDING_WAREHOUSE_EXPANSION", "BUILDING_BLACKSMITH_SHOP", "BUILDING_NEWSPAPER"]
 
 SEV_CRITICAL = 0
 SEV_WARNING = 1
@@ -56,7 +58,7 @@ g_builds = {}		# note key -> (city id, building) for the "build" button
 
 # guided start (checklist of the first turns), in order; guideState() reads each tick from the game state.
 # Texts: TXT_KEY_CASUAL_LAGE_<step> (checklist line), _DO (next step, says where to click), _WHY (one sentence)
-GUIDE_STEPS = ["FOUND", "FOODWOOD", "CARPENTER", "SCOUT", "TRAIN", "SELL", "BUY", "SECOND", "PIONEER", "WAREHOUSE", "CONFIRM", "WAGON"]
+GUIDE_STEPS = ["FOUND", "FOODWOOD", "CARPENTER", "SCOUT", "BUY", "BASE", "TRAIN", "SELL", "SECOND", "PIONEER", "CONFIRM", "WAGON"]
 GUIDE_TURNS = 20	# the checklist starts unfolded during these turns
 # 0.14: the plot help (bottom left) grows upward from about 68 % of the screen height; the panel ends above
 # DASH_BOTTOM_PCT so a normal plot tooltip does not cover it. The lowest sections give way first
@@ -70,8 +72,11 @@ DASH_BOTTOM_PCT = 55
 # go first (the step's tooltip keeps them), then the ticked checklist entries; the checklist itself stays open
 DASH_BOTTOM_PCT_START = 52
 GUIDE_BEGINNER_TICKS = 6
-GUIDE_WAREHOUSES = ["BUILDING_WAREHOUSE", "BUILDING_WAREHOUSE_EXPANSION", "BUILDING_WAREHOUSE_EXPANSION_2", "BUILDING_CUSTOM_HOUSE", "BUILDING_CUSTOM_OFFICE"]
-GUIDE_FOOD_EXPERTS = ["UNITCLASS_FARMER", "UNITCLASS_FISHERMAN"]
+# 0.26: hammers, then tools: one colony has a lumber mill and a smithy (or a higher tier)
+GUIDE_MILLS = ["BUILDING_LUMBER_MILL", "BUILDING_WHEELWRIGHTS_WORKSHOP", "BUILDING_GREAT_WHEELWRIGHTS_WORKSHOP"]
+GUIDE_SMITHIES = ["BUILDING_BLACKSMITH_HOUSE", "BUILDING_BLACKSMITH_SHOP", "BUILDING_IRONWORKS", "BUILDING_TOOL_FACTORY", "BUILDING_GREAT_TOOL_FACTORY"]
+# 0.26: the first two experts to buy, both
+GUIDE_FIRST_EXPERTS = ["UNITCLASS_CARPENTER", "UNITCLASS_LUMBERJACK"]
 GUIDE_WAGONS = ["UNITCLASS_OXCART", "UNITCLASS_WAGON_TRAIN", "UNITCLASS_TREK"]
 g_iCheckExpanded = -1	# -1: unfolded during the first GUIDE_TURNS turns, then folded; 0/1: the player's choice
 g_bCheckShown = True	# the checklist was drawn open last time (it also folds when there is no room)
@@ -797,7 +802,8 @@ def guideState(iPlayer):
 	done["SECOND"] = iCities >= 2
 
 	# colonies: workers, buildings, roads and improved fields
-	warehouses = typeList(GUIDE_WAREHOUSES)
+	mills = typeList(GUIDE_MILLS)
+	smithies = typeList(GUIDE_SMITHIES)
 	bRoad = False
 	bImproved = False
 	(city, iter) = player.firstCity(False)
@@ -816,9 +822,16 @@ def guideState(iPlayer):
 			# lumber is cut and the colony does not starve
 			if bLumber and city.foodDifference() >= 0:
 				done["FOODWOOD"] = True
-			for iBuilding in warehouses:
+			bMill = False
+			bSmithy = False
+			for iBuilding in mills:
 				if city.isHasBuilding(iBuilding):
-					done["WAREHOUSE"] = True
+					bMill = True
+			for iBuilding in smithies:
+				if city.isHasBuilding(iBuilding):
+					bSmithy = True
+			if bMill and bSmithy:
+				done["BASE"] = True
 			for iDX in range(-2, 3):
 				for iDY in range(-2, 3):
 					if iDX == 0 and iDY == 0:
@@ -859,7 +872,7 @@ def guideState(iPlayer):
 				done["TRAIN"] = True
 		(unit, iter) = player.nextUnit(iter)
 
-	# Europe: anything sold there; a food expert bought (or trained) - one the nation started with reads "already there"
+	# Europe: anything sold there; master carpenter and lumberjack bought, trained or there from the start
 	try:
 		for iYield in range(YieldTypes.NUM_YIELD_TYPES):
 			if gc.getYieldInfo(iYield).isCargo() and player.getYieldSoldTotal(TradeLocationTypes.TRADE_LOCATION_EUROPE, iYield) > 0:
@@ -867,15 +880,11 @@ def guideState(iPlayer):
 				break
 	except:
 		pass
-	bStartFood = False
-	for iClass in typeList(GUIDE_FOOD_EXPERTS):
-		if player.getUnitClassCount(iClass) > startCount(mem, iClass):
-			done["BUY"] = True
-		if startCount(mem, iClass) > 0:
-			bStartFood = True
-	if not done["BUY"] and bStartFood:
-		done["BUY"] = True
-		g_guideText[("BUY", "")] = "TXT_KEY_CASUAL_LAGE_BUY_HAVE"
+	bExperts = True
+	for iClass in typeList(GUIDE_FIRST_EXPERTS):
+		if player.getUnitClassCount(iClass) <= 0:
+			bExperts = False
+	done["BUY"] = bExperts
 	for iClass in typeList(GUIDE_WAGONS):
 		if player.getUnitClassCount(iClass) > 0:
 			done["WAGON"] = True

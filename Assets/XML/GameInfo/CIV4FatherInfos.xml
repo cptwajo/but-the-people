@@ -3130,7 +3130,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_JUDGE</UnitClass>
+					<UnitClass>UNITCLASS_STATESMAN</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -3254,7 +3254,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_DOCTOR</UnitClass>
+					<UnitClass>UNITCLASS_STATESMAN</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>

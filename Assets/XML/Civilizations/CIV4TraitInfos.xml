@@ -1345,8 +1345,8 @@
 			<iStorageCapacityModifier>0</iStorageCapacityModifier>
 			<CityExtraYields>
 				<CityExtraYield>
-					<YieldType>YIELD_HEALTH</YieldType>
-					<iYield>2</iYield>
+					<YieldType>YIELD_FOOD</YieldType>
+					<iYield>1</iYield>
 				</CityExtraYield>
 			</CityExtraYields>
 			<ExtraYieldThresholds/>
@@ -1641,10 +1641,6 @@
 					<YieldType>YIELD_CULTURE</YieldType>
 					<iYield>2</iYield>
 				</CityExtraYield>
-				<CityExtraYield>
-					<YieldType>YIELD_LAW</YieldType>
-					<iYield>2</iYield>
-				</CityExtraYield>
 			</CityExtraYields>
 			<ExtraYieldThresholds/>
 			<ProfessionEquipmentModifiers/>
@@ -1657,10 +1653,6 @@
 				</YieldModifier>
 				<YieldModifier>
 					<YieldType>YIELD_CULTURE</YieldType>
-					<iYield>25</iYield>
-				</YieldModifier>
-				<YieldModifier>
-					<YieldType>YIELD_LAW</YieldType>
 					<iYield>25</iYield>
 				</YieldModifier>
 			</YieldModifiers>
@@ -3509,44 +3501,35 @@
 			<YieldModifiers/>
 			<TaxYieldModifiers>
 				<YieldModifier>
-					<YieldType>YIELD_LAW</YieldType>
+					<YieldType>YIELD_BELLS</YieldType>
 					<iYield>1</iYield>
 				</YieldModifier>
 			</TaxYieldModifiers>
 			<BuildingYieldChanges>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_VILLAGE_COURT</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_TOWNHALL</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_LAW</YieldType>
+							<YieldType>YIELD_BELLS</YieldType>
 							<iYieldChange>1</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_TOWN_COURT</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_CITYHALL</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_LAW</YieldType>
+							<YieldType>YIELD_BELLS</YieldType>
 							<iYieldChange>2</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
 				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_CITY_COURT</BuildingClassType>
+					<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 					<BuildingYields>
 						<YieldChange>
-							<YieldType>YIELD_LAW</YieldType>
+							<YieldType>YIELD_BELLS</YieldType>
 							<iYieldChange>3</iYieldChange>
-						</YieldChange>
-					</BuildingYields>
-				</BuildingYieldChange>
-				<BuildingYieldChange>
-					<BuildingClassType>BUILDINGCLASS_SUPREME_COURT</BuildingClassType>
-					<BuildingYields>
-						<YieldChange>
-							<YieldType>YIELD_LAW</YieldType>
-							<iYieldChange>4</iYieldChange>
 						</YieldChange>
 					</BuildingYields>
 				</BuildingYieldChange>
@@ -8561,10 +8544,6 @@
 					<BuildingClassType>BUILDINGCLASS_CORN_CHAMBER</BuildingClassType>
 					<bFreeBuildingClass>1</bFreeBuildingClass>
 				</FreeBuildingClass>
-				<FreeBuildingClass>
-					<BuildingClassType>BUILDINGCLASS_VILLAGE_WELL</BuildingClassType>
-					<bFreeBuildingClass>1</bFreeBuildingClass>
-				</FreeBuildingClass>
 			</FreeBuildingClasses>
 			<GoodyFactors/>
 		</TraitInfo>
@@ -10156,7 +10135,7 @@
 			</FreePromotionUnitCombats>
 			<YieldModifiers>
 				<YieldModifier>
-					<YieldType>YIELD_HEALTH</YieldType>
+					<YieldType>YIELD_EDUCATION</YieldType>
 					<iYield>25</iYield>
 				</YieldModifier>
 			</YieldModifiers>
@@ -10401,7 +10380,7 @@
 			<FreePromotionUnitCombats/>
 			<YieldModifiers>
 				<YieldModifier>
-					<YieldType>YIELD_HEALTH</YieldType>
+					<YieldType>YIELD_EDUCATION</YieldType>
 					<iYield>25</iYield>
 				</YieldModifier>
 			</YieldModifiers>

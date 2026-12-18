@@ -6108,7 +6108,9 @@ void CvPlayer::doGoody(CvPlot* pPlot, CvUnit* pUnit)
 						if (uGoody.getUnitClassType() != NO_UNITCLASS)
 						{
 							// special case Treasures
-							if (uGoody.getUnitClassType() == (UnitClassTypes) GC.getDefineINT("TREASURE_UNITCLASS"))
+							// Casual 0.26: asks the unit itself, not the define TREASURE_UNITCLASS of the base game's XML
+							const int iGoodyUnit = GC.getUnitClassInfo((UnitClassTypes)uGoody.getUnitClassType()).getDefaultUnitIndex();
+							if (iGoodyUnit != NO_UNIT && GC.getUnitInfo((UnitTypes)iGoodyUnit).isTreasure())
 							{
 								bool isWaterGoody = uGoody.isWaterGoody();
 

@@ -305,7 +305,7 @@ Ihr Bonus lag nur auf Waren, Gebäuden oder Einheiten, die es nicht mehr gibt od
 | Johann Moritz | Käse +25 %, Käse +1/+2/+3 in den Stallungen | Pferde +1/+2/+3 in Stallungen, Großen Stallungen, Großem Pferdemarkt (freie Einheiten unverändert) |
 | Robert Bakewell | Rinder und Schafe +20 % | Pferde +20 % |
 | Baron De La Warr | Hühner +20 % | Nahrung +10 % |
-| Nicolás Monardes | Kokablätter +35 % | Gesundheit +25 % |
+| Nicolás Monardes | Kokablätter +35 % | Bildung +25 % (seit 0.26, vorher Gesundheit) |
 | Willem Barentsz | Walöl +25 %, Walfangboote +1 Bewegung | Karavellen +1 Bewegung (seine freien Walfangboote sind schon Karavellen) |
 | Roger Williams | Kreuze +3 Universität, +4 Elitehochschule | Kreuze +4 Universität |
 | John Adams | Glocken +5 Universität, +10 Elitehochschule | Glocken +10 Universität |

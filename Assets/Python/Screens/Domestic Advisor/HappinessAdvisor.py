@@ -35,41 +35,32 @@ class HappinessAdvisor(BaseAdvisorWindow.BaseAdvisorWindow):
 		#  2 Happiness from Bells
 		elif (iColumn == 2):
 			self.tableManager.addIntLeft(pCity.getHappinessFromBells())
-		#  3 Happiness from Health
+		#  3 Happiness from Culture
 		elif (iColumn == 3):
-			self.tableManager.addIntLeft(pCity.getHappinessFromHealth())
-		#  4 Happiness from Culture
-		elif (iColumn == 4):
 			self.tableManager.addIntLeft(pCity.getHappinessFromCulture())
-		#  5 Happiness from Law
-		elif (iColumn == 5):
-			self.tableManager.addIntLeft(pCity.getHappinessFromLaw())
-		#  6 Happiness from Education
-		elif (iColumn == 6):
+		#  4 Happiness from Education
+		elif (iColumn == 4):
 			self.tableManager.addIntLeft(pCity.getHappinessFromEducation())
-		#  7 Happiness from Domestic Market
-		elif (iColumn == 7):
+		#  5 Happiness from Domestic Market
+		elif (iColumn == 5):
 			self.tableManager.addIntLeft(pCity.getHappinessFromDomesticDemandsFulfilled())
-		#  8 Happiness from Treates
-		elif (iColumn == 8):
+		#  6 Happiness from Treates
+		elif (iColumn == 6):
 			self.tableManager.addIntLeft(pCity.getHappinessFromTreaties())
-		#  9 Unhappiness from Population
-		elif (iColumn == 9):
+		#  7 Unhappiness from Population
+		elif (iColumn == 7):
 			self.tableManager.addIntLeft(pCity.getUnhappinessFromPopulation())
-		# 10 Unhappiness from Crime
-		elif (iColumn == 10):
-			self.tableManager.addIntLeft(pCity.getUnhappinessFromCrime())
-		# 11 Unhappiness from Slavery
-		elif (iColumn == 11):
+		#  8 Unhappiness from Slavery
+		elif (iColumn == 8):
 			self.tableManager.addIntLeft(pCity.getUnhappinessFromSlavery())
-		# 12 Unhappiness from Wars
-		elif (iColumn == 12):
+		#  9 Unhappiness from Wars
+		elif (iColumn == 9):
 			self.tableManager.addIntLeft(pCity.getUnhappinessFromWars())
-		# 13 Unhappiness from Missing Defense
-		elif (iColumn == 13):
+		# 10 Unhappiness from Missing Defense
+		elif (iColumn == 10):
 			self.tableManager.addIntLeft(pCity.getUnhappinessFromMissingDefense())
-		# 14 Unhappiness from Tax Rate
-		elif (iColumn == 14):
+		# 11 Unhappiness from Tax Rate
+		elif (iColumn == 11):
 			self.tableManager.addIntLeft(pCity.getUnhappinessFromTaxRate())
 
 		else:
@@ -103,29 +94,23 @@ class HappinessAdvisor(BaseAdvisorWindow.BaseAdvisorWindow):
 		self.__addTableHeaderYield   (YieldTypes.YIELD_CROSSES)
 		#  2 Happiness from Bells
 		self.__addTableHeaderYield   (YieldTypes.YIELD_BELLS)
-		#  3 Happiness from Health
-		self.__addTableHeaderSymbol  (FontSymbols.HEALTHY_CHAR)
-		#  4 Happiness from Culture
+		#  3 Happiness from Culture
 		self.__addTableHeaderYield   (YieldTypes.YIELD_CULTURE)
-		#  5 Happiness from Law
-		self.__addTableHeaderYield   (YieldTypes.YIELD_LAW)
-		#  6 Happiness from Education
+		#  4 Happiness from Education
 		self.__addTableHeaderYield   (YieldTypes.YIELD_EDUCATION)
-		#  7 Happiness from Domestic Market
+		#  5 Happiness from Domestic Market
 		self.__addTableHeaderYield   (YieldTypes.YIELD_HOUSEHOLD_GOODS)
-		#  8 Happiness from Treates
+		#  6 Happiness from Treates
 		self.__addTableHeaderSymbol  (FontSymbols.TRADE_CHAR)
-		#  9 Unhappiness from Population
+		#  7 Unhappiness from Population
 		self.__addTableHeaderSymbol  (FontSymbols.ANGRY_POP_CHAR)
-		# 10 Unhappiness from Crime
-		self.__addTableHeaderYield   (YieldTypes.YIELD_CRIME)
-		# 11 Unhappiness from Slavery
+		#  8 Unhappiness from Slavery
 		self.__addTableHeaderSymbol  (FontSymbols.OCCUPATION_CHAR)
-		# 12 Unhappiness from Wars
+		#  9 Unhappiness from Wars
 		self.__addTableHeaderYield   (YieldTypes.YIELD_MUSKETS)
-		# 13 Unhappiness from Missing Defense
+		# 10 Unhappiness from Missing Defense
 		self.__addTableHeaderSymbol  (FontSymbols.DEFENSE_CHAR)
-		# 14 Unhappiness from Tax Rate
+		# 11 Unhappiness from Tax Rate
 		self.__addTableHeaderSymbol  (FontSymbols.GOLD_CHAR)
 
 

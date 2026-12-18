@@ -521,8 +521,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_BENJAMIN_KISSAM_STRATEGY</Tag>
-		<English>[COLOR_TECH_TEXT]Benjamin Kissam[COLOR_REVERT] brings two [LINK=UNIT_JUDGE]honourable judges[\LINK]. The courts produce 1 to 4 more law.</English>
-		<German>[COLOR_TECH_TEXT]Benjamin Kissam[COLOR_REVERT] bringt zwei [LINK=UNIT_JUDGE]Ehrenwerte Richter[\LINK]. Die Gerichte erzeugen 1 bis 4 Justiz mehr.</German>
+		<English>[COLOR_TECH_TEXT]Benjamin Kissam[COLOR_REVERT] brings two [LINK=UNIT_STATESMAN]statesmen[\LINK]. Town hall, city hall and government palace produce 1 to 3 more bells.</English>
+		<German>[COLOR_TECH_TEXT]Benjamin Kissam[COLOR_REVERT] bringt zwei [LINK=UNIT_STATESMAN]Staatsmänner[\LINK]. Stadthalle, Rathaus und Regierungspalast erzeugen 1 bis 3 Glocken mehr.</German>
 	</TEXT>
 	<!-- JUAN_DE_PAREJA -->
 	<TEXT>

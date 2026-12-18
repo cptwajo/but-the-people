@@ -11,7 +11,7 @@ Colonization Casual baut auf **But the People (BTP)** auf, einer schlanken Fassu
 | Waren | 16 Handelswaren | 24 Handelswaren (BTP selbst rund 60); Rohstoffe werden in Gebäuden veredelt, oft in mehreren Stufen |
 | Ausrüstung | Siedler brauchen nichts, Pioniere Eisenwaren | Siedlungsgründer brauchen Nahrung, Holz, Pferde und Eisenwaren; Pioniere Proviant und Eisenwaren |
 | Märkte | Europa, ein Preis für alle | jeder König eigene Preise, schwach gekoppelt; dazu Afrika und Port Royal (`Umschalt`+`F2`, `Strg`+`F2`) und ein Binnenmarkt |
-| Kolonien | Nahrung, Glocken, Kreuze | dazu Gesundheit (Küste und Hügel helfen), Zufriedenheit (Unruhen oder Feste), Kriminalität und Ordnung |
+| Kolonien | Nahrung, Glocken, Kreuze | dazu Zufriedenheit (Unruhen oder Feste); Gesundheit, Kriminalität und Justiz aus BTP sind in Casual seit 0.26 abgeschaltet |
 | Experten | durch Schule, Ureinwohner, Europa | dazu Lernen durch Arbeit: nach einigen Runden im Beruf; ein Lehrer beschleunigt das |
 | Ereignisse | wenige | über tausend; abschaltbar mit der Spieloption **Keine Zufallsereignisse** |
 
@@ -41,12 +41,12 @@ Die Liste prüft den Spielstand und hakt Aufgaben von selbst ab. Gezeigt wird di
 2. Bürger auf Nahrung und Holz
 3. Zimmermann in die Zimmerei
 4. Späher zu den Dörfern schicken
-5. Kolonisten im Dorf lernen lassen
-6. Erste Ladung in Europa verkaufen
-7. Fischer oder Bauer kaufen (Europa)
-8. Zweite Kolonie auf grauem Feld
-9. Pionier: Straße, erstes Sonderfeld
-10. Lagerhaus bauen
+5. Zimmermeister und Holzfäller kaufen
+6. Sägewerk und Dorfschmiede bauen
+7. Kolonisten im Dorf lernen lassen
+8. Erste Ladung in Europa verkaufen
+9. Zweite Kolonie auf grauem Feld
+10. Pionier: Straße, erstes Sonderfeld
 11. Plan der Hauptstadt bestätigen
 12. Wagen bauen
 

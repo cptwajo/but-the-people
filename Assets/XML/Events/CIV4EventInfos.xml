@@ -15583,7 +15583,7 @@
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
-			<iHealth>-2</iHealth>
+			<iHealth>0</iHealth>
 			<UnitClass>UNITCLASS_INDENTURED_SERVANT</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
@@ -15599,7 +15599,7 @@
 			<iRevoltTurns>0</iRevoltTurns>
 			<iMinPillage>0</iMinPillage>
 			<iMaxPillage>0</iMaxPillage>
-			<iFood>-10</iFood>
+			<iFood>-40</iFood>
 			<iFoodPercent>0</iFoodPercent>
 			<FeatureType>NONE</FeatureType>
 			<iFeatureChange>0</iFeatureChange>
@@ -15766,7 +15766,7 @@
 			<bGoldToPlayer>0</bGoldToPlayer>
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
-			<iHealth>-2</iHealth>
+			<iHealth>0</iHealth>
 			<UnitClass>UNITCLASS_CONVERTED_NATIVE</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
@@ -15782,7 +15782,7 @@
 			<iRevoltTurns>0</iRevoltTurns>
 			<iMinPillage>0</iMinPillage>
 			<iMaxPillage>0</iMaxPillage>
-			<iFood>0</iFood>
+			<iFood>-20</iFood>
 			<iFoodPercent>0</iFoodPercent>
 			<FeatureType>NONE</FeatureType>
 			<iFeatureChange>0</iFeatureChange>
@@ -18939,7 +18939,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_DOCTOR</UnitClass>
+			<UnitClass>UNITCLASS_STATESMAN</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -23179,7 +23179,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_DOCTOR</UnitClass>
+			<UnitClass>UNITCLASS_PREACHER</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -32115,7 +32115,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_DOCTOR</UnitClass>
+			<UnitClass>UNITCLASS_STATESMAN</UnitClass>
 			<iNumFreeUnits>2</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -65371,7 +65371,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_DOCTOR</UnitClass>
+			<UnitClass>UNITCLASS_FARMER</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>
@@ -65437,7 +65437,7 @@
 			<iRandomGold>0</iRandomGold>
 			<iCulture>0</iCulture>
 			<iHealth>0</iHealth>
-			<UnitClass>UNITCLASS_JUDGE</UnitClass>
+			<UnitClass>UNITCLASS_STATESMAN</UnitClass>
 			<iNumFreeUnits>1</iNumFreeUnits>
 			<bDisbandUnit>0</bDisbandUnit>
 			<iUnitExperience>0</iUnitExperience>

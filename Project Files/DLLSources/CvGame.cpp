@@ -6186,6 +6186,15 @@ int CvGame::getCultureLevelThreshold(CultureLevelTypes eCultureLevel, PlayerType
 	if (ePlayer != NO_PLAYER)
 	{
 		CvPlayer &kPlayer = GET_PLAYER(ePlayer);
+		// Casual 0.26: the borders of the colonies grow faster, the late rings are within reach; natives as before
+		if (kPlayer.isPlayable() || kPlayer.isEurope())
+		{
+			static const int aiColonyPercent[] = { 100, 100, 50, 50, 40, 12, 4 };
+			if (eCultureLevel >= 0 && eCultureLevel < (int)(sizeof(aiColonyPercent) / sizeof(aiColonyPercent[0])))
+			{
+				iThreshold = iThreshold * aiColonyPercent[eCultureLevel] / 100;
+			}
+		}
 		for (int iTrait = 0; iTrait < GC.getNumTraitInfos(); ++iTrait)
 		{
 			TraitTypes eTrait = (TraitTypes)iTrait;
@@ -8002,10 +8011,13 @@ int CvGame::calculateSyncChecksum(CvString* pLogString) const
 	// difference. Same DLL on every machine -> same constant -> no effect; a different build shows
 	// "Out of Sync" on the first turn instead of hours later.
 	iValue += CASUAL_DLL_BUILD;
+	// Casual 0.26: same for the global defines (base game XML, CustomAssets)
+	iValue += CasualEconomy::dataFingerprint();
 
 	if (pLogString != NULL)
 	{
 		*pLogString += CvString::format("Casual DLL build = %d\n", CASUAL_DLL_BUILD);
+		*pLogString += CvString::format("Casual defines = %d\n", CasualEconomy::dataFingerprint());
 		// doesn't look right that iValue should change if logging is enabled - Nightinggale
 		/*
 		iValue += getMapRand().getSeed();

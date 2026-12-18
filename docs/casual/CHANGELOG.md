@@ -440,3 +440,33 @@ Nur Mehrspieler: Ursachen für „Out of Sync“ (OOS) behoben. Regeln und Werte
 | Negativer Lagerbestand | CvCity.cpp (setYieldStored) | Meldungsfenster hielt die Partie für alle an | im Netzspiel kein Fenster, Bestand 0 |
 | Einheiten ohne Feld, leere Einheitenart | CvUnit.cpp (canDefend, writeDesyncLog), CvPlayer.cpp (addRevolutionEuropeUnit) | Absturz möglich | abgefangen |
 | Build | CasualVersion.h | CASUAL_DLL_BUILD 1450 | 1461 |
+
+### Version 0.26
+
+Anlass: Testpartie vom 18.12.2026. Stabiler, aber ein OOS; das Spiel war zu lang und zu verschachtelt.
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Gesundheit, Justiz, Kriminalität | CasualEconomy.cpp (isYieldDisabled, isProfessionDisabled, isBuildingDisabled, isExpertDisabled), CvCity.cpp, CvInfos.cpp | ab Größe 8 bzw. 12 wirksam | in jeder Partie aus: Werte immer 0, keine Wirkung auf Wachstum, Zufriedenheit und Gold; Arztpraxis, zwei Krankenhäuser, Brunnen, Friedhof, vier Gerichte und Gefängnis nicht baubar; Berufe Heiler und Richter sowie Arzt und Richter als Einheit weg. Alte Spielstände laden; dort arbeitende Heiler und Richter werden neu eingeteilt, stehende Gebäude wirken nicht mehr |
+| Bauzeit | CIV4GameSpeedInfo.xml `iConstructPercent` | S 35, M 50, L 75 | S 25, M 35, L 55 |
+| Automatik: Reihenfolge | CvCityAI.cpp (AI_casualChooseHammerBase, AI_casualIsTooEarly), CasualEconomy.cpp (Baulisten der Rollen) | Bäckerei stand früh auf der Liste; ohne Rolle entschied nur die alte KI-Bewertung | erst Hämmer (Zimmerei, Lagerhaus, Stadthalle, Sägewerk), dann Eisenwaren (Dorfschmiede), dann Dorfmarkt, dann Waren; in Bergstädten mit Silber kommt der Silberschmied vorher; Bäckerei erst ab Größe 8 und mit Sägewerk |
+| Automatik: Werkstätten ohne Rohstoff | CvCityAI.cpp (AI_casualIsIdleWorkshop) | baute eine Werkstatt nach der anderen | nur, wenn der Rohstoff erzeugt oder importiert wird oder 50 Stück lagern; vor Sägewerk und Schmiede gar keine außer Silber |
+| Automatik: Werkzeugmacher | CvCityAI.cpp (AI_casualToolMakers) | Schmiede blieb oft leer | ab 4 Einwohnern gräbt einer Erz und einer schmiedet, solange weniger als 60 Eisenwaren lagern; Experten und gesperrte Bürger bleiben, wo sie sind |
+| Automatik: viel Holz | CvCityAI.cpp (AI_casualSmallColonyLumber) | Holzfäller arbeitete bei vollem Lager weiter | ab 100 Holz hilft er als Zimmermann (Experten ausgenommen) |
+| Baukosten später Stufen | CIV4BuildingInfos.xml | bis 1300 Hämmer und 450 Eisenwaren | was über 150 Hämmer und 50 Eisenwaren hinausgeht, kostet nur noch die Hälfte (106 Werte) |
+| Stadthalle und Sägewerk | CIV4BuildingInfos.xml | 20 und 50 Eisenwaren | keine: beide stehen vor der Schmiede |
+| Grenzen | CvGame.cpp (getCultureLevelThreshold) | Kulturstufen 100, 300, 1000, 10000, 100000 (mal Tempo) | für Kolonialmächte 50, 150, 400, 1200, 4000 (mal Tempo); Ureinwohner unverändert |
+| Lernen durch Arbeit | CvCity.cpp (casualReturnToWork) | der neue Experte stand danach vor der Stadt | bleibt an seinem Arbeitsplatz (nur menschliche Spieler) |
+| Wachstum | CvCity.cpp (doGrowth) | der neue Kolonist stand vor der Stadt | zieht ein, wenn mindestens ein Bürger automatisch arbeitet und die Kolonie mindestens 2 Nahrung Überschuss hat |
+| Lagebild: Erste Schritte | CasualDashboard.py, CIV4GameText_Casual_Lagebild.xml | „Fischer oder Bauer kaufen“, „Lagerhaus bauen“ | „Zimmermeister und Holzfäller kaufen“ (Schritt 5), „Sägewerk und Dorfschmiede bauen“ (Schritt 6); Bauvorschläge in derselben Reihenfolge wie die Automatik |
+| Automatik: College und Universität | CasualEconomy.cpp (isUniversityCity) | nie (Rollen) oder in jeder Kolonie (ohne Rolle) | in einer Kolonie je Spieler: der am weitesten fortgeschrittenen |
+| Automatischer Späher | CvUnitAI.cpp (AI_casualVisitVillage) | erkundete Felder, Dörfer nur zufällig am Weg | geht zum nächsten bekannten Dorf ohne Häuptlingsgespräch, spricht, geht weiter; danach Erkundung |
+| Eigenschaften und Gründerväter | CIV4TraitInfos.xml, CIV4FatherInfos.xml | Boni auf Gesundheit und Justiz | Genügsam: Nahrung +1 statt Gesundheit +2; Kultiviert: Justiz +2 und +25 % entfallen; Landwirtschaftlich: kein Brunnen; Rush und Monardes: Bildung +25 %; Kissam: zwei Staatsmänner, Glocken +1/+2/+3 in Stadthalle, Rathaus und Regierungspalast; Rush: Staatsmann statt Arzt |
+| Ereignisse | CIV4EventInfos.xml, CvRandomEventInterface.py, XML_AUTO_UTF8_EventInfo.xml | fünf Ereignisse schenkten Arzt oder Richter, zwei kosteten Gesundheit, eines brauchte einen Richter | Staatsmann, Prediger oder Bauer; kranke Einwanderer kosten 40 (vorher 10), kranke Ureinwohner 20 Nahrung; „Freiheit oder Tod“ braucht einen Staatsmann |
+| Erfolge | CIV4AchieveInfos.xml | fünf Erfolge für Arzt, Arztpraxis, Richter, Justiz | `bActive` 0 |
+| Anzeigen | CvMainInterface.py, CvDomesticAdvisor.py, HappinessAdvisor.py, CvPediaScreen.py, CvGameTextMgr.cpp, Texte | Spalten, Zeilen und Colopädie-Einträge zu Gesundheit, Justiz, Kriminalität | entfernt |
+| OOS: Schatz im Dorf | CvPlayer.cpp (doGoody) | Schatz erkannt über die Einstellung `TREASURE_UNITCLASS`, die nur in einer Datei des Grundspiels stand | erkannt an der Einheit selbst |
+| OOS: Grunddaten | 17 Dateien aus dem Grundspiel nach `Assets/XML` (GlobalDefines.xml, Kalender, Haltung, Klima, Spieloptionen und andere), ButThePeople.ini `NoCustomAssets` 0 | kamen von jedem Rechner selbst | liegen der Mod bei; `NoCustomAssets` 1 (die Datei liegt jetzt im Repo und im Paket, vorher legte das Spiel sie auf jedem Rechner selbst an) und zählt in `Casual-Pruefsumme` mit |
+| OOS: Zwischenspeicher | CvXMLLoadUtilitySet.cpp | XML-Daten konnten aus einem alten Zwischenspeicher kommen | werden immer frisch gelesen |
+| OOS: Prüfzahl | CasualEconomy.cpp (dataFingerprint), CvGame.cpp | unterschiedliche Einstellungen fielen erst auf, wenn sie wirkten | Teil der Prüfsumme: fällt in Runde 1 auf |
+| Build | CasualVersion.h | CASUAL_DLL_BUILD 1461 | 1470 |

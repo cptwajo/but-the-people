@@ -286,6 +286,7 @@ protected:
 	int AI_explorePlotValue(CvPlot* pPlot, bool bImportantOnly = false) const;
 	bool AI_explore(bool bFavorOpenBorders = false);
 	bool AI_exploreRange(int iRange);
+	bool AI_casualVisitVillage(); // Casual 0.26: automated scout of a human player: next village to talk to
 	bool AI_exploreFromShip(int iMaxPath);
 	bool AI_exploreCoast(int iRange);
 	bool AI_exploreOcean(int iRange);

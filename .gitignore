@@ -11,6 +11,8 @@
 *.log
 *.vcxprojAssemblyReference.cache
 *.ini
+# Casual: liegt der Mod bei, sonst legt das Spiel sie mit NoCustomAssets = 0 an
+!/ButThePeople.ini
 *.bak
 .DS_Store
 .DS_Store?

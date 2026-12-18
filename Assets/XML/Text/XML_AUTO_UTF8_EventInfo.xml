@@ -656,10 +656,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_DISEASED_NATIVES_FOLLOW_UP_2</Tag>
-		<English>A man with such valuable knowledge cannot be left wandering in the wilderness. He must stay in our city and cure the sick there.</English>
-		<French>Nous avons besoin d'un homme disposant de telles qualification. Il vaut mieux qu'il reste dans notre ville et y soigne nos malades.</French>
-		<German>Ein Mann mit solch wertvollem Wissen, können wir nicht einfach in die Wildnis lassen. Er soll in userer Stadt bleiben und die Kranken dort heilen.</German>
-		<Russian>Человека с такими ценными знаниями нельзя оставлять блуждать по пустыне. Он должен остаться в нашем городе и лечить там больных.</Russian>
+		<English>A man with such valuable knowledge cannot be left wandering in the wilderness. He must stay in our city and comfort the people there.</English>
+		<German>Einen Mann mit solch wertvollem Wissen können wir nicht einfach in die Wildnis lassen. Er soll in unserer Stadt bleiben und den Menschen dort beistehen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_DRUNKEN_FISHER_1</Tag>
@@ -869,10 +867,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FIRST_UNIVERSITY_3</Tag>
-		<English>What we need most is a medical doctor.</English>
-		<French>Ce dont nous avons le plus besoin est un médecin. Nos soins doivent se développer.</French>
-		<German>Was wir am dringendsten benötigen, ist ein Mediziner.</German>
-		<Russian>Больше всего нам нужен врач.</Russian>
+		<English>What we need most is a statesman.</English>
+		<German>Was wir am dringendsten benötigen, ist ein Staatsmann.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FIRST_WHEELWRIGHT_1</Tag>
@@ -2736,17 +2732,13 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_COLONY_GROWTH_DONE_1</Tag>
-		<English>Fighting disease is a priority. Call for a doctor immediately!</English>
-		<French>La lutte contre la maladie est une priorité. Appelez immédiatement un médecin!</French>
-		<German>Die Bekämpfung von Krankheiten hat Priorität. Rufen Sie sofort einen Arzt!</German>
-		<Russian>Борьба с болезнью является приоритетом. Немедленно вызывайте врача!</Russian>
+		<English>So many mouths to feed! Call for an experienced farmer immediately!</English>
+		<German>So viele Münder müssen satt werden! Rufen Sie sofort einen erfahrenen Bauern!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_COLONY_GROWTH_DONE_2</Tag>
-		<English>Thefts, shakedowns and other shady business are taking place in broad daylight. We need a judge to restore order!</English>
-		<French>Les vols et autres affaires louches ont lieu en plein jour. Il nous faut un juge pour rétablir l'ordre!</French>
-		<German>Diebstähle und andere dubiose Geschäfte geschehen am helllichten Tag. Wir brauchen einen Richter, der die Ordnung wiederherstellt!</German>
-		<Russian>Кражи и другие тёмные дела происходят средь бела дня! Нам срочно нужен судья, чтобы восстановить порядок!</Russian>
+		<English>The colony has outgrown its old council. We need a statesman!</English>
+		<German>Die Kolonie ist ihrem alten Rat über den Kopf gewachsen. Wir brauchen einen Staatsmann!</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_ECCENTRIC_ARCHITECT_1</Tag>

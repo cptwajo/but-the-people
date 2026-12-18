@@ -333,12 +333,20 @@ protected:
 	bool AI_casualDefenceThreat() const; // Casual: declaration, enemy land unit or loaded enemy ship near the city
 	bool AI_casualIsDefenceProduction() const; // Casual: the queue makes a fortification or an artillery
 	bool AI_casualToolsReady(int iToolsNeeded) const;
+	bool AI_casualIsTooEarly(BuildingTypes eBuilding) const; // Casual 0.26: provisions wait for the production base
+	bool AI_casualIsIdleWorkshop(BuildingTypes eBuilding) const;	// Casual 0.26: workshop without raw goods
+	bool AI_casualPushFirstBuilding(const std::vector<BuildingClassTypes>& aeClasses); // Casual 0.26: first entry that can be built now
+	bool AI_casualChooseHammerBase(); // Casual 0.26: automated human city without a role
 	bool AI_casualReforestTarget(const CvPlot* pPlot) const;
 	const CvPlot* AI_casualFindReforestTarget() const;
 	int AI_casualPendingForestClears(const CvPlot* pExcludePlot) const;
 	int AI_casualYieldValue(YieldTypes eYield, int iAmount, bool bInput) const;
 	void AI_casualBasicNeedsFollowUp(bool bHadCarpenter);
 	void AI_casualSmallColonyLumber(bool bHadCarpenter);	// Casual 0.20: lumberjack + carpenter of young colonies without a role
+	void AI_casualBasicNeeds(bool bHadCarpenter);
+	bool AI_casualNeedsToolMakers() const;
+	void AI_casualToolMakers();	// Casual 0.26: ore and blacksmith while tools are short
+	bool AI_casualAddPlotWorker(YieldTypes eYield, CvUnit* pForceUnit);
 	ProfessionTypes AI_casualNextBasicNeed() const;
 	ProfessionTypes AI_casualIndoorProfession(YieldTypes eYield) const;	// Casual: first citizen building profession making eYield
 	CvUnit* AI_casualPickCitizen(ProfessionTypes eProfession) const;

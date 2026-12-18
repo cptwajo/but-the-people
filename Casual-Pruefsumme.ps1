@@ -1,7 +1,7 @@
 # Colonization Casual: Pruefsumme dieser Installation (fuer Mehrspieler-Partien)
 #
 # Bildet einen SHA256 ueber alles, was im Spiel gleich sein muss:
-#   Assets\CvGameCoreDLL.dll, Assets\XML\**, Assets\Python\** (ohne *.pyc, __pycache__), PrivateMaps\**
+#   ButThePeople.ini, Assets\CvGameCoreDLL.dll, Assets\XML\**, Assets\Python\** (ohne *.pyc, __pycache__), PrivateMaps\**
 # Reihenfolge: relativer Pfad (Schraegstriche, ordinal ohne Gross/Klein sortiert); je Datei gehen
 # Pfad und Inhalt in die Summe. Git-Hilfsdateien (.gitattributes, .gitignore, .editorconfig) zaehlen
 # nicht, sie fehlen in den Paketen.
@@ -30,6 +30,12 @@ if (Test-Path -LiteralPath $sDll) {
 	$aFiles.Add($sDll)
 } else {
 	Write-Host "WARNUNG: Assets\CvGameCoreDLL.dll fehlt." -ForegroundColor Red
+}
+$sIni = Join-Path $ModDir "ButThePeople.ini"
+if (Test-Path -LiteralPath $sIni) {
+	$aFiles.Add($sIni)
+} else {
+	Write-Host "WARNUNG: ButThePeople.ini fehlt." -ForegroundColor Red
 }
 foreach ($sSub in @("Assets\XML", "Assets\Python", "PrivateMaps")) {
 	$sDir = Join-Path $ModDir $sSub

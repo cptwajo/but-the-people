@@ -179,27 +179,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_BUY</Tag>
-		<English>Buy a fisherman or farmer (Europe)</English>
-		<French>Buy a fisherman or farmer (Europe)</French>
-		<German>Fischer oder Bauer kaufen (Europa)</German>
-		<Italian>Buy a fisherman or farmer (Europe)</Italian>
-		<Spanish>Buy a fisherman or farmer (Europe)</Spanish>
+		<English>Buy master carpenter and lumberjack</English>
+		<French>Buy master carpenter and lumberjack</French>
+		<German>Zimmermeister und Holzfäller kaufen</German>
+		<Italian>Buy master carpenter and lumberjack</Italian>
+		<Spanish>Buy master carpenter and lumberjack</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_BUY_DO</Tag>
-		<English>Open the Europe screen (F2), buy an Expert Fisherman or Expert Farmer and put him on your ship.</English>
-		<French>Open the Europe screen (F2), buy an Expert Fisherman or Expert Farmer and put him on your ship.</French>
-		<German>Öffne den Europa-Bildschirm (F2), kauf einen Erfahrenen Fischer oder Erfahrenen Bauern und setz ihn auf dein Schiff.</German>
-		<Italian>Open the Europe screen (F2), buy an Expert Fisherman or Expert Farmer and put him on your ship.</Italian>
-		<Spanish>Open the Europe screen (F2), buy an Expert Fisherman or Expert Farmer and put him on your ship.</Spanish>
+		<English>Open the Europe screen (F2), buy a Master Carpenter and an Expert Lumberjack and put both on your ship. Short of gold: the lumberjack first, he is cheaper and also sold in Africa.</English>
+		<French>Open the Europe screen (F2), buy a Master Carpenter and an Expert Lumberjack and put both on your ship. Short of gold: the lumberjack first, he is cheaper and also sold in Africa.</French>
+		<German>Öffne den Europa-Bildschirm (F2), kauf einen Zimmermeister und einen Erfahrenen Holzfäller und setz beide auf dein Schiff. Reicht das Gold nicht: zuerst den Holzfäller, er ist billiger und auch in Afrika zu haben.</German>
+		<Italian>Open the Europe screen (F2), buy a Master Carpenter and an Expert Lumberjack and put both on your ship. Short of gold: the lumberjack first, he is cheaper and also sold in Africa.</Italian>
+		<Spanish>Open the Europe screen (F2), buy a Master Carpenter and an Expert Lumberjack and put both on your ship. Short of gold: the lumberjack first, he is cheaper and also sold in Africa.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_BUY_WHY</Tag>
-		<English>A food expert feeds several colonists, so your colony grows faster.</English>
-		<French>A food expert feeds several colonists, so your colony grows faster.</French>
-		<German>Ein Nahrungs-Experte ernährt mehrere Kolonisten, so wächst deine Kolonie schneller.</German>
-		<Italian>A food expert feeds several colonists, so your colony grows faster.</Italian>
-		<Spanish>A food expert feeds several colonists, so your colony grows faster.</Spanish>
+		<English>Hammers come first: every building needs them, and both experts make far more than a plain colonist.</English>
+		<French>Hammers come first: every building needs them, and both experts make far more than a plain colonist.</French>
+		<German>Hämmer zuerst: Jedes Gebäude braucht sie, und beide Experten schaffen deutlich mehr als ein einfacher Kolonist.</German>
+		<Italian>Hammers come first: every building needs them, and both experts make far more than a plain colonist.</Italian>
+		<Spanish>Hammers come first: every building needs them, and both experts make far more than a plain colonist.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_SECOND</Tag>
@@ -250,28 +250,28 @@
 		<Spanish>Roads make wagons faster. An improved field yields more every turn.</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CASUAL_LAGE_WAREHOUSE</Tag>
-		<English>Build a Storage House</English>
-		<French>Build a Storage House</French>
-		<German>Lagerhaus bauen</German>
-		<Italian>Build a Storage House</Italian>
-		<Spanish>Build a Storage House</Spanish>
+		<Tag>TXT_KEY_CASUAL_LAGE_BASE</Tag>
+		<English>Lumber Mill and Blacksmith's House</English>
+		<French>Lumber Mill and Blacksmith's House</French>
+		<German>Sägewerk und Dorfschmiede bauen</German>
+		<Italian>Lumber Mill and Blacksmith's House</Italian>
+		<Spanish>Lumber Mill and Blacksmith's House</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CASUAL_LAGE_WAREHOUSE_DO</Tag>
-		<English>Double-click your colony and pick Storage House in the build list.</English>
-		<French>Double-click your colony and pick Storage House in the build list.</French>
-		<German>Doppelklick auf deine Kolonie und in der Bauliste Lagerhaus wählen.</German>
-		<Italian>Double-click your colony and pick Storage House in the build list.</Italian>
-		<Spanish>Double-click your colony and pick Storage House in the build list.</Spanish>
+		<Tag>TXT_KEY_CASUAL_LAGE_BASE_DO</Tag>
+		<English>In your first colony build Town Hall, Lumber Mill and Blacksmith's House in this order, or switch on automatic production, it does the same. Then put one colonist on ore and one into the smithy.</English>
+		<French>In your first colony build Town Hall, Lumber Mill and Blacksmith's House in this order, or switch on automatic production, it does the same. Then put one colonist on ore and one into the smithy.</French>
+		<German>Bau in deiner ersten Kolonie nacheinander Stadthalle, Sägewerk und Dorfschmiede oder schalte die automatische Produktion ein, sie macht dasselbe. Danach gräbt ein Kolonist Erz, einer arbeitet in der Schmiede.</German>
+		<Italian>In your first colony build Town Hall, Lumber Mill and Blacksmith's House in this order, or switch on automatic production, it does the same. Then put one colonist on ore and one into the smithy.</Italian>
+		<Spanish>In your first colony build Town Hall, Lumber Mill and Blacksmith's House in this order, or switch on automatic production, it does the same. Then put one colonist on ore and one into the smithy.</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CASUAL_LAGE_WAREHOUSE_WHY</Tag>
-		<English>Above the storage limit half the surplus spoils every turn. The Storage House holds more; its expansions sell what spoils.</English>
-		<French>Above the storage limit half the surplus spoils every turn. The Storage House holds more; its expansions sell what spoils.</French>
-		<German>Über der Lagergrenze verdirbt jede Runde die Hälfte des Überschusses. Das Lagerhaus fasst mehr, seine Erweiterungen verkaufen, was verdirbt.</German>
-		<Italian>Above the storage limit half the surplus spoils every turn. The Storage House holds more; its expansions sell what spoils.</Italian>
-		<Spanish>Above the storage limit half the surplus spoils every turn. The Storage House holds more; its expansions sell what spoils.</Spanish>
+		<Tag>TXT_KEY_CASUAL_LAGE_BASE_WHY</Tag>
+		<English>First hammers, then tools, then goods. Only silver is worth it right away. The larger buildings need tools, and a Village Market makes your borders grow.</English>
+		<French>First hammers, then tools, then goods. Only silver is worth it right away. The larger buildings need tools, and a Village Market makes your borders grow.</French>
+		<German>Erst Hämmer, dann Eisenwaren, dann Waren. Nur Silber lohnt sich sofort. Größere Gebäude brauchen Eisenwaren, und ein Dorfmarkt lässt deine Grenzen wachsen.</German>
+		<Italian>First hammers, then tools, then goods. Only silver is worth it right away. The larger buildings need tools, and a Village Market makes your borders grow.</Italian>
+		<Spanish>First hammers, then tools, then goods. Only silver is worth it right away. The larger buildings need tools, and a Village Market makes your borders grow.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_LAGE_CONFIRM</Tag>
@@ -827,14 +827,6 @@
 		<Spanish>You have no scout yet. Buy one in the Europe screen (F2) and bring him over with your ship, or give a colonist horses in the colony screen to make him a scout.</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_CASUAL_LAGE_BUY_HAVE</Tag>
-		<English>Food expert: there from the start</English>
-		<French>Food expert: there from the start</French>
-		<German>Nahrungs-Experte: schon da</German>
-		<Italian>Food expert: there from the start</Italian>
-		<Spanish>Food expert: there from the start</Spanish>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_CASUAL_CARD_T_PICKUP</Tag>
 		<English>new goods to pick up: %s1</English>
 		<French>new goods to pick up: %s1</French>
@@ -1348,11 +1340,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_SLOW_GROWTH_REC</Tag>
-		<English>A new colonist needs %d1 food in your colonies now (depends on speed and health); with the usual +2 surplus that is %d2 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</English>
-		<French>A new colonist needs %d1 food in your colonies now (depends on speed and health); with the usual +2 surplus that is %d2 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</French>
-		<German>Ein neuer Kolonist braucht in deinen Kolonien jetzt %d1 Nahrung (hängt von Tempo und Gesundheit ab); mit den üblichen +2 Überschuss sind das %d2 Runden. Kolonien wachsen vor allem durch neue Leute: Einwanderer für Kreuze (Kirche, Prediger), in Europa gekaufte Kolonisten, Ureinwohner, die sich anschließen, und ausgebildete Experten. Ein Fischer oder Bauer auf einem guten Feld beschleunigt nur eine Kolonie.</German>
-		<Italian>A new colonist needs %d1 food in your colonies now (depends on speed and health); with the usual +2 surplus that is %d2 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</Italian>
-		<Spanish>A new colonist needs %d1 food in your colonies now (depends on speed and health); with the usual +2 surplus that is %d2 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</Spanish>
+		<English>A new colonist needs %d1 food in your colonies now (depends on speed); with the usual +2 surplus that is %d2 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</English>
+		<French>A new colonist needs %d1 food in your colonies now (depends on speed); with the usual +2 surplus that is %d2 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</French>
+		<German>Ein neuer Kolonist braucht in deinen Kolonien jetzt %d1 Nahrung (hängt vom Tempo ab); mit den üblichen +2 Überschuss sind das %d2 Runden. Kolonien wachsen vor allem durch neue Leute: Einwanderer für Kreuze (Kirche, Prediger), in Europa gekaufte Kolonisten, Ureinwohner, die sich anschließen, und ausgebildete Experten. Ein Fischer oder Bauer auf einem guten Feld beschleunigt nur eine Kolonie.</German>
+		<Italian>A new colonist needs %d1 food in your colonies now (depends on speed); with the usual +2 surplus that is %d2 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</Italian>
+		<Spanish>A new colonist needs %d1 food in your colonies now (depends on speed); with the usual +2 surplus that is %d2 turns. Colonies grow mainly through new people: immigrants for crosses (church, preacher), colonists bought in Europe, natives who join, and trained experts. A fisherman or farmer on a good plot only speeds up one colony.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_NO_SHIP</Tag>

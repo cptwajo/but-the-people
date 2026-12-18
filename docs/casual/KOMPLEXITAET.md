@@ -21,7 +21,9 @@ Stand 15.12., nach dem Warenumbau. Vergleich mit dem Original-Colonization (2008
 - **Zufriedenheit**: Ab Größe 3 entsteht Unzufriedenheit; Taverne, Saloon, Theater, Oper und Unterhalter halten dagegen. Zu viel Unzufriedenheit gibt Unruhe (Stadt brennt, Produktion steht).
 - **Verbrechen und Justiz**: Ab Größe 12; vier Gerichte, Gefängnis und Richter halten dagegen. Verbrechen kostet Gold.
 
-**Vorschlag: entschärfen statt streichen.** Gesundheit und Unzufriedenheit erst ab Größe 8 (heute 3), Verbrechen bleibt ab 12. Kleine und mittlere Städte spielen sich dann wie im Grundspiel; wer groß baut, braucht die Gebäude. Nur zwei Werte in `GlobalDefinesAlt.xml`, leicht rückgängig zu machen.
+**Stand 0.26: Gesundheit sowie Verbrechen und Justiz sind ganz abgeschaltet** (Wunsch von wajo nach der Testpartie vom 18.12.2026); Zufriedenheit bleibt. Der ursprüngliche Vorschlag für 0.10 war:
+
+**Entschärfen statt streichen.** Gesundheit und Unzufriedenheit erst ab Größe 8 (heute 3), Verbrechen bleibt ab 12. Kleine und mittlere Städte spielen sich dann wie im Grundspiel; wer groß baut, braucht die Gebäude. Nur zwei Werte in `GlobalDefinesAlt.xml`, leicht rückgängig zu machen.
 
 ### 2. Vierte und fünfte Ausbaustufen
 Große Eisenwarenfabrik, Großes Zeughaus, Holzmanufaktur, Kathedrale + Kathedrale des Erzbischofs, Elitehochschule, Marinehafen, Zitadelle + Große Bastion, Zentrales Zollamt, Überregionaler Kolonialmarkt, Pferdewechselstation. Im Grundspiel endet jede Reihe nach drei Stufen.

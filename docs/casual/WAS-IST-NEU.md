@@ -15,7 +15,7 @@ Im Spiel steht eine Kurzfassung in der Zivilopädie unter **Konzepte → Casual:
 | Waren | 16 Handelswaren | rund 60; Rohstoffe werden in Gebäuden veredelt, oft in mehreren Stufen |
 | Ausrüstung | Siedler brauchen nichts, Pioniere Eisenwaren | Siedlungsgründer brauchen Nahrung, Holz, Pferde und Eisenwaren; Pioniere Proviant und Eisenwaren |
 | Märkte | Europa, ein Preis für alle | jeder König eigene Preise; dazu Afrika, Port Royal und ein Binnenmarkt |
-| Kolonien | Nahrung, Glocken, Kreuze | dazu Gesundheit, Zufriedenheit, Kriminalität und Ordnung |
+| Kolonien | Nahrung, Glocken, Kreuze | dazu Gesundheit, Zufriedenheit, Kriminalität und Justiz (in Casual seit 0.26 nur noch Zufriedenheit) |
 | Experten | Schule, Ureinwohner, Europa | dazu Lernen durch Arbeit nach einigen Runden im Beruf |
 | Ereignisse | wenige | über tausend; abschaltbar mit der Spieloption **Keine Zufallsereignisse** |
 | Karten | Kartenskripte des Originals | eigenes Skript **FaireWeatherTweakEx** mit vielen Einstellungen (Größe, Inseln, Landmasse, Flüsse) |
@@ -130,6 +130,18 @@ Außerdem:
 ### Neu in 0.25
 
 - **Mehrspieler:** Mehrere Ursachen für „Out of Sync“ sind behoben: beim Beitreten, beim Laden, bei Ereignissen, durch das Baufenster, durch die geöffnete Stadtansicht und bei der automatischen Bürgerverteilung. Alle müssen die neue Version installieren.
+
+### Neu in 0.26
+
+- **Gesundheit, Justiz und Kriminalität sind weg:** keine Arztpraxis, Krankenhäuser, Brunnen, Friedhöfe, Gerichte und Gefängnisse mehr, keine Heiler und Richter, keine Abzüge dadurch. Das sind zehn Gebäude weniger je Kolonie. Zufriedenheit bleibt.
+- **Schneller bauen:** Gebäude kosten auf jeder Casual-Stufe rund 30 % weniger Hämmer, große Gebäude noch deutlich weniger (Rathaus, Universität, Fabriken). Stadthalle und Sägewerk brauchen keine Eisenwaren mehr.
+- **Erst Hämmer, dann Eisenwaren, dann Waren:** In dieser Reihenfolge baut die Automatik (Zimmerei, Lagerhaus, Stadthalle, Sägewerk, Dorfschmiede, Dorfmarkt), schlägt das Lagebild vor und läuft „Erste Schritte“. Ausnahme ist Silber: Das lohnt sich sofort. Werkstätten ohne Rohstoff baut die Automatik nicht mehr, Proviant (Bäckerei) erst ab 8 Einwohnern.
+- **Zuerst kaufen:** Zimmermeister und Erfahrenen Holzfäller. Das steht jetzt auch als Schritt im Lagebild.
+- **Grenzen wachsen schneller:** Die erste Erweiterung braucht halb so viel Kultur, die späten Stufen sind überhaupt erst erreichbar. Kultur bringen Rathaus-Stufen, Markt, Kirche, Schule und Druckerpresse.
+- **Niemand steht mehr vor dem Tor:** Wer durch Arbeit zum Experten wird, bleibt an seinem Platz. Neue Kolonisten ziehen von selbst ein, wenn das Spiel die Bürger verteilt und genug Nahrung da ist. Wer sie für eine neue Kolonie braucht, zieht sie wie gewohnt aus der Stadtansicht heraus.
+- **College und Universität** baut die Automatik nur noch in einer Kolonie, dort aber wirklich.
+- **Automatischer Späher:** geht zuerst gezielt in jedes bekannte Dorf und spricht mit dem Häuptling, danach erkundet er.
+- **Mehrspieler:** Die Mod bringt alle spielentscheidenden Grunddaten selbst mit und liest keine alten Zwischenspeicher mehr. Hat ein Rechner trotzdem andere Daten, meldet das Spiel das sofort in der ersten Runde.
 
 ## 3. Was gleich bleibt
 

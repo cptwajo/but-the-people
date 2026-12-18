@@ -7156,7 +7156,7 @@ def CheckJudgeInCity(argsList):
 		return False
 
 	# you could add checks for several Units like this
-	iUnitType = CvUtil.findInfoTypeNum('UNIT_JUDGE')
+	iUnitType = CvUtil.findInfoTypeNum('UNIT_STATESMAN')	# Casual 0.26: there are no judges any more
 	iUnitsCurrent = countUnitsInCityForCityTrigger(argsList, iUnitType)
 	if iUnitsCurrent == 0:
 		return False

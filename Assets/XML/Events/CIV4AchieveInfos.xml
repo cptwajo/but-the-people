@@ -3265,7 +3265,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_FIRST_DOCTOR</Type>
 		<Description>TXT_KEY_ACHIEVE_FIRST_DOCTOR</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_FIRST_DOCTOR_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_FIRST_DOCTOR_TEXT</BodyTextKey>
@@ -3296,7 +3296,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_THREE_DOCTORS</Type>
 		<Description>TXT_KEY_ACHIEVE_THREE_DOCTORS</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_THREE_DOCTORS_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_THREE_DOCTORS_TEXT</BodyTextKey>
@@ -3389,7 +3389,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_FIRST_MEDICAL_OFFICE</Type>
 		<Description>TXT_KEY_ACHIEVE_FIRST_MEDICAL_OFFICE</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_FIRST_MEDICAL_OFFICE_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_FIRST_MEDICAL_OFFICE_TEXT</BodyTextKey>
@@ -5000,7 +5000,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_JUDGES</Type>
 		<Description>TXT_KEY_ACHIEVE_JUDGES</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_JUDGES_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_JUDGES_TEXT</BodyTextKey>
@@ -5419,7 +5419,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_LAW_AND_ORDER</Type>
 		<Description>TXT_KEY_ACHIEVE_LAW_AND_ORDER</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_LAW_AND_ORDER_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_LAW_AND_ORDER_TEXT</BodyTextKey>

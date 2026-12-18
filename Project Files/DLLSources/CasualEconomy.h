@@ -24,12 +24,19 @@ namespace CasualEconomy
 {
 	// Casual 0.23: complexity level "Simple" (GAMEOPTION_SIMPLE_ECONOMY, fixed at game start): silverware, padded
 	// furniture, padded coats and festive clothes cannot be made. The four functions are the only place that knows
-	// the set; they keep no state (safe to call from the citizen threads) and are always false with the option off.
+	// the set; they keep no state (safe to call from the citizen threads) and are false for these goods with the option off.
 	// The goods themselves stay tradable (stock, Europe); only making them is off.
+	bool isUniversityCity(const CvCity* pCity);               // Casual 0.26: only this city goes on to college and university
 	bool isYieldDisabled(YieldTypes eYield);
 	bool isProfessionDisabled(ProfessionTypes eProfession);   // makes such a good (CvCivilizationInfo::isValidProfession)
 	bool isBuildingDisabled(BuildingTypes eBuilding);         // its citizens could only make such goods (CvPlayer::canConstruct)
 	bool isExpertDisabled(UnitTypes eUnit);                   // expert of such professions only (CvPlayer::pickBestImmigrant)
+
+	// Casual 0.26: YIELD_HEALTH, YIELD_LAW and YIELD_CRIME are disabled in every game, with their buildings,
+	// professions and experts (see also CvCity::getCityHealth, getCityLaw, getCityCrime).
+
+	int dataFingerprint();                                   // Casual 0.26: fingerprint of all global defines, part of CvGame::calculateSyncChecksum
+	void updateDataFingerprint();                            // called once at the end of CvXMLLoadUtility::SetPostGlobalsGlobalDefines
 
 	int yieldValue(YieldTypes eYield);                       // gold per unit x100, fixed table, incl. processing (Entwurf 5.2); 0 = removed or disabled good
 	int plotValue(const CvPlot* pPlot, PlayerTypes ePlayer, YieldTypes* peBestYield, bool bKeepFeature); // best yield with expert + best allowed improvement, x100

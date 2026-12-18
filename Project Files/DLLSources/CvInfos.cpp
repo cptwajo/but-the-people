@@ -1110,7 +1110,7 @@ int CvPromotionInfo::getSlaveWorkerProductionBonus() const
 // WTP, ray, Lawkeeper Promotion - START
 int CvPromotionInfo::getAdditionalLawToCity() const
 {
-	return m_iAdditionalLawToCity;
+	return 0; // Casual 0.26: law and crime are off
 }
 // WTP, ray, Lawkeeper Promotion - END
 
@@ -9145,7 +9145,7 @@ void CvBonusInfo::setChar(int i)
 // WTP, ray, Health Overhaul - START
 int CvBonusInfo::getHealthEffectFromRessource() const
 {
-	return m_iHealthEffectFromRessource;
+	return 0; // Casual 0.26: city health is off
 }
 // WTP, ray, Health Overhaul - END
 int CvBonusInfo::getAIObjective() const

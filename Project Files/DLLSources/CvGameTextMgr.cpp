@@ -9763,7 +9763,7 @@ void CvGameTextMgr::buildCityBillboardIconString( CvWStringBuffer& szBuffer, CvC
 	{
 		int iLaw = pCity->getCityLaw();
 		int iCrime = pCity->getCityCrime();
-		if (iLaw > iCrime)
+		if (iLaw > iCrime) // Casual 0.26: both are always 0, so no law or crime icon
 		{
 			szBuffer.append(CvWString::format(L" %c", GC.getYieldInfo(YIELD_LAW).getChar()));
 		}
@@ -10606,7 +10606,8 @@ void CvGameTextMgr::setEventHelp(CvWStringBuffer& szBuffer, EventTypes eEvent, i
 	}
 
 	// R&R, ray, change for Health in Events
-	if (kEvent.getHealth() != 0)
+	// Casual 0.26: city health is off, the events no longer change it
+	if (kEvent.getHealth() != 0 && !CasualEconomy::isYieldDisabled(YIELD_HEALTH))
 	{
 		if (kEvent.isCityEffect() || kEvent.isOtherPlayerCityEffect())
 		{

@@ -3,6 +3,7 @@
 
 #include "CvGameCoreDLL.h"
 #include "CasualEconomy.h"
+#include "FVariableSystem.h"
 #include "CvInitCore.h"
 
 namespace
@@ -804,17 +805,15 @@ namespace
 		switch (eRole)
 		{
 		case CASUAL_ROLE_PORT:
+			// Casual 0.26: hammers first (lumber mill, with the town hall as its prerequisite), then tools, then goods,
+			// then school and church
 			aszNames[iNum++] = "BUILDINGCLASS_CARPENTER_SHOP";
 			aszNames[iNum++] = "BUILDINGCLASS_LANDING_STAGE";
 			aszNames[iNum++] = "BUILDINGCLASS_WAREHOUSE";
 			aszNames[iNum++] = "BUILDINGCLASS_DOCK";
-			aszNames[iNum++] = "BUILDINGCLASS_TOWNHALL";
-			aszNames[iNum++] = "BUILDINGCLASS_CITYHALL";
-			aszNames[iNum++] = "BUILDINGCLASS_SCHOOLHOUSE";
-			aszNames[iNum++] = "BUILDINGCLASS_CHURCH";
-			// Casual: provisions (bakery goods) for pioneers and scouts
-			aszNames[iNum++] = "BUILDINGCLASS_BAKER_HOUSE";
-			aszNames[iNum++] = "BUILDINGCLASS_DRYDOCK";
+			aszNames[iNum++] = "BUILDINGCLASS_LUMBER_MILL";
+			aszNames[iNum++] = "BUILDINGCLASS_BLACKSMITH_HOUSE";
+			aszNames[iNum++] = "BUILDINGCLASS_MARKET"; // cheap culture: the borders grow
 			if (aszProcessor[0] != NULL)
 			{
 				aszNames[iNum++] = aszProcessor[0];
@@ -824,17 +823,29 @@ namespace
 			{
 				aszNames[iNum++] = "BUILDINGCLASS_TAILOR_HOUSE";
 			}
-			aszNames[iNum++] = "BUILDINGCLASS_MARKET";
+			aszNames[iNum++] = "BUILDINGCLASS_SCHOOLHOUSE";
+			aszNames[iNum++] = "BUILDINGCLASS_CITYHALL";
+			aszNames[iNum++] = "BUILDINGCLASS_CHURCH";
+			aszNames[iNum++] = "BUILDINGCLASS_DRYDOCK";
 			if (bLeatherPadder)
 			{
 				aszNames[iNum++] = "BUILDINGCLASS_LEATHER_PADDER_HOUSE";
 			}
 			aszNames[iNum++] = "BUILDINGCLASS_PRINTING_PRESS";
+			// Casual 0.26: one city of the player goes on to the university, the others stay with the school
+			if (CasualEconomy::isUniversityCity(pCity))
+			{
+				aszNames[iNum++] = "BUILDINGCLASS_COLLEGE";
+				aszNames[iNum++] = "BUILDINGCLASS_UNIVERSITY";
+			}
+			// provisions (bakery goods) for pioneers and scouts last, see CvCityAI::AI_casualIsTooEarly
+			aszNames[iNum++] = "BUILDINGCLASS_BAKER_HOUSE";
 			break;
 		case CASUAL_ROLE_FOREST:
 			aszNames[iNum++] = "BUILDINGCLASS_CARPENTER_SHOP";
 			aszNames[iNum++] = "BUILDINGCLASS_LUMBER_MILL";
 			aszNames[iNum++] = "BUILDINGCLASS_BLACKSMITH_HOUSE";
+			aszNames[iNum++] = "BUILDINGCLASS_MARKET"; // cheap culture: the borders grow
 			aszNames[iNum++] = "BUILDINGCLASS_WAREHOUSE";
 			aszNames[iNum++] = "BUILDINGCLASS_FURNITURE_MAKERS_HOUSE";
 			aszNames[iNum++] = "BUILDINGCLASS_WHEELWRIGHTS_WORKSHOP";
@@ -844,6 +855,9 @@ namespace
 		case CASUAL_ROLE_PLANTATION:
 			aszNames[iNum++] = "BUILDINGCLASS_CARPENTER_SHOP";
 			aszNames[iNum++] = "BUILDINGCLASS_WAREHOUSE";
+			aszNames[iNum++] = "BUILDINGCLASS_LUMBER_MILL"; // Casual 0.26: hammers, then tools, then goods
+			aszNames[iNum++] = "BUILDINGCLASS_BLACKSMITH_HOUSE";
+			aszNames[iNum++] = "BUILDINGCLASS_MARKET"; // cheap culture: the borders grow
 			if (aszProcessor[0] != NULL)
 			{
 				aszNames[iNum++] = aszProcessor[0];
@@ -855,7 +869,6 @@ namespace
 				aszNames[iNum++] = "BUILDINGCLASS_TAILOR_HOUSE";
 				aszNames[iNum++] = "BUILDINGCLASS_TAILOR_SHOP";
 			}
-			aszNames[iNum++] = "BUILDINGCLASS_MARKET";
 			break;
 		case CASUAL_ROLE_MINING:
 			aszNames[iNum++] = "BUILDINGCLASS_CARPENTER_SHOP";
@@ -865,7 +878,16 @@ namespace
 			{
 				// silverware needs tools
 				aszNames[iNum++] = "BUILDINGCLASS_BLACKSMITH_HOUSE";
+			aszNames[iNum++] = "BUILDINGCLASS_MARKET"; // cheap culture: the borders grow
 			}
+			// Casual 0.26: silver is the exception to "hammers, tools, goods"
+			if (aszProcessor[0] != NULL && eMainYield == YIELD_GOLD)
+			{
+				aszNames[iNum++] = aszProcessor[0];
+			}
+			aszNames[iNum++] = "BUILDINGCLASS_LUMBER_MILL";
+			aszNames[iNum++] = "BUILDINGCLASS_BLACKSMITH_HOUSE";
+			aszNames[iNum++] = "BUILDINGCLASS_MARKET"; // cheap culture: the borders grow
 			if (aszProcessor[0] != NULL)
 			{
 				aszNames[iNum++] = aszProcessor[0];
@@ -891,6 +913,53 @@ namespace
 namespace CasualEconomy
 {
 	// Casual 0.23: goods that cannot be made in the "Simple" economy
+	// Casual 0.26: college and university rise in one city per player. Once a city has one of them or has begun it, the
+	// furthest of these cities is the one; before that every city may begin.
+	bool isUniversityCity(const CvCity* pCity)
+	{
+		if (pCity == NULL)
+		{
+			return true;
+		}
+		const CvCity* pBest = NULL;
+		int iBestTier = 0;
+		int iBestProgress = 0;
+		int iLoop;
+		const CvPlayer& kOwner = GET_PLAYER(pCity->getOwnerINLINE());
+		for (CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
+		{
+			int iTier = 0;
+			int iProgress = 0;
+			const BuildingTypes eCollege = casualCityBuilding(pLoopCity, "BUILDINGCLASS_COLLEGE");
+			const BuildingTypes eUniversity = casualCityBuilding(pLoopCity, "BUILDINGCLASS_UNIVERSITY");
+			if (eUniversity != NO_BUILDING)
+			{
+				iProgress = pLoopCity->getBuildingProduction(eUniversity);
+				iTier = pLoopCity->isHasConceptualBuilding(eUniversity) ? 3 : 0;
+			}
+			if (eCollege != NO_BUILDING && iTier == 0)
+			{
+				if (pLoopCity->isHasConceptualBuilding(eCollege))
+				{
+					iTier = 2;
+				}
+				else
+				{
+					iProgress = pLoopCity->getBuildingProduction(eCollege);
+					iTier = (iProgress > 0 || pLoopCity->getFirstBuildingOrder(eCollege) >= 0) ? 1 : 0;
+				}
+			}
+			if (iTier > 0 && (pBest == NULL || iTier > iBestTier || (iTier == iBestTier && (iProgress > iBestProgress
+				|| (iProgress == iBestProgress && pLoopCity->getID() < pBest->getID())))))
+			{
+				pBest = pLoopCity;
+				iBestTier = iTier;
+				iBestProgress = iProgress;
+			}
+		}
+		return pBest == NULL || pBest == pCity;
+	}
+
 	bool isYieldDisabled(YieldTypes eYield)
 	{
 		switch (eYield)
@@ -900,6 +969,10 @@ namespace CasualEconomy
 		case YIELD_PADDED_LEATHER_COATS:
 		case YIELD_FESTIVE_CLOTHES:
 			return casualIsSimpleEconomy();
+		case YIELD_HEALTH:					// Casual 0.26: city health and law/crime are off in every game
+		case YIELD_LAW:
+		case YIELD_CRIME:
+			return true;
 		default:
 			return false;
 		}
@@ -907,7 +980,7 @@ namespace CasualEconomy
 
 	bool isProfessionDisabled(ProfessionTypes eProfession)
 	{
-		if (eProfession <= NO_PROFESSION || eProfession >= GC.getNumProfessionInfos() || !casualIsSimpleEconomy())
+		if (eProfession <= NO_PROFESSION || eProfession >= GC.getNumProfessionInfos())
 		{
 			return false;
 		}
@@ -919,12 +992,18 @@ namespace CasualEconomy
 	// from the game (price 0: salt, everyday clothes) do not keep a building alive.
 	bool isBuildingDisabled(BuildingTypes eBuilding)
 	{
-		if (eBuilding <= NO_BUILDING || eBuilding >= GC.getNumBuildingInfos() || !casualIsSimpleEconomy())
+		if (eBuilding <= NO_BUILDING || eBuilding >= GC.getNumBuildingInfos())
 		{
 			return false;
 		}
 		const int iSpecial = GC.getBuildingInfo(eBuilding).getSpecialBuildingType();
-		if (iSpecial == NO_SPECIALBUILDING)
+		// Casual 0.26: city health and law/crime are off, their buildings have no use left
+		if (iSpecial == SPECIALBUILDING_HEALTH || iSpecial == SPECIALBUILDING_WELL || iSpecial == SPECIALBUILDING_GRAVEYARD
+			|| iSpecial == SPECIALBUILDING_LAW || iSpecial == SPECIALBUILDING_JAIL)
+		{
+			return true;
+		}
+		if (iSpecial == NO_SPECIALBUILDING || !casualIsSimpleEconomy())
 		{
 			return false;
 		}
@@ -951,7 +1030,16 @@ namespace CasualEconomy
 
 	bool isExpertDisabled(UnitTypes eUnit)
 	{
-		if (eUnit <= NO_UNIT || eUnit >= GC.getNumUnitInfos() || !casualIsSimpleEconomy())
+		if (eUnit <= NO_UNIT || eUnit >= GC.getNumUnitInfos())
+		{
+			return false;
+		}
+		// Casual 0.26: no doctors and judges, city health and law/crime are off
+		if (eUnit == UNIT_DOCTOR || eUnit == UNIT_JUDGE)
+		{
+			return true;
+		}
+		if (!casualIsSimpleEconomy())
 		{
 			return false;
 		}
@@ -975,6 +1063,49 @@ namespace CasualEconomy
 			}
 		}
 		return bDisabled;
+	}
+
+	// Casual 0.26: fingerprint of all global defines. The base game's GlobalDefines.xml, a CustomAssets folder or a
+	// stale cache can differ between two computers although the mod folder is identical.
+	static int s_iDataFingerprint = 0;
+
+	int dataFingerprint()
+	{
+		return s_iDataFingerprint;
+	}
+
+	// Called once when all defines are loaded and resolved. Sum of one hash per entry, so the order does not matter.
+	void updateDataFingerprint()
+	{
+		FVariableSystem* pDefines = GC.getDefinesVarSystem();
+		unsigned int iSum = 0;
+		for (std::string szName = pDefines->GetFirstVariableName(); !szName.empty(); szName = pDefines->GetNextVariableName())
+		{
+			const FVariable* pVariable = pDefines->GetVariable(szName.c_str());
+			if (pVariable == NULL)
+			{
+				continue;
+			}
+			unsigned int iHash = 2166136261u;
+			for (uint i = 0; i < szName.size(); ++i)
+			{
+				iHash = (iHash ^ (unsigned char)szName[i]) * 16777619u;
+			}
+			if (pVariable->m_eType == FVARTYPE_INT || pVariable->m_eType == FVARTYPE_FLOAT)
+			{
+				iHash = (iHash ^ pVariable->m_uiValue) * 16777619u; // int and float share their four bytes
+			}
+			else if (pVariable->m_eType == FVARTYPE_STRING && pVariable->m_szValue != NULL)
+			{
+				for (const char* szChar = pVariable->m_szValue; *szChar != 0; ++szChar)
+				{
+					iHash = (iHash ^ (unsigned char)*szChar) * 16777619u;
+				}
+			}
+			iHash ^= iHash >> 15;
+			iSum += iHash * 2654435761u;
+		}
+		s_iDataFingerprint = (int)iSum;
 	}
 
 	int yieldValue(YieldTypes eYield)

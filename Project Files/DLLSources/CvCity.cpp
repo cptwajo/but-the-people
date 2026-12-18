@@ -4,6 +4,7 @@
 #include "CasualSyncTrace.h"
 #include "CvGlobals.h"
 #include "CvCity.h"
+#include "CasualEconomy.h"
 #include "CvArea.h"
 #include "CvGameAI.h"
 #include "CvMap.h"
@@ -518,6 +519,17 @@ void CvCity::doTurn()
 	setLastDefenseDamage(getDefenseDamage());
 	setBombarded(false);
 
+	// Casual 0.26: citizens of an old game in a profession that no longer exists (healer, judge) go back to work
+	for (uint i = 0; i < m_aPopulationUnits.size(); ++i)
+	{
+		CvUnit* const pCitizen = m_aPopulationUnits[i];
+		if (pCitizen != NULL && pCitizen->isColonistLocked() && pCitizen->getProfession() != NO_PROFESSION && CasualEconomy::isProfessionDisabled(pCitizen->getProfession()))
+		{
+			pCitizen->setColonistLocked(false);
+			AI_setAssignWorkDirty(true);
+		}
+	}
+
 	AI_doTurn();
 
 	const bool bAllowNoProduction = !doCheckProduction();
@@ -563,7 +575,7 @@ void CvCity::doTurn()
 			doExtraCityDefenseAttacks(); // R&R, ray, Extra City Defense Attacks
 			doEntertainmentBuildings(); // R&R, ray, Entertainment Buildings
 			doLbD(); // TAC - LBD - Ray - START
-			doCityHealth(); // R&R, ray, Health
+			// Casual 0.26: city health, law and crime are off (CasualEconomy::isYieldDisabled)
 			// WTP, ray, Happiness - START
 			updateCityHappiness();
 			updateCityUnHappiness();
@@ -571,12 +583,6 @@ void CvCity::doTurn()
 			doCityHappiness();
 			doCityUnHappiness();
 			// WTP, ray, Happiness - END
-			// WTP, ray, Crime and Law - START
-			updateCityLaw();
-			updateCityCrime();
-			doCityLaw();
-			doCityCrime();
-			// WTP, ray, Crime and Law - END
 			checkForDomesticDemandEvent(); // WTP, ray Domestic Market Events - START
 			OOS_LOG("checkForDomesticDemandEvent end", getID());
 		}
@@ -644,6 +650,15 @@ void CvCity::doTurn()
 	// Doesn't fix the cause of the problem, but this way the player will regain lost units during new turn event
 	if (isHuman() && !isOccupation())
 	{
+		// Casual 0.26: a colonist who joined this turn (growth, learning by doing) gets his work now, not the gate
+		for (uint i = 0; i < m_aPopulationUnits.size(); ++i)
+		{
+			if (m_aPopulationUnits[i]->getProfession() == NO_PROFESSION && !m_aPopulationUnits[i]->isColonistLocked())
+			{
+				AI_assignWorkingPlots();
+				break;
+			}
+		}
 		std::vector<CvUnit*> stuckUnits;
 		for (uint i = 0; i < m_aPopulationUnits.size(); ++i)
 		{
@@ -7384,7 +7399,24 @@ void CvCity::doGrowth()
 			if (NO_UNIT != eUnit)
 			{
 				OOS_LOG_3("City growth unit", CvString(getName()).c_str(), getTypeStr(eUnit));
-				GET_PLAYER(getOwnerINLINE()).initUnit(eUnit, GC.getCivilizationInfo(GET_PLAYER(getOwnerINLINE()).getCivilizationType()).getDefaultProfession(), getX_INLINE(), getY_INLINE());
+				CvUnit* const pNewColonist = GET_PLAYER(getOwnerINLINE()).initUnit(eUnit, GC.getCivilizationInfo(GET_PLAYER(getOwnerINLINE()).getCivilizationType()).getDefaultProfession(), getX_INLINE(), getY_INLINE());
+				// Casual 0.26: where the game places the citizens itself, the new colonist moves in if the food carries him
+				if (isHuman() && pNewColonist != NULL && iDiff >= GLOBAL_DEFINE_FOOD_CONSUMPTION_PER_POPULATION)
+				{
+					bool bAutomated = false;
+					for (uint i = 0; i < m_aPopulationUnits.size(); ++i)
+					{
+						if (!m_aPopulationUnits[i]->isColonistLocked())
+						{
+							bAutomated = true;
+						}
+					}
+					if (bAutomated)
+					{
+						addPopulationUnit(pNewColonist, NO_PROFESSION);
+						AI_setAssignWorkDirty(true);
+					}
+				}
 				// WTP, ray, making this error save to prevent negative Storage bug - START
 				int iFoodUsedForGrowth = growthThreshold() - getFoodKept();
 				if (iFoodUsedForGrowth > getFood())
@@ -9986,7 +10018,7 @@ int CvCity::getCasualBellsFull() const
 // R&R, ray, Health - START
 int CvCity::getCityHealth() const
 {
-	return m_iCityHealth;
+	return 0; // Casual 0.26: city health is off (no effect on growth, healing, yields, happiness)
 }
 
 int CvCity::getCityHealthChangeFromPopulation() const
@@ -10074,6 +10106,11 @@ int CvCity::getCityHealthChangeFromRessourcesInCityRadius() const
 
 int CvCity::getCityHealthChange() const
 {
+	if (CasualEconomy::isYieldDisabled(YIELD_HEALTH))
+	{
+		return 0; // Casual 0.26
+	}
+
 	int iNegHealthFromPopulation = getCityHealthChangeFromPopulation();
 	int iPosHealthFromHealers = calculateNetYield(YIELD_HEALTH);
 
@@ -11148,38 +11185,8 @@ int CvCity::getHappinessFromBells() const
 
 int CvCity::getHappinessFromHealth() const
 {
-	int iHapHealth = 0;
-	int iHealth = calculateNetYield(YIELD_HEALTH);
-	int iPopulation = getPopulation();
-	int iPopDivisor = GC.getPOP_DIVISOR_HAPPINESS();
-
-	// to prevent division by 0
-	if (iPopulation == 0)
-	{
-		iPopulation = 1;
-	}
-	if (iPopDivisor == 0)
-	{
-		iPopDivisor = 1;
-	}
-	if ((iPopulation / iPopDivisor) == 0)
-	{
-		iPopulation = 1;
-		iPopDivisor = 1;
-	}
-
-	iHapHealth = iHealth / (iPopulation / iPopDivisor);
-
-	if (iHapHealth > (iPopulation / iPopDivisor))
-	{
-		iHapHealth = (iPopulation / iPopDivisor);
-	}
-	// if we produce a little, we give at least 1 Happiness
-	if (iHapHealth == 0 && iHealth > 0)
-	{
-		iHapHealth = 1;
-	}
-	return iHapHealth;
+	// Casual 0.26: city health is off
+	return 0;
 }
 
 int CvCity::getHappinessFromCulture() const
@@ -11386,7 +11393,7 @@ void CvCity::changeCityTimerFestivitiesOrUnrest(int iValue)
 // WTP, ray, Crime and Law - START
 int CvCity::getCityLaw() const
 {
-	return m_iCityLaw;
+	return 0; // Casual 0.26: law and crime are off (no theft, unrest, market or happiness effect)
 }
 
 void CvCity::setCityLaw(int iValue)
@@ -11418,7 +11425,7 @@ int CvCity::calculateCityLaw() const
 
 int CvCity::getCityCrime() const
 {
-	return m_iCityCrime;
+	return 0; // Casual 0.26: see getCityLaw
 }
 
 void CvCity::setCityCrime(int iValue)
@@ -12239,6 +12246,12 @@ bool CvCity::canTeach(UnitTypes eUnit) const
 
 int CvCity::getSpecialistTuition(UnitTypes eUnit) const
 {
+	// Casual 0.26: schools do not teach trades that do not exist in this game
+	if (CasualEconomy::isExpertDisabled(eUnit))
+	{
+		return -1;
+	}
+
 	if (m_em_iSpecialistWeights.get(eUnit) <= 0)
 	{
 		return -1;
@@ -12959,6 +12972,27 @@ bool CvCity::isHasSpecialBuilding(int iValue) const
 
 // TAC - LbD - Ray - START
 
+// Casual 0.26: learning by doing used to put the new expert outside the colony, where nobody fetched him. A human
+// player's expert stays at his work place (same profession, plot and lock). Part of the synced turn, no randomness.
+void CvCity::casualReturnToWork(CvUnit* pUnit, ProfessionTypes eProfession, const CvPlot* pWorkedPlot, bool bLocked)
+{
+	if (!isHuman() || pUnit == NULL || pUnit->isDelayedDeath() || !pUnit->atPlot(plot()))
+	{
+		return;
+	}
+	addPopulationUnit(pUnit, NO_PROFESSION);
+	if (eProfession != NO_PROFESSION && pUnit->canHaveProfession(eProfession, false))
+	{
+		pUnit->setProfession(eProfession);
+		if (pWorkedPlot != NULL && GC.getProfessionInfo(eProfession).isWorkPlot() && !pWorkedPlot->isBeingWorked())
+		{
+			setUnitWorkingPlot(pWorkedPlot, pUnit->getID());
+		}
+		pUnit->setColonistLocked(bLocked);
+	}
+	AI_setAssignWorkDirty(true);
+}
+
 bool CvCity::LbD_try_become_expert(CvUnit* convUnit, int base, int increase, int pre_rounds, int l_level, int chance_increase_expert_from_teacher, int pre_rounds_expert_decrease_from_teacher)
 {
 	// get data from Unit
@@ -13100,10 +13134,13 @@ bool CvCity::LbD_try_become_expert(CvUnit* convUnit, int base, int increase, int
 	OOS_LOG_3("Learning by doing", CvString(getName()).c_str(), getTypeStr(expertUnitType));
 	CvUnit* expertUnit = GET_PLAYER(getOwnerINLINE()).initUnit(expertUnitType, NO_PROFESSION, getX_INLINE(), getY_INLINE(), convUnit->AI_getUnitAIType());
 	FAssert(expertUnit != NULL);
+	const CvPlot* const pWorkedPlot = getPlotWorkedByUnit(convUnit);
+	const bool bLocked = convUnit->isColonistLocked();
 	bool remove = removePopulationUnit(CREATE_ASSERT_DATA, convUnit, false, GC.getCivilizationInfo(GET_PLAYER(getOwnerINLINE()).getCivilizationType()).getDefaultProfession());
 	FAssertMsg(remove, "Failed to remove unit!");
 	(void)remove; // Silence cppcheck
 	expertUnit->convert(convUnit, true);
+	casualReturnToWork(expertUnit, currentProfession, pWorkedPlot, bLocked);
 	//addPopulationUnit(expertUnit, NO_PROFESSION);
 	//AddMessage
 	CvWString szBuffer = gDLL->getText("TXT_KEY_LBD_EXPERT_IN_CITY", getNameKey(), expertUnit->getUnitInfo().getDescription());
@@ -13212,10 +13249,13 @@ bool CvCity::LbD_try_get_free(CvUnit* convUnit, int base, int increase, int pre_
 	OOS_LOG_3("Learning by doing (free)", CvString(getName()).c_str(), getTypeStr(GeneratedUnitType));
 	CvUnit* GeneratedUnit = GET_PLAYER(getOwnerINLINE()).initUnit(GeneratedUnitType, NO_PROFESSION, getX_INLINE(), getY_INLINE(), convUnit->AI_getUnitAIType());
 	FAssert(GeneratedUnit != NULL);
+	const CvPlot* const pWorkedPlot = getPlotWorkedByUnit(convUnit);
+	const bool bLocked = convUnit->isColonistLocked();
 	bool remove = removePopulationUnit(CREATE_ASSERT_DATA, convUnit, false, GC.getCivilizationInfo(GET_PLAYER(getOwnerINLINE()).getCivilizationType()).getDefaultProfession());
 	FAssertMsg(remove, "Failed to remove unit!");
 	(void)remove; // Silence cppcheck
 	GeneratedUnit->convert(convUnit, true);
+	casualReturnToWork(GeneratedUnit, currentProfession, pWorkedPlot, bLocked);
 	// AddMessage
 	CvWString szBuffer = gDLL->getText("TXT_KEY_LBD_FREE_IN_CITY", getNameKey());
 	//Ende ray16
@@ -13480,7 +13520,9 @@ void CvCity::doLbD()
 		CvUnit* const pLoopUnit = m_aPopulationUnits[i];
 
 		// only do something for this unit if the profession does use LbD
-		if (pLoopUnit->getProfession()!= NO_PROFESSION && GC.getProfessionInfo(pLoopUnit->getProfession()).LbD_isUsed())
+		// Casual 0.26: nobody becomes a healer or judge by working any more
+		if (pLoopUnit->getProfession()!= NO_PROFESSION && GC.getProfessionInfo(pLoopUnit->getProfession()).LbD_isUsed()
+			&& !CasualEconomy::isProfessionDisabled(pLoopUnit->getProfession()))
 		{
 			bool lbd_expert_successful = false;
 			bool lbd_free_successful = false;

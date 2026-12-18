@@ -49,13 +49,20 @@ namespace
 	const int CASUAL_STATESMAN_POP_STEP = 6;		// ... plus one per 6 population ...
 	const int CASUAL_STATESMAN_REBEL_TARGET = 60;	// ... while the city's own rebel percentage is below 60 % (Casual 0.17: was 50, the team then stalled below the 50 % needed to declare)
 	const int CASUAL_LUMBER_MIN_STOCK = 30;			// Casual: below this stock and without lumber production a lumberjack is placed (rule 5)
+	const int CASUAL_LUMBER_PLENTY = 100;			// Casual 0.26: from this lumber stock the lumberjack helps the carpenter
+	const int CASUAL_TOOLMAKER_MIN_POP = 4;		// Casual 0.26: from this size a colony makes its own tools ...
+	const int CASUAL_TOOLS_TARGET = 60;				// ... until this stock is reached
+	const int CASUAL_ORE_MIN_STOCK = 30;			// Casual 0.26: below this ore stock somebody digs ore
+	const int CASUAL_SMITH_MIN_ORE = 6;				// Casual 0.26: ore for two turns of a smith
+	const int CASUAL_WORKSHOP_MIN_STOCK = 50;		// Casual 0.26: raw goods in stock that justify a workshop
 	const int CASUAL_WAGON_MIN_POP = 3;				// Casual: no wagon from cities below size 3
 	const int CASUAL_TOOLS_RESERVE = 20;			// Casual: tools kept for the next pioneer/settler ...
 	const int CASUAL_TOOLS_RESERVE_MAX_POP = 4;		// ... in cities below size 4 ...
 	const int CASUAL_TOOLS_RESERVE_MAX_CITIES = 3;	// ... while the player has fewer than 3 cities
 	const int CASUAL_PREREQ_DEPTH = 3;				// Casual: build list resolves missing prerequisites this deep
 	const int CASUAL_FOREST_MIN_POP = 3;			// Casual: minimum forest / reforestation only from size 3
-	const int CASUAL_GENERAL_BUILDINGS_MIN_POP = 8;	// medical office, tavern, well from size 8
+	const int CASUAL_GENERAL_BUILDINGS_MIN_POP = 8;	// tavern from size 8
+	const int CASUAL_PROVISIONS_MIN_POP = 8;		// Casual 0.26: bakers (provisions) from size 8 and with a lumber mill
 	const int CASUAL_THREAT_RANGE = 5;				// Casual: an enemy land unit this close puts the defence chain first (was 3)
 	const int CASUAL_THREAT_SEA_RANGE = 6;			// Casual: an enemy ship with cargo this close, too
 	const int CASUAL_FOOD_SURPLUS_TARGET = 2;		// Casual: food surplus aimed for below the target size (rule 1)
@@ -653,6 +660,12 @@ void CvCityAI::AI_chooseProduction()
 		return;
 	}
 
+	// Casual 0.26: hammers first in an automated human city without a role, too
+	if (kPlayer.isHuman() && AI_casualChooseHammerBase())
+	{
+		return;
+	}
+
 	CvArea* pArea = area();
 	pWaterArea = waterArea();
 	bool bMaybeWaterArea = false;
@@ -1153,7 +1166,7 @@ BuildingTypes CvCityAI::AI_bestBuildingThreshold(int iFocusFlags, int iMaxTurns,
 
 		if ((eLoopBuilding != NO_BUILDING) && (!isHasConceptualBuilding(eLoopBuilding)))
 		{
-			if (canConstruct(eLoopBuilding))
+			if (canConstruct(eLoopBuilding) && !(isHuman() && (AI_casualIsTooEarly(eLoopBuilding) || AI_casualIsIdleWorkshop(eLoopBuilding))))
 			{
 				int iValue = AI_buildingValue(eLoopBuilding, iFocusFlags);
 
@@ -7396,6 +7409,21 @@ bool CvCityAI::AI_casualIsFoodSurplusProtected(const CvUnit& kUnit) const
 	{
 		return true;
 	}
+	// Casual 0.26: the only miner and the only smith while tools are short
+	const YieldTypes eToolStep = casualProfessionProduces(GC.getProfessionInfo(eProfession), YIELD_ORE) ? YIELD_ORE : YIELD_TOOLS;
+	if (casualProfessionProduces(GC.getProfessionInfo(eProfession), eToolStep) && AI_casualNeedsToolMakers())
+	{
+		for (uint iUnit = 0; iUnit < m_aPopulationUnits.size(); ++iUnit)
+		{
+			const CvUnit* pLoopUnit = m_aPopulationUnits[iUnit];
+			if (pLoopUnit != NULL && pLoopUnit != &kUnit && pLoopUnit->getProfession() != NO_PROFESSION
+				&& casualProfessionProduces(GC.getProfessionInfo(pLoopUnit->getProfession()), eToolStep))
+			{
+				return false;
+			}
+		}
+		return true;
+	}
 	if (!isProduction() || !casualProfessionProduces(GC.getProfessionInfo(eProfession), YIELD_LUMBER))
 	{
 		return false;
@@ -7696,7 +7724,7 @@ bool CvCityAI::AI_casualChooseProduction()
 		}
 	}
 
-	// candidates in order: role list, next town hall level, next warehouse level, from size 8 health/tavern/well
+	// candidates in order: role list, next town hall level, next warehouse level, from size 8 the tavern
 	std::vector<BuildingClassTypes> aeClasses;
 	YieldTypes eMainYield = NO_YIELD;
 	CasualEconomy::suggestRole(this, &eMainYield);
@@ -7710,12 +7738,12 @@ bool CvCityAI::AI_casualChooseProduction()
 		}
 	}
 	// Casual: printing press and newspaper (bells for the rebel sentiment) right after the warehouse
-	const char* aszGeneral[11] = {
+	const char* aszGeneral[9] = {
 		"BUILDINGCLASS_VILLAGEHALL", "BUILDINGCLASS_TOWNHALL", "BUILDINGCLASS_CITYHALL",
 		"BUILDINGCLASS_WAREHOUSE", "BUILDINGCLASS_PRINTING_PRESS", "BUILDINGCLASS_NEWSPAPER",
 		"BUILDINGCLASS_WAREHOUSE_EXPANSION", "BUILDINGCLASS_WAREHOUSE_EXPANSION_2",
-		"BUILDINGCLASS_MEDICAL_OFFICE", "BUILDINGCLASS_TAVERN", "BUILDINGCLASS_VILLAGE_WELL" };
-	const int iNumGeneral = (getPopulation() >= CASUAL_GENERAL_BUILDINGS_MIN_POP) ? 11 : 8;
+		"BUILDINGCLASS_TAVERN" };
+	const int iNumGeneral = (getPopulation() >= CASUAL_GENERAL_BUILDINGS_MIN_POP) ? 9 : 8;
 	for (int i = 0; i < iNumGeneral; ++i)
 	{
 		const int iClass = GC.getInfoTypeForString(aszGeneral[i], true);
@@ -7725,12 +7753,98 @@ bool CvCityAI::AI_casualChooseProduction()
 		}
 	}
 
+	return AI_casualPushFirstBuilding(aeClasses);
+}
+
+// Casual 0.26: the bakers (provisions) start only when the production base stands, college and university in one city.
+bool CvCityAI::AI_casualIsTooEarly(BuildingTypes eBuilding) const
+{
+	const BuildingClassTypes eClass = (BuildingClassTypes)GC.getBuildingInfo(eBuilding).getBuildingClassType();
+	if (eClass == BUILDINGCLASS_COLLEGE || eClass == BUILDINGCLASS_UNIVERSITY)
+	{
+		return !CasualEconomy::isUniversityCity(this);
+	}
+	if (GC.getBuildingInfo(eBuilding).getSpecialBuildingType() != SPECIALBUILDING_BAKER)
+	{
+		return false;
+	}
+	if (getPopulation() < CASUAL_PROVISIONS_MIN_POP)
+	{
+		return true;
+	}
+	const BuildingTypes eMill = GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(BUILDINGCLASS_LUMBER_MILL);
+	return eMill != NO_BUILDING && !isHasConceptualBuilding(eMill);
+}
+
+// Casual 0.26: a workshop without anything to work on: the city neither makes nor imports its raw good nor has a stock
+// of it. Small colonies used to put up one workshop after the other. Tools, hammers and weapons do not count here.
+// Before lumber mill and blacksmith stand, every workshop but the silversmith waits.
+bool CvCityAI::AI_casualIsIdleWorkshop(BuildingTypes eBuilding) const
+{
+	const int iSpecial = GC.getBuildingInfo(eBuilding).getSpecialBuildingType();
+	if (iSpecial == NO_SPECIALBUILDING)
+	{
+		return false;
+	}
+	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(getCivilizationType());
+	const BuildingTypes eMill = kCiv.getCivilizationBuildings(BUILDINGCLASS_LUMBER_MILL);
+	const BuildingTypes eSmithy = kCiv.getCivilizationBuildings(BUILDINGCLASS_BLACKSMITH_HOUSE);
+	const bool bBase = (eMill == NO_BUILDING || isHasConceptualBuilding(eMill)) && (eSmithy == NO_BUILDING || isHasConceptualBuilding(eSmithy));
+	bool bWorkshop = false;
+	for (int iProf = 0; iProf < GC.getNumProfessionInfos(); ++iProf)
+	{
+		const CvProfessionInfo& kProf = GC.getProfessionInfo((ProfessionTypes)iProf);
+		if (!kProf.isCitizen() || kProf.isWorkPlot() || kProf.getSpecialBuilding() != iSpecial)
+		{
+			continue;
+		}
+		const YieldTypes eOutput = (kProf.getNumYieldsProduced() > 0) ? (YieldTypes)kProf.getYieldsProduced(0) : NO_YIELD;
+		const YieldTypes eInput = (kProf.getNumYieldsConsumed() > 0) ? (YieldTypes)kProf.getYieldsConsumed(0) : NO_YIELD;
+		if (eOutput == NO_YIELD || eInput == NO_YIELD || eOutput == YIELD_HAMMERS || eOutput == YIELD_TOOLS || eOutput == YIELD_MUSKETS
+			|| !GC.getYieldInfo(eOutput).isCargo() || !GC.getYieldInfo(eInput).isCargo())
+		{
+			return false;
+		}
+		// hammers, then tools, then goods; silver is the exception
+		if (!bBase && eInput != YIELD_GOLD)
+		{
+			bWorkshop = true;
+			continue;
+		}
+		if (getRawYieldProduced(eInput) > 0 || isImport(eInput) || getYieldStored(eInput) >= CASUAL_WORKSHOP_MIN_STOCK)
+		{
+			return false;
+		}
+		bWorkshop = true;
+	}
+	return bWorkshop;
+}
+
+// Casual 0.26: hammers first for an automated human city without a confirmed role, then the normal choice goes on.
+bool CvCityAI::AI_casualChooseHammerBase()
+{
+	if (AI_casualDefenceThreat())
+	{
+		return false;
+	}
+	std::vector<BuildingClassTypes> aeClasses;
+	aeClasses.push_back(BUILDINGCLASS_CARPENTER_SHOP);
+	aeClasses.push_back(BUILDINGCLASS_WAREHOUSE);
+	aeClasses.push_back(BUILDINGCLASS_LUMBER_MILL);
+	aeClasses.push_back(BUILDINGCLASS_BLACKSMITH_HOUSE);
+	aeClasses.push_back(BUILDINGCLASS_MARKET); // cheap culture: the borders grow
+	return AI_casualPushFirstBuilding(aeClasses);
+}
+
+bool CvCityAI::AI_casualPushFirstBuilding(const std::vector<BuildingClassTypes>& aeClasses)
+{
+	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(getCivilizationType());
 	// the first entry that can be built - or whose missing prerequisite can be built (Casual: no longer
 	// order-fragile, e.g. lumber mill -> town hall, city hall -> lumber mill) - and whose tools are ready
 	for (uint i = 0; i < aeClasses.size(); ++i)
 	{
 		const BuildingTypes eBuilding = AI_casualResolveBuilding(kCiv.getCivilizationBuildings(aeClasses[i]), 0);
-		if (eBuilding == NO_BUILDING)
+		if (eBuilding == NO_BUILDING || AI_casualIsTooEarly(eBuilding))
 		{
 			continue;
 		}
@@ -8033,6 +8147,12 @@ CvUnit* CvCityAI::AI_casualPickCitizen(ProfessionTypes eProfession) const
 		{
 			continue;
 		}
+		// Casual 0.26: miner and smith need each other, neither replaces the other
+		if ((!kTarget.isWorkPlot() && casualProfessionProduces(kTarget, YIELD_TOOLS) && casualProfessionProduces(kProfession, YIELD_ORE))
+			|| (kTarget.isWorkPlot() && casualProfessionProduces(kTarget, YIELD_ORE) && casualProfessionProduces(kProfession, YIELD_TOOLS)))
+		{
+			continue;
+		}
 		const CvPlot* pWorkedPlot = getPlotWorkedByUnit(pLoopUnit);
 		if (pWorkedPlot != NULL && casualProfessionProduces(kProfession, YIELD_FOOD) && iFoodDifference - pWorkedPlot->getYield(YIELD_FOOD) < 0)
 		{
@@ -8098,12 +8218,18 @@ bool CvCityAI::AI_casualMoveCitizen(CvUnit* pUnit, ProfessionTypes eProfession, 
 // small colony that switches back to lumber, see AI_casualSmallColonyLumber).
 bool CvCityAI::AI_casualAddLumberjack(CvUnit* pForceUnit)
 {
+	return AI_casualAddPlotWorker(YIELD_LUMBER, pForceUnit);
+}
+
+// Casual 0.26: the same for any raw good of the land (tools need ore)
+bool CvCityAI::AI_casualAddPlotWorker(YieldTypes eYield, CvUnit* pForceUnit)
+{
 	const CvCivilizationInfo& kCiv = GC.getCivilizationInfo(getCivilizationType());
 	for (int iProf = 0; iProf < GC.getNumProfessionInfos(); ++iProf)
 	{
 		const ProfessionTypes eProfession = (ProfessionTypes)iProf;
 		const CvProfessionInfo& kProfession = GC.getProfessionInfo(eProfession);
-		if (!kProfession.isCitizen() || !kProfession.isWorkPlot() || !kCiv.isValidProfession(eProfession) || !casualProfessionProduces(kProfession, YIELD_LUMBER))
+		if (!kProfession.isCitizen() || !kProfession.isWorkPlot() || !kCiv.isValidProfession(eProfession) || !casualProfessionProduces(kProfession, eYield))
 		{
 			continue;
 		}
@@ -8123,7 +8249,7 @@ bool CvCityAI::AI_casualAddLumberjack(CvUnit* pForceUnit)
 		{
 			continue;
 		}
-		int iBestLumber = 0;
+		int iBestAmount = 0;
 		CityPlotTypes eBestPlot = NO_CITY_PLOT;
 		FOREACH(CityPlot)
 		{
@@ -8139,9 +8265,9 @@ bool CvCityAI::AI_casualAddLumberjack(CvUnit* pForceUnit)
 			const ProfessionYieldList kYields = pLoopPlot->calculatePotentialProfessionYieldAmount(eProfession, pUnit, false);
 			for (int j = 0; j < kYields.count; ++j)
 			{
-				if (kYields.yields[j].eYield == YIELD_LUMBER && kYields.yields[j].iAmount > iBestLumber)
+				if (kYields.yields[j].eYield == eYield && kYields.yields[j].iAmount > iBestAmount)
 				{
-					iBestLumber = kYields.yields[j].iAmount;
+					iBestAmount = kYields.yields[j].iAmount;
 					eBestPlot = eLoopCityPlot;
 				}
 			}
@@ -8152,6 +8278,59 @@ bool CvCityAI::AI_casualAddLumberjack(CvUnit* pForceUnit)
 		}
 	}
 	return false;
+}
+
+// Casual 0.26: this colony makes its own tools at the moment (smithy stands, stock below CASUAL_TOOLS_TARGET)
+bool CvCityAI::AI_casualNeedsToolMakers() const
+{
+	if (!isHuman() || getPopulation() < CASUAL_TOOLMAKER_MIN_POP || isImport(YIELD_TOOLS) || getYieldStored(YIELD_TOOLS) >= CASUAL_TOOLS_TARGET)
+	{
+		return false;
+	}
+	const BuildingTypes eSmithy = GC.getCivilizationInfo(getCivilizationType()).getCivilizationBuildings(BUILDINGCLASS_BLACKSMITH_HOUSE);
+	return eSmithy != NO_BUILDING && isHasConceptualBuilding(eSmithy);
+}
+
+// Casual 0.26: after the hammers the tools. While the stock is below CASUAL_TOOLS_TARGET one citizen digs ore and one
+// works as blacksmith; only then the others turn to goods. No randomness, locked citizens are never moved.
+void CvCityAI::AI_casualToolMakers()
+{
+	const ProfessionTypes eSmith = AI_casualIndoorProfession(YIELD_TOOLS);
+	if (eSmith == NO_PROFESSION || !AI_casualNeedsToolMakers())
+	{
+		return;
+	}
+	bool bMiner = false;
+	bool bSmith = false;
+	for (uint iUnit = 0; iUnit < m_aPopulationUnits.size(); ++iUnit)
+	{
+		const CvUnit* pLoopUnit = m_aPopulationUnits[iUnit];
+		if (pLoopUnit == NULL || pLoopUnit->getProfession() == NO_PROFESSION)
+		{
+			continue;
+		}
+		const CvProfessionInfo& kLoopProfession = GC.getProfessionInfo(pLoopUnit->getProfession());
+		if (kLoopProfession.isWorkPlot() && casualProfessionProduces(kLoopProfession, YIELD_ORE))
+		{
+			bMiner = true;
+		}
+		else if (!kLoopProfession.isWorkPlot() && casualProfessionProduces(kLoopProfession, YIELD_TOOLS))
+		{
+			bSmith = true;
+		}
+	}
+	if (!bMiner && !isImport(YIELD_ORE) && getYieldStored(YIELD_ORE) < CASUAL_ORE_MIN_STOCK)
+	{
+		bMiner = AI_casualAddPlotWorker(YIELD_ORE, NULL);
+	}
+	if (!bSmith && (bMiner || getYieldStored(YIELD_ORE) >= CASUAL_SMITH_MIN_ORE))
+	{
+		CvUnit* pUnit = AI_casualPickCitizen(eSmith);
+		if (pUnit != NULL)
+		{
+			AI_casualMoveCitizen(pUnit, eSmith, NO_CITY_PLOT);
+		}
+	}
 }
 
 // Casual 0.20: human colony without a role (0.21: any size). From size 2 always a lumberjack and a carpenter;
@@ -8230,12 +8409,37 @@ void CvCityAI::AI_casualSmallColonyLumber(bool bHadCarpenter)
 			AI_casualMoveCitizen(pUnit, eCarpenter, NO_CITY_PLOT);
 		}
 	}
+
+	// 3. Casual 0.26: more than enough lumber in stock: the lumberjacks (no experts) work as carpenters until it is used up
+	if (getYieldStored(YIELD_LUMBER) >= CASUAL_LUMBER_PLENTY)
+	{
+		for (uint iUnit = 0; iUnit < m_aPopulationUnits.size(); ++iUnit)
+		{
+			CvUnit* pLoopUnit = m_aPopulationUnits[iUnit];
+			if (pLoopUnit == NULL || pLoopUnit->isColonistLocked() || pLoopUnit->getProfession() == NO_PROFESSION)
+			{
+				continue;
+			}
+			const CvProfessionInfo& kLoopProfession = GC.getProfessionInfo(pLoopUnit->getProfession());
+			if (kLoopProfession.isWorkPlot() && casualProfessionProduces(kLoopProfession, YIELD_LUMBER)
+				&& kLoopProfession.LbD_getExpert() != (int)pLoopUnit->getUnitClassType() && canHaveCitizenProfession(*pLoopUnit, eCarpenter, false))
+			{
+				AI_casualMoveCitizen(pLoopUnit, eCarpenter, NO_CITY_PLOT);
+			}
+		}
+	}
 }
 
 // Casual: rule 5 as a separate step after the assignment (independent of the value scale): as many carpenters
 // as the lumber supply carries (at least one, with a lumberjack if there is no lumber), one statesman from
 // size 6. Bounded (one move per citizen and round), no randomness, locked citizens are never touched.
 void CvCityAI::AI_casualBasicNeedsFollowUp(bool bHadCarpenter)
+{
+	AI_casualBasicNeeds(bHadCarpenter);
+	AI_casualToolMakers();
+}
+
+void CvCityAI::AI_casualBasicNeeds(bool bHadCarpenter)
 {
 	if (!m_bCasualCitizenRules)
 	{

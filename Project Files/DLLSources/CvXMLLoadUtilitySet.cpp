@@ -5,6 +5,7 @@
 #include "CvGameCoreDLL.h"
 #include "CvDLLXMLIFaceBase.h"
 #include "CvXMLLoadUtility.h"
+#include "CasualEconomy.h"
 #include "CvGlobals.h"
 #include "CvArtFileMgr.h"
 #include "CvGameTextMgr.h"
@@ -435,7 +436,8 @@ bool CvXMLLoadUtility::ReadGlobalDefines(char const* szXMLFileName, CvCacheObjec
 {
 	bool bLoaded = false;	// used to make sure that the xml file was loaded correctly
 
-	if (!gDLL->cacheRead(cache, szXMLFileName))			// src data file name
+	// Casual 0.26: always read the XML file. A stale cache gives one computer other values than the rest of the
+	// network game; with DisableCaching = 1 this is the normal way anyway.
 	{
 		// load normally
 		if (!CreateFXml())
@@ -552,28 +554,12 @@ bool CvXMLLoadUtility::ReadGlobalDefines(char const* szXMLFileName, CvCacheObjec
 						}
 					}
 
-					// write global defines info to cache
-					bool bOk = gDLL->cacheWrite(cache);
-					if (!bOk)
-					{
-						char	szMessage[1024];
-						sprintf( szMessage, "Failed writing to global defines cache. \n Current XML file is: %s", GC.getCurrentXMLFile().GetCString());
-						gDLL->MessageBox(szMessage, "XML Caching Error");
-					}
-					else
-					{
-						logMsg("Wrote GlobalDefines to cache");
-					}
 				}
 			}
 		}
 
 		// delete the pointer to the FXml variable
 		gDLL->getXMLIFace()->DestroyFXml(m_pFXml);
-	}
-	else
-	{
-		logMsg("Read GobalDefines from cache");
 	}
 
 	// override vanilla xml and use the version set in SavegameConstants.h
@@ -1063,6 +1049,8 @@ bool CvXMLLoadUtility::SetPostGlobalsGlobalDefines()
 			FAssertMsg(false, "Could not match direction string.");
 			GC.getDefinesVarSystem()->SetValue("WATER_UNIT_FACING_DIRECTION", DIRECTION_SOUTH);
 		}
+
+		CasualEconomy::updateDataFingerprint(); // Casual 0.26: part of the sync checksum
 
 		return true;
 	}
@@ -2244,7 +2232,7 @@ template <class T>
 void CvXMLLoadUtility::LoadGlobalClassInfo(std::vector<T*>& aInfos, const char* szFileRoot, const char* szFileDirectory, const char* szXmlPath, CvCacheObject* (CvDLLUtilityIFaceBase::*pArgFunction) (char const*))
 {
 	bool bLoaded = false;
-	bool bWriteCache = true;
+	bool bWriteCache = false; // Casual 0.26: no XML caches, see ReadGlobalDefines
 	CvCacheObject* pCache = NULL;
 	GC.addToInfosVectors(&aInfos);
 
@@ -2252,12 +2240,6 @@ void CvXMLLoadUtility::LoadGlobalClassInfo(std::vector<T*>& aInfos, const char* 
 	{
 		pCache = (gDLL->*pArgFunction)(CvString::format("%s.dat", szFileRoot));	// cache file name
 
-		if (gDLL->cacheRead(pCache, CvString::format("xml\\\\%s\\\\%s.xml", szFileDirectory, szFileRoot)))
-		{
-			logMsg("Read %s from cache", szFileDirectory);
-			bLoaded = true;
-			bWriteCache = false;
-		}
 	}
 
 	if (!bLoaded)
@@ -2370,7 +2352,7 @@ void CvXMLLoadUtility::LoadGlobalClassInfo(bool bFirst, EnumMap<IndexType, T, DE
 void CvXMLLoadUtility::LoadDiplomacyInfo(std::vector<CvDiplomacyInfo*>& DiploInfos, const char* szFileRoot, const char* szFileDirectory, const char* szXmlPath, CvCacheObject* (CvDLLUtilityIFaceBase::*pArgFunction) (char const*))
 {
 	bool bLoaded = false;
-	bool bWriteCache = true;
+	bool bWriteCache = false; // Casual 0.26: no XML caches, see ReadGlobalDefines
 	CvCacheObject* pCache = NULL;
 	GC.addToInfosVectors(&DiploInfos);
 
@@ -2378,12 +2360,6 @@ void CvXMLLoadUtility::LoadDiplomacyInfo(std::vector<CvDiplomacyInfo*>& DiploInf
 	{
 		pCache = (gDLL->*pArgFunction)(CvString::format("%s.dat", szFileRoot));	// cache file name
 
-		if (gDLL->cacheRead(pCache, CvString::format("xml\\\\%s\\\\%s.xml", szFileDirectory, szFileRoot)))
-		{
-			logMsg("Read %s from cache", szFileDirectory);
-			bLoaded = true;
-			bWriteCache = false;
-		}
 	}
 
 	if (!bLoaded)

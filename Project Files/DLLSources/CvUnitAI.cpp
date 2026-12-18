@@ -2103,6 +2103,12 @@ void CvUnitAI::AI_scoutMove()
 	}
 	// TAC - AI Scouts - koma13 - END
 
+	// Casual 0.26: known villages first, then the fog
+	if (isHuman() && AI_casualVisitVillage())
+	{
+		return;
+	}
+
 	if (AI_exploreRange(4))
 	{
 		return;
@@ -12172,6 +12178,60 @@ bool CvUnitAI::AI_explore(bool bFavorOpenBorders)
 	return false;
 }
 
+
+// Casual 0.26: go straight to the nearest known native village whose chief this team has not talked to yet.
+// AI_scoutMove talks to the chief on arrival. Villages another own scout is heading for are left out.
+// No randomness: fewest turns, then the shorter distance, then the first one found.
+bool CvUnitAI::AI_casualVisitVillage()
+{
+	CvPlot* pBestPlot = NULL;
+	CvPlot* pBestVillage = NULL;
+	int iBestTurns = MAX_INT;
+	int iBestDistance = MAX_INT;
+
+	for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
+	{
+		const CvPlayer& kNative = GET_PLAYER((PlayerTypes)iPlayer);
+		if (!kNative.isAlive() || !kNative.isNative())
+		{
+			continue;
+		}
+		int iLoop;
+		for (CvCity* pVillage = kNative.firstCity(&iLoop); pVillage != NULL; pVillage = kNative.nextCity(&iLoop))
+		{
+			CvPlot* pVillagePlot = pVillage->plot();
+			if (atPlot(pVillagePlot) || pVillagePlot->area() != area() || !pVillagePlot->isRevealed(getTeam(), false)
+				|| !canSpeakWithChief(pVillagePlot) || pVillagePlot->isVisibleEnemyUnit(this))
+			{
+				continue;
+			}
+			if (GET_PLAYER(getOwnerINLINE()).AI_plotTargetMissionAIs(pVillagePlot, MISSIONAI_EXPLORE, getGroup(), 0) > 0)
+			{
+				continue;
+			}
+			int iPathTurns = 0;
+			if (!generatePath(pVillagePlot, MOVE_NO_ENEMY_TERRITORY, true, &iPathTurns))
+			{
+				continue;
+			}
+			const int iDistance = plotDistance(getX_INLINE(), getY_INLINE(), pVillagePlot->getX_INLINE(), pVillagePlot->getY_INLINE());
+			if (iPathTurns < iBestTurns || (iPathTurns == iBestTurns && iDistance < iBestDistance))
+			{
+				iBestTurns = iPathTurns;
+				iBestDistance = iDistance;
+				pBestVillage = pVillagePlot;
+				pBestPlot = getPathEndTurnPlot();
+			}
+		}
+	}
+
+	if (pBestPlot == NULL || atPlot(pBestPlot))
+	{
+		return false;
+	}
+	getGroup()->pushMission(MISSION_MOVE_TO, pBestPlot->getX_INLINE(), pBestPlot->getY_INLINE(), MOVE_NO_ENEMY_TERRITORY, false, false, MISSIONAI_EXPLORE, pBestVillage);
+	return true;
+}
 
 // Returns true if a mission was pushed...
 bool CvUnitAI::AI_exploreRange(int iRange)

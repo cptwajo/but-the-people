@@ -672,6 +672,9 @@ class CvMainInterface:
 	# Casual 0.23: a good that cannot be made in this game (lobby option GAMEOPTION_SIMPLE_ECONOMY). The DLL gives such
 	# goods the value 0 (CasualEconomy::isYieldDisabled) while they keep their price in Europe. False with the option off.
 	def casualIsGoodOff(self, iYield):
+		# Casual 0.26: health, law and crime are off in every game
+		if iYield in (YieldTypes.YIELD_HEALTH, YieldTypes.YIELD_LAW, YieldTypes.YIELD_CRIME):
+			return True
 		try:
 			if not gc.getGame().isOption(GameOptionTypes.GAMEOPTION_SIMPLE_ECONOMY):
 				return False
@@ -2849,35 +2852,7 @@ class CvMainInterface:
 				szBuffer = u"<font=3>" + u"%i%c" % (iCulture, gc.getYieldInfo(YieldTypes.YIELD_CULTURE).getChar()) + u"</font>"
 				screen.setLabel("CultureText", "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, HUD_X + HUD_WIDTH * 23 / 100 +iXmodifier, CITY_TITLE_BAR_HEIGHT / 12, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_YIELD, YieldTypes.YIELD_CULTURE, -1 )
 
-			# CITY HEALTH PRODUCTION
-				#get the coloured string for current City Health
-				iHealth = pHeadSelectedCity.getCityHealth()
-				szBufferCurrentHealth = u"<font=3>" + u"<color="
-				if iHealth > 0: # Green
-					szBufferCurrentHealth += u"0,255,0" + u">" +str(iHealth) + u"</color>" + u"</font>"
-				elif iHealth < 0: # Red
-					szBufferCurrentHealth += u"255,0,0" + u">" + str(iHealth) + u"</color>" + u"</font>"
-				else: # Yellow
-					szBufferCurrentHealth += u"255,255,0" + u">" + str(iHealth) + u"</color>" + u"</font>"
-
-				#get the coloured string for change of City Health
-				iHealthChange = pHeadSelectedCity.getCityHealthChange()
-				szBufferHealthChange = u"<font=3>" + u"<color="
-				if iHealthChange > 0: # Green
-					#not enough space for a + sign
-					#szBufferHealthChange += u"0,255,0" + u">(+"+str(iHealthChange)+u")" + u"</color>" + u"</font>"
-					szBufferHealthChange += u"0,255,0" + u">("+str(iHealthChange)+u")" + u"</color>" + u"</font>"
-				elif iHealthChange < 0: # Red
-					szBufferHealthChange += u"255,0,0" + u">("+str(iHealthChange)+u")" + u"</color>" + u"</font>"
-				else: # Yellow
-					szBufferHealthChange += u"255,255,0" + u">("+str(iHealthChange)+u")" + u"</color>" + u"</font>"
-
-				#get the Health Icon String
-				szBufferHealthIcon = u"<font=3>" + u"%c" % (gc.getYieldInfo(YieldTypes.YIELD_HEALTH).getChar()) + u"</font>"
-
-				#now add them all together and display on top of the Screen
-				szBuffer = szBufferCurrentHealth + szBufferHealthChange +szBufferHealthIcon
-				screen.setLabel("HealthText", "Background", szBuffer, CvUtil.FONT_CENTER_JUSTIFY, HUD_X + HUD_WIDTH * 68 / 100 +iXmodifier, CITY_TITLE_BAR_HEIGHT / 12, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_YIELD, YieldTypes.YIELD_HEALTH, -1 )
+			# Casual 0.26: city health, law and crime are off (always 0), their figures are no longer shown
 
 			# CITY HAPPINESS vs UNHAPPINESS
 				iHappiness = pHeadSelectedCity.getCityHappiness()
@@ -2908,36 +2883,6 @@ class CvMainInterface:
 
 				szBufferUnHappiness = u"<font=3>" + u"%c" % (gc.getYieldInfo(YieldTypes.YIELD_UNHAPPINESS).getChar()) + u" </font>"
 				screen.setLabel("UnhappinessText", "Background", szBufferUnHappiness, CvUtil.FONT_CENTER_JUSTIFY, HUD_X + HUD_WIDTH * 74 / 100-iXmodifier, CITY_TITLE_BAR_HEIGHT / 12, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_YIELD, YieldTypes.YIELD_UNHAPPINESS, -1 )
-
-			# CITY LAW vs CRIME
-				iLaw = pHeadSelectedCity.getCityLaw()
-				iCrime = pHeadSelectedCity.getCityCrime()
-
-				if iLaw > iCrime: # Green and we use LAW Icon
-					iTotalLaw = iLaw - iCrime
-					szBufferTotal = u"<font=3>" + u"<color="u"0,255,0" + u">"+str(iTotalLaw) + u"</color>" + u"</font>"
-					szBufferTotal += u"<font=3>" + u"%c" % (gc.getYieldInfo(YieldTypes.YIELD_LAW).getChar()) + u"</font>"
-					szBufferTotal += u"<font=3>" + u"=" + u"</font>"
-					screen.setLabel("TotalLawText", "Background", szBufferTotal, CvUtil.FONT_CENTER_JUSTIFY, HUD_X + HUD_WIDTH * 37 / 100 -iXmodifier, CITY_TITLE_BAR_HEIGHT / 12, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, HELP_TOTAL_LAW_POSITIVE, -1 )
-				elif iCrime > iLaw: # Red and we use CRIME Icon
-					iTotalCrime = iCrime - iLaw
-					szBufferTotal = u"<font=3>" + u"<color="u"255,0,0" + u">"+str(iTotalCrime) + u"</color>" + u"</font>"
-					szBufferTotal += u"<font=3>" + u"%c" % (gc.getYieldInfo(YieldTypes.YIELD_CRIME).getChar()) + u"</font>"
-					szBufferTotal += u"<font=3>" + u"=" + u"</font>"
-					screen.setLabel("TotalLawText", "Background", szBufferTotal, CvUtil.FONT_CENTER_JUSTIFY, HUD_X + HUD_WIDTH * 37 / 100-iXmodifier, CITY_TITLE_BAR_HEIGHT / 12, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, HELP_TOTAL_LAW_NEGATIVE, -1 )
-				else: # Yellow and we use LAW Icon
-					iTotalZeroLaw = 0
-					szBufferTotal = u"<font=3>" + u"<color="u"255,255,0" + u">" + str(iTotalZeroLaw) + u"</color>" + u"</font>"
-					szBufferTotal += u"<font=3>" + u"%c" % (gc.getYieldInfo(YieldTypes.YIELD_LAW).getChar()) + u"</font>"
-					szBufferTotal += u"<font=3>" + u"=" + u"</font>"
-					screen.setLabel("TotalLawText", "Background", szBufferTotal, CvUtil.FONT_CENTER_JUSTIFY, HUD_X + HUD_WIDTH * 37 / 100-iXmodifier, CITY_TITLE_BAR_HEIGHT / 12, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_GENERAL, HELP_TOTAL_LAW_ZERO, -1 )
-
-				szBufferLaw = u"<font=3>" + u"%c" % (gc.getYieldInfo(YieldTypes.YIELD_LAW).getChar()) + u"</font>"
-				szBufferLaw += u"<font=3>" + u"-" + u"</font>"
-				screen.setLabel("LawText", "Background", szBufferLaw, CvUtil.FONT_CENTER_JUSTIFY, HUD_X + HUD_WIDTH * 40 / 100-iXmodifier, CITY_TITLE_BAR_HEIGHT / 12, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_YIELD, YieldTypes.YIELD_LAW, -1 )
-
-				szBufferCrime = u"<font=3>" + u"%c" % (gc.getYieldInfo(YieldTypes.YIELD_CRIME).getChar()) + u" </font>"
-				screen.setLabel("CrimeText", "Background", szBufferCrime, CvUtil.FONT_CENTER_JUSTIFY, HUD_X + HUD_WIDTH * 42 / 100-iXmodifier, CITY_TITLE_BAR_HEIGHT / 12, -0.3, FontTypes.SMALL_FONT, WidgetTypes.WIDGET_HELP_YIELD, YieldTypes.YIELD_CRIME, -1 )
 
 			# WTP, ray, new Harbour System - START
 				if (pHeadSelectedCity.bShouldShowCityHarbourSystem()):
