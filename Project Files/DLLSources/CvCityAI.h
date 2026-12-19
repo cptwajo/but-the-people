@@ -350,6 +350,8 @@ protected:
 	ProfessionTypes AI_casualNextBasicNeed() const;
 	ProfessionTypes AI_casualIndoorProfession(YieldTypes eYield) const;	// Casual: first citizen building profession making eYield
 	CvUnit* AI_casualPickCitizen(ProfessionTypes eProfession) const;
+	void AI_casualSwapExperts();	// Casual 0.26: experts take their own job
+	bool AI_casualExchangeJobs(CvUnit* pFirst, CvUnit* pSecond);
 	bool AI_casualMoveCitizen(CvUnit* pUnit, ProfessionTypes eProfession, CityPlotTypes ePlot);
 	bool AI_casualAddLumberjack(CvUnit* pForceUnit = NULL);
 	BuildingTypes AI_casualResolveBuilding(BuildingTypes eBuilding, int iDepth) const;

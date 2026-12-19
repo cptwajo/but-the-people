@@ -137,7 +137,8 @@ Außerdem:
 - **Schneller bauen:** Gebäude kosten auf jeder Casual-Stufe rund 30 % weniger Hämmer, große Gebäude noch deutlich weniger (Rathaus, Universität, Fabriken). Stadthalle und Sägewerk brauchen keine Eisenwaren mehr.
 - **Erst Hämmer, dann Eisenwaren, dann Waren:** In dieser Reihenfolge baut die Automatik (Zimmerei, Lagerhaus, Stadthalle, Sägewerk, Dorfschmiede, Dorfmarkt), schlägt das Lagebild vor und läuft „Erste Schritte“. Ausnahme ist Silber: Das lohnt sich sofort. Werkstätten ohne Rohstoff baut die Automatik nicht mehr, Proviant (Bäckerei) erst ab 8 Einwohnern.
 - **Zuerst kaufen:** Zimmermeister und Erfahrenen Holzfäller. Das steht jetzt auch als Schritt im Lagebild.
-- **Grenzen wachsen schneller:** Die erste Erweiterung braucht halb so viel Kultur, die späten Stufen sind überhaupt erst erreichbar. Kultur bringen Rathaus-Stufen, Markt, Kirche, Schule und Druckerpresse.
+- **Grenzen wachsen schneller:** Jede Erweiterung braucht ein Fünftel weniger Kultur als bisher. Kultur bringen Rathaus-Stufen, Markt, Kirche, Schule und Druckerpresse.
+- **Experten an ihrem Platz:** Macht ein anderer die Arbeit eines Experten, tauscht die Automatik die beiden.
 - **Niemand steht mehr vor dem Tor:** Wer durch Arbeit zum Experten wird, bleibt an seinem Platz. Neue Kolonisten ziehen von selbst ein, wenn das Spiel die Bürger verteilt und genug Nahrung da ist. Wer sie für eine neue Kolonie braucht, zieht sie wie gewohnt aus der Stadtansicht heraus.
 - **College und Universität** baut die Automatik nur noch in einer Kolonie, dort aber wirklich.
 - **Automatischer Späher:** geht zuerst gezielt in jedes bekannte Dorf und spricht mit dem Häuptling, danach erkundet er.

@@ -6186,14 +6186,10 @@ int CvGame::getCultureLevelThreshold(CultureLevelTypes eCultureLevel, PlayerType
 	if (ePlayer != NO_PLAYER)
 	{
 		CvPlayer &kPlayer = GET_PLAYER(ePlayer);
-		// Casual 0.26: the borders of the colonies grow faster, the late rings are within reach; natives as before
+		// Casual 0.26: the borders of the colonies grow a little faster; natives as before
 		if (kPlayer.isPlayable() || kPlayer.isEurope())
 		{
-			static const int aiColonyPercent[] = { 100, 100, 50, 50, 40, 12, 4 };
-			if (eCultureLevel >= 0 && eCultureLevel < (int)(sizeof(aiColonyPercent) / sizeof(aiColonyPercent[0])))
-			{
-				iThreshold = iThreshold * aiColonyPercent[eCultureLevel] / 100;
-			}
+			iThreshold = iThreshold * 80 / 100;
 		}
 		for (int iTrait = 0; iTrait < GC.getNumTraitInfos(); ++iTrait)
 		{

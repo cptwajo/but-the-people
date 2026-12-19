@@ -461,6 +461,7 @@ void CvCityAI::AI_assignWorkingPlots()
 	{
 		AI_casualBasicNeedsFollowUp(bCasualHadCarpenter);
 		AI_casualFoodFollowUp();
+		AI_casualSwapExperts();
 	}
 	m_bCasualCitizenRules = bCasualOldRules;
 
@@ -8178,6 +8179,94 @@ CvUnit* CvCityAI::AI_casualPickCitizen(ProfessionTypes eProfession) const
 		return pSpareLumberjack;
 	}
 	return pBestUnit;
+}
+
+// Casual 0.26: an expert works outside his trade while somebody else does his job: the two change places
+// (the rancher was the carpenter and the master carpenter cut the wood). Never locked citizens, never an
+// expert out of his own trade, never below zero food. Deterministic: list order, no randomness.
+void CvCityAI::AI_casualSwapExperts()
+{
+	for (uint iExpert = 0; iExpert < m_aPopulationUnits.size(); ++iExpert)
+	{
+		CvUnit* pExpert = m_aPopulationUnits[iExpert];
+		if (pExpert == NULL || pExpert->isColonistLocked() || pExpert->getProfession() == NO_PROFESSION)
+		{
+			continue;
+		}
+		const int iExpertClass = (int)pExpert->getUnitClassType();
+		const ProfessionTypes eExpertOld = pExpert->getProfession();
+		if (GC.getProfessionInfo(eExpertOld).LbD_getExpert() == iExpertClass)
+		{
+			continue;
+		}
+		for (uint iOther = 0; iOther < m_aPopulationUnits.size(); ++iOther)
+		{
+			CvUnit* pOther = m_aPopulationUnits[iOther];
+			if (iOther == iExpert || pOther == NULL || pOther->isColonistLocked() || pOther->getProfession() == NO_PROFESSION)
+			{
+				continue;
+			}
+			const ProfessionTypes eOtherOld = pOther->getProfession();
+			// a pupil stays at school (his job names the free colonist as expert)
+			if (!GC.getProfessionInfo(eOtherOld).LbD_isUsed() || GC.getProfessionInfo(eOtherOld).LbD_getExpert() != iExpertClass || (int)pOther->getUnitClassType() == iExpertClass)
+			{
+				continue;
+			}
+			if (!canHaveCitizenProfession(*pExpert, eOtherOld, true) || !canHaveCitizenProfession(*pOther, eExpertOld, true))
+			{
+				continue;
+			}
+			const int iOldFood = foodDifference();
+			if (AI_casualExchangeJobs(pExpert, pOther))
+			{
+				if (foodDifference() < std::min(0, iOldFood))
+				{
+					AI_casualExchangeJobs(pExpert, pOther); // back again
+					continue;
+				}
+				break;
+			}
+		}
+	}
+}
+
+// Casual 0.26: two citizens change profession and field. Restores on failure.
+bool CvCityAI::AI_casualExchangeJobs(CvUnit* pFirst, CvUnit* pSecond)
+{
+	tbb::mutex::scoped_lock lock(jobMutex);
+	const ProfessionTypes eFirst = pFirst->getProfession();
+	const ProfessionTypes eSecond = pSecond->getProfession();
+	CvPlot* pFirstPlot = getPlotWorkedByUnit(pFirst);
+	CvPlot* pSecondPlot = getPlotWorkedByUnit(pSecond);
+	if (pFirstPlot != NULL)
+	{
+		clearUnitWorkingPlot(pFirstPlot);
+	}
+	if (pSecondPlot != NULL)
+	{
+		clearUnitWorkingPlot(pSecondPlot);
+	}
+	pFirst->setProfession(NO_PROFESSION);
+	pSecond->setProfession(NO_PROFESSION);
+	const bool bDone = pFirst->setProfession(eSecond) && pSecond->setProfession(eFirst);
+	if (!bDone)
+	{
+		pFirst->setProfession(NO_PROFESSION);
+		pSecond->setProfession(NO_PROFESSION);
+		pFirst->setProfession(eFirst);
+		pSecond->setProfession(eSecond);
+	}
+	CvPlot* pNewFirstPlot = bDone ? pSecondPlot : pFirstPlot;
+	CvPlot* pNewSecondPlot = bDone ? pFirstPlot : pSecondPlot;
+	if (pNewFirstPlot != NULL)
+	{
+		setUnitWorkingPlot(pNewFirstPlot, pFirst->getID());
+	}
+	if (pNewSecondPlot != NULL)
+	{
+		setUnitWorkingPlot(pNewSecondPlot, pSecond->getID());
+	}
+	return bDone;
 }
 
 // Casual: move one citizen to a job (same lock discipline as the food follow-up). Restores on failure.
