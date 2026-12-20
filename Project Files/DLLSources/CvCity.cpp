@@ -9886,6 +9886,11 @@ void CvCity::doRebelSentiment()
 	if (!GET_PLAYER(getOwnerINLINE()).isEurope())
 	{
 		iNew = calculateNetYield(YIELD_BELLS) * GC.getDefineINT("REBEL_SENTIMENT_BELLS_FACTOR");
+		// Casual 0.27: the colonial powers need fewer bells per citizen (also in CvTeam::getCasualTurnsToRebels)
+		if (CasualEconomy::isFastPlayer(getOwnerINLINE()))
+		{
+			iNew = iNew * CASUAL_REBEL_BELLS_PERCENT / 100;
+		}
 	}
 
 	if (!isHuman())
@@ -13513,6 +13518,20 @@ void CvCity::doLbD()
 	base_chance_revolt = base_chance_revolt + (iNegHappinessBalance / 5); // chances are increased for positive values iNegHappinessBalance, decreased for negative values iNegHappinessBalance
 
 	// WTP, ray, Happiness - END
+
+	// Casual 0.27: experts by working come in 80 % of the time: shorter lead-in, higher chance per turn
+	if (CasualEconomy::isFastPlayer(getOwnerINLINE()))
+	{
+		pre_rounds_expert = pre_rounds_expert * CASUAL_LBD_TIME_PERCENT / 100;
+		if (base_chance_expert > 0)
+		{
+			base_chance_expert = base_chance_expert * 100 / CASUAL_LBD_TIME_PERCENT;
+		}
+		if (chance_increase_expert > 0)
+		{
+			chance_increase_expert = chance_increase_expert * 100 / CASUAL_LBD_TIME_PERCENT;
+		}
+	}
 
 	// loop through units
 	for (uint i = 0; i < m_aPopulationUnits.size(); ++i)

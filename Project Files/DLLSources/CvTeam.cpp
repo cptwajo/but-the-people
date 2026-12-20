@@ -2,6 +2,7 @@
 
 #include "CvGameCoreDLL.h"
 #include "CvPlayerAI.h"
+#include "CasualEconomy.h"
 #include "CvDefines.h"
 #include "CvGameCoreUtils.h"
 #include "CvGlobals.h"
@@ -2981,6 +2982,10 @@ int CvTeam::getCasualTurnsToRebels(int iPercent, bool bFull) const
 			if (bKingAlive)
 			{
 				int iNew = (bFull ? pCity->getCasualBellsFull() : pCity->calculateNetYield(YIELD_BELLS)) * iBellsFactor;
+				if (CasualEconomy::isFastPlayer(kPlayer.getID()))
+				{
+					iNew = iNew * CASUAL_REBEL_BELLS_PERCENT / 100; // Casual 0.27, as in CvCity::doRebelSentiment
+				}
 				if (!kPlayer.isHuman())
 				{
 					iNew = iNew * (100 + GC.getHandicapInfo(GC.getGameINLINE().getHandicapType()).getAIRebelModifier()) / 100;

@@ -3,6 +3,7 @@
 #include "CvGameCoreDLL.h"
 #include "CasualSyncTrace.h"
 #include "CvUnit.h"
+#include "CasualEconomy.h"
 #include "CvArea.h"
 #include "CvPlot.h"
 #include "CvCity.h"
@@ -5858,6 +5859,11 @@ int CvUnit::getLearnTime() const
 		}
 	}
 
+	// Casual 0.27: colonists of the colonial powers learn in 80 % of the time (rounded, at least one turn)
+	if (iLearnTime > 0 && CasualEconomy::isFastPlayer(getOwnerINLINE()))
+	{
+		iLearnTime = std::max(1, (iLearnTime * CASUAL_LEARN_TIME_PERCENT + 50) / 100);
+	}
 	return iLearnTime;
 }
 
@@ -9075,6 +9081,11 @@ int CvUnit::workRate(bool bMax) const
 				iRate /= 100;
 			}
 		}			//Schmiddie, added Pioneer Speed modifier for Terraformer Trait
+	}
+	// Casual 0.27: pioneers of the colonial powers build in 60 % of the time
+	if (CasualEconomy::isFastPlayer(getOwnerINLINE()))
+	{
+		iRate = (iRate * 100 + CASUAL_WORK_TIME_PERCENT - 1) / CASUAL_WORK_TIME_PERCENT; // rounded up: farm 3 turns instead of 5
 	}
 	return iRate;
 }

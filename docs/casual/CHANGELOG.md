@@ -472,3 +472,24 @@ Anlass: Testpartie vom 18.12.2026. Stabiler, aber ein OOS; das Spiel war zu lang
 | OOS: Zwischenspeicher | CvXMLLoadUtilitySet.cpp | XML-Daten konnten aus einem alten Zwischenspeicher kommen | werden immer frisch gelesen |
 | OOS: Prüfzahl | CasualEconomy.cpp (dataFingerprint), CvGame.cpp | unterschiedliche Einstellungen fielen erst auf, wenn sie wirkten | Teil der Prüfsumme: fällt in Runde 1 auf |
 | Build | CasualVersion.h | CASUAL_DLL_BUILD 1461 | 1480 |
+
+### Version 0.27
+
+Anlass: Rückmeldung nach der Testpartie vom 18.12.2026. Durch die schnelleren Grenzen gibt es viel mehr Felder, die Wege zu den Ureinwohnern sind zu weit, Pioniere zu langsam. Alle Werte gelten nur für die Kolonialmächte (Spieler, KI-Kolonien und ihre Könige, `CasualEconomy::isFastPlayer`); Ureinwohner und Wildtiere bleiben unverändert.
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Bewegung an Land | CvPlot.cpp (movementCost, neu movementCostRaw), CasualEconomy.cpp (movementPercent) | ein Feld kostet die vollen Bewegungspunkte des Geländes | 60 %: Kolonisten, Schuldknechte, Siedler, Schätze, Wagen, Missionare, Späher, Pioniere und Soldaten kommen etwa 1,7-mal so weit (Kolonist auf Ebene: 5 Felder in 3 Runden statt 3) |
+| Bewegung auf See | wie oben | volle Kosten | 80 %: Schiffe kommen an der Küste etwa 1,25-mal so weit; die Überfahrt nach Europa bleibt, wie sie ist |
+| Ein- und Aussteigen | CvPlot.cpp (movementCost) | Aussteigen und Einsteigen kosten alle Bewegungspunkte | unverändert (ohne Rabatt) |
+| Wegsuche | KmodPathFinder.cpp (SetSettings) | Schätzwert je Feld für volle Kosten | mit demselben Faktor gesenkt, damit die Wegsuche weiter den kürzesten Weg findet |
+| Bauzeit der Pioniere | CvUnit.cpp (workRate) | Arbeitsleistung 100 je Runde | 100/60, aufgerundet: Farm 3 statt 5 Runden, Farm im Wald 5 statt 8, Straße auf Hügeln 2 statt 3 |
+| Goldkosten von Verbesserungen | CvPlayer.cpp (getBuildCost) | 20 bis 40 Gold (Sonderbauten 100 bis 500) | die Hälfte |
+| Lernen bei Ureinwohnern | CvUnit.cpp (getLearnTime) | 6 bis 8 Runden mal Tempo | mal 0,8, gerundet, mindestens 1 |
+| Lernen durch Arbeit | CvCity.cpp (doLbD) | Vorlauf 20 Runden mal Tempo, Grundchance 30 von 1000 je Runde | Vorlauf mal 0,8, Chancen mal 1,25 (nur positive Werte); im Mittel rund ein Fünftel schneller Experte |
+| Wachstum | CvPlayer.cpp (getGrowthThreshold) | 200 Nahrung mal Tempo (Casual M: 100) | mal 0,7 (Casual M: 70) |
+| Rebellen | CvCity.cpp (doRebelSentiment), CvTeam.cpp (getCasualTurnsToRebels) | 50 % Rebellen bei 2 Glocken je Einwohner | Glocken zählen 1,2-fach: 1,67 Glocken je Einwohner |
+| Missionen | CvPlayer.cpp (missionaryThreshold) | 2000 Punkte mal Tempo je Bekehrtem (Missionar: 40 Runden) | die Hälfte (20 Runden, mit Experte 10) |
+| Kaufpreise | CvPlayer.cpp (getEuropeUnitBuyPrice, getAfricaUnitBuyPrice, getPortRoyalUnitBuyPrice) | Preis steigt mit jedem Kauf im ganzen Team | Anstieg geteilt durch die Zahl der Spieler im Team; zu viert steigt der Preis so schnell wie allein |
+| Einfache Wirtschaft in der Stadtansicht | CyEnumsInterface.cpp | Python kannte die Option nicht, die Stadtansicht zeigte die abgeschalteten Waren trotzdem | Option für Python sichtbar |
+| Build | CasualVersion.h | CASUAL_DLL_BUILD 1480 | 1490 |

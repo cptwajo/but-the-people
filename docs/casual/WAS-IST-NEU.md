@@ -144,6 +144,17 @@ Außerdem:
 - **Automatischer Späher:** geht zuerst gezielt in jedes bekannte Dorf und spricht mit dem Häuptling, danach erkundet er.
 - **Mehrspieler:** Die Mod bringt alle spielentscheidenden Grunddaten selbst mit und liest keine alten Zwischenspeicher mehr. Hat ein Rechner trotzdem andere Daten, meldet das Spiel das sofort in der ersten Runde.
 
+### Neu in 0.27
+
+- **Schneller unterwegs:** Landeinheiten der Kolonialmächte kommen etwa 1,7-mal so weit wie bisher, Schiffe an der Küste etwa 1,25-mal. Das gilt für Kolonisten, Schuldknechte, Siedler, Schätze, Wagen, Missionare, Späher, Pioniere und Soldaten, auch für die Truppen des Königs. Der Weg zu den Ureinwohnern dauert damit rund 12 statt 20 Runden. Ein- und Aussteigen kostet weiter den ganzen Zug.
+- **Pioniere:** bauen in 60 % der Zeit (Farm 3 statt 5 Runden, Farm im Wald 5 statt 8) und zahlen nur die Hälfte an Gold.
+- **Lernen:** bei den Ureinwohnern und durch Arbeit in der Stadt rund ein Fünftel schneller.
+- **Wachstum:** Ein neuer Einwohner braucht 70 statt 100 Nahrung (Casual M).
+- **Unabhängigkeit:** Für 50 % Rebellen reichen 1,67 statt 2 Glocken je Einwohner.
+- **Missionen:** bekehren doppelt so schnell.
+- **Kaufpreise in Europa:** steigen nur noch mit den eigenen Käufen, nicht mit denen der Mitspieler im Team.
+- Ureinwohner bleiben, wie sie sind.
+
 ## 3. Was gleich bleibt
 
 Regeln, Einheiten, Gründerväter, KI und Unabhängigkeitskrieg sind die von BTP. Casual ändert vor allem Tempo, Startbedingungen und Bedienung, nicht das Spielprinzip.

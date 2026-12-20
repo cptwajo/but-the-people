@@ -2,6 +2,7 @@
 
 #include "CvGameCoreDLL.h"
 #include "CvPlot.h"
+#include "CasualEconomy.h"
 #include "CvCity.h"
 #include "CvUnit.h"
 #include "CvGlobals.h"
@@ -3460,7 +3461,25 @@ int CvPlot::defenseModifier(TeamTypes eDefender, bool bHelp) const
 
 // bAssumeRevealed=true will allow a unit (AI or player controlled) to use the actual cost rather
 // than the worst-case estimate if not revealed
-int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot,
+// Casual 0.27: the colonial powers pay less per plot (CasualEconomy::movementPercent). Leaving a ship
+// (invalid domain at the start) and boarding a ship or entering a city by sea (invalid domain at the target)
+// cost the same as before.
+int CvPlot::movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot, bool bAssumeRevealed) const
+{
+	const int iCost = movementCostRaw(pUnit, pFromPlot, bAssumeRevealed);
+	if (pUnit == NULL || pFromPlot == NULL || !pFromPlot->isValidDomainForLocation(*pUnit) || !isValidDomainForAction(*pUnit))
+	{
+		return iCost;
+	}
+	const int iPercent = CasualEconomy::movementPercent(*pUnit);
+	if (iPercent == 100)
+	{
+		return iCost;
+	}
+	return std::max(1, iCost * iPercent / 100);
+}
+
+int CvPlot::movementCostRaw(const CvUnit* pUnit, const CvPlot* pFromPlot,
 	bool bAssumeRevealed) const // advc.001i
 {
 	int iRegularCost;

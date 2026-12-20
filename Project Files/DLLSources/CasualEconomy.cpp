@@ -3,6 +3,7 @@
 
 #include "CvGameCoreDLL.h"
 #include "CasualEconomy.h"
+#include "CvUnit.h"
 #include "FVariableSystem.h"
 #include "CvInitCore.h"
 
@@ -1720,4 +1721,24 @@ namespace CasualEconomy
 			s_abCached[iSet].clear();
 		}
 	}
+}
+
+// Casual 0.27: see CasualEconomy.h
+bool CasualEconomy::isFastPlayer(PlayerTypes ePlayer)
+{
+	if (ePlayer <= NO_PLAYER || ePlayer >= MAX_PLAYERS)
+	{
+		return false;
+	}
+	const CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	return kPlayer.isPlayable() || kPlayer.isEurope();
+}
+
+int CasualEconomy::movementPercent(const CvUnit& kUnit)
+{
+	if (!isFastPlayer(kUnit.getOwnerINLINE()))
+	{
+		return 100;
+	}
+	return (kUnit.getDomainType() == DOMAIN_SEA) ? CASUAL_SEA_MOVE_PERCENT : CASUAL_LAND_MOVE_PERCENT;
 }

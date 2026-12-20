@@ -9,6 +9,18 @@
 
 class CvPlot;
 class CvCity;
+class CvUnit;
+
+// Casual 0.27: faster moving, building and learning for the colonial powers (wish after the test game of 18.12.2026)
+#define CASUAL_LAND_MOVE_PERCENT 60      // movement cost on land: travel time x 0.6
+#define CASUAL_SEA_MOVE_PERCENT 80       // movement cost at sea: travel time x 0.8
+#define CASUAL_WORK_TIME_PERCENT 60      // pioneers: build time x 0.6 (work rate x 100/60)
+#define CASUAL_LEARN_TIME_PERCENT 80     // living among the natives: learn time x 0.8
+#define CASUAL_LBD_TIME_PERCENT 80       // learning by doing: lead-in rounds x 0.8, chance x 100/80
+#define CASUAL_BUILD_COST_PERCENT 50     // gold for improvements and roads x 0.5
+#define CASUAL_GROWTH_THRESHOLD_PERCENT 70  // food for the next citizen x 0.7
+#define CASUAL_REBEL_BELLS_PERCENT 120   // bells count 1.2 times for the rebel sentiment
+#define CASUAL_MISSIONARY_THRESHOLD_PERCENT 50 // missions convert in half the time
 
 enum CasualRoleTypes
 {
@@ -34,6 +46,11 @@ namespace CasualEconomy
 
 	// Casual 0.26: YIELD_HEALTH, YIELD_LAW and YIELD_CRIME are disabled in every game, with their buildings,
 	// professions and experts (see also CvCity::getCityHealth, getCityLaw, getCityCrime).
+
+	// Casual 0.27: the colonial powers (players and their kings) move, build and learn faster; natives and
+	// barbarians as before. Read-only, same result on every computer.
+	bool isFastPlayer(PlayerTypes ePlayer);
+	int movementPercent(const CvUnit& kUnit);                // percent of the movement cost of a plot (land 60, sea 80)
 
 	int dataFingerprint();                                   // Casual 0.26: fingerprint of all global defines, part of CvGame::calculateSyncChecksum
 	void updateDataFingerprint();                            // called once at the end of CvXMLLoadUtility::SetPostGlobalsGlobalDefines

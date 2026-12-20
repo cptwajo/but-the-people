@@ -6,6 +6,8 @@
 #include "CvInfos.h"
 #include "CvSelectionGroup.h"
 #include "CvMap.h"
+#include "CasualEconomy.h"
+#include "CvUnit.h"
 
 #include "TBB.h"
 
@@ -304,6 +306,12 @@ void KmodPathFinder::SetSettings(const CvPathSettings& new_settings)
 			else
 			{
 				settings.iHeuristicWeight = MinimumStepCost(settings.pGroup->baseMoves());
+			}
+			// Casual 0.27: the colonial powers pay less per plot, the estimate must not be higher than that
+			const CvUnit* pHead = settings.pGroup->getHeadUnit();
+			if (pHead != NULL)
+			{
+				settings.iHeuristicWeight = std::max(1, settings.iHeuristicWeight * CasualEconomy::movementPercent(*pHead) / 100);
 			}
 		}
 	}

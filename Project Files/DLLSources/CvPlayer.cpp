@@ -7369,6 +7369,11 @@ int CvPlayer::getBuildCost(const CvPlot* pPlot, BuildTypes eBuild) const
 		}
 	}									//Schmiddie, Improvement Price Modifier
 
+	// Casual 0.27: the colonial powers pay half for improvements and roads (many more plots through culture)
+	if (iCost > 0 && CasualEconomy::isFastPlayer(getID()))
+	{
+		iCost = iCost * CASUAL_BUILD_COST_PERCENT / 100;
+	}
 	return iCost;
 }
 
@@ -16554,6 +16559,12 @@ int CvPlayer::getGrowthThreshold(int iPopulation) const
 		}
 	}								//Schmiddie, Growth Threshold Modifier ENDE
 
+	// Casual 0.27: colonies of the colonial powers need less food per citizen
+	if (CasualEconomy::isFastPlayer(getID()))
+	{
+		iThreshold = iThreshold * CASUAL_GROWTH_THRESHOLD_PERCENT / 100;
+	}
+
 	if (isNative())
 	{
 		iThreshold *= GC.getDefineINT("NATIVE_GROWTH_THRESHOLD_MULTIPLIER");
@@ -17250,7 +17261,8 @@ int CvPlayer::getEuropeUnitBuyPrice(UnitTypes eUnit, bool bIncrease) const
 	//iCost += GET_TEAM(getTeam()).getEuropeUnitsPurchased((UnitClassTypes) kUnit.getUnitClassType()) * kUnit.getEuropeCostIncrease();
 	if (bIncrease)
 	{
-		iCost += GET_TEAM(getTeam()).getUnitsPurchasedHistory(kUnit.getUnitClassType()) * kUnit.getEuropeCostIncrease();
+		// Casual 0.27: the price rises per purchase of the own player, not of the whole team
+		iCost += GET_TEAM(getTeam()).getUnitsPurchasedHistory(kUnit.getUnitClassType()) * kUnit.getEuropeCostIncrease() / std::max(1, GET_TEAM(getTeam()).getNumMembers());
 	}
 	// TAC - AI purchases military units - koma13 - END
 
@@ -18239,7 +18251,7 @@ int CvPlayer::getAfricaUnitBuyPrice(UnitTypes eUnit) const
 		return iCost;
 	}
 
-	iCost += GET_TEAM(getTeam()).getUnitsPurchasedHistory(kUnit.getUnitClassType()) * kUnit.getAfricaCostIncrease();
+	iCost += GET_TEAM(getTeam()).getUnitsPurchasedHistory(kUnit.getUnitClassType()) * kUnit.getAfricaCostIncrease() / std::max(1, GET_TEAM(getTeam()).getNumMembers()); // Casual 0.27
 
 	// WTP, ray, capping UnitBuyPrices at 200 percent - START
 	if (iCost > kUnit.getAfricaCost() * 2)
@@ -18346,7 +18358,7 @@ int CvPlayer::getPortRoyalUnitBuyPrice(UnitTypes eUnit) const
 		return iCost;
 	}
 
-	iCost += GET_TEAM(getTeam()).getUnitsPurchasedHistory(kUnit.getUnitClassType()) * kUnit.getPortRoyalCostIncrease();
+	iCost += GET_TEAM(getTeam()).getUnitsPurchasedHistory(kUnit.getUnitClassType()) * kUnit.getPortRoyalCostIncrease() / std::max(1, GET_TEAM(getTeam()).getNumMembers()); // Casual 0.27
 
 	// WTP, ray, capping UnitBuyPrices at 200 percent - START
 	if (iCost > kUnit.getPortRoyalCost() * 2)
@@ -19217,6 +19229,11 @@ int CvPlayer::missionaryThreshold(PlayerTypes ePlayer) const
 	iThreshold *= GC.getEraInfo(GC.getGameINLINE().getStartEra()).getGrowthPercent();
 	iThreshold /= 100;
 
+	// Casual 0.27: missions of the colonial powers convert in half the time
+	if (CasualEconomy::isFastPlayer(ePlayer))
+	{
+		iThreshold = iThreshold * CASUAL_MISSIONARY_THRESHOLD_PERCENT / 100;
+	}
 	return std::max(1, iThreshold);
 }
 

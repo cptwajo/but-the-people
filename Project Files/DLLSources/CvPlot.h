@@ -188,6 +188,7 @@ public:
 	int defenseModifier(TeamTypes eDefender, bool bHelp = false) const;
 	int movementCost(const CvUnit* pUnit, const CvPlot* pFromPlot,														// Exposed to Python
 		bool bAssumeRevealed = false) const; // advc.001i, WTP: default is false rather than true
+	int movementCostRaw(const CvUnit* pUnit, const CvPlot* pFromPlot, bool bAssumeRevealed) const; // Casual 0.27: without the colonial discount
 
 	bool isAdjacentOwned() const;
 	bool isAdjacentPlayer(PlayerTypes ePlayer, bool bLandOnly = false) const;
