@@ -157,7 +157,7 @@ Außerdem:
 
 ### Neu in 0.30
 
-- **Schiffe laden alles:** Jedes Schiff nimmt Personen, Waren und Schätze, auch Sklavenbarke, Kriegsschiffe, Kaper- und Schmugglerschiff. Eine Person braucht 1 Frachtplatz, ein Schatz 3.
+- **Schiffe laden Personen und Waren:** Das gilt für jedes Schiff, auch Sklavenbarke, Kriegsschiffe, Kaper- und Schmugglerschiff. Eine Person braucht 1 Frachtplatz. Schätze lädt weiter nur die Galeone.
 - **Heimatstadt als Ziel:** Die Stadt steht in Europa, Afrika und Port Royal auch dann in der Zielliste, wenn ihr Hafen voll ist. Ist bei der Ankunft kein Ankerplatz frei, bleibt das Schiff vor der Stadt stehen.
 - **Ausbildung schneller:** Schule 6 statt 10 Runden, College 5 statt 8, Universität 3 statt 5 (Casual M).
 - **Fehler behoben:** Fehlermeldung am Verkaufsknopf, wenn ein Schiff Schätze geladen hat.

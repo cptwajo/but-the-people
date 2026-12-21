@@ -5754,7 +5754,9 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 					// WTP, ray, let us not have Land Transports transport other Land Transports, it feels stupid and might allow exploits
 					bool bTransportedUnitIsLandTransport = (kUnitInfo.getDomainType() == DOMAIN_LAND && kUnitInfo.getCargoSpace() > 0);
 					bool bTransportingUnitIsLandTransport = (kTransportUnitInfo.getDomainType() == DOMAIN_LAND && kTransportUnitInfo.getCargoSpace() > 0);
-					if (!(bTransportedUnitIsLandTransport && bTransportingUnitIsLandTransport))
+					// Casual 0.30: the galleon is the only ship for treasures
+					const bool bNoTreasureShip = (bShip && kUnitInfo.isTreasure() && !kTransportUnitInfo.isTreasureShip());
+					if (!(bTransportedUnitIsLandTransport && bTransportingUnitIsLandTransport) && !bNoTreasureShip)
 					{
 						szBuffer.append(NEWLINE);
 						szBuffer.append(gDLL->getText("TXT_KEY_UNIT_CARGO", kTransportUnitInfo.getTextKeyWide()));
@@ -5897,7 +5899,14 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	}
 	// WTP, ray, display Info if Ship can sail to Port Royal - START
 
-	// Casual 0.30: the lines "carries only slaves / treasures / troops" are gone with the limits in CvUnit::canLoadUnit
+	// Casual 0.30: the lines "carries only slaves / troops" are gone with the limits in CvUnit::canLoadUnit
+	// WTP, ray Treasure Ship - START
+	if (kUnitInfo.isTreasureShip())
+	{
+		szBuffer.append(NEWLINE);
+		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_IS_TREASURE_SHIP"));
+	}
+	// WTP, ray Treasure Ship - END
 
 	if (kUnitInfo.isAlwaysHostile())
 	{

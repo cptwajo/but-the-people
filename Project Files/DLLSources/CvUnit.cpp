@@ -4454,6 +4454,11 @@ bool CvUnit::canLoadUnit(const CvUnit* pTransport, const CvPlot* pPlot, bool bCh
 	// to avoid AI issues - only for Human player
 	// Casual 0.29: no limit any more: the galleon (the only treasure ship) also carries people and every other unit,
 	// as in the original game (wish after the game of 21.12.2026)
+	// Casual 0.30: a treasure of a human player goes on no other ship, also not on one with extra holds
+	if (getUnitInfo().isTreasure() && isHuman() && pTransport->getDomainType() == DOMAIN_SEA && !pTransport->getUnitInfo().isTreasureShip())
+	{
+		return false;
+	}
 	// WTP, ray Treasure Ship - END
 
 	// WTP, ray Troop Ship - START
@@ -4462,8 +4467,7 @@ bool CvUnit::canLoadUnit(const CvUnit* pTransport, const CvPlot* pPlot, bool bCh
 	// Casual 0.30: no limit any more, see Slave Ship
 	// WTP, ray Treasure Ship - END
 
-	// Casual 0.30: on the ships of a human player only the free holds count (berth size, checked above):
-	// a treasure takes three holds and no longer needs a ship with six
+	// Casual 0.30: on the ships of a human player only the free holds count (berth size, checked above)
 	if (pTransport->cargoSpace() < getUnitInfo().getRequiredTransportSize() && !(isHuman() && pTransport->getDomainType() == DOMAIN_SEA))
 	{
 		return false;

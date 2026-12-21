@@ -531,13 +531,13 @@ Anlass: Rückmeldung zur Partie vom 21.12.2026: Schiffe sollen alles laden, Fehl
 
 | Änderung | Datei | Alter Wert | Neuer Wert |
 | --- | --- | --- | --- |
-| Schiffe laden alles | CvUnit.cpp (canLoadUnit, specialCargo, getUpgradeCity) | Sklavenbarke nur Waren und Sklaven, Kriegsschiffe nur Waren und Truppen, Kaperschiff, Piratenschiff und Schmugglerschiff nur Waren | jedes Schiff menschlicher Spieler lädt jede Landeinheit, für die Frachtplätze frei sind (Person 1, Schatz 3, Wagen 3 bis 6). Computergegner wie bisher; Walfang- und Fischerboote nur Waren |
+| Schiffe laden alles | CvUnit.cpp (canLoadUnit, specialCargo, getUpgradeCity) | Sklavenbarke nur Waren und Sklaven, Kriegsschiffe nur Waren und Truppen, Kaperschiff, Piratenschiff und Schmugglerschiff nur Waren | jedes Schiff menschlicher Spieler lädt jede Landeinheit, für die Frachtplätze frei sind (Person 1, Wagen 3 bis 6); Ausnahme Schätze. Computergegner wie bisher; Walfang- und Fischerboote nur Waren |
 | Freibeuter (Einheit) | CvUnit.cpp (canLoadUnit) | nur auf Schiffe ohne Flagge | unverändert, verhindert einen Trick bei Seeangriffen |
 | Beute | CvUnit.cpp (specialCargo) | Kaper- und Piratenschiffe erbeuteten nur Waren | mit freiem Frachtplatz auch Einheiten (nur menschliche Spieler) |
-| Schätze | CvUnit.cpp (canLoadUnit) | nur auf Schiffen mit 6 Plätzen (Galeone) | jedes Schiff mit 3 freien Plätzen |
+| Schätze | CvUnit.cpp (canLoadUnit) | nur auf Schiffen mit 6 Plätzen (Galeone; mit Laderaum-Bonus auch andere) | für menschliche Spieler nur noch die Galeone, 3 Plätze je Schatz |
 | Mörser | CIV4UnitInfos.xml (UNIT_MORTAR, iBerthSize) | brauchte 2 freie Plätze, belegte aber nur 1 | 1 |
 | Verkaufsknopf mit Schätzen | CvEuropeScreen.py (getSellAllEstimate) | Fehler „unidentifiable C++ exception“: für einen Schatz wurde der Preis einer Ware gesucht | der Schatz zählt mit seinem Goldwert |
 | Heimatstadt als Ziel | CasualSail.py (neu), CvEuropeScreen.py, CvAfricaScreen.py, CvPortRoyalScreen.py, CvEventManager.py | waren im Hafen nicht genug Ankerplätze für das Schiff frei, fehlte die Stadt in der Liste (nur „Neue Welt“) | die Stadt steht auch bei vollem Hafen da, mit Hinweis; jedes Schiff fährt erst vor die Stadt und läuft ein, wenn bei der Ankunft Platz ist (sonst bleibt es davor stehen und wartet auf Befehle). Start auf der Seite mit dem kürzesten Seeweg |
 | Ausbildung | GlobalDefinesAlt.xml (EDUCATION_THRESHOLD) | 60; Casual M: Schule 10, College 8, Universität 5, Große Universität 4 Runden | 36; 6, 5, 3 und 3 Runden (ohne Boni) |
-| Texte | XML_AUTO_UTF8_UnitInfo.xml, XML_AUTO_UTF8_ConceptInfo.xml, Hinweise, CvGameTextMgr.cpp | „nur Galeone für Schätze“, „nur Waren“ usw. | an die neuen Regeln angepasst |
+| Texte | XML_AUTO_UTF8_UnitInfo.xml, XML_AUTO_UTF8_ConceptInfo.xml, Hinweise, CvGameTextMgr.cpp | „nur Waren“, „nur Waren und Sklaven“ usw. | an die neuen Regeln angepasst |
 | Build | CasualVersion.h | CASUAL_DLL_BUILD 1492 | 1493 |
