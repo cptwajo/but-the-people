@@ -5753,7 +5753,7 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 					bool bTransportingUnitIsLandTransport = (kTransportUnitInfo.getDomainType() == DOMAIN_LAND && kTransportUnitInfo.getCargoSpace() > 0);
 					if (!(bTransportedUnitIsLandTransport && bTransportingUnitIsLandTransport))
 					// case Treasure Ships and Slave Ships separated from other
-					if ((kTransportUnitInfo.isTreasureShip() && kUnitInfo.isTreasure()) || (kTransportUnitInfo.isSlaveShip() && kUnitInfo.LbD_canRevolt()) || (kTransportUnitInfo.isTroopShip() && !kUnitInfo.isOnlyDefensive()) || (!kTransportUnitInfo.isTreasureShip() && !kTransportUnitInfo.isSlaveShip() && !kTransportUnitInfo.isTroopShip()))
+					if (kTransportUnitInfo.isTreasureShip() || (kTransportUnitInfo.isSlaveShip() && kUnitInfo.LbD_canRevolt()) || (kTransportUnitInfo.isTroopShip() && !kUnitInfo.isOnlyDefensive()) || (!kTransportUnitInfo.isTreasureShip() && !kTransportUnitInfo.isSlaveShip() && !kTransportUnitInfo.isTroopShip()))
 					{
 						szBuffer.append(NEWLINE);
 						szBuffer.append(gDLL->getText("TXT_KEY_UNIT_CARGO", kTransportUnitInfo.getTextKeyWide()));

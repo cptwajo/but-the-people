@@ -385,4 +385,28 @@
 		<Italian>Give the miner another job in the colony screen.</Italian>
 		<Spanish>Give the miner another job in the colony screen.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_FATHER_UNIT_HERE</Tag>
+		<English>Founding father: your new %s1 is here.</English>
+		<French>Founding father: your new %s1 is here.</French>
+		<German>Gründervater: Deine neue Einheit %s1 ist hier.</German>
+		<Italian>Founding father: your new %s1 is here.</Italian>
+		<Spanish>Founding father: your new %s1 is here.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_FATHER_UNIT_EUROPE</Tag>
+		<English>Founding father: your new %s1 waits in the harbour in Europe.</English>
+		<French>Founding father: your new %s1 waits in the harbour in Europe.</French>
+		<German>Gründervater: Deine neue Einheit %s1 wartet im Hafen in Europa.</German>
+		<Italian>Founding father: your new %s1 waits in the harbour in Europe.</Italian>
+		<Spanish>Founding father: your new %s1 waits in the harbour in Europe.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_FATHER_UNIT_PORT_ROYAL</Tag>
+		<English>Founding father: your new %s1 waits in the harbour of Port Royal.</English>
+		<French>Founding father: your new %s1 waits in the harbour of Port Royal.</French>
+		<German>Gründervater: Deine neue Einheit %s1 wartet im Hafen von Port Royal.</German>
+		<Italian>Founding father: your new %s1 waits in the harbour of Port Royal.</Italian>
+		<Spanish>Founding father: your new %s1 waits in the harbour of Port Royal.</Spanish>
+	</TEXT>
 </Civ4GameText>

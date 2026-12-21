@@ -10073,10 +10073,10 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IS_TREASURE_SHIP</Tag>
-		<English>[ICON_BULLET]Can carry only goods or [COLOR_HIGHLIGHT_TEXT]treasures[COLOR_REVERT]</English>
-		<French>[ICON_BULLET]Ne peut transporter que des biens ou des [COLOR_HIGHLIGHT_TEXT]trésors[COLOR_REVERT]</French>
-		<German>[ICON_BULLET]Kann nur Güter oder [COLOR_HIGHLIGHT_TEXT]Schätze[COLOR_REVERT] laden</German>
-		<Russian>[ICON_BULLET]Перевозит только [COLOR_HIGHLIGHT_TEXT]товары[COLOR_REVERT] и [COLOR_HIGHLIGHT_TEXT]сокровища[COLOR_REVERT]</Russian>
+		<English>[ICON_BULLET]Carries people, goods and [COLOR_HIGHLIGHT_TEXT]treasures[COLOR_REVERT]</English>
+		<French>[ICON_BULLET]Transporte des personnes, des biens et des [COLOR_HIGHLIGHT_TEXT]trésors[COLOR_REVERT]</French>
+		<German>[ICON_BULLET]Lädt Personen, Güter und [COLOR_HIGHLIGHT_TEXT]Schätze[COLOR_REVERT]</German>
+		<Russian>[ICON_BULLET]Перевозит людей, [COLOR_HIGHLIGHT_TEXT]товары[COLOR_REVERT] и [COLOR_HIGHLIGHT_TEXT]сокровища[COLOR_REVERT]</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_IS_TROOP_SHIP</Tag>

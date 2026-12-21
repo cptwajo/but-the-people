@@ -313,7 +313,13 @@ void CvPlot::doTurn()
 	}
 
 	//WTP, Protected Hostile Goodies - START
-	if (isGoodyForSpawningHostileAnimals())
+	// Casual 0.29: with the option "no wild land animals" an animal cave spawns nothing and disappears
+	// (all machines run this in the same turn, so it stays in sync)
+	if (isGoodyForSpawningHostileAnimals() && GC.getGameINLINE().isOption(GAMEOPTION_NO_WILD_LAND_ANIMALS))
+	{
+		removeGoody();
+	}
+	else if (isGoodyForSpawningHostileAnimals())
 	{
 		PlayerTypes BarbarianPlayerType = GC.getGameINLINE().getBarbarianPlayer();
 

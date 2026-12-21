@@ -955,6 +955,11 @@ void CvMapGenerator::addGoodies()
 
 	for (int iI = 0; iI < GC.getNumImprovementInfos(); iI++)
 	{
+		// Casual 0.29: no animal caves while the option "no wild land animals" is on
+		if (GC.getImprovementInfo((ImprovementTypes)iI).isGoodyForSpawningHostileAnimals() && GC.getGameINLINE().isOption(GAMEOPTION_NO_WILD_LAND_ANIMALS))
+		{
+			continue;
+		}
 		if (GC.getImprovementInfo((ImprovementTypes)iI).isGoody() && GC.getImprovementInfo((ImprovementTypes)iI).getTilesPerGoody() > 0)
 		{
 			for (int iJ = 0; iJ < iNumPlots; iJ++)

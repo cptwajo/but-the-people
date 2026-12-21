@@ -155,6 +155,13 @@ Außerdem:
 - **Kaufpreise in Europa:** steigen nur noch mit den eigenen Käufen, nicht mit denen der Mitspieler im Team.
 - Ureinwohner bleiben, wie sie sind.
 
+### Neu in 0.29
+
+- **Karte Faire Streifen** (nur neue Karten): Die grauen Felder für die nächsten Kolonien erscheinen wieder; Dörfer stehen nicht mehr direkt am Kolonistenland. Der Hauptstadtplatz hat immer 2 Fische, Nahrung, Holz, Erz, Pelze und genau eins von Tabak und Zuckerrohr.
+- **Keine wilden Tiere** mehr aus Tierhöhlen, wenn die Option an ist; Tiere, die schon herumlaufen, bleiben.
+- **Galeone** lädt auch Personen.
+- **Gründervater-Schiffe:** Eine Meldung sagt, wo sie angekommen sind (vor der Küste oder in Europa).
+
 ### Neu in 0.28
 
 - **Silber:** Jeder Berg gibt 1 Silber, Wald nimmt kein Silber mehr weg, Silbervorkommen gibt es auf neuen Karten gut doppelt so oft, Erzgestein etwa anderthalbmal so oft. Die Computergegner bauen Minen auf Silbervorkommen.

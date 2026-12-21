@@ -49,7 +49,8 @@ NEAR_VILLAGE = 6	# Casual 0.23: the first village of every band is this many plo
 OPTION_SIZE = 0
 OPTION_NATIONS = 1
 DEFAULT_SIZE = 1
-CAPITAL_SITE = 1	# the site where the ships arrive (G["sites"][len // 2], see computeStarts)
+CAPITAL_SITE = 1	# the site with the start kit (ensureStartKit); the ships start off its coast, a few rows nearer the middle (computeStarts)
+NATIVE_GAP = 2	# Casual 0.29: normal villages stay this many columns west of the colonist land (the near village is set apart)
 CAPITAL_SEA_FOOD = 2
 SITE_SEA_FOOD = 1
 DEFAULT_NATIONS = 4
@@ -70,6 +71,12 @@ SILVER_BONUS = "BONUS_GOLD"	# the silver deposit (its yield is silver since 0.10
 SILVER_SITE = CAPITAL_SITE
 # Casual: forest plots (lumber 3 or more) within radius 2 of every prepared site, the hill included
 SITE_MIN_FOREST = 5
+# Casual 0.29: the capital site always has this kit within its radius (wish after the game of 21.12.2026):
+# two fish (CAPITAL_SEA_FOOD), a land food (feedSites), timber, ore, furs and exactly one of tobacco and sugar
+KIT_TIMBER = ["BONUS_TIMBER"]
+KIT_ORE = ["BONUS_IRON", "BONUS_MINERALS"]
+KIT_FUR = ["BONUS_DEER", "BONUS_BIG_HORN"]
+KIT_CASH = ["BONUS_TOBACCO", "BONUS_SUGAR"]
 LUMBER_FEATURES = ["FEATURE_FOREST", "FEATURE_FOREST_EVERGREEN", "FEATURE_DENSE_FOREST", "FEATURE_JUNGLE",
 	"FEATURE_TROPICAL_GROVES", "FEATURE_FOREST_TUNDRA", "FEATURE_ANCIENT_FOREST"]
 
@@ -303,7 +310,8 @@ def nativeSpots(iPerBand):
 		iRow = j // iCols
 		iCol = j % iCols
 		y = CHANNEL + (2 * iRow + 1) * iLand // (2 * iRows)
-		x = WEST_SEA + (2 * iCol + 1) * G["native"] // (2 * iCols)
+		# Casual 0.29: centred in the land villages may use (NATIVE_GAP columns less, see getNativeVillagePlots)
+		x = WEST_SEA + (2 * iCol + 1) * (G["native"] - NATIVE_GAP) // (2 * iCols)
 		aSpots.append((x, y))
 	return aSpots
 
@@ -600,8 +608,12 @@ def feedSites():
 		(sx, sy) = G["sites"][iSite]
 		mmap.plot(sx, sy).setBonusType(BonusTypes.NO_BONUS)
 		iWanted = SITE_SEA_FOOD
+		aSeaHere = aSea
 		if iSite == CAPITAL_SITE:
 			iWanted = CAPITAL_SEA_FOOD
+			# Casual 0.29: the capital gets two real fish (crab and shrimp only if no fish fits)
+			if aSea[0] >= 0:
+				aSeaHere = [aSea[0]]
 		# nearest water plots first, so the food is in the first ring where possible
 		aWater = []
 		for (x, y) in ringPlots(sx, sy, 2):
@@ -611,9 +623,9 @@ def feedSites():
 		aWater.sort()
 		iHave = 0
 		for (d, dy, x, y) in aWater:
-			if mmap.plot(x, y).getBonusType() in aSea:
+			if mmap.plot(x, y).getBonusType() in aSeaHere:
 				iHave += 1
-		for eBonus in aSea:
+		for eBonus in aSeaHere + [e for e in aSea if e not in aSeaHere]:
 			if eBonus < 0:
 				continue
 			for (d, dy, x, y) in aWater:
@@ -652,6 +664,7 @@ def addBonuses():
 	for (x, y) in nearVillageSpots():
 		gc.getMap().plot(x, y).setBonusType(BonusTypes.NO_BONUS)
 	ensureSilver()
+	ensureStartKit()
 	forEachCopy(copyBonus)
 
 def ensureSilver():
@@ -703,6 +716,138 @@ def ensureSilver():
 	(x, y) = aPlots[rand(len(aPlots))]
 	mmap.plot(x, y).setBonusType(eSilver)
 	print "Casual fair strips: silver deposit added at %d,%d in every band" % (x, y)
+
+def ensureStartKit():
+	"""Casual 0.29: the capital site always has within its work radius: two fish and a
+	land food (feedSites), timber, ore, furs and exactly one of tobacco and sugar (sugar needs savannah, so mostly
+	tobacco). The second pass may replace a resource the kit does not need. Band 0 only, in a fixed plot
+	order with the map dice: copyBonus gives every band the same; terrain and features changed here are copied
+	at once (afterGeneration has copied them already)."""
+	mmap = gc.getMap()
+	(sx, sy) = G["sites"][CAPITAL_SITE]
+	eSilver = bonusType(SILVER_BONUS)
+	aKeep = [bonusType(szType) for szType in SEA_FOOD + LAND_FOOD] + [eSilver]
+	aLand = []
+	for (x, y) in ringPlots(sx, sy, 2):
+		pPlot = mmap.plot(x, y)
+		if not pPlot.isWater() and not pPlot.isPeak() and (x, y) != G.get("silver"):
+			aLand.append((x, y))
+	aTaken = []
+	aChanged = []
+	eForest = featureType("FEATURE_FOREST")
+	eGrass = info("TERRAIN_GRASS")
+
+	def place(aTypes, bHills, szForce):
+		"""the first fitting free plot; else one with a resource the kit does not need; else (szForce) a
+		plot made to fit: "forest" puts a forest on flat grassland, "grass" turns flat land into grassland"""
+		aBonus = [bonusType(szType) for szType in aTypes]
+		aBonus = [e for e in aBonus if e >= 0]
+		if len(aBonus) == 0:
+			return False
+		for (x, y) in aLand:
+			if (x, y) not in aTaken and mmap.plot(x, y).getBonusType() in aBonus:
+				aTaken.append((x, y))
+				return True
+		for bFree in (True, False):
+			for eBonus in aBonus:
+				for (x, y) in aLand:
+					pPlot = mmap.plot(x, y)
+					if (x, y) in aTaken or (bHills is not None and pPlot.isHills() != bHills):
+						continue
+					eOld = pPlot.getBonusType()
+					if bFree and eOld != BonusTypes.NO_BONUS:
+						continue
+					if eOld in aKeep:
+						continue
+					# canHaveBonus is false on any plot that has a resource: test on the bare plot
+					pPlot.setBonusType(BonusTypes.NO_BONUS)
+					if pPlot.canHaveBonus(eBonus, True):
+						pPlot.setBonusType(eBonus)
+						aTaken.append((x, y))
+						return True
+					pPlot.setBonusType(eOld)
+		if szForce is None:
+			return False
+		for (x, y) in aLand:
+			pPlot = mmap.plot(x, y)
+			if (x, y) in aTaken or pPlot.isHills() or pPlot.getBonusType() in aKeep or max(abs(x - sx), abs(y - sy)) < 2:
+				continue
+			eOldTerrain = pPlot.getTerrainType()
+			eOldFeature = pPlot.getFeatureType()
+			iOldVariety = pPlot.getFeatureVariety()
+			eOldBonus = pPlot.getBonusType()
+			pPlot.setBonusType(BonusTypes.NO_BONUS)
+			if szForce == "forest" and eForest >= 0:
+				pPlot.setTerrainType(eGrass, False, False)
+				pPlot.setFeatureType(eForest, 0)
+			elif szForce == "grass":
+				pPlot.setTerrainType(eGrass, False, False)
+				pPlot.setFeatureType(FeatureTypes.NO_FEATURE, 0)
+			for eBonus in aBonus:
+				if pPlot.canHaveBonus(eBonus, True):
+					pPlot.setBonusType(eBonus)
+					aTaken.append((x, y))
+					aChanged.append((x, y))
+					return True
+			# nothing fits after all: the plot goes back to what it was
+			pPlot.setTerrainType(eOldTerrain, False, False)
+			pPlot.setFeatureType(eOldFeature, iOldVariety)
+			pPlot.setBonusType(eOldBonus)
+		return False
+
+	# what feedSites put down counts as taken
+	for (x, y) in aLand:
+		if mmap.plot(x, y).getBonusType() in aKeep:
+			aTaken.append((x, y))
+	aMissing = []
+	if not place(KIT_ORE, True, None):
+		aMissing.append("ore")
+	if not place(KIT_TIMBER, None, "forest"):
+		aMissing.append("timber")
+	if not place(KIT_FUR, None, "forest"):
+		aMissing.append("furs")
+	aCash = list(KIT_CASH)
+	if rand(2) == 1:
+		aCash.reverse()
+	bCash = False
+	for szType in aCash:
+		if place([szType], False, None):
+			bCash = True
+			break
+	if not bCash and not place(["BONUS_TOBACCO"], False, "grass"):
+		aMissing.append("tobacco/sugar")
+	# exactly one of them: the other (and a second one of the same) goes
+	aCashBonus = [bonusType(szType) for szType in KIT_CASH]
+	for (x, y) in aLand:
+		pPlot = mmap.plot(x, y)
+		if pPlot.getBonusType() in aCashBonus and (x, y) not in aTaken:
+			pPlot.setBonusType(BonusTypes.NO_BONUS)
+	# land food: feedSites puts it next to the site where it fits; if not, flat land is made grassland
+	aFood = [bonusType(szType) for szType in LAND_FOOD]
+	bFood = False
+	for (x, y) in aLand:
+		if mmap.plot(x, y).getBonusType() in aFood:
+			bFood = True
+	if not bFood and not place(LAND_FOOD, False, "grass"):
+		aMissing.append("food")
+	iBand = G["band"]
+	for (x, y) in aChanged:
+		pSrc = mmap.plot(x, y)
+		for k in range(1, G["bands"]):
+			pDst = mmap.plot(x, y + k * iBand)
+			pDst.setTerrainType(pSrc.getTerrainType(), False, False)
+			pDst.setFeatureType(pSrc.getFeatureType(), pSrc.getFeatureVariety())
+	aLumber = [featureType(szType) for szType in LUMBER_FEATURES]
+	iForest = 0
+	for (x, y) in aLand:
+		if mmap.plot(x, y).getFeatureType() in aLumber and mmap.plot(x, y).getFeatureType() >= 0:
+			iForest += 1
+	if iForest < SITE_MIN_FOREST - 1:
+		print "Casual fair strips: capital site has only %d forest plots after the kit" % iForest
+	if len(aMissing) > 0:
+		print "Casual fair strips: WARNING the capital site lacks %s" % str(aMissing)
+	else:
+		print "Casual fair strips: capital site kit complete (%d plots made to fit)" % len(aChanged)
 
 def addGoodies():
 	global g_bDefault
@@ -760,7 +905,12 @@ def computeStarts():
 	iBands = G["bands"]
 	g_starts = {}
 	aBands = shuffled(range(iBands))
-	(mx, my) = G["sites"][len(G["sites"]) // 2]
+	# Casual 0.29: the DLL gives every plot to the nearest start (casualInOwnStripe), so the line between two
+	# nations lies half a band from the start. 0.28 started in the row of the capital site: the line ran through
+	# the land of the next band and the site plan found no grey fields. Now the start is the row nearest to the
+	# capital site whose line still lies in the water channel (row < band/2 + CHANNEL), 3 plots off the coast
+	(mx, sy) = G["sites"][CAPITAL_SITE]
+	my = min(sy, (G["band"] + 2 * CHANNEL - 1) // 2)
 	# more colonial nations than bands (the map size was fixed before all players were known): they share
 	# a band, one plot further out to sea each, never into the Europe columns
 	for i in range(len(aColonial)):
@@ -837,7 +987,9 @@ def getNativeVillagePlots(argsList):
 			aOwner[y * iW + x] = aDist[0][1]
 			if len(aDist) > 1 and aDist[1][0] - aDist[0][0] < 2:
 				aSure[y * iW + x] = 0
-	iLimit = WEST_SEA + G["native"]
+	# Casual 0.29: NATIVE_GAP columns free, so that a village's territory (radius 2) and the city distance of 3 leave the
+	# colonist land free (in 0.28 villages stood right at its edge and took the room for the second colony)
+	iLimit = WEST_SEA + G["native"] - NATIVE_GAP
 	# the widest safety margin that still leaves every tribe room for some villages
 	for iRadius in (3, 2, 1, 0):
 		aResult = [0] * (iW * iH)
@@ -863,7 +1015,9 @@ def getNativeVillagePlots(argsList):
 					aResult[y * iW + x] = 1
 					if aOwner[y * iW + x] >= 0:
 						aPerTribe[aOwner[y * iW + x]] += 1
-		if min(aPerTribe) >= 12:
+		# Casual 0.29: 6 instead of 12 sure plots per tribe are enough: with NATIVE_GAP the land is narrower, and a
+		# smaller margin would let the territory dice decide (bands no longer equal with two tribes per band)
+		if min(aPerTribe) >= 6:
 			break
 	iCount = 0
 	for i in aResult:

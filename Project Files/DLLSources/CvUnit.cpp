@@ -4459,15 +4459,8 @@ bool CvUnit::canLoadUnit(const CvUnit* pTransport, const CvPlot* pPlot, bool bCh
 	// WTP, ray Treasure Ship - START
 	// a Treasure Ship can only carry Treasures or Goods
 	// to avoid AI issues - only for Human player
-	if (pTransport->getUnitInfo().isTreasureShip() && isHuman())
-	{
-		// it is neither Goods nor a Slave
-		// WTP, ray, Construction Supplies - START
-		if (getSpecialUnitType() == NO_SPECIALUNIT && !getUnitInfo().isTreasure() && getUnitInfo().getProductionWhenUsed() <= 0)
-		{
-			return false;
-		}
-	}
+	// Casual 0.29: no limit any more: the galleon (the only treasure ship) also carries people and every other unit,
+	// as in the original game (wish after the game of 21.12.2026); it stays the only ship for treasures
 	// WTP, ray Treasure Ship - END
 
 	// WTP, ray Troop Ship - START

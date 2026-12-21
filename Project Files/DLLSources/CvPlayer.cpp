@@ -7188,6 +7188,11 @@ void CvPlayer::processFatherOnce(FatherTypes eFather)
 						{
 							OOS_LOG("Adding father unit", getTypeStr(eUnit));
 							initEuropeUnit(eUnit);
+							// Casual 0.29: say where the unit is, a ship in Europe is easy to miss
+							if (isHuman())
+							{
+								gDLL->UI().addPlayerMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_CASUAL_FATHER_UNIT_EUROPE", UnitInfo.getTextKeyWide()), "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, COLOR_GREEN);
+							}
 							continue;
 						}
 						else
@@ -7195,6 +7200,10 @@ void CvPlayer::processFatherOnce(FatherTypes eFather)
 							// WOI is ongoing. Spawn in Port Royal instead
 							OOS_LOG("Adding father unit", getTypeStr(eUnit));
 							initPortRoyalUnit(eUnit);
+							if (isHuman())
+							{
+								gDLL->UI().addPlayerMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_CASUAL_FATHER_UNIT_PORT_ROYAL", UnitInfo.getTextKeyWide()), "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, COLOR_GREEN);
+							}
 							continue;
 						}
 					}
@@ -7204,6 +7213,11 @@ void CvPlayer::processFatherOnce(FatherTypes eFather)
 				{
 					OOS_LOG("Adding father unit", getTypeStr(eUnit));
 					initUnit(eUnit, UnitInfo.getDefaultProfession(), pPlot->coord());
+					// Casual 0.29: say where the ship is (it may wait at sea, away from the colony)
+					if (isHuman())
+					{
+						gDLL->UI().addPlayerMessage(getID(), false, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_CASUAL_FATHER_UNIT_HERE", UnitInfo.getTextKeyWide()), pPlot, "AS2D_CIVIC_ADOPT", MESSAGE_TYPE_MINOR_EVENT, NULL, COLOR_GREEN, true, true);
+					}
 				}
 			}
 			break;
