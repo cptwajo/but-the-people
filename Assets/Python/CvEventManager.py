@@ -1202,7 +1202,12 @@ class CvEventManager:
 		
 		if iMode == SEND_TO_NEW_WORLD_CITY:
 			transport.getGroup().clearMissionQueue ()
-			transport.getGroup().pushMoveToMission(iCityX, iCityY)
+			# Casual 0.30: iSellPrice and iYield carry the plot in front of the harbour here; the city is the second leg
+			if iSellPrice != -1:
+				transport.getGroup().pushMoveToMission(iSellPrice, iYield)
+				transport.getGroup().pushMission(MissionTypes.MISSION_MOVE_TO, iCityX, iCityY, 0, True, False, MissionAITypes.NO_MISSIONAI, CyMap().plot(iCityX, iCityY), transport)
+			else:
+				transport.getGroup().pushMoveToMission(iCityX, iCityY)
 			if not iX == transport.getX() or not iY == transport.getY():
 				transport.setXY(iX, iY, True, False, False)
 		elif iMode == SEND_TO_EAST_OR_WEST:

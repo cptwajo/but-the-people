@@ -41770,7 +41770,7 @@
 			<DomainCargo>NONE</DomainCargo>
 			<iCargo>0</iCargo>
 			<iRequiredTransportSize>1</iRequiredTransportSize>
-			<iBerthSize>2</iBerthSize>
+			<iBerthSize>1</iBerthSize>
 			<iBarracksSpaceNeeded>2</iBarracksSpaceNeeded>
 			<iAsset>300</iAsset>
 			<iPower>250</iPower>

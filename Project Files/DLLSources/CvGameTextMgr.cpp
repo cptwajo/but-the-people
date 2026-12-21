@@ -5662,7 +5662,8 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 		// WTP, ray Slave Ship
 		// WTP, ray Treasure Ship
 		// WTP, ray Troop Ship
-		if (kUnitInfo.getSpecialCargo() != NO_SPECIALUNIT && !kUnitInfo.isGatherBoat() && !kUnitInfo.isSlaveShip() && !kUnitInfo.isTreasureShip() && !kUnitInfo.isTroopShip())
+		// Casual 0.30: ships of a human player carry everything, see CvUnit::specialCargo
+		if (kUnitInfo.getSpecialCargo() != NO_SPECIALUNIT && kUnitInfo.getDomainType() != DOMAIN_SEA)
 		{
 			szBuffer.append(gDLL->getText("TXT_KEY_UNIT_CARRIES", GC.getSpecialUnitInfo((SpecialUnitTypes)kUnitInfo.getSpecialCargo()).getTextKeyWide()));
 		}
@@ -5744,16 +5745,16 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 		for (int i = 0; i < GC.getNumUnitInfos(); ++i)
 		{
 			CvUnitInfo& kTransportUnitInfo = GC.getUnitInfo((UnitTypes) i);
-			if (kTransportUnitInfo.getCargoSpace() >= kUnitInfo.getRequiredTransportSize())
+			// Casual 0.30: ships need only enough holds (berth size), whatever their type
+			const bool bShip = (kTransportUnitInfo.getDomainType() == DOMAIN_SEA && !kTransportUnitInfo.isGatherBoat());
+			if (kTransportUnitInfo.getCargoSpace() >= (bShip ? kUnitInfo.getBerthSize() : kUnitInfo.getRequiredTransportSize()))
 			{
-			    if (kTransportUnitInfo.getSpecialCargo() == NO_SPECIALUNIT || kUnitInfo.getSpecialCargo() == kTransportUnitInfo.getSpecialCargo())
+			    if (bShip || kTransportUnitInfo.getSpecialCargo() == NO_SPECIALUNIT || kUnitInfo.getSpecialCargo() == kTransportUnitInfo.getSpecialCargo())
 			    {
 					// WTP, ray, let us not have Land Transports transport other Land Transports, it feels stupid and might allow exploits
 					bool bTransportedUnitIsLandTransport = (kUnitInfo.getDomainType() == DOMAIN_LAND && kUnitInfo.getCargoSpace() > 0);
 					bool bTransportingUnitIsLandTransport = (kTransportUnitInfo.getDomainType() == DOMAIN_LAND && kTransportUnitInfo.getCargoSpace() > 0);
 					if (!(bTransportedUnitIsLandTransport && bTransportingUnitIsLandTransport))
-					// case Treasure Ships and Slave Ships separated from other
-					if (kTransportUnitInfo.isTreasureShip() || (kTransportUnitInfo.isSlaveShip() && kUnitInfo.LbD_canRevolt()) || (kTransportUnitInfo.isTroopShip() && !kUnitInfo.isOnlyDefensive()) || (!kTransportUnitInfo.isTreasureShip() && !kTransportUnitInfo.isSlaveShip() && !kTransportUnitInfo.isTroopShip()))
 					{
 						szBuffer.append(NEWLINE);
 						szBuffer.append(gDLL->getText("TXT_KEY_UNIT_CARGO", kTransportUnitInfo.getTextKeyWide()));
@@ -5896,29 +5897,7 @@ void CvGameTextMgr::setBasicUnitHelp(CvWStringBuffer &szBuffer, UnitTypes eUnit,
 	}
 	// WTP, ray, display Info if Ship can sail to Port Royal - START
 
-	// WTP, ray Slave Ship - START
-	if (kUnitInfo.isSlaveShip())
-	{
-		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_IS_SLAVE_SHIP"));
-	}
-	// WTP, ray Slave Ship - END
-
-	// WTP, ray Treasure Ship - START
-	if (kUnitInfo.isTreasureShip())
-	{
-		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_IS_TREASURE_SHIP"));
-	}
-	// WTP, ray Treasure Ship - END
-
-	// WTP, ray Troop Ship - START
-	if (kUnitInfo.isTroopShip())
-	{
-		szBuffer.append(NEWLINE);
-		szBuffer.append(gDLL->getText("TXT_KEY_UNIT_IS_TROOP_SHIP"));
-	}
-	// WTP, ray Troop Ship - END
+	// Casual 0.30: the lines "carries only slaves / treasures / troops" are gone with the limits in CvUnit::canLoadUnit
 
 	if (kUnitInfo.isAlwaysHostile())
 	{

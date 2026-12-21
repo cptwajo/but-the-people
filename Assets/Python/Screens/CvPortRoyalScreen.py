@@ -14,6 +14,7 @@ import ScreenInput
 import CvScreenEnums
 import sdToolKit
 import random # R&R, vetiarvind, Navigation sectors
+import CasualSail
 
 # globals
 gc = CyGlobalContext()
@@ -735,12 +736,13 @@ class CvPortRoyalScreen:
 					pCity = player.getCity(self.getCityByTableRow(index))
 					if (inputClass.getFunctionName() == "DialogTable") :
 						if (not transport.isNone()) and transport.getUnitTravelState() != UnitTravelStates.UNIT_TRAVEL_STATE_FROM_PORT_ROYAL:
-							pCity, pPlot = self.CityPlotList[index][0], self.CityPlotList[index][1]
+							pCity, pPlot, pWait, bFull = self.CityPlotList[index]
 							if pCity != None:
 								if pPlot == None:
 									pPlot = self.getBestCityPlot(pCity.plot()) 
-									self.CityPlotList[index] = [pCity, pPlot]
-								CyMessageControl().sendApplyEvent(CvUtil.EventDoEuropeScreen, EventContextTypes.EVENTCONTEXT_ALL, (SEND_TO_NEW_WORLD_CITY, inputClass.getData2(), pPlot.getX(), pPlot.getY(), pCity.plot().getX(), pCity.plot().getY(), -1, -1, -1))
+									self.CityPlotList[index] = [pCity, pPlot, pWait, bFull]
+								(iWaitX, iWaitY) = CasualSail.getWaitCoords(pWait) # Casual 0.30: first leg, the water in front of the harbour
+								CyMessageControl().sendApplyEvent(CvUtil.EventDoEuropeScreen, EventContextTypes.EVENTCONTEXT_ALL, (SEND_TO_NEW_WORLD_CITY, inputClass.getData2(), pPlot.getX(), pPlot.getY(), pCity.plot().getX(), pCity.plot().getY(), iWaitX, iWaitY, -1))
 								CyMessageControl().sendDoCommand(inputClass.getData2(), CommandTypes.COMMAND_SAIL_TO_PORT_ROYAL, UnitTravelStates.UNIT_TRAVEL_STATE_FROM_PORT_ROYAL, -1, False)
 								self.PortRoyalUnitsList.remove(inputClass.getData2())
 								self.setSound(UNIT_SOUND_ORDER)
@@ -988,10 +990,13 @@ class CvPortRoyalScreen:
 		iI = 0
 		for item in self.CityPlotList:
 			pCity = item[0]
+			szCity = pCity.getName()
+			if item[3]:
+				szCity += localText.getText("TXT_KEY_CASUAL_SAIL_HARBOUR_FULL", ())
 			screen.appendTableRow("DialogTable")
 			screen.setTableRowHeight("DialogTable", iI, 32)
 			screen.setTableText("DialogTable", 0, iI, u"%d" % iI, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
-			screen.setTableText("DialogTable", 1, iI, u"%s" % pCity.getName(), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_RIGHT_JUSTIFY)
+			screen.setTableText("DialogTable", 1, iI, u"%s" % szCity, "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_RIGHT_JUSTIFY)
 			screen.setTableText("DialogTable", 2, iI, self.getTradeRouteIcon(pCity, pTransport), "", WidgetTypes.WIDGET_GENERAL, -1, -1, CvUtil.FONT_CENTER_JUSTIFY)
 			screen.setImageButtonAt("DialogTable" + str(iI), "DialogTable", "", 0, iI * 32, self.DIALOG_TABLE_W, 32, WidgetTypes.WIDGET_GENERAL, self.SAIL_EXEC, iUnit)
 			iI += 1
@@ -1237,10 +1242,10 @@ class CvPortRoyalScreen:
 
 		while (city):
 			if (city.isCoastal(gc.getMIN_WATER_SIZE_FOR_OCEAN()) and city.isEuropeAccessable()):
-				if unit.getGroup().generatePath(plotEast, city.plot(), 0, False, None):
-					self.CityPlotList.append([city, None])
-				elif unit.getGroup().generatePath(plotWest, city.plot(), 0, False, None):
-					self.CityPlotList.append([city, None])
+				# Casual 0.30: a full harbour no longer hides the city
+				sailEntry = CasualSail.getSailEntry(unit, city, (plotEast, plotWest, self.getNextOceanPlot(city.plot(), self.EuropePlotList)))
+				if sailEntry != None:
+					self.CityPlotList.append(sailEntry)
 			(city, iter) = player.nextCity(iter, False)
 	
 	

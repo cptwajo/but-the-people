@@ -4446,37 +4446,25 @@ bool CvUnit::canLoadUnit(const CvUnit* pTransport, const CvPlot* pPlot, bool bCh
 	// WTP, ray Slave Ship - START
 	// a Slave Ship can only carry Slaves or Goods
 	// to avoid AI issues - only for Human player
-	if (pTransport->getUnitInfo().isSlaveShip() && isHuman())
-	{
-		// it is neither Goods nor a Slave
-		if (getSpecialUnitType() == NO_SPECIALUNIT && !getUnitInfo().LbD_canRevolt() && getUnitInfo().getProductionWhenUsed() <= 0)
-		{
-			return false;
-		}
-	}
+	// Casual 0.30: no limit any more, every ship of a human player carries every unit that fits into its holds
 	// WTP, ray Slave Ship - END
 
 	// WTP, ray Treasure Ship - START
 	// a Treasure Ship can only carry Treasures or Goods
 	// to avoid AI issues - only for Human player
 	// Casual 0.29: no limit any more: the galleon (the only treasure ship) also carries people and every other unit,
-	// as in the original game (wish after the game of 21.12.2026); it stays the only ship for treasures
+	// as in the original game (wish after the game of 21.12.2026)
 	// WTP, ray Treasure Ship - END
 
 	// WTP, ray Troop Ship - START
 	// a Troop Ship can only carry Troops or Goods
 	// to avoid AI issues - only for Human player
-	if (pTransport->getUnitInfo().isTroopShip() && isHuman())
-	{
-		// it is neither Goods nor a Slave
-		if (getSpecialUnitType() == NO_SPECIALUNIT && !canAttack() && getUnitClassType() != UNITCLASS_GREAT_GENERAL && getUnitClassType() != UNITCLASS_GREAT_ADMIRAL && getUnitClassType() != UNITCLASS_BRAVE_LIEUTENANT && getUnitClassType() != UNITCLASS_CAPABLE_CAPTAIN && getUnitInfo().getProductionWhenUsed() <= 0)
-		{
-			return false;
-		}
-	}
+	// Casual 0.30: no limit any more, see Slave Ship
 	// WTP, ray Treasure Ship - END
 
-	if (pTransport->cargoSpace() < getUnitInfo().getRequiredTransportSize())
+	// Casual 0.30: on the ships of a human player only the free holds count (berth size, checked above):
+	// a treasure takes three holds and no longer needs a ship with six
+	if (pTransport->cargoSpace() < getUnitInfo().getRequiredTransportSize() && !(isHuman() && pTransport->getDomainType() == DOMAIN_SEA))
 	{
 		return false;
 	}
@@ -8576,7 +8564,8 @@ CvCity* CvUnit::getUpgradeCity(UnitTypes eUnit, bool bSearch, int* iSearchValue)
 
 		if (pLoopUnit != NULL && pLoopUnit->getTransportUnit() == this)
 		{
-			if (kUnitInfo.getSpecialCargo() != NO_SPECIALUNIT)
+			// Casual 0.30: same exception as in specialCargo()
+			if (kUnitInfo.getSpecialCargo() != NO_SPECIALUNIT && !(kUnitInfo.getDomainType() == DOMAIN_SEA && isHuman() && !kUnitInfo.isGatherBoat()))
 			{
 				if (kUnitInfo.getSpecialCargo() != pLoopUnit->getSpecialUnitType())
 				{
@@ -10203,6 +10192,13 @@ int CvUnit::bombardRate() const
 
 SpecialUnitTypes CvUnit::specialCargo() const
 {
+	// Casual 0.30: privateers, pirate frigates and smugglers of a human player carry people too, not only goods.
+	// The AI keeps the limit, it would use its pirates as colonist transports. Whaling and fishing boats keep it as well.
+	if (getDomainType() == DOMAIN_SEA && isHuman() && !m_pUnitInfo->isGatherBoat())
+	{
+		return NO_SPECIALUNIT;
+	}
+
 	return ((SpecialUnitTypes)(m_pUnitInfo->getSpecialCargo()));
 }
 

@@ -155,6 +155,13 @@ Außerdem:
 - **Kaufpreise in Europa:** steigen nur noch mit den eigenen Käufen, nicht mit denen der Mitspieler im Team.
 - Ureinwohner bleiben, wie sie sind.
 
+### Neu in 0.30
+
+- **Schiffe laden alles:** Jedes Schiff nimmt Personen, Waren und Schätze, auch Sklavenbarke, Kriegsschiffe, Kaper- und Schmugglerschiff. Eine Person braucht 1 Frachtplatz, ein Schatz 3.
+- **Heimatstadt als Ziel:** Die Stadt steht in Europa, Afrika und Port Royal auch dann in der Zielliste, wenn ihr Hafen voll ist. Ist bei der Ankunft kein Ankerplatz frei, bleibt das Schiff vor der Stadt stehen.
+- **Ausbildung schneller:** Schule 6 statt 10 Runden, College 5 statt 8, Universität 3 statt 5 (Casual M).
+- **Fehler behoben:** Fehlermeldung am Verkaufsknopf, wenn ein Schiff Schätze geladen hat.
+
 ### Neu in 0.29
 
 - **Karte Faire Streifen** (nur neue Karten): Die grauen Felder für die nächsten Kolonien erscheinen wieder; Dörfer stehen nicht mehr direkt am Kolonistenland. Der Hauptstadtplatz hat immer 2 Fische, Nahrung, Holz, Erz, Pelze und genau eins von Tabak und Zuckerrohr.
