@@ -2077,6 +2077,12 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, 
 			{
 				improvementDoesMatchBonus = true;
 			}
+			// Casual 0.28: an improvement that adds to the yield of this bonus matches too (the mine on a silver
+			// deposit: it raises ore in general, silver only through the bonus); before, the AI never mined silver
+			if (kBonus.getYieldChange(xx) > 0 && kImprovement.getImprovementBonusYield(getBonusType(), xx) > 0)
+			{
+				improvementDoesMatchBonus = true;
+			}
 		}
 
 		if (improvementDoesMatchBonus == false)

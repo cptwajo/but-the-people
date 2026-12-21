@@ -252,7 +252,10 @@ def bonuses():
 	log.append('bonus placement: %s' % ' '.join(sorted(BONUS_PLACEMENT)))
 
 # silver deposits (BONUS_GOLD gives silver): one per 10 suitable land plots instead of 20, about twice as many
-BONUS_PLACEMENT = {'BONUS_GOLD': {'iTilesPer': 10}}
+# Casual 0.28: base appearance 25 instead of 10 (silver deposits) and 20 instead of 10 (mineral resources), so that a map
+# has silver near most colonies. Changed by hand in the XML in 0.28 together with YIELD_GOLD iPeakChange 1 (every mountain
+# gives 1 silver) and the silver penalty of the features set to 0 (CIV4FeatureInfos.xml); this script does not set those two.
+BONUS_PLACEMENT = {'BONUS_GOLD': {'iTilesPer': 10, 'iConstAppearance': 25}, 'BONUS_MINERALS': {'iConstAppearance': 20}}
 
 # ---------------------------------------------------------------- 4. professions
 def professions():

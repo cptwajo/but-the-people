@@ -2,7 +2,7 @@
 # Colonization Casual: Faire Streifen (fair strips)
 #
 # One band of land is generated and copied for every colonial nation, so all
-# nations get the same coast, the same three prepared colony sites, the same
+# nations get the same coast, the same two prepared colony sites, the same
 # rivers, forests, resources and lost city rumours, and the same distance to
 # Europe. The map wraps north-south, so no band sits at a map edge: every
 # nation has a neighbour on both sides. The natives live in the shared land in
@@ -25,10 +25,15 @@ localText = CyTranslator()
 # strip size for the land.
 # The colonist land is narrow on purpose: the native villages start right behind it. Only the near
 # village of each band (NEAR_VILLAGE) stands in front of that line, the same on every strip size.
+# Casual 0.28: a smaller colonist land: two prepared coastal sites instead of three, 14/15/17 rows instead of
+# 18/20/24 and 6/6/7 plots wide instead of 7/9/11: two colonies and a few plots more, a third colony fits only
+# staggered or inland (wish after the game of 21.12.2026). Not narrower than 6: the near village (NEAR_VILLAGE)
+# must stay the first village, 6 plots from its site. The native land is wider (12/13/16 instead of 8/10/12), so
+# that the lower bands keep about as many villages; the first village stays 6 plots from its site
 BAND_SIZES = [
-	(18, 7, 8),	# 18 rows: three sites 5 rows apart fit with their full two-plot radius
-	(20, 9, 10),
-	(24, 11, 12),
+	(14, 6, 12),	# 14 rows: 11 land rows, two sites 6 rows apart with their full two-plot radius
+	(15, 6, 13),
+	(17, 7, 16),
 ]
 BAND_SIZE_KEYS = ["TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_SMALL", "TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_MEDIUM",
 	"TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_LARGE"]
@@ -38,13 +43,13 @@ BRIDGE = 3		# land columns in the far west that link the bands
 WEST_SEA = 2	# water columns at the west edge
 SEA_GAP = 6		# open sea between the outermost coast and Europe
 EUROPE_W = 5	# Europe columns at the east edge
-NUM_SITES = 3
+NUM_SITES = 2	# Casual 0.28: two instead of three
 NEAR_VILLAGE = 6	# Casual 0.23: the first village of every band is this many plots west of one of its sites
 
 OPTION_SIZE = 0
 OPTION_NATIONS = 1
 DEFAULT_SIZE = 1
-CAPITAL_SITE = 1	# the middle site, where the ships arrive
+CAPITAL_SITE = 1	# the site where the ships arrive (G["sites"][len // 2], see computeStarts)
 CAPITAL_SEA_FOOD = 2
 SITE_SEA_FOOD = 1
 DEFAULT_NATIONS = 4
@@ -61,6 +66,8 @@ POOR_TERRAIN = ["TERRAIN_MARSH", "TERRAIN_WETLAND", "TERRAIN_ROCK_STEPPES", "TER
 SEA_FOOD = ["BONUS_FISH", "BONUS_CRAB", "BONUS_SHRIMP"]	# in this order of preference
 LAND_FOOD = ["BONUS_WHEAT", "BONUS_CORN", "BONUS_POTATO", "BONUS_BEANS"]	# no cattle: it gives no food since 0.10
 SILVER_BONUS = "BONUS_GOLD"	# the silver deposit (its yield is silver since 0.10); ensureSilver() puts one in every band
+# Casual 0.28: one silver deposit always lies in the work radius of the capital site, on a hill two plots west of it
+SILVER_SITE = CAPITAL_SITE
 # Casual: forest plots (lumber 3 or more) within radius 2 of every prepared site, the hill included
 SITE_MIN_FOREST = 5
 LUMBER_FEATURES = ["FEATURE_FOREST", "FEATURE_FOREST_EVERGREEN", "FEATURE_DENSE_FOREST", "FEATURE_JUNGLE",
@@ -260,8 +267,10 @@ def setup():
 	# sites at least 5 rows apart, so neighbouring colonies never share a plot
 	iStep = max(5, int(round(iLand / float(NUM_SITES))))
 	iMid = CHANNEL + iLand // 2
+	# Casual 0.28: the sites are centred on the land rows (with three sites the same rows as before)
+	iFirst = iMid - ((NUM_SITES - 1) * iStep) // 2
 	for iSite in range(NUM_SITES):
-		G["sites"].append((G["coast"], iMid + (iSite - NUM_SITES // 2) * iStep))
+		G["sites"].append((G["coast"], iFirst + iSite * iStep))
 	aColonial, aNative = classifyPlayers()
 	G["tribes"] = (len(aNative) + iBands - 1) // iBands
 	warnUneven(len(aColonial), len(aNative), iBands)
@@ -284,6 +293,10 @@ def nativeSpots(iPerBand):
 		iCols = 2
 	if iPerBand > 8:
 		iCols = 3
+	# Casual 0.28: the bands are low now (11 to 14 land rows): two or three tribes side by side, west to east,
+	# so that their territories do not reach into the neighbour band
+	if iLand < 16 and iPerBand > 1:
+		iCols = min(iPerBand, 3)
 	iRows = (iPerBand + iCols - 1) // iCols
 	aSpots = []
 	for j in range(iPerBand):
@@ -404,6 +417,21 @@ def buildTemplate():
 			else:
 				aPlot[y][x] = PlotTypes.PLOT_LAND
 
+	# Casual 0.28: the silver hill of the capital site: outer ring, two plots inland, never on the hill of the first ring
+	(sx, sy) = G["sites"][SILVER_SITE]
+	aSilver = []
+	for dy in (-1, 0, 1):
+		(x, y) = (sx - 2, sy + dy)
+		if y >= CHANNEL and y < iBand and aPlot[y][x] != PLOT_OCEAN:
+			aSilver.append((x, y))
+	G["silver"] = None
+	if len(aSilver) > 0:
+		(x, y) = aSilver[rand(len(aSilver))]
+		aPlot[y][x] = PlotTypes.PLOT_HILLS
+		if aTerrain[y][x] in POOR_TERRAIN:
+			aTerrain[y][x] = "TERRAIN_PLAINS"
+		G["silver"] = (x, y)
+
 	# flat ground for the tribe centres (room for up to three tribes per band)
 	for iPerBand in (1, 2, 3, G["tribes"]):
 		for (x, y) in nativeSpots(iPerBand):
@@ -498,6 +526,13 @@ def tidySites():
 	forest plots within radius 2"""
 	mmap = gc.getMap()
 	eForest = featureType("FEATURE_FOREST")
+	# Casual 0.28: the silver hill keeps no feature the deposit cannot lie under (forest is fine)
+	eSilver = bonusType(SILVER_BONUS)
+	if G.get("silver") is not None and eSilver >= 0:
+		(x, y) = G["silver"]
+		pPlot = mmap.plot(x, y)
+		if pPlot.getFeatureType() != FeatureTypes.NO_FEATURE and not pPlot.canHaveBonus(eSilver, True):
+			pPlot.setFeatureType(FeatureTypes.NO_FEATURE, 0)
 	for (sx, sy) in G["sites"]:
 		mmap.plot(sx, sy).setFeatureType(FeatureTypes.NO_FEATURE, 0)
 		for (x, y) in ringPlots(sx, sy, 1):
@@ -622,11 +657,22 @@ def addBonuses():
 def ensureSilver():
 	"""Casual 0.14: every band has at least one silver deposit, the only steady source of silver.
 	Only band 0 is changed (map dice), forEachCopy(copyBonus) puts it at the same spot in every band.
-	Preferred: a hill or peak in the colonist land outside the first ring of the prepared sites."""
+	Preferred: a hill or peak in the colonist land outside the first ring of the prepared sites.
+	Casual 0.28: first the deposit on the silver hill of the capital site (buildTemplate), whatever resource
+	the dice put there."""
 	mmap = gc.getMap()
 	eSilver = bonusType(SILVER_BONUS)
 	if eSilver < 0:
 		return
+	if G.get("silver") is not None:
+		(x, y) = G["silver"]
+		pPlot = mmap.plot(x, y)
+		pPlot.setBonusType(BonusTypes.NO_BONUS)
+		if pPlot.canHaveBonus(eSilver, True):
+			pPlot.setBonusType(eSilver)
+			print "Casual fair strips: silver deposit at the capital site, %d,%d in every band" % (x, y)
+		else:
+			print "Casual fair strips: WARNING no silver deposit possible at %d,%d" % (x, y)
 	# Casual 0.16: silver anywhere in band 0 counts (not only on hills and peaks)
 	for y in range(G["band"]):
 		for x in range(G["W"]):

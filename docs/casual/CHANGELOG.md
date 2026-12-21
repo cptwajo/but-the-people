@@ -493,3 +493,20 @@ Anlass: Rückmeldung nach der Testpartie vom 18.12.2026. Durch die schnelleren G
 | Kaufpreise | CvPlayer.cpp (getEuropeUnitBuyPrice, getAfricaUnitBuyPrice, getPortRoyalUnitBuyPrice) | Preis steigt mit jedem Kauf im ganzen Team | Anstieg geteilt durch die Zahl der Spieler im Team; zu viert steigt der Preis so schnell wie allein |
 | Einfache Wirtschaft in der Stadtansicht | CyEnumsInterface.cpp | Python kannte die Option nicht, die Stadtansicht zeigte die abgeschalteten Waren trotzdem | Option für Python sichtbar |
 | Build | CasualVersion.h | CASUAL_DLL_BUILD 1480 | 1490 |
+
+### Version 0.28
+
+Anlass: Rückmeldung zur Testpartie vom 21.12.2026: Silber ließ sich nirgends abbauen, die Streifen der Karte waren zu breit. Die Werte bei Gelände und Ressourcen wirken auch in laufenden Partien; Platzierung und Karte nur auf neuen Karten. Keine Einträge in den XML-Dateien hinzugefügt oder verschoben, Spielstände bleiben ladbar.
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Silber aus Bergen | CIV4YieldInfos.xml (YIELD_GOLD iPeakChange) | 0: Berge gaben kein Silber, Silber nur auf Vorkommen und Erzgestein | 1: jeder Berg gibt dem Schürfer (Silber) 1 Silber (am Fluss 2), dem Erfahrenen Schürfer 3 mehr |
+| Wald und andere Geländemerkmale | CIV4FeatureInfos.xml (YieldChanges YIELD_GOLD) | -1 Silber (Salzpfanne -2): Erzgestein im Wald gab 0, der Beruf wurde gar nicht angeboten | 0 |
+| Häufigkeit der Vorkommen | CIV4BonusInfos.xml (iConstAppearance), economy_apply.py | Silbervorkommen 10, Erzgestein 10 (etwa 1 % der geeigneten Felder) | 25 und 20 (gesetzt werden etwa 2,2- und 1,6-mal so viele) |
+| Computergegner bauen Minen auf Silber | CvPlot.cpp (canHaveImprovement) | Mine passte nur, wenn sie selbst den Ertrag der Ressource erhöht (bei Silber nur über den Bonus): die KI baute nie eine Mine auf ein Silbervorkommen | zählt auch der Mehrertrag der Verbesserung auf dieser Ressource |
+| Karte Faire Streifen: Silber | PrivateMaps/Casual_Faire_Streifen.py (buildTemplate, tidySites, ensureSilver) | Silber irgendwo im Streifen, oft weit weg | ein Hügel mit Silbervorkommen zwei Felder landeinwärts vom Hauptstadtplatz, in jedem Streifen gleich |
+| Karte Faire Streifen: Größe | wie oben (BAND_SIZES, NUM_SITES, Platzierung der Stämme) | 3 Küstenplätze; 18/20/24 Reihen, Kolonistenland 7/9/11, Ureinwohnerland 8/10/12 | 2 Küstenplätze; 14/15/17 Reihen, Kolonistenland 6/6/7, Ureinwohnerland 12/13/16, Stämme nebeneinander; erstes Dorf weiter 6 Felder vom Platz |
+| Texte | Zivilopädie Silber und Silbervorkommen; Gold (Ertrag) heißt weiter Silber | | beschreiben Berge, Vorkommen, Mine, Wald |
+| Textfehler | XML_AUTO_UTF8_YieldInfo.xml, XML_AUTO_UTF8_ImprovementInfo.xml | „Hetzprediger“; Evangelist verlinkt auf den Jesuitenmissionar | „Mitreißender Prediger“; Link auf den Evangelisten |
+| Zivilopädie | CvPediaScreen.py | 14 gestrichene Schiffe (Küstenschiffe, Fluyt, Karacke, ... Fischer- und Walfangboot) standen noch drin | ausgeblendet |
+| Build | CasualVersion.h | CASUAL_DLL_BUILD 1490 | 1491 |

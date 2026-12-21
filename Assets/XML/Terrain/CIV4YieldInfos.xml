@@ -568,7 +568,7 @@
 				</PriceTables>
 			</Prices>
 			<iHillsChange>0</iHillsChange>
-			<iPeakChange>0</iPeakChange>
+			<iPeakChange>1</iPeakChange>
 			<iLakeChange>0</iLakeChange>
 			<iCityChange>0</iCityChange>
 			<iMinCity>0</iMinCity>

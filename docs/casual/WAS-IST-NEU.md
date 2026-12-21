@@ -155,6 +155,12 @@ Außerdem:
 - **Kaufpreise in Europa:** steigen nur noch mit den eigenen Käufen, nicht mit denen der Mitspieler im Team.
 - Ureinwohner bleiben, wie sie sind.
 
+### Neu in 0.28
+
+- **Silber:** Jeder Berg gibt 1 Silber, Wald nimmt kein Silber mehr weg, Silbervorkommen gibt es auf neuen Karten gut doppelt so oft, Erzgestein etwa anderthalbmal so oft. Die Computergegner bauen Minen auf Silbervorkommen.
+- **Karte Faire Streifen:** Jede Nation hat ein Silbervorkommen im Radius der ersten Stadt. Die Streifen sind kleiner: zwei vorbereitete Küstenplätze, Platz für zwei bis drei Städte.
+- **Zivilopädie:** gestrichene Schiffe ausgeblendet, Namen der Prediger und Missionare korrigiert.
+
 ## 3. Was gleich bleibt
 
 Regeln, Einheiten, Gründerväter, KI und Unabhängigkeitskrieg sind die von BTP. Casual ändert vor allem Tempo, Startbedingungen und Bedienung, nicht das Spielprinzip.

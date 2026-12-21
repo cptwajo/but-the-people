@@ -6,13 +6,14 @@ Ein Kartenskript für faire Partien unter Freunden. Jede Partie ist neu gewürfe
 
 - **Ein Streifen pro Kolonialmacht.** Das Skript würfelt einen Landstreifen und kopiert ihn für jede Nation: gleiche Küste, gleiches Gelände, gleiche Wälder, Flüsse, Ressourcen und Gerüchte (verlorene Städte).
 - **Europa im Osten**, für alle gleich weit: von den Kolonieplätzen 7 Felder bis zur Europa-Zone.
-- **Drei vorbereitete Küstenplätze** pro Streifen. Jeder Platz hat
+- **Zwei vorbereitete Küstenplätze** pro Streifen (bis 0.27 drei), 6 Reihen auseinander (Groß 7); an einem davon kommen die Schiffe an (Hauptstadtplatz). Jeder Platz hat
   - flaches, fruchtbares Land (Grasland oder fruchtbare Ebene) direkt am Meer,
   - drei Meeresfelder davor (Hafen, Fisch),
   - daneben 2 fruchtbare Ebenen und 2 Grasland ohne Wald, dazu einen bewaldeten Hügel (erst Holz, später Erz),
   - mindestens 5 Waldfelder im Umkreis von 2 Feldern (der Hügel zählt mit; fehlender Wald kommt auf den äußeren Ring, nie auf ein Feld mit Ressource), in jedem Streifen gleich,
   - eine Nahrungsressource im Wasser und eine an Land (wo das Gelände es erlaubt),
   - keinen Sumpf und keine Berge in der Nähe.
+- **Silber am Hauptstadtplatz** (seit 0.28): Am Hauptstadtplatz liegt im Stadtradius, zwei Felder landeinwärts, immer ein Hügel mit Silbervorkommen. Jede Nation kann also mit ihrer ersten Stadt Silber schürfen.
 - **Nord-Süd verbunden:** Die Karte hat oben und unten keinen Rand. Jede Nation hat zwei Nachbarn, niemand sitzt in einer Ecke.
 - Zwischen den Streifen liegt eine Meerenge (3 Felder). Im Westen verbindet eine schmale Landbrücke die Streifen.
 - **Ureinwohner im Westen:** Jeder Streifen hat sein eigenes Ureinwohner-Land. Dörfer entstehen nur dort, nicht auf den Kolonieplätzen, und ohne Würfel: Jeder Streifen hat dieselben Dörfer an denselben Stellen zum Ausbilden und Handeln.
@@ -20,9 +21,9 @@ Ein Kartenskript für faire Partien unter Freunden. Jede Partie ist neu gewürfe
 ## Einstellungen für die Partie
 
 - **Benutzerdefiniertes Spiel** (im Mehrspieler: Neues Spiel), Karte **Casual_Faire_Streifen**.
-- **Streifengröße** (Kartenoption): Klein, Mittel (Standard) oder Groß. Sie bestimmt, wie viel Land jede Nation bekommt: Kolonistenland 7, 9 oder 11 Felder breit, dahinter das Land der Ureinwohner (8, 10 oder 12). Das erste Dorf liegt in jedem Streifen genau 6 Felder vom nächsten Kolonieplatz entfernt (seit 0.23; vorher je nach Größe 7, 9 oder 11).
-- **Arbeitsradius:** Städte bewirtschaften immer 2 Felder rund um sich (24 Felder), auch große Städte nicht mehr. Die Spieloption dafür ist fest eingeschaltet und im Einrichtungsbildschirm nicht mehr zu sehen; auch das Kartenskript FaireWeatherTweakEx bietet keinen eigenen Radius mehr an. Die drei vorbereiteten Plätze liegen deshalb mindestens 5 Reihen auseinander, damit sich Nachbarstädte kein Feld teilen. Der kleine Streifen ist dafür 18 statt 16 Reihen hoch (seit 0.10). Rinder liegen nicht mehr als Nahrung an den Plätzen, weil es die Ware nicht mehr gibt.
-- **Fische:** Der mittlere Platz (Hauptstadt, dort kommen die Schiffe an) hat im Stadtradius mindestens 2 Meeresnahrung, meist Fisch; die anderen beiden Plätze mindestens 1. Ein Fischer bearbeitet sie direkt von der Kolonie aus.
+- **Streifengröße** (Kartenoption): Klein, Mittel (Standard) oder Groß. Sie bestimmt, wie viel Land jede Nation bekommt: Streifen 14, 15 oder 17 Reihen hoch, Kolonistenland 6, 6 oder 7 Felder breit (bis 0.27: 18/20/24 Reihen, 7/9/11 Felder; seit 0.28 Platz für zwei Küstenstädte und eine dritte versetzt oder im Hinterland), dahinter das Land der Ureinwohner (12, 13 oder 16, bis 0.27: 8, 10 oder 12; seit 0.28 stehen die Stämme nebeneinander). Das erste Dorf liegt in jedem Streifen genau 6 Felder vom nächsten Kolonieplatz entfernt (seit 0.23; vorher je nach Größe 7, 9 oder 11).
+- **Arbeitsradius:** Städte bewirtschaften immer 2 Felder rund um sich (24 Felder), auch große Städte nicht mehr. Die Spieloption dafür ist fest eingeschaltet und im Einrichtungsbildschirm nicht mehr zu sehen; auch das Kartenskript FaireWeatherTweakEx bietet keinen eigenen Radius mehr an. Die vorbereiteten Plätze liegen deshalb mindestens 5 Reihen auseinander (seit 0.28 6 oder 7), damit sich Nachbarstädte kein Feld teilen. Rinder liegen nicht mehr als Nahrung an den Plätzen, weil es die Ware nicht mehr gibt.
+- **Fische:** Der Hauptstadtplatz (dort kommen die Schiffe an) hat im Stadtradius mindestens 2 Meeresnahrung, meist Fisch; der andere Platz mindestens 1. Ein Fischer bearbeitet sie direkt von der Kolonie aus.
 - **Größe** (die normale Kartengröße) bestimmt hier nur, wie viele Ureinwohner-Stämme das Spiel anlegt. Das Spiel füllt die offenen KI-Plätze zuerst mit Ureinwohnern, der Rest sind Kolonialmächte:
 
 | Größe | Stämme | Plätze offen lassen (Menschen + KI) | ergibt |
@@ -51,7 +52,7 @@ Ein Kartenskript für faire Partien unter Freunden. Jede Partie ist neu gewürfe
 
 ## Im Spiel getestet
 
-- Klein mit 4 Kolonialmächten und 4 Stämmen, Streifen Groß: alle Streifen gleich, je 12 Dörfer an denselben Stellen, alle Schiffe 3 Felder vor dem mittleren Platz.
+- Klein mit 4 Kolonialmächten und 4 Stämmen, Streifen Groß: alle Streifen gleich, je 12 Dörfer an denselben Stellen, alle Schiffe 3 Felder vor dem mittleren Platz (Stand vor 0.28).
 - Winzig mit 3 + 3, Streifen Riesig: je 16 Dörfer, alle gleich.
 - Groß mit 4 Kolonialmächten und 8 Stämmen, Streifen Groß: je 10 Dörfer (2 Stämme) an denselben Stellen.
 - Ohne Spiel 200 Karten erzeugt (alle Streifengrößen, 4+4 und 4+8): jedes Mal alle Streifen gleich, auch die Felder für Dörfer.

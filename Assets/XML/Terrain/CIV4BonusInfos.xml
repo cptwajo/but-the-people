@@ -613,7 +613,7 @@
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
 			<iPlacementOrder>0</iPlacementOrder>
-			<iConstAppearance>10</iConstAppearance>
+			<iConstAppearance>20</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
@@ -11156,7 +11156,7 @@
 			<iHealthEffectFromRessource>0</iHealthEffectFromRessource>
 			<iAIObjective>0</iAIObjective>
 			<iPlacementOrder>6</iPlacementOrder>
-			<iConstAppearance>10</iConstAppearance>
+			<iConstAppearance>25</iConstAppearance>
 			<iMinAreaSize>2</iMinAreaSize>
 			<iMinLatitude>0</iMinLatitude>
 			<iMaxLatitude>90</iMaxLatitude>
