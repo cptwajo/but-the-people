@@ -1704,7 +1704,8 @@ int CvTeam::getFatherCostModifier() const
 
 	// Casual 0.41: on the fair maps the size only stands for the number of players; founding fathers cost there what they
 	// cost on the small map the strips were always played on
-	const WorldSizeTypes eWorldSize = GC.getInitCore().isCasualMap() ? WORLDSIZE_SMALL : GC.getMap().getWorldSize();
+	static const WorldSizeTypes eSmall = (WorldSizeTypes)GC.getInfoTypeForString("WORLDSIZE_SMALL");
+	const WorldSizeTypes eWorldSize = GC.getInitCore().isCasualMap() ? eSmall : GC.getMap().getWorldSize();
 	iCostModifier *= GC.getWorldInfo(eWorldSize).getFatherPercent();
 	iCostModifier /= 100;
 
