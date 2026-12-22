@@ -6404,7 +6404,7 @@
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_VETERAN</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
+					<iCombatModifier>5</iCombatModifier>
 				</UnitStrengthModifier>
 			</UnitStrengthModifiers>
 			<FreeBuildingClasses/>
@@ -7736,7 +7736,7 @@
 			<UnitStrengthModifiers>
 				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_VETERAN</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
+					<iCombatModifier>5</iCombatModifier>
 				</UnitStrengthModifier>
 			</UnitStrengthModifiers>
 			<FreeBuildingClasses/>
@@ -8036,7 +8036,7 @@
 			<UnitStrengthModifiers>
 				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_VETERAN</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
+					<iCombatModifier>5</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_VETERAN_DRAGOON</UnitClass>
@@ -8637,7 +8637,7 @@
 			<UnitStrengthModifiers>
 				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_VETERAN</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
+					<iCombatModifier>5</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_ROYAL_LINE_INFANTRY</UnitClass>
@@ -8706,7 +8706,7 @@
 			<UnitStrengthModifiers>
 				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_VETERAN</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
+					<iCombatModifier>5</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_ROYAL_LINE_INFANTRY</UnitClass>
@@ -9286,7 +9286,7 @@
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_VETERAN</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
+					<iCombatModifier>5</iCombatModifier>
 				</UnitStrengthModifier>
 			</UnitStrengthModifiers>
 			<FreeBuildingClasses/>
@@ -10716,7 +10716,7 @@
 			<UnitStrengthModifiers>
 				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_VETERAN</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
+					<iCombatModifier>5</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_ROYAL_LINE_INFANTRY</UnitClass>
@@ -11185,7 +11185,7 @@
 			<UnitStrengthModifiers>
 				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_VETERAN</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
+					<iCombatModifier>5</iCombatModifier>
 				</UnitStrengthModifier>
 			</UnitStrengthModifiers>
 			<FreeBuildingClasses/>

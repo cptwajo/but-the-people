@@ -258,9 +258,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_BENJAMIN_LINCOLN_STRATEGY</Tag>
-		<English>Strengthen your forces with [COLOR_TECH_TEXT]Benjamin Lincoln[COLOR_REVERT]. He brings four [LINK=UNIT_VETERAN_INFANTRY]Veteran Infantrymen[\LINK] and two [LINK=UNIT_VETERAN_DRAGOON]Veteran Dragoons[\LINK], and all your Veteran Infantrymen and Veteran Dragoons fight 10% better.</English>
+		<English>Strengthen your forces with [COLOR_TECH_TEXT]Benjamin Lincoln[COLOR_REVERT]. He brings four [LINK=UNIT_VETERAN_INFANTRY]Veteran Infantrymen[\LINK] and two [LINK=UNIT_VETERAN_DRAGOON]Veteran Dragoons[\LINK], and all your Veteran Infantrymen fight 5% and Veteran Dragoons 10% better.</English>
 		<French>Renforcez vos armées en ajoutant [COLOR_TECH_TEXT]Benjamin Lincoln[COLOR_REVERT] à vos Pères Fondateurs. Avec Lincoln, totes les unités de [COLOR_HIGHLIGHT_TEXT]vétérans[COLOR_REVERT] seront mieux entraînées.</French>
-		<German>Stärken Sie Ihre Truppen mit [COLOR_TECH_TEXT]Benjamin Lincoln[COLOR_REVERT]. Er bringt vier [LINK=UNIT_VETERAN_INFANTRY]Erfahrene Infanteristen[\LINK] und zwei [LINK=UNIT_VETERAN_DRAGOON]Erfahrene Dragoner[\LINK] mit, und alle Ihre Erfahrenen Infanteristen und Erfahrenen Dragoner kämpfen 10 % besser.</German>
+		<German>Stärken Sie Ihre Truppen mit [COLOR_TECH_TEXT]Benjamin Lincoln[COLOR_REVERT]. Er bringt vier [LINK=UNIT_VETERAN_INFANTRY]Erfahrene Infanteristen[\LINK] und zwei [LINK=UNIT_VETERAN_DRAGOON]Erfahrene Dragoner[\LINK] mit, und alle Ihre Erfahrenen Infanteristen kämpfen 5 % und Erfahrenen Dragoner 10 % besser.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_BENJAMIN_RUSH</Tag>
@@ -428,9 +428,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_BLACKBEARD_STRATEGY</Tag>
-		<English>The pirate [COLOR_TECH_TEXT]Blackbeard[COLOR_REVERT] brings two [LINK=UNIT_PIRATE_FRIGATE]pirate frigates[\LINK] and two [LINK=UNIT_VETERAN_INFANTRY]Veteran Infantrymen[\LINK]. Your privateers, pirate ships and Veteran Infantrymen fight 10% better, and your raiders receive the promotion [LINK=PROMOTION_PIRACY1]Piracy I[\LINK].</English>
+		<English>The pirate [COLOR_TECH_TEXT]Blackbeard[COLOR_REVERT] brings two [LINK=UNIT_PIRATE_FRIGATE]pirate frigates[\LINK] and two [LINK=UNIT_VETERAN_INFANTRY]Veteran Infantrymen[\LINK]. Your privateers and pirate ships fight 10% better, your Veteran Infantrymen 5% better, and your raiders receive the promotion [LINK=PROMOTION_PIRACY1]Piracy I[\LINK].</English>
 		<French>Seigneur, le pirate [COLOR_TECH_TEXT]Barbe Noire[COLOR_REVERT] vous apportera un bonus de 50% pour capturer des navires ennemis.</French>
-		<German>Der Pirat [COLOR_TECH_TEXT]Blackbeard[COLOR_REVERT] bringt zwei [LINK=UNIT_PIRATE_FRIGATE]Piratenschiffe[\LINK] und zwei [LINK=UNIT_VETERAN_INFANTRY]Erfahrene Infanteristen[\LINK] mit. Ihre Kaperschiffe, Piratenschiffe und Erfahrenen Infanteristen kämpfen 10 % besser, und Ihre Kaperer erhalten die Beförderung [LINK=PROMOTION_PIRACY1]Piraterie I[\LINK].</German>
+		<German>Der Pirat [COLOR_TECH_TEXT]Blackbeard[COLOR_REVERT] bringt zwei [LINK=UNIT_PIRATE_FRIGATE]Piratenschiffe[\LINK] und zwei [LINK=UNIT_VETERAN_INFANTRY]Erfahrene Infanteristen[\LINK] mit. Ihre Kaperschiffe und Piratenschiffe kämpfen 10 % besser, Ihre Erfahrenen Infanteristen 5 % besser, und Ihre Kaperer erhalten die Beförderung [LINK=PROMOTION_PIRACY1]Piraterie I[\LINK].</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_CHARLES_CARROLL</Tag>
@@ -512,9 +512,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_CHIEF_POWHATAN_STRATEGY</Tag>
-		<English>Create an unexpected army with [COLOR_TECH_TEXT]Chief Powhatan[COLOR_REVERT] at your side. He brings five [LINK=UNIT_CONVERTED_NATIVE]converted Natives[\LINK]. All your converted Natives fight 50% better, and your Veteran Infantrymen 10% better.</English>
+		<English>Create an unexpected army with [COLOR_TECH_TEXT]Chief Powhatan[COLOR_REVERT] at your side. He brings five [LINK=UNIT_CONVERTED_NATIVE]converted Natives[\LINK]. All your converted Natives fight 50% better, and your Veteran Infantrymen 5% better.</English>
 		<French>Levez une armée imprévisible en acceptant les services du [COLOR_TECH_TEXT]chef Powhatan[COLOR_REVERT]. Ce Père fondateur accordera un bonus à tous vos [COLOR_UNIT_TEXT]indigènes convertis[COLOR_REVERT], métamorphosant ces unités bon marché en de redoutables combattants !</French>
-		<German>Mit [COLOR_TECH_TEXT]Häuptling Powhatan[COLOR_REVERT] an Ihrer Seite stellen Sie eine unerwartete Armee auf. Er bringt fünf [LINK=UNIT_CONVERTED_NATIVE]Konvertierte Ureinwohner[\LINK] mit. Alle Ihre Konvertierten Ureinwohner kämpfen 50 % besser, Ihre Erfahrenen Infanteristen 10 % besser.</German>
+		<German>Mit [COLOR_TECH_TEXT]Häuptling Powhatan[COLOR_REVERT] an Ihrer Seite stellen Sie eine unerwartete Armee auf. Er bringt fünf [LINK=UNIT_CONVERTED_NATIVE]Konvertierte Ureinwohner[\LINK] mit. Alle Ihre Konvertierten Ureinwohner kämpfen 50 % besser, Ihre Erfahrenen Infanteristen 5 % besser.</German>
 		<Italian>Crea un esercito inaspettato, con [COLOR_TECH_TEXT]Capo Powhatan[COLOR_REVERT] al tuo fianco. Questo Padre Fondatore darà un bonus di combattimento a tutti i tuoi [COLOR_UNIT_TEXT]nativi convertiti[COLOR_REVERT], rendendoli guerrieri efficaci la cui produzione non costa nulla!</Italian>
 		<Spanish>Cread un ejército inusitado con el [COLOR_TECH_TEXT]Jefe Powhatan[COLOR_REVERT] de vuestro lado. Este Padre fundador conferirá una bonificación al combate a todos vuestros [COLOR_UNIT_TEXT]Nativos conversos[COLOR_REVERT], convirtiéndolos en guerreros eficaces que no cuesta nada de producir.</Spanish>
 	</TEXT>
@@ -643,9 +643,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_DEIGO_VELAZQUEZ_DE_CUELLAR_STRATEGY</Tag>
-		<English>[COLOR_TECH_TEXT]Diego Velázquez de Cuéllar[COLOR_REVERT] strengthens your army: he brings two [LINK=UNIT_HEAVY_ARTILLERY_VETERAN]Veteran Artillerymen[\LINK] and two [LINK=UNIT_VETERAN_INFANTRY]Veteran Infantrymen[\LINK]. All your Veteran Infantrymen fight 10% better.</English>
+		<English>[COLOR_TECH_TEXT]Diego Velázquez de Cuéllar[COLOR_REVERT] strengthens your army: he brings two [LINK=UNIT_HEAVY_ARTILLERY_VETERAN]Veteran Artillerymen[\LINK] and two [LINK=UNIT_VETERAN_INFANTRY]Veteran Infantrymen[\LINK]. All your Veteran Infantrymen fight 5% better.</English>
 		<French>Stimuler votre croissance démographique en adoptant [COLOR_TECH_TEXT]Diego Velázquez de Cuéllar[COLOR_REVERT]. Lorsque ce Père fondateur rejoint votre colonie, 3 [COLOR_UNIT_TEXT]engagés[COLOR_REVERT] apparaissent immédiatement dans votre capitale !</French>
-		<German>[COLOR_TECH_TEXT]Diego Velázquez de Cuéllar[COLOR_REVERT] verstärkt Ihre Armee: Er bringt zwei [LINK=UNIT_HEAVY_ARTILLERY_VETERAN]Erfahrene Artilleristen[\LINK] und zwei [LINK=UNIT_VETERAN_INFANTRY]Erfahrene Infanteristen[\LINK] mit. Alle Ihre Erfahrenen Infanteristen kämpfen 10 % besser.</German>
+		<German>[COLOR_TECH_TEXT]Diego Velázquez de Cuéllar[COLOR_REVERT] verstärkt Ihre Armee: Er bringt zwei [LINK=UNIT_HEAVY_ARTILLERY_VETERAN]Erfahrene Artilleristen[\LINK] und zwei [LINK=UNIT_VETERAN_INFANTRY]Erfahrene Infanteristen[\LINK] mit. Alle Ihre Erfahrenen Infanteristen kämpfen 5 % besser.</German>
 		<Italian>Aumenta la popolazione della tua colonia, adottando [COLOR_TECH_TEXT]Diego Velázquez de Cuéllar[COLOR_REVERT]. Quando questo Padre Fondatore si unirà alla tua causa, otterrai immediatamente tre [COLOR_UNIT_TEXT]servi per contratto[COLOR_REVERT] gratuiti, nella tua capitale!</Italian>
 		<Spanish>Mejorad los números de vuestra colonia con [COLOR_TECH_TEXT]Diego Velázquez de Cuéllar[COLOR_REVERT]. Cuando este Padre fundador se una a vuestro bando, recibiréis de inmediato tres [COLOR_UNIT_TEXT]Siervos por deudas[COLOR_REVERT] en la capital.</Spanish>
 	</TEXT>
@@ -1075,9 +1075,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_FRIEDRICH_WILHELM_VON_STEUBEN_STRATEGY</Tag>
-		<English>Strengthen your forces with [COLOR_TECH_TEXT]Friedrich Wilhelm von Steuben[COLOR_REVERT]. He brings seven [LINK=UNIT_VETERAN_INFANTRY]Veteran Infantrymen[\LINK], and all your Veteran Infantrymen fight 10% better.</English>
+		<English>Strengthen your forces with [COLOR_TECH_TEXT]Friedrich Wilhelm von Steuben[COLOR_REVERT]. He brings seven [LINK=UNIT_VETERAN_INFANTRY]Veteran Infantrymen[\LINK], and all your Veteran Infantrymen fight 5% better.</English>
 		<French>Renforcez votre puissance militaire en ajoutant [COLOR_TECH_TEXT]Friedrich Wilhelm von Steuben[COLOR_REVERT] à vos Pères Fondateurs. Avec von Steuben, toutes vos unités de [COLOR_HIGHLIGHT_TEXT]Hessiens[COLOR_REVERT] seront plus motivés et combattront ainsi plus efficacement.</French>
-		<German>Stärken Sie Ihre Truppen mit [COLOR_TECH_TEXT]Friedrich Wilhelm von Steuben[COLOR_REVERT]. Er bringt sieben [LINK=UNIT_VETERAN_INFANTRY]Erfahrene Infanteristen[\LINK] mit, und alle Ihre Erfahrenen Infanteristen kämpfen 10 % besser.</German>
+		<German>Stärken Sie Ihre Truppen mit [COLOR_TECH_TEXT]Friedrich Wilhelm von Steuben[COLOR_REVERT]. Er bringt sieben [LINK=UNIT_VETERAN_INFANTRY]Erfahrene Infanteristen[\LINK] mit, und alle Ihre Erfahrenen Infanteristen kämpfen 5 % besser.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_GABRIEL_DE_CLIEU</Tag>
@@ -1571,8 +1571,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_OTTO_FRIEDRICH_VON_DER_GROEBEN_STRATEGY</Tag>
-		<English>[COLOR_TECH_TEXT]Otto Friedrich von der Groeben[COLOR_REVERT] brings two [LINK=UNIT_VETERAN_INFANTRY]Veteran Infantrymen[\LINK] and a [LINK=UNIT_SLAVE_BARQUE]slave barque[\LINK]. People you recruit in [LINK=CONCEPT_AFRICA]Africa[\LINK] cost 25% less, and your Veteran Infantrymen fight 10% better.</English>
-		<German>[COLOR_TECH_TEXT]Otto Friedrich von der Groeben[COLOR_REVERT] bringt zwei [LINK=UNIT_VETERAN_INFANTRY]Erfahrene Infanteristen[\LINK] und eine [LINK=UNIT_SLAVE_BARQUE]Sklavenbarke[\LINK] mit. Alle, die Sie in [LINK=CONCEPT_AFRICA]Afrika[\LINK] anwerben, kosten 25 % weniger, und Ihre Erfahrenen Infanteristen kämpfen 10 % besser.</German>
+		<English>[COLOR_TECH_TEXT]Otto Friedrich von der Groeben[COLOR_REVERT] brings two [LINK=UNIT_VETERAN_INFANTRY]Veteran Infantrymen[\LINK] and a [LINK=UNIT_SLAVE_BARQUE]slave barque[\LINK]. People you recruit in [LINK=CONCEPT_AFRICA]Africa[\LINK] cost 25% less, and your Veteran Infantrymen fight 5% better.</English>
+		<German>[COLOR_TECH_TEXT]Otto Friedrich von der Groeben[COLOR_REVERT] bringt zwei [LINK=UNIT_VETERAN_INFANTRY]Erfahrene Infanteristen[\LINK] und eine [LINK=UNIT_SLAVE_BARQUE]Sklavenbarke[\LINK] mit. Alle, die Sie in [LINK=CONCEPT_AFRICA]Afrika[\LINK] anwerben, kosten 25 % weniger, und Ihre Erfahrenen Infanteristen kämpfen 5 % besser.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_WILLIAM_DAMPIER</Tag>
@@ -3155,9 +3155,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_PAUL_REVERE_STRATEGY</Tag>
-		<English>[COLOR_TECH_TEXT]Paul Revere[COLOR_REVERT] strengthens the defense of your colonies: he brings three [LINK=UNIT_VETERAN_INFANTRY]Veteran Infantrymen[\LINK], and all your Veteran Infantrymen fight 10% better.</English>
+		<English>[COLOR_TECH_TEXT]Paul Revere[COLOR_REVERT] strengthens the defense of your colonies: he brings three [LINK=UNIT_VETERAN_INFANTRY]Veteran Infantrymen[\LINK], and all your Veteran Infantrymen fight 5% better.</English>
 		<French>Améliorez vos forces défensives en ajoutant [COLOR_TECH_TEXT]Paul Revere[COLOR_REVERT] à vos Pères Fondateurs. Lorsque Revere rejoint vos colonies, tous vos [COLOR_HIGHLIGHT_TEXT]gardes-forestiers[COLOR_REVERT] se déplaceront plus rapidement et deux de ces unités de valeur vous seront offertes.</French>
-		<German>[COLOR_TECH_TEXT]Paul Revere[COLOR_REVERT] stärkt die Verteidigung Ihrer Kolonien: Er bringt drei [LINK=UNIT_VETERAN_INFANTRY]Erfahrene Infanteristen[\LINK] mit, und alle Ihre Erfahrenen Infanteristen kämpfen 10 % besser.</German>
+		<German>[COLOR_TECH_TEXT]Paul Revere[COLOR_REVERT] stärkt die Verteidigung Ihrer Kolonien: Er bringt drei [LINK=UNIT_VETERAN_INFANTRY]Erfahrene Infanteristen[\LINK] mit, und alle Ihre Erfahrenen Infanteristen kämpfen 5 % besser.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_PEDRO_ALVARES_CABRAL</Tag>
@@ -3241,9 +3241,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_PEDRO_DE_VALDIVIA_STRATEGY</Tag>
-		<English>[COLOR_TECH_TEXT]Pedro de Valdivia[COLOR_REVERT] brings two [LINK=UNIT_VETERAN_INFANTRY]Veteran Infantrymen[\LINK] and teaches your troops to fight: all your Veteran Infantrymen and Veteran Dragoons are 10% stronger.</English>
+		<English>[COLOR_TECH_TEXT]Pedro de Valdivia[COLOR_REVERT] brings two [LINK=UNIT_VETERAN_INFANTRY]Veteran Infantrymen[\LINK] and teaches your troops to fight: all your Veteran Infantrymen are 5% and Veteran Dragoons 10% stronger.</English>
 		<French>Renforcez vos [COLOR_HIGHLIGHT_TEXT]Conquistadors[COLOR_REVERT] en ralliant [COLOR_TECH_TEXT]Pedro de Valdivia[COLOR_REVERT] à vos Pères Fondateurs. Lorsque Pedro de Valdivia est à vos côtés, il vous apportera une unité de conquisator et leur apprendra à combattre plus efficacement.</French>
-		<German>[COLOR_TECH_TEXT]Pedro de Valdivia[COLOR_REVERT] bringt zwei [LINK=UNIT_VETERAN_INFANTRY]Erfahrene Infanteristen[\LINK] mit und bildet Ihre Truppen aus: Alle Ihre Erfahrenen Infanteristen und Erfahrenen Dragoner sind 10 % stärker.</German>
+		<German>[COLOR_TECH_TEXT]Pedro de Valdivia[COLOR_REVERT] bringt zwei [LINK=UNIT_VETERAN_INFANTRY]Erfahrene Infanteristen[\LINK] mit und bildet Ihre Truppen aus: Alle Ihre Erfahrenen Infanteristen sind 5 % und Erfahrenen Dragoner 10 % stärker.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_PEDRO_MENENDEZ_DE_AVILES</Tag>

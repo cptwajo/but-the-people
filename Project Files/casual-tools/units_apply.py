@@ -100,6 +100,9 @@ EVENT_VALUES = {	# event: [(tag, value)]
 }
 TRIGGER_VALUES = {'EVENTTRIGGER_ECCENTRIC_ARCHITECT': [('iMinTreasury', 2500)], 'EVENTTRIGGER_GOVERNOR': [('iMinTreasury', 2500)]}
 
+INFANTRY_FATHERS = ['TRAIT_' + t for t in """CHIEF_POWHATAN PAUL_REVERE PEDRO_DE_VALDIVIA FRIEDRICH_WILHELM_VON_STEUBEN
+BENJAMIN_LINCOLN BLACKBEARD VELAZQUEZ_DE_CUELLAR OTTO_FRIEDRICH_VON_DER_GROEBEN""".split()]
+
 log = []
 
 def path(rel):
@@ -267,6 +270,8 @@ def traits():
 			b = re.sub(r'<ProfessionMoveChanges>.*?</ProfessionMoveChanges>', '<ProfessionMoveChanges/>', b, count=1, flags=re.S)
 		b = merge_rows(b, 'UnitMoveChange', 'UnitClass')
 		b = merge_rows(b, 'UnitStrengthModifier', 'UnitClass')
+		if t in INFANTRY_FATHERS:	# eight fathers strengthen the same unit now: 5 % each, at most +40 %
+			b = re.sub(r'(<UnitClass>UNITCLASS_VETERAN</UnitClass>\s*<iCombatModifier>)10<', r'\g<1>5<', b)
 		b = merge_rows(b, 'ProfessionMoveChange', 'ProfessionType')
 		return merge_rows(b, 'ProfessionEquipmentModifier', 'ProfessionType')
 	s, n = map_entries(s, 'TraitInfo', fn)

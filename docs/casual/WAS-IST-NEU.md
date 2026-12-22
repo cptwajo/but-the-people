@@ -161,6 +161,7 @@ Außerdem:
 
 - **Weniger Einheiten:** höchstens zwei je Art. Es gibt noch einen Sklaven, einen Missionar, einen Staatsmann und einen Händler. Soldaten sind Infanterist, Dragoner und Artillerist, jeweils auch als erfahrene Einheit. Die ganze Zuordnung steht in [NAMEN.md](NAMEN.md).
 - **Gründerväter, Ereignisse und Ruinen** geben die neuen Einheiten; sechs Gründerväter bringen jetzt wirklich zwei Einheiten, wie es im Text steht.
+- **Erfahrene Infanteristen:** Acht Gründerväter stärken sie, jeder um 5 %, zusammen höchstens 40 %.
 - **Status „Privilegiert“** ist weg, er hatte keine Wirkung.
 - **Galeone:** trägt 3 Schätze statt 2.
 - **Siedlungsgründer:** 1 Feld mehr Bewegung.
