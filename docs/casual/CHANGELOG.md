@@ -576,3 +576,4 @@ Anlass: Rückmeldung zur Partie vom 21.12.2026 und der abgestimmte Plan „höch
 | Texte | Assets/XML/Text | – | Deutsch und Englisch an die neuen Einheiten angepasst |
 | Prüfung | casual-tools/units_check.py (neu) | – | meldet jede Stelle, die noch auf eine entfernte Einheit zeigt |
 | Build | CasualVersion.h | CASUAL_DLL_BUILD 1493 | 1500 |
+| Updater (nach dem Paket 0.4 behoben) | Casual-Update.ps1 | neueste Version nach Nummer: 0.30 galt als neuer als 0.4 | nach Veröffentlichungsdatum; bis dahin `Casual-Update.bat -Version 0.4` |

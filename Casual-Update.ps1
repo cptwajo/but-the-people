@@ -19,12 +19,6 @@ function Stop-Update([string]$sText) {
 	Read-Host "Enter zum Beenden"
 	exit 1
 }
-function Get-VersionKey([string]$sTag) {
-	$s = $sTag -replace '^(casual-|ButThePeople-)?v', ''
-	if ($s -notmatch '\.') { $s += ".0" }
-	try { return [version]$s } catch { return [version]"0.0" }
-}
-
 try {
 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
@@ -52,10 +46,11 @@ try {
 	foreach ($r in $aReleases) {
 		if ($r.tag_name -notlike "casual-v*") { continue }
 		$a = $r.assets | Where-Object { $_.name -eq "ButThePeople-$($r.tag_name).zip" } | Select-Object -First 1
-		if ($a) { $aVersions += [pscustomobject]@{ Tag = $r.tag_name; Key = (Get-VersionKey $r.tag_name); Url = $a.browser_download_url; Size = $a.size } }
+		if ($a) { $aVersions += [pscustomobject]@{ Tag = $r.tag_name; Date = [datetime]$r.published_at; Url = $a.browser_download_url; Size = $a.size } }
 	}
 	if ($aVersions.Count -eq 0) { Stop-Update "Keine feste Version auf GitHub gefunden." }
-	$aVersions = $aVersions | Sort-Object Key -Descending
+	# Nach Datum, nicht nach Nummer: 0.4 kam nach 0.30.
+	$aVersions = @($aVersions | Sort-Object Date -Descending)
 	Write-Host ("Verfuegbar: " + (($aVersions | ForEach-Object { $_.Tag }) -join ", "))
 
 	if ($Version) {
@@ -115,7 +110,7 @@ try {
 		Write-Host "Alte Version gesichert als: $(Split-Path $OldDir -Leaf)"
 
 		# Nur Sicherungen, die dieser Updater angelegt hat, und nur die neueste behalten.
-		$aBackups = Get-ChildItem $ModsDir -Directory | Where-Object { $_.Name -like "ButThePeople-v*" -and (Test-Path (Join-Path $_.FullName "casual-version.txt")) } | Sort-Object { Get-VersionKey $_.Name } -Descending
+		$aBackups = Get-ChildItem $ModsDir -Directory | Where-Object { $_.Name -like "ButThePeople-v*" -and (Test-Path (Join-Path $_.FullName "casual-version.txt")) } | Sort-Object { $_.FullName -eq $OldDir }, LastWriteTime -Descending
 		foreach ($b in ($aBackups | Select-Object -Skip 1)) {
 			Write-Host "Entferne alte Sicherung: $($b.Name)"
 			Remove-Item $b.FullName -Recurse -Force
