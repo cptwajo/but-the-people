@@ -1518,16 +1518,16 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACHIEVE_FIRST_CANNON</Tag>
-		<English>Your first heavy artillery</English>
+		<English>Your first artilleryman</English>
 		<French>Premier régiment de canon lourd</French>
-		<German>Eure erste Schwere Artillerie</German>
+		<German>Euer erster Artillerist</German>
 		<Russian>Ваша первая тяжёлая артиллерия</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACHIEVE_FIRST_CANNON_HEAD</Tag>
-		<English>Heavy artillery</English>
+		<English>Artillery</English>
 		<French>Artillerie lourde</French>
-		<German>Erste Schwere Artillerie</German>
+		<German>Erste Artillerie</German>
 		<Russian>Повод для беспокойства</Russian>
 	</TEXT>
 	<TEXT>
@@ -1539,9 +1539,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACHIEVE_SIX_CANNON</Tag>
-		<English>Six heavy artilleries</English>
+		<English>Six artillerymen</English>
 		<French>Six régiments de canon lourd</French>
-		<German>Sechs Schwere Artillerie</German>
+		<German>Sechs Artilleristen</German>
 		<Russian>Шесть тяжёлых артиллерий</Russian>
 	</TEXT>
 	<TEXT>
@@ -1553,9 +1553,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACHIEVE_SIX_CANNON_TEXT</Tag>
-		<English>The foreign envoy tries to look confident as he sits in your reception room. But his red ears reveal how excited he is.[NEWLINE][NEWLINE]"[COLOR_SELECTED_TEXT]Governor,[COLOR_REVERT]" he begins, "[COLOR_SELECTED_TEXT]we have heard that you have procured six batteries of heavy artillery. We wish...[COLOR_REVERT]"[NEWLINE][NEWLINE]You interrupt him with a wave of your hand. "[COLOR_SELECTED_TEXT]You wish for something?[COLOR_REVERT]" you ask ironically. "[COLOR_SELECTED_TEXT]Well, you know about the guns. Therefore you know that now is the time for me to present my own wishes.[COLOR_REVERT]"[NEWLINE][NEWLINE]The envoy begins to sweat...[NEWLINE][NEWLINE]</English>
+		<English>The foreign envoy tries to look confident as he sits in your reception room. But his red ears reveal how excited he is.[NEWLINE][NEWLINE]"[COLOR_SELECTED_TEXT]Governor,[COLOR_REVERT]" he begins, "[COLOR_SELECTED_TEXT]we have heard that you have procured six batteries of artillery. We wish...[COLOR_REVERT]"[NEWLINE][NEWLINE]You interrupt him with a wave of your hand. "[COLOR_SELECTED_TEXT]You wish for something?[COLOR_REVERT]" you ask ironically. "[COLOR_SELECTED_TEXT]Well, you know about the guns. Therefore you know that now is the time for me to present my own wishes.[COLOR_REVERT]"[NEWLINE][NEWLINE]The envoy begins to sweat...[NEWLINE][NEWLINE]</English>
 		<French>L'envoyé étranger essaie de se donner bonne figure alors qu'il est assis dans votre salle de réception. Mais ses oreilles rougies trahissent son excitation.[NEWLINE][NEWLINE]«[COLOR_SELECTED_TEXT]Gouverneur [COLOR_REVERT] » Commence-t-il «[COLOR_SELECTED_TEXT]nous avons appris que vous avez six batteries d'artillerie lourde sous votre commendement. Nous souhaiterions ...[COLOR_REVERT] »[NEWLINE][NEWLINE]Vous l'interrompez d'un geste de la main. «[COLOR_SELECTED_TEXT]Vous savez pour les canons. Vous savez donc qu'il est l'heure pour moi de présenter mes propres souhaits.[COLOR_REVERT] »[NEWLINE][NEWLINE]L'envoyé commence à suer à grosses gouttes.[NEWLINE][NEWLINE]</French>
-		<German>Der fremde Gesandte versucht, blasiert aus der Wäsche zu schauen, als er in Eurem Empfangszimmer sitzt. Doch seine roten Ohren verraten, wie aufgeregt er ist.[NEWLINE][NEWLINE]"[COLOR_SELECTED_TEXT]Herr Gouverneur[COLOR_REVERT]", hebt er an, "[COLOR_SELECTED_TEXT]wir haben gehört, dass Ihr Euch sechs Batterien Schwere Artillerie beschafft habt. Wir wünschen ...[COLOR_REVERT]"[NEWLINE][NEWLINE]Mit einer Handbewegung unterbrecht Ihr ihn. "[COLOR_SELECTED_TEXT]Ihr wünscht etwas?[COLOR_REVERT]", fragt Ihr mit mildem Spott, "[COLOR_SELECTED_TEXT]wohlan, Ihr wisst von den Geschützen. Also wisst Ihr auch, dass nun die Zeit gekommen ist, dass ich meine eigenen Wünsche vortrage.[COLOR_REVERT]"[NEWLINE][NEWLINE]Der Gesandte beginnt zu schwitzen...[NEWLINE][NEWLINE]</German>
+		<German>Der fremde Gesandte versucht, blasiert aus der Wäsche zu schauen, als er in Eurem Empfangszimmer sitzt. Doch seine roten Ohren verraten, wie aufgeregt er ist.[NEWLINE][NEWLINE]"[COLOR_SELECTED_TEXT]Herr Gouverneur[COLOR_REVERT]", hebt er an, "[COLOR_SELECTED_TEXT]wir haben gehört, dass Ihr Euch sechs Batterien Artillerie beschafft habt. Wir wünschen ...[COLOR_REVERT]"[NEWLINE][NEWLINE]Mit einer Handbewegung unterbrecht Ihr ihn. "[COLOR_SELECTED_TEXT]Ihr wünscht etwas?[COLOR_REVERT]", fragt Ihr mit mildem Spott, "[COLOR_SELECTED_TEXT]wohlan, Ihr wisst von den Geschützen. Also wisst Ihr auch, dass nun die Zeit gekommen ist, dass ich meine eigenen Wünsche vortrage.[COLOR_REVERT]"[NEWLINE][NEWLINE]Der Gesandte beginnt zu schwitzen...[NEWLINE][NEWLINE]</German>
 		<Russian>Иностранный посол пытается выглядеть уверенно, сидя в вашей приемной. Но его красные уши говорят о том, насколько сильно он взволнован.[NEWLINE][NEWLINE]"[COLOR_SELECTED_TEXT]Губернатор,[COLOR_REVERT] – начинает он – [COLOR_SELECTED_TEXT]мы слышали, что вы приобрели шесть батарей тяжелой артиллерии. Мы желаем...[COLOR_REVERT]"[NEWLINE][NEWLINE]Вы прерываете его взмахом руки. "[COLOR_SELECTED_TEXT]Вы чего-то желаете?[COLOR_REVERT]" — иронично спрашиваете вы. "[COLOR_SELECTED_TEXT]Что же, про пушки вы теперь знаете, хорошо. Исходя из этого я считаю, что настало время мне представить свои собственные пожелания.[COLOR_REVERT]"[NEWLINE][NEWLINE]Посланник начинает потеть...[NEWLINE][NEWLINE]</Russian>
 	</TEXT>
 	<TEXT>
@@ -2178,9 +2178,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACHIEVE_THREE_VETERANS</Tag>
-		<English>Three Veterans</English>
+		<English>Three Veteran Infantrymen</English>
 		<French>Trois officiers vétérans</French>
-		<German>Drei Offiziere</German>
+		<German>Drei Erfahrene Infanteristen</German>
 		<Russian>Три ветерана</Russian>
 	</TEXT>
 	<TEXT>
@@ -2198,9 +2198,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACHIEVE_TWENTY_VETERANS</Tag>
-		<English>Twenty Veterans</English>
+		<English>Twenty Veteran Infantrymen</English>
 		<French>Vingt vétérans</French>
-		<German>Zwanzig Offiziere</German>
+		<German>Zwanzig Erfahrene Infanteristen</German>
 		<Russian>Двадцать ветеранов</Russian>
 	</TEXT>
 	<TEXT>
@@ -3108,7 +3108,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACHIEVE_FIRST_EXPERT_TRADER</Tag>
-		<English>The first trader</English>
+		<English>The first experienced trader</English>
 		<French>Le premier marchand expert.</French>
 		<German>Der erste erfahrene Händler</German>
 		<Russian>Первый торговец</Russian>
@@ -3509,9 +3509,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACHIEVE_COLONIAL_INFANTRY</Tag>
-		<English>Fifteen colonial militias</English>
+		<English>Fifteen infantrymen</English>
 		<French>Quinze milices coloniales</French>
-		<German>Fünfzehn koloniale Milizen</German>
+		<German>Fünfzehn Infanteristen</German>
 		<Russian>Пятнадцать колониальных ополченцев</Russian>
 	</TEXT>
 	<TEXT>
@@ -3523,8 +3523,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACHIEVE_COLONIAL_INFANTRY_TEXT</Tag>
-		<English>Milord, you have already raised fifteen units of colonial militia. The colonies lose more and more of their best workers to the military. Is that really necessary?  [NEWLINE][NEWLINE]Consider that most of these men work in shops or on farms to increase our economic output. The King wants revenue from the colonies, especially since he's put so much money into them. You should be ready with a good reason when he asks.[NEWLINE][NEWLINE]</English>
-		<German>Mylord, Ihr habt jetzt schon 15 Einheiten Kolonialmiliz aufstellen lassen. Die Kolonien müssen immer mehr ihrer guten und gesunden Arbeiter an das Militär abgeben. Ist das wirklich nötig?  [NEWLINE][NEWLINE]Bedenkt, dass ein Großteil dieser Männer auch in Werkstätten oder auf Farmen arbeiten  könnte, um die Wirtschaftsleistung zu steigern. Der König will durch die Kolonien verdienen anstatt dort nur immer Geld reinstecken zu müssen. Ihr solltet dafür einen guten Grund haben, wenn Ihr gefragt werdet.[NEWLINE][NEWLINE]</German>
+		<English>Milord, you have already raised fifteen units of infantry. The colonies lose more and more of their best workers to the military. Is that really necessary?  [NEWLINE][NEWLINE]Consider that most of these men work in shops or on farms to increase our economic output. The King wants revenue from the colonies, especially since he's put so much money into them. You should be ready with a good reason when he asks.[NEWLINE][NEWLINE]</English>
+		<German>Mylord, Ihr habt jetzt schon 15 Einheiten Infanterie aufstellen lassen. Die Kolonien müssen immer mehr ihrer guten und gesunden Arbeiter an das Militär abgeben. Ist das wirklich nötig?  [NEWLINE][NEWLINE]Bedenkt, dass ein Großteil dieser Männer auch in Werkstätten oder auf Farmen arbeiten  könnte, um die Wirtschaftsleistung zu steigern. Der König will durch die Kolonien verdienen anstatt dort nur immer Geld reinstecken zu müssen. Ihr solltet dafür einen guten Grund haben, wenn Ihr gefragt werdet.[NEWLINE][NEWLINE]</German>
 		<Russian>Милорд, вы создали уже 15 отрядов колониальных ополченцев. Поселениям приходится отправлять в армию все больше и больше своих лучших работников. Это действительно необходимо?[NEWLINE][NEWLINE]Учтите, что большинство этих мужчин заняты работой на производствах или фермах, чтобы увеличить нашу экономическую производительность. Король хочет получить доход от колоний, тем более что он вложил в них так много денег. Когда он спросит, почему доходы не растут, как планировалось, у вас должен быть готов достойный ответ.[NEWLINE][NEWLINE]</Russian>
 	</TEXT>
 	<TEXT>
@@ -3549,9 +3549,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACHIEVE_COLONIAL_CAVALRY</Tag>
-		<English>Fifteen mounted units</English>
+		<English>Fifteen dragoons</English>
 		<French>Quinze unités montées</French>
-		<German>Fünfzehn berittene Einheiten</German>
+		<German>Fünfzehn Dragoner</German>
 		<Russian>Пятнадцать конных отрядов</Russian>
 	</TEXT>
 	<TEXT>
@@ -3564,7 +3564,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_ACHIEVE_COLONIAL_CAVALRY_TEXT</Tag>
 		<English>Milord, you are obviously a horse lover. You have purchased only the best horses and weapons to equip mounted units in the colonies. Many of the horses are gone at the moment, used to equip new carriages. But I guess you know what you're doing.[NEWLINE][NEWLINE]Horses are prey animals. Running from danger is instinctive for them. These warhorses will have to suppress that reflex in order to carry their riders into battle. Perhaps this is the best way to protect the colonies and to conquer new territories. Fighting is much faster on horseback. On the other hand their maintenance is so much more expensive.[NEWLINE][NEWLINE]</English>
-		<German>Mylord, Ihr seid offensichtlich ein Pferdeliebhaber. Nur die besten Pferde und Blankwaffen habt Ihr angeschafft, und in den Kolonien eine stattliche Anzahl von berittenen Einheiten ausgerüstet. Die Pferde fehlen jetzt natürlich, um neue Fuhrwerke auszurüsten. Aber Ihr werdet schon wissen, was Ihr tut.[NEWLINE][NEWLINE]Pferde sind Fluchttiere. Es scheint allerdings, dass diese Pferde in nicht allzulanger Zeit diesen Reflex unterdrücken müssen, um ihre Reiter in die Schlacht zu führen. Aber vielleicht ist das notwendig, um die Kolonien zu schützen und neue Territorien zu erobern. Das geht vom Pferderücken aus natürlich viel schneller. Allerdings ist der Unterhalt auch teurer. [NEWLINE][NEWLINE]</German>
+		<German>Mylord, Ihr seid offensichtlich ein Pferdeliebhaber. Nur die besten Pferde und Schusswaffen habt Ihr angeschafft, und in den Kolonien eine stattliche Anzahl von berittenen Einheiten ausgerüstet. Die Pferde fehlen jetzt natürlich, um neue Fuhrwerke auszurüsten. Aber Ihr werdet schon wissen, was Ihr tut.[NEWLINE][NEWLINE]Pferde sind Fluchttiere. Es scheint allerdings, dass diese Pferde in nicht allzulanger Zeit diesen Reflex unterdrücken müssen, um ihre Reiter in die Schlacht zu führen. Aber vielleicht ist das notwendig, um die Kolonien zu schützen und neue Territorien zu erobern. Das geht vom Pferderücken aus natürlich viel schneller. Allerdings ist der Unterhalt auch teurer. [NEWLINE][NEWLINE]</German>
 		<Russian>Милорд, вы явно любитель лошадей. Вы покупали только лучших лошадей и оружие для оснащения конных отрядов. И теперь у нас не хватает лошадей для организации транспортных сетей. Но надеемся, вы знаете, что делаете.[NEWLINE][NEWLINE]Лошади не хищные животные. Бегство от опасности является для них инстинктивным. И этим боевым коням придётся научиться подавлять этот рефлекс, чтобы нести своих всадников в бой. Возможно, это лучший способ защитить колонии и завоевать новые территории. Сражаться намного быстрее верхом. Однако с другой стороны, их содержание намного дороже.[NEWLINE][NEWLINE]</Russian>
 	</TEXT>
 	<TEXT>
@@ -3589,9 +3589,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACHIEVE_COLONIAL_HEAVY_ARTILLERY</Tag>
-		<English>Fifteen heavy artilleries</English>
+		<English>Fifteen artillerymen</English>
 		<French>Quinze artilleries lourde</French>
-		<German>Fünfzehn schwere Geschütze</German>
+		<German>Fünfzehn Artilleristen</German>
 		<Russian>Пятнадцать тяжелых артиллерийских орудий</Russian>
 	</TEXT>
 	<TEXT>
@@ -3603,8 +3603,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACHIEVE_COLONIAL_HEAVY_ARTILLERY_TEXT</Tag>
-		<English>Milord, from what we hear, the King is not thrilled with this buildup of heavy artillery in the colonies. In Europe, there is growing concern - not only with our own King - about what you actually intend to do with it. You don't really need that much heavy artillery to defend a colony, and you'd rather fight the savages with musket and bayonet. [NEWLINE][NEWLINE]So what do you want with it? Which nearby colony do you long for? Or would you go so far as to defy the King's army? Decide soon, before someone beats you to the punch.[NEWLINE][NEWLINE]</English>
-		<German>Mylord, was man hört ist der König von dieser Ansammlung schwerer Artillerie in den Kolonien nicht begeistert. In Europa wächst die Sorge - nicht nur bei unserem eigenen König - was Ihr damit eigentlich vorhabt. So viel schwere Artillerie braucht man eigentlich nicht zur Verteidugung einer Kolonie und die Wilden bekämpft man eher mit Muskete und Bajonett. [NEWLINE][NEWLINE]Was also wollt Ihr damit? Nach welcher nahegelegenen Kolonie gelüstet es Euch? Oder wollt Ihr gar des Königs Armee die Stirn bieten? Ihr solltet Euch bald entscheiden, bevor Euch jemand zuvor kommt.[NEWLINE][NEWLINE]</German>
+		<English>Milord, from what we hear, the King is not thrilled with this buildup of artillery in the colonies. In Europe, there is growing concern - not only with our own King - about what you actually intend to do with it. You don't really need that much artillery to defend a colony, and you'd rather fight the savages with musket and bayonet. [NEWLINE][NEWLINE]So what do you want with it? Which nearby colony do you long for? Or would you go so far as to defy the King's army? Decide soon, before someone beats you to the punch.[NEWLINE][NEWLINE]</English>
+		<German>Mylord, was man hört ist der König von dieser Ansammlung von Artillerie in den Kolonien nicht begeistert. In Europa wächst die Sorge - nicht nur bei unserem eigenen König - was Ihr damit eigentlich vorhabt. So viel Artillerie braucht man eigentlich nicht zur Verteidugung einer Kolonie und die Wilden bekämpft man eher mit Muskete und Bajonett. [NEWLINE][NEWLINE]Was also wollt Ihr damit? Nach welcher nahegelegenen Kolonie gelüstet es Euch? Oder wollt Ihr gar des Königs Armee die Stirn bieten? Ihr solltet Euch bald entscheiden, bevor Euch jemand zuvor kommt.[NEWLINE][NEWLINE]</German>
 		<Russian>Милорд, судя по тому, что мы слышали, Король не в восторге от этого наращивания количества тяжелой артиллерии в колониях. По всей Европе растет озабоченность о том, что вы на самом деле собираетесь с ней делать. Нам не нужно столько тяжелой артиллерии, чтобы защитить колонию, да и с дикарями сражаться сподручнее с помощью мушкета и штыка.[NEWLINE][NEWLINE]Может, вы обратили свой взор на какую-то соседнюю колонию? Или вы готовы зайти так далеко, чтобы бросить вызов армии Короля? Принимайте решение скорее, пока кто-нибудь не опередил вас.[NEWLINE][NEWLINE]</Russian>
 	</TEXT>
 	<TEXT>

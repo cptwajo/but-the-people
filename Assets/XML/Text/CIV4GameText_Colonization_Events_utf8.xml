@@ -229,9 +229,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_SECONDCOLONY_2_HELP</Tag>
-		<English>[COLOR_FONT_GOLD]His Majesty is offering blades and provisions for two town guards of your colonies.[COLOR_REVERT]</English>
+		<English>[COLOR_FONT_GOLD]His Majesty is offering muskets and provisions for two infantrymen to defend your colonies.[COLOR_REVERT]</English>
 		<French>[COLOR_FONT_GOLD]Votre Roi vous offre des armes pour défendre votre colonie.[COLOR_REVERT]</French>
-		<German>[COLOR_FONT_GOLD]Seine Majestät bietet Euch Klingen und Ausrüstung für zwei Stadtwachen an, damit Ihr Eure Kolonien verteidigen könnt.[COLOR_REVERT]</German>
+		<German>[COLOR_FONT_GOLD]Seine Majestät bietet Euch Musketen und Proviant für zwei Infanteristen an, damit Ihr Eure Kolonien verteidigen könnt.[COLOR_REVERT]</German>
 		<Russian>[COLOR_FONT_GOLD]Его Величество предлагает вам клинки городских стражников для экипирования защитников колонии.[COLOR_REVERT]</Russian>
 	</TEXT>
 	<TEXT>
@@ -678,7 +678,7 @@
 		<Tag>TXT_KEY_EVENT_TRIGGER_FUGITIVE_1</Tag>
 		<English>A fugitive from justice, wanted for crimes in the [COLOR_HIGHLIGHT_TEXT]%s1_civ_adjective[COLOR_REVERT] colonies, has been discovered hiding out in our territory. He may tell us where his loot is hidden.</English>
 		<French>Un fugitif poursuivi pour des crimes perpétrés dans l'empire [COLOR_HIGHLIGHT_TEXT]%s1:1_civ_adjective[COLOR_REVERT] a été découvert sur notre territoire.</French>
-		<German>Ein berüchtigter Straßenräuber, der in den [COLOR_HIGHLIGHT_TEXT]%s1:2_civ_adjective[COLOR_REVERT] Kolonien gesucht wird, ist von einer unserer Stadtwachen aufgegriffen worden. Möglicherweise verrät er uns, wo er seine Beute versteckt hat.</German>
+		<German>Ein berüchtigter Straßenräuber, der in den [COLOR_HIGHLIGHT_TEXT]%s1:2_civ_adjective[COLOR_REVERT] Kolonien gesucht wird, ist von unseren Wachen aufgegriffen worden. Möglicherweise verrät er uns, wo er seine Beute versteckt hat.</German>
 		<Italian>Nei nostri territori è stato scoperto un fuggitivo, ricercato per i crimini commessi nell'impero [COLOR_HIGHLIGHT_TEXT]%s1_civ_adjective[COLOR_REVERT].</Italian>
 		<Spanish>Hemos descubierto que en nuestro territorio se oculta un prófugo de la justicia, buscado por delitos en el imperio [COLOR_HIGHLIGHT_TEXT]%s1:1_civ_adjective[COLOR_REVERT].</Spanish>
 		<Russian>На нашей территории обнаружен скрывающийся от правосудия преступник, разыскиваемый за преступления в [COLOR_HIGHLIGHT_TEXT]%s1_civ_adjective[COLOR_REVERT] колониях. Он может сказать нам, где спрятана его добыча.</Russian>
@@ -687,7 +687,7 @@
 		<Tag>TXT_KEY_EVENT_TRIGGER_FUGITIVE_2</Tag>
 		<English>We've caught a cunning conman and fence wanted in [COLOR_HIGHLIGHT_TEXT]%s1_civ_adjective[COLOR_REVERT] as he fled through our land. He may tell us where his loot is hidden.</English>
 		<French>Un assassin poursuivi pour avoir assassiné un haut fonctionnaire [COLOR_HIGHLIGHT_TEXT]%s1:1_civ_adjective[COLOR_REVERT] a été capturé alors qu'il traversait notre territoire. Peut-être qu'il nous dira où il a caché son butin.</French>
-		<German>Ein durchtriebener Hochstapler und Hehler, der in den [COLOR_HIGHLIGHT_TEXT]%s1:2_civ_adjective[COLOR_REVERT] Kolonien gesucht wird, ist von einer unserer Stadtwachen aufgegriffen worden. Möglicherweise verrät er uns, wo er seine Beute versteckt hat.</German>
+		<German>Ein durchtriebener Hochstapler und Hehler, der in den [COLOR_HIGHLIGHT_TEXT]%s1:2_civ_adjective[COLOR_REVERT] Kolonien gesucht wird, ist von unseren Wachen aufgegriffen worden. Möglicherweise verrät er uns, wo er seine Beute versteckt hat.</German>
 		<Italian>È stato catturato nei nostri territori un assassino, ricercato per l'omicidio di un funzionario [COLOR_HIGHLIGHT_TEXT]%s1_civ_adjective[COLOR_REVERT]. Forse ci dirà dove ha nascosto il suo bottino.</Italian>
 		<Spanish>Hemos atrapado huyendo por nuestra tierra a un asesino buscado por matar a un funcionario [COLOR_HIGHLIGHT_TEXT]%s1:1_civ_adjective[COLOR_REVERT]. Tal vez nos diga dónde escondió su botín.</Spanish>
 		<Russian>Мы поймали мошенника, которого разыскивают [COLOR_HIGHLIGHT_TEXT]%s1_civ_adjective[COLOR_REVERT], когда он пытался скрыться от правосудия на нашей земле. Надо заставить его рассказать нам, где он спрятал свою добычу.</Russian>
@@ -978,16 +978,16 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_CONQUISTADORES_BEING_AMBUSHED</Tag>
-		<English>A rumour is spreading: [COLOR_HIGHLIGHT_TEXT]%s1_civ_adjective[COLOR_REVERT] conquistadores were ambushed by hostile Natives.</English>
+		<English>A rumour is spreading: [COLOR_HIGHLIGHT_TEXT]%s1_civ_adjective[COLOR_REVERT] infantrymen were ambushed by hostile Natives.</English>
 		<French>Selon une rumeur, des indigènes hostiles ont pris en embuscade des conquistadors [COLOR_HIGHLIGHT_TEXT]%s1:3_civ_adjective[COLOR_REVERT]  </French>
-		<German>Ein Gerücht macht die Runde: Ein friedlicher [COLOR_HIGHLIGHT_TEXT]%s1:4_civ_adjective[COLOR_REVERT] Conquistadore wurden von feindlichen Ureinwohnern überfallen.</German>
+		<German>Ein Gerücht macht die Runde: Ein [COLOR_HIGHLIGHT_TEXT]%s1:4_civ_adjective[COLOR_REVERT] Trupp Infanterie wurde von feindlichen Ureinwohnern überfallen.</German>
 		<Russian>Ходят слухи, что [COLOR_HIGHLIGHT_TEXT]%s1_civ_adjective[COLOR_REVERT] конкистадоры попали в засаду, устроенную враждебными туземцами.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_CONQUISTADORES_BEING_AMBUSHED_1</Tag>
-		<English>Our bold conquistadors drift aimlessly through the green hell, hoping to stumble over a treasure that will make them rich. The next moment they notice that all birds and animals have gone silent.[NEWLINE]They stop. One of the men turns around, screams a warning and points towards the trees. Suddenly an arrow hits him in the chest. The silence is over. War screams come from the bushes and trees.[NEWLINE]We're being ambushed!</English>
+		<English>Our bold infantrymen drift aimlessly through the green hell, hoping to stumble over a treasure that will make them rich. The next moment they notice that all birds and animals have gone silent.[NEWLINE]They stop. One of the men turns around, screams a warning and points towards the trees. Suddenly an arrow hits him in the chest. The silence is over. War screams come from the bushes and trees.[NEWLINE]We're being ambushed!</English>
 		<French>Nos hardis conquistadors explorent l'enfer vert sans répit, espérant tomber sur un trésor qui les rendra riche. L'instant d'après, ils remarquent que tous les oiseaux et toutes les bêtes se sont tues.[NEWLINE]Ils s'arrêtent. Un des hommes se retourne, et met en garde ses compagnons en hurlant et en pointant du doigt les arbres. Une flèche le frappe alors en pleine poitrine. Des cris de guerre résonnent des arbres et des fourrés.[NEWLINE]Nous sommes pris en embuscade !</French>
-		<German>Unsere tapferen Conquistadores schreiten müde durch die grüne Hölle, hoffend auf eine Entdeckung, um reich zu werden. Plötzlich bemerken sie, dass alle Geräusche von Vögeln und Tieren verschwunden sind und halten daher an. Einer der Männer dreht sich plötzlich um, schreit eine Warnung und zeigt in Richtung der Bäume, als auch schon ein Pfeil in seiner Brust steckt. Die Stille ist nun vorbei und Kriegsschreie hallen aus den Büschen. Wir werden überfallen!</German>
+		<German>Unsere tapferen Infanteristen schreiten müde durch die grüne Hölle, hoffend auf eine Entdeckung, um reich zu werden. Plötzlich bemerken sie, dass alle Geräusche von Vögeln und Tieren verschwunden sind und halten daher an. Einer der Männer dreht sich plötzlich um, schreit eine Warnung und zeigt in Richtung der Bäume, als auch schon ein Pfeil in seiner Brust steckt. Die Stille ist nun vorbei und Kriegsschreie hallen aus den Büschen. Wir werden überfallen!</German>
 		<Russian>Наши смелые конкистадоры блуждают по зеленому аду джунглей, надеясь наткнуться на сокровище, которое сделает их богатыми. Как вдруг они замечают, что голоса всех птицы и звери замолкли.[NEWLINE]Они останавливаются. Один из мужчин оборачивается, пытается что-то крикнуть, указывая на деревья. Но уже через мгновение из его груди торчит стрела. Тишина закончилась - отовсюду доносятся боевой клич индейцев.[NEWLINE]Мы попали в засаду!</Russian>
 	</TEXT>
 	<TEXT>
@@ -1146,9 +1146,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FERRY_STATION_ROBBERS_1</Tag>
-		<English>We will gather the milita and teach those ferry robbers a lesson!</English>
+		<English>We will call up the infantry and teach those ferry robbers a lesson!</English>
 		<French>Nous allons lever la milice et apprendre la vie à ces bandits!</French>
-		<German>Wir werden die Miliz versammeln und diesen Straßenräubern eine Lektion erteilen!</German>
+		<German>Wir werden die Infanterie zusammenrufen und diesen Straßenräubern eine Lektion erteilen!</German>
 		<Russian>Мы соберем ополчение и проучим этих грабителей паромов!</Russian>
 	</TEXT>
 	<TEXT>
@@ -1202,9 +1202,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_SLAVE_AND_PLANATION_OWNER_DAUGHTER_1_HELP</Tag>
-		<English>Outraged citizens and members of the militia attack the city.</English>
+		<English>Outraged citizens and veteran infantrymen attack the city.</English>
 		<French>Des citoyens outrés et des membres de la milice attaquent la ville.</French>
-		<German>Aufgebrachte Bürger und Mitglieder der Miliz greifen die Stadt an.</German>
+		<German>Aufgebrachte Bürger und erfahrene Infanteristen greifen die Stadt an.</German>
 		<Russian>Возмущенные горожане и ополченцы нападают на город.</Russian>
 	</TEXT>
 	<TEXT>
@@ -1548,7 +1548,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_FIRST_CATHEDRAL</Tag>
-		<English>Milord, a ranger is waiting outside the door. Terrible things he has seen in the wilderness, he says, and terrible things he has done. From afar he saw the tower of our cathedral, and took this as a sign to change his life.</English>
+		<English>Milord, a woodsman is waiting outside the door. Terrible things he has seen in the wilderness, he says, and terrible things he has done. From afar he saw the tower of our cathedral, and took this as a sign to change his life.</English>
 		<French>Sire, un garde-forestier vous attend. Il dit qu'il a fait des choses terribles. Des scalps sont accrochés à sa ceinture et sa veste est pleine de sang. Il a vu la tour de notre cathédrale et veut changer de vie. Il demande ce qu'il peut faire pour la communauté.</French>
 		<German>Milord, ein Waldläufer wartet vor der Tür. Furchtbares habe er in der Wildnis gesehen, meint er, und Furchtbares habe er getan. Aus der Ferne sah er den Turm unserer Kathedrale, und hielt dies für ein Zeichen, sein Leben zu ändern.</German>
 		<Russian>Милорд, за дверью вас ждет рейнджер. Он говорит, что в своей жизни он совершил много всего ужасного, но не думал об этом до того момента, пока издалека не увидел башню нашего собора. Он воспринял это как знак изменить свою жизнь.</Russian>
@@ -2311,7 +2311,7 @@
 		<Tag>TXT_KEY_EVENT_TRIGGER_CATTLETHIEF</Tag>
 		<English>The winter has been hard. Guards in [COLOR_SELECTED_TEXT]%s2_city[COLOR_REVERT] caught Natives from a nearby [COLOR_HIGHLIGHT_TEXT]%s1_player[COLOR_REVERT] village trying to steal some of our cattle for food.</English>
 		<French>L'hiver a été difficile, et les gardes de [COLOR_SELECTED_TEXT]%s2_city[COLOR_REVERT] ont attrapé une bande indigène du village voisin de [COLOR_HIGHLIGHT_TEXT]%s1_player[COLOR_REVERT] qui tentait de voler du bétail de nos troupeaux pour assurer leur subsistance.</French>
-		<German>Der harte letzte Winter hat die Ureinwohner einer nahen [COLOR_HIGHLIGHT_TEXT]%s1_player[COLOR_REVERT] Siedlung dazu verleitet, Vieh der Herden von [COLOR_SELECTED_TEXT]%s2_city[COLOR_REVERT] zu stehlen, doch unsere wachsame Stadtwache hat sie dabei gefangen.</German>
+		<German>Der harte letzte Winter hat die Ureinwohner einer nahen [COLOR_HIGHLIGHT_TEXT]%s1_player[COLOR_REVERT] Siedlung dazu verleitet, Vieh der Herden von [COLOR_SELECTED_TEXT]%s2_city[COLOR_REVERT] zu stehlen, doch unsere wachsamen Posten haben sie dabei gefangen.</German>
 		<Russian>Зима выдалась тяжелой. Стражники города [COLOR_SELECTED_TEXT]%s2_city[COLOR_REVERT] поймали индейцев из соседней деревни [COLOR_HIGHLIGHT_TEXT]%s1_player[COLOR_REVERT], пытавшихся украсть часть нашего скота для еды.</Russian>
 	</TEXT>
 	<TEXT>
@@ -2589,16 +2589,16 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_DESPERATE_CONQUISTADORES</Tag>
-		<English>Some desperate conquistadores have raided a Native settlement.</English>
+		<English>Some desperate dragoons have raided a Native settlement.</English>
 		<French>Des conquistadors désespérés ont pillé un village indigène.</French>
-		<German>Einige verzweifelte Konquistadoren haben eine Siedlung der Ureinwohner überfallen.</German>
+		<German>Einige verzweifelte Dragoner haben eine Siedlung der Ureinwohner überfallen.</German>
 		<Russian>Несколько отчаянных конкистадоров совершили набег на поселение индейцев.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_DESPERATE_CONQUISTADORES</Tag>
-		<English>Some mounted conquistadores showed up at one of our settlements in pretty bad shape. Some are wounded. Then Natives from a nearby tribe arrived and accused those same conquistadores of raiding their villages.</English>
+		<English>Some veteran dragoons showed up at one of our settlements in pretty bad shape. Some are wounded. Then Natives from a nearby tribe arrived and accused those same dragoons of raiding their villages.</English>
 		<French>Des conquistadors à cheval sont arrivés dans l'une de nos villes dans un bien triste état. Ils comptent plusieurs blessés. Peu de temps après, des indigènes d'une tribu voisine sont également arrivés et ont accusé les conquistadors d'avoir réalisé un raide dans leurs villages.</French>
-		<German>Einige berittene Konquistadoren sind in sehr schlechtem Zustand in einer unserer Siedlungen angekommen. Einige von ihnen sind verwundet. Kurz darauf trafen auch einige Ureinwohner eines nahegelegenen Stammes ein und beschuldigten die Konquistadoren, ihre Dörfer überfallen zu haben.</German>
+		<German>Einige erfahrene Dragoner sind in sehr schlechtem Zustand in einer unserer Siedlungen angekommen. Einige von ihnen sind verwundet. Kurz darauf trafen auch einige Ureinwohner eines nahegelegenen Stammes ein und beschuldigten die Dragoner, ihre Dörfer überfallen zu haben.</German>
 		<Russian>Несколько конных конкистадоров появились в одном из наших поселений в довольно плачевном состоянии, некоторые были ранены. Затем прибыли индейцы из соседнего племени и обвинили тех конкистадоров в набегах на их деревни.</Russian>
 	</TEXT>
 	<TEXT>
@@ -2659,14 +2659,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_MONASTERY_HIDING_SLAVES</Tag>
-		<English>Some Native slaves escaped a foreign colony to seek protection in our monasteries.</English>
+		<English>Some Natives have escaped slavery in a foreign colony and seek protection in our monasteries.</English>
 		<French>Des esclaves indigènes se sont enfuis et cherchent la protection dans nos monastères.</French>
 		<German>Einige Ureinwohner sind der Sklaverei des Weissen Mannes entflohen und suchen Schutz in Klöstern.</German>
 		<Russian>Несколько туземных рабов сбежало из чужой колонии в поисках защиты в наших монастырях.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_MONASTERY_HIDING_SLAVES</Tag>
-		<English>Some Native slaves escaped from a foreign colony. They want protection in one of our monasteries. Troops from our European neighbour have surrounded the monastery to demand that their property be returned to them.</English>
+		<English>Some Natives have escaped from slavery in a foreign colony. They want protection in one of our monasteries. Troops from our European neighbour have surrounded the monastery to demand that their property be returned to them.</English>
 		<French>Des esclaves indigènes se sont enfuis de chez l'un de nos voisins européens et cherchent la protection de l'un de nos monastères. Des troupes des colons européens voisins encerclent le monastère et demandent que leur propriété leur soit rendu.</French>
 		<German>Einige Ureinwohner konnten aus der Sklaverei in einer nahegelegenen Siedlung eines unserer europäischen Nachbarn entfliehen. Sie suchen nun um Schutz in einem unserer Klöster nach. Truppen unseres Nachbarn sind ihnen gefolgt und haben nun das Kloster umstellt. Sie verlangen die Herausgabe der Sklaven.</German>
 		<Russian>Несколько туземных рабов сбежало из чужой колонии. Они просят защиты в одном из наших монастырей. Войска нашего европейского соседа окружили монастырь, требуя вернуть им их имущество.</Russian>
@@ -2771,9 +2771,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_FIVE_GRAVEYARDS</Tag>
-		<English>Milord, the church requests that we build graveyards in at least five cities. The church will then send priests to hold funeral services for our dead citizens.</English>
+		<English>Milord, the church requests that we build graveyards in at least five cities. The church will then send experienced missionaries to hold funeral services for our dead citizens.</English>
 		<French>Sire, l'église demande que nous construisions des cimetières dans cinq villes pour y enterrer nos morts. Il nous a été promis que des prêtres nous seraient envoyés pour mener les funérailles.</French>
-		<German>Milord, die Kirche verlangt, dass wir in mindestens fünf Städten Friedhöfe bauen, um tote Bürger zu begraben. Uns wurde versprochen, dass dann auch Priester für die Beerdigungen geschickt werden.</German>
+		<German>Milord, die Kirche verlangt, dass wir in mindestens fünf Städten Friedhöfe bauen, um tote Bürger zu begraben. Uns wurde versprochen, dass dann auch erfahrene Missionare für die Beerdigungen geschickt werden.</German>
 		<Russian>Милорд, церковь требует, чтобы мы построили кладбища как минимум в пяти городах для захоронения умерших граждан. Нам обещают, что потом будут присланы священники для совершения похоронных обрядов.</Russian>
 	</TEXT>
 	<TEXT>
@@ -2785,9 +2785,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_FIVE_GRAVEYARDS_DONE</Tag>
-		<English>Milord, you've built graveyards in five cities before any other colony could. The church now sends the priests as promised.</English>
+		<English>Milord, you've built graveyards in five cities before any other colony could. The church now sends the experienced missionaries as promised.</English>
 		<French>Sire, vous avez construit les cimetières dans cinq villes avant tous les autres. L'Église nous envoie les prêtres promis.</French>
-		<German>Milord, Eure Kolonie konnte vor allen anderen in 5 Städten Friedhöfe errichten. Die Kirche schickt nun wie versprochen die Priester.</German>
+		<German>Milord, Eure Kolonie konnte vor allen anderen in 5 Städten Friedhöfe errichten. Die Kirche schickt nun wie versprochen die erfahrenen Missionare.</German>
 		<Russian>Милорд, мы построили кладбища в пяти городах раньше, чем любая другая колониальная нация. Церковь уже отправила священников, как и обещалось.</Russian>
 	</TEXT>
 	<TEXT>
@@ -2806,16 +2806,16 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FIVE_GRAVEYARDS_DONE_1</Tag>
-		<English>Ensure that the priests are welcomed with a ceremony.</English>
+		<English>Ensure that the missionaries are welcomed with a ceremony.</English>
 		<French>Assurez-vous que les prêtres soient accueillis avec cérémonie.</French>
-		<German>Stellt sicher, dass die Priester mit Feierlichkeiten willkommen geheißen werden.</German>
+		<German>Stellt sicher, dass die Missionare mit Feierlichkeiten willkommen geheißen werden.</German>
 		<Russian>Удостоверьтесь, что священников встретили должным образом.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_FIVE_BAKERIES</Tag>
-		<English>Milord, the commander of the town guard of our capitol suggests that we build five more bakeries in our cities to supply the guard with better rations. He promises that this would bring many new volunteers to the guard.</English>
+		<English>Milord, the commander of the infantry in our capital suggests that we build five more bakeries in our cities to supply the troops with better rations. He promises that this would bring many new volunteers to the infantry.</English>
 		<French>Sire, le commandant des piquiers de garde de notre capitale suggère de construire cinq boulangeries dans le nouveau monde pour fournir à la garde de meilleures rations. Il promet que ceci amènera de nombreux volontaires pour la garde.</French>
-		<German>Milord, der Befehlshaber der Statdwache unserer Haupstadt schlägt vor, dass wir mehr Bäckereien in unseren Städten bauen, um die Wache mit besseren Rationen zu versorgen. Er verspricht dass dies zu vielen neuen Freiwilligen für die Wache führne wird.</German>
+		<German>Milord, der Befehlshaber der Infanterie in unserer Hauptstadt schlägt vor, dass wir mehr Bäckereien in unseren Städten bauen, um die Truppe mit besseren Rationen zu versorgen. Er verspricht, dass dies zu vielen neuen Freiwilligen für die Infanterie führen wird.</German>
 		<Russian>Милорд, командир городской стражи нашей столицы предлагает построить еще пять пекарен, чтобы улучшить снабжение гарнизонов. Он обещает, что это увеличит количество новобранцев и таким образом мы сможем улучшить нашу обороноспособность.</Russian>
 	</TEXT>
 	<TEXT>
@@ -2827,16 +2827,16 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_FIVE_BAKERIES_DONE</Tag>
-		<English>Milord, you've built bakeries in five cities before any other colony could. New volunteers are ready to be recruited for the guard.</English>
+		<English>Milord, you've built bakeries in five cities before any other colony could. New volunteers are ready to be recruited for the infantry.</English>
 		<French>Sire, vous avez construit une boulangerie dans cinq villes avant toutes les autres colonies. Les volontaires se pressent pour s'enrôler dans la garde.</French>
-		<German>Milord, Eure Kolonie konnte vor allen anderen in fünf Städten Bäckereien errichten. Neue Freiwillge wollen sich der Wache anschließen.</German>
+		<German>Milord, Eure Kolonie konnte vor allen anderen in fünf Städten Bäckereien errichten. Neue Freiwillige wollen sich der Infanterie anschließen.</German>
 		<Russian>Милорд, мы построили пекарни в пяти городах раньше, чем любая другая колониальная держава. В охрану готовы набрать новых добровольцев.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FAIL_FIVE_BAKERIES</Tag>
-		<English>Milord, the governor of another colony has built bakeries in five cities before you. You've missed the chance to get new volunteers for the guard.</English>
+		<English>Milord, the governor of another colony has built bakeries in five cities before you. You've missed the chance to get new volunteers for the infantry.</English>
 		<French>Sire, le gouverneur d'une autre colonie a construit avant vous une boulangerie dans cinq de ses villes. Vous avez laissé passer l'occasion de l'afflux des volontaires dans la garde.</French>
-		<German>Milord, der Gouverneur einer anderen Kolonie konnte vor Euch in 5 Städten Bäckereien errichten. Dadurch habt Ihr die Chance auf neue Freiwillige für die Wache vertan.</German>
+		<German>Milord, der Gouverneur einer anderen Kolonie konnte vor Euch in 5 Städten Bäckereien errichten. Dadurch habt Ihr die Chance auf neue Freiwillige für die Infanterie vertan.</German>
 		<Russian>Милорд, губернатор другой колонии построил пекарни в пяти городах раньше нас. Мы упустили шанс получить новых добровольцев для охраны наших городов.</Russian>
 	</TEXT>
 	<TEXT>
@@ -2855,9 +2855,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_FIVE_BUTCHERS</Tag>
-		<English>Milord, some Hessian mercenaries are looking for a new contract. They include a strange demand that they will only work for the country with the best sausages. Maybe if we build butcheries in five of our cities we could convince them to come to us.</English>
+		<English>Milord, some veteran infantrymen from Hesse are looking for a new contract. They include a strange demand that they will only work for the country with the best sausages. Maybe if we build butcheries in five of our cities we could convince them to come to us.</English>
 		<French>Sire, des mercenaires de Hesse recherchent un nouveau contrat. Mais parmi leurs conditions, ils souhaitent travailler pour le pays avec les meilleures saucisses. Peut-être que si nous construisons des boucheries dans cinq de nos villes, nous pourrons les convaincre de nous rejoindre</French>
-		<German>Milord, einige hessische Söldner suchen nach einem neuen Auftrag. Aber sie stellen die seltsame Bedingung dass sie nur für das Land mit den besten Würsten arbeiten wollen. Vielleicht können wir sie davon überzeugen zu uns zu kommen indem wir in fünf unserer Städte Schlachtereien errichten.</German>
+		<German>Milord, einige erfahrene Infanteristen aus Hessen suchen nach einem neuen Auftrag. Aber sie stellen die seltsame Bedingung dass sie nur für das Land mit den besten Würsten arbeiten wollen. Vielleicht können wir sie davon überzeugen zu uns zu kommen indem wir in fünf unserer Städte Schlachtereien errichten.</German>
 		<Russian>Милорд, несколько гессенских наемников ищут новый контракт. Но включают странное требование, что они будут работать только на страну с лучшими колбасами. Может быть, если мы построим дома мясников в пяти наших городах, мы сможем убедить их прийти к нам.</Russian>
 	</TEXT>
 	<TEXT>
@@ -2869,16 +2869,16 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_FIVE_BUTCHERS_DONE</Tag>
-		<English>Milord, you've built butcheries in five cities before any other colony could. That convinced the Hessian mercenaries to fight for us.</English>
+		<English>Milord, you've built butcheries in five cities before any other colony could. That convinced the veteran infantrymen from Hesse to fight for us.</English>
 		<French>Sire, vous avez construit des boucheries dans cinq de vos villes avant toutes les autres colonies. Les mercenaires de Hesse sont convaincus et nosu ont rejoint.</French>
-		<German>Milord, Eure Kolonie konnte vor allen anderen in fünf Städten Schlachtereien errichten. Das hat die hessischen Söldner überzeugt für uns zu kämpfen.</German>
+		<German>Milord, Eure Kolonie konnte vor allen anderen in fünf Städten Schlachtereien errichten. Das hat die erfahrenen Infanteristen aus Hessen überzeugt, für uns zu kämpfen.</German>
 		<Russian>Милорд, мы построили дома мясников в пяти городах раньше, чем любая другая колониальная держава. Это убедило гессенских наемников сражаться за нас.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FAIL_FIVE_BUTCHERS</Tag>
-		<English>Milord, the governor of another colony has built butcheries in five cities before you. You've missed the chance to hire the Hessian mercenaries.</English>
+		<English>Milord, the governor of another colony has built butcheries in five cities before you. You've missed the chance to hire the veteran infantrymen from Hesse.</English>
 		<French>Sire, le gouverneur d'une autre colonie a construit avant vous les boucheries dans cinq villes. Vous avez laissé passer la chance de recruter les mercenaires de Hesse.</French>
-		<German>Milord, der Gouverneur einer anderen Kolonie konnte vor Euch in 5 Städten Schlachtereien errichten. Dadurch habt Ihr die Chance auf die hessischen Söldner vertan.</German>
+		<German>Milord, der Gouverneur einer anderen Kolonie konnte vor Euch in 5 Städten Schlachtereien errichten. Dadurch habt Ihr die Chance auf die erfahrenen Infanteristen aus Hessen vertan.</German>
 		<Russian>Милорд, губернатор другой колонии построил дома мясников в пяти городах раньше нас. Мы упустили шанс нанять гессенских наемников.</Russian>
 	</TEXT>
 	<TEXT>
@@ -3107,9 +3107,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_FIRST_MINSTER</Tag>
-		<English>Milord, the church commands us to make every effort to spread the word of God. We are ordered to build a Cathedral of the Archbishop to show the glory and light of Christ to the common people. In return we are promised that, if we are the first to achieve this, more bishops will be sent to our colonies.</English>
+		<English>Milord, the church commands us to make every effort to spread the word of God. We are ordered to build a Cathedral of the Archbishop to show the glory and light of Christ to the common people. In return we are promised that, if we are the first to achieve this, experienced missionaries will be sent to our colonies.</English>
 		<French>Sire, l'Église a reconnu nos efforts pour répandre la parole de Dieu. Nous avons reçu l'ordre de construire une cathédrale de l'archevêché pour montre au petit peuple la gloire et la lumière du Christ. En retour, nous avons reçu la promesse que si nous sommes les premiers à la bâtir, d'autres évêques nous seront envoyés.</French>
-		<German>Milord, die Kirche befiehlt uns unsere Anstrengungen das Wort Gottes zu verbreiten zu verstärken. Uns wurde aufgetragen eine Kathedrale für den Erzbischof zu errichten, um auch dem einfachen Volk den Ruhm und das Licht Christi zu zeigen. Uns wurde versprochen, dass weitere Bischöfe in die Kolonien geschickt werden, wenn wir dies als erste erreichen.</German>
+		<German>Milord, die Kirche befiehlt uns unsere Anstrengungen das Wort Gottes zu verbreiten zu verstärken. Uns wurde aufgetragen eine Kathedrale für den Erzbischof zu errichten, um auch dem einfachen Volk den Ruhm und das Licht Christi zu zeigen. Uns wurde versprochen, dass erfahrene Missionare in die Kolonien geschickt werden, wenn wir dies als erste erreichen.</German>
 		<Russian>Милорд, Святая Церковь повелевает нам прилагать все усилия для распространения слова Божьего. Нам велено построить Кафедральный собор, дабы показать народу славу и свет Христа. Взамен нам обещают, что, если мы добьемся этого первыми, в наши колонии будет отправлено больше епископов.</Russian>
 	</TEXT>
 	<TEXT>
@@ -3121,16 +3121,16 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_FIRST_MINSTER_DONE</Tag>
-		<English>Milord, you've built the Cathedral of the Archbishop before any other colony could. As promised bishops have recently arrived in the capitol.</English>
+		<English>Milord, you've built the Cathedral of the Archbishop before any other colony could. As promised, experienced missionaries have recently arrived in the capital.</English>
 		<French>Sire, vous avez construit une cathédrale de l'archevêché avant tous les autres. Comme promis, des évêques sont arrivés il y a peu dans la capitale.</French>
-		<German>Milord, Eure Kolonie konnte vor allen anderen eine Kathedrale für den Erzbischof errichten. Wie versprochen sind Bischöfe in der Haupstadt eingetroffen.</German>
+		<German>Milord, Eure Kolonie konnte vor allen anderen eine Kathedrale für den Erzbischof errichten. Wie versprochen sind erfahrene Missionare in der Hauptstadt eingetroffen.</German>
 		<Russian>Милорд, мы построили Кафедральный собор раньше, чем любая другая колониальная держава. Как и было обещано, недавно в столицу прибыли епископы.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FAIL_FIRST_MINSTER</Tag>
-		<English>Milord, the governor of another colony has built the Cathedral of the Archbishop before you. You've missed the chance to get extra bishops from the church.</English>
+		<English>Milord, the governor of another colony has built the Cathedral of the Archbishop before you. You've missed the chance to get experienced missionaries from the church.</English>
 		<French>Sire, le gouverneur d'une autre colonie a construit une cathédrale de l'archevêché avant vous. Vous avez laissé passer l'occasion de recveoir des évêques de la part de l'Église.</French>
-		<German>Milord, der Gouverneur einer anderen Kolonie konnte vor Euch eine Kathedrale für den Erzbischof errichten. Dadurch habt Ihr die Chance vertan, weitere Bischöfe von der Kirche zu erhalten.</German>
+		<German>Milord, der Gouverneur einer anderen Kolonie konnte vor Euch eine Kathedrale für den Erzbischof errichten. Dadurch habt Ihr die Chance vertan, erfahrene Missionare von der Kirche zu erhalten.</German>
 		<Russian>Милорд, губернатор другой колониальной нации раньше нас построил Кафедральный собор. Мы упустили шанс получить от церкви дополнительных епископов.</Russian>
 	</TEXT>
 	<TEXT>
@@ -3142,9 +3142,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FIRST_MINSTER_DONE_1</Tag>
-		<English>We trust that our new bishops will take good care of the souls of our citizens.</English>
+		<English>We trust that our new missionaries will take good care of the souls of our citizens.</English>
 		<French>Nous comptons que les nouveaux évêques prennent bon soin de l'âme de nos citoyens.</French>
-		<German>Wir vertrauen darauf, dass unsere neuen Bischöfe sich gut um die Seelen unserer Bürger kümmern werden.</German>
+		<German>Wir vertrauen darauf, dass unsere neuen Missionare sich gut um die Seelen unserer Bürger kümmern werden.</German>
 		<Russian>Мы верим, что наши новые епископы будут хорошо заботиться о душах наших граждан.</Russian>
 	</TEXT>
 	<TEXT>
@@ -3275,9 +3275,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_SIX_PRIVATEERS_QUEST</Tag>
-		<English>Milord, a small outpost of buccanneers has recently been destroyed by the fleet of another colonial power. The surviving buccanneers need a new place to live. They offer their loyalty to the first colonial nation that successfully builds a fleet of [COLOR_HIGHLIGHT_TEXT]six ships sailing with hidden nationality[COLOR_REVERT]. If we win them for our cause they could be very useful.</English>
+		<English>Milord, a small pirate outpost has recently been destroyed by the fleet of another colonial power. The survivors, all of them veteran infantrymen, need a new place to live. They offer their loyalty to the first colonial nation that successfully builds a fleet of [COLOR_HIGHLIGHT_TEXT]six ships sailing with hidden nationality[COLOR_REVERT]. If we win them for our cause they could be very useful.</English>
 		<French>Sire, un petit repaire de boucaniers a été rasé récemment par la flotte d'une autre puissance coloniale. Les boucaniers réchappés souhaitent un nouveau lieu de vie. Ils jurent leur loyauté à la première nation qui constituera une flotte avec six navires cachant leur allégeance. Si nous les gagnons à notre cause, ils pourraient se montrer très utiles.</French>
-		<German>Milord, ein kleiner Außenposten von Bukanieren wurde kürzlich durch die Flotte einer anderen Kolonialmacht aufgerieben. Die überlebenden Bukaniere suchen nun nach einem neuen Platz zum leben und bieten ihre Loyalität der ersten Kolonialmacht an, die erfolgreich eine Flotte von [COLOR_HIGHLIGHT_TEXT]von sechs Schiffen mit versteckter Nationlität[COLOR_REVERT] aufbaut. Wenn wir sie für unsere Sache gewinnen, kann das sehr hilfreich sein.</German>
+		<German>Milord, ein kleiner Außenposten von Piraten wurde kürzlich durch die Flotte einer anderen Kolonialmacht aufgerieben. Die Überlebenden, allesamt erfahrene Infanteristen, suchen nun nach einem neuen Platz zum Leben und bieten ihre Loyalität der ersten Kolonialmacht an, die erfolgreich eine Flotte von [COLOR_HIGHLIGHT_TEXT]von sechs Schiffen mit versteckter Nationlität[COLOR_REVERT] aufbaut. Wenn wir sie für unsere Sache gewinnen, kann das sehr hilfreich sein.</German>
 		<Russian>Милорд, небольшой форпост пиратов недавно был уничтожен флотом другой колониальной державы. Выжившие пираты ищут новое место для жизни. Они предлагают свои лояльность и корабли первой колониальной державе, которая успешно построит флотилию из [COLOR_HIGHLIGHT_TEXT]шести кораблей со скрытой национальной принадлежностью[COLOR_REVERT]. Эти лихие парни могут быть очень полезными для нас.</Russian>
 	</TEXT>
 	<TEXT>
@@ -3289,23 +3289,23 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_SIX_PRIVATEERS_QUEST_DONE</Tag>
-		<English>Milord, you've acquired a fleet of six ships with hidden nationality before any other colony could. The buccanneers have joined your cause.</English>
+		<English>Milord, you've acquired a fleet of six ships with hidden nationality before any other colony could. The veteran infantrymen from the pirate outpost have joined your cause.</English>
 		<French>Sire, vous avez acquis une flotte de six navires à la nationalité cachée avant tous les autres. Les boucaniers rentrent dans vos rangs.</French>
-		<German>Milord, Eure Kolonie konnte vor allen anderen eine Flotte von sechs Schiffen mit versteckter Nationalität aufbauen. Die Bukaniere haben sich unserer Sache verschworen.</German>
+		<German>Milord, Eure Kolonie konnte vor allen anderen eine Flotte von sechs Schiffen mit versteckter Nationalität aufbauen. Die erfahrenen Infanteristen aus dem Piratenstützpunkt haben sich unserer Sache verschworen.</German>
 		<Russian>Милорд, флот из шести кораблей со скрытой национальностью появился у нас раньше, чем у любой другая колониальной нации. Буканьеры решили присоединиться к нашему делу.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FAIL_SIX_PRIVATEERS_QUEST</Tag>
-		<English>Milord, the governor of another colony has acquired a fleet of six ships with hidden nationality before you. You no longer have the chance to win the buccaneers for your cause.</English>
+		<English>Milord, the governor of another colony has acquired a fleet of six ships with hidden nationality before you. You no longer have the chance to win the veteran infantrymen for your cause.</English>
 		<French>Sire, le gouverneur d'une autre colonie a constitué une flotte de six navires à nationalité cachée avant vous. Vous avez laissé passer l'occasion de recruter les boucaniers.</French>
-		<German>Milord, der Gouverneur einer anderen Kolonie konnte vor Euch eine Flotte von sechs Schiffen mit versteckter Nationalität aufbauen. Dadurch habt Ihr die Chance vertan, die Bukaniere für Euch zu gewinnen.</German>
+		<German>Milord, der Gouverneur einer anderen Kolonie konnte vor Euch eine Flotte von sechs Schiffen mit versteckter Nationalität aufbauen. Dadurch habt Ihr die Chance vertan, die erfahrenen Infanteristen für Euch zu gewinnen.</German>
 		<Russian>Милорд, губернатор другой колониальной державы до нас построил флот из шести кораблей со скрытой национальной принадлежностью. У нас больше нет шансов привлечь пиратов на свою сторону.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_SIX_PRIVATEERS_QUEST</Tag>
-		<English>We will get this fleet with hidden nationality. This alliance with the buccaneers could become valuable.</English>
+		<English>We will get this fleet with hidden nationality. This alliance with the men from the pirate outpost could become valuable.</English>
 		<French>Nous constituerons cette flotte à nationalité cachée. Cette alliance avec les boucaniers peut se montrer précieuse.</French>
-		<German>Wir werden diese Flotte mit versteckter Nationalität erwerben. Diese Allianz mit den Bukanieren könnte wertvoll werden.</German>
+		<German>Wir werden diese Flotte mit versteckter Nationalität erwerben. Diese Allianz mit den Männern aus dem Piratenstützpunkt könnte wertvoll werden.</German>
 		<Russian>Мы создадим такую флотилию. Этот союз с пиратами может оказаться крайне полезным.</Russian>
 	</TEXT>
 	<TEXT>
@@ -3317,9 +3317,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_SLAVE_TRADER_QUEST</Tag>
-		<English>Milord, our plantation owners in the colonies are very pleased that we have brought the first slaves to the colonies. Now they want us to enter the profitable slave trade business ourselves rather than leaving it to others. They suggest we acquire [COLOR_HIGHLIGHT_TEXT]two slave barques[COLOR_REVERT] before any other colonial power. If we are the first they promise to pay for experienced [COLOR_HIGHLIGHT_TEXT]slave overseers[COLOR_REVERT].</English>
+		<English>Milord, our plantation owners in the colonies are very pleased that we have brought the first slaves to the colonies. Now they want us to enter the profitable slave trade business ourselves rather than leaving it to others. They suggest we acquire [COLOR_HIGHLIGHT_TEXT]two slave barques[COLOR_REVERT] before any other colonial power. If we are the first they promise to pay for [COLOR_HIGHLIGHT_TEXT]veteran infantrymen[COLOR_REVERT].</English>
 		<French>Sire, nos propriétaires de plantations dans les colonies sont très satisfaits des premiers esclaves importés dans nos colonies. Maintenant, ils voudraient se lancer dans le transport d'esclaves eux-même plutôt que de le laisser aux autres. Ils suggèrent d'acquérir [COLOR_HIGHLIGHT_TEXT]deux navires négriers[COLOR_REVERT] avant les autres colonies. Si nous sommes les premiers à le faire, ils promettent de recruter des [COLOR_HIGHLIGHT_TEXT]contre-maîtres d'esclaves[COLOR_REVERT] expérimentés. </French>
-		<German>Milord, unsere Plantagenbesitzer sind sehr zufrieden mit der Arbeitsleistung der ersten Sklaven, die in die Kolonien gebracht wurden. Nun wünschen sie, dass wir selbst in das profitable Geschäft des Slavenhandels einsteigen, anstatt es anderen zu überlassen. Sie schlagen daher vor, dass wir umgehend [COLOR_HIGHLIGHT_TEXT]zwei Slavenschiffe[COLOR_REVERT] erwerben, um den anderen Nationen zuvorzukommen. Sollte uns dies gelingen, versprechen sie sogar die Kosten für die Bezahlung erfahrener [COLOR_HIGHLIGHT_TEXT]Sklavenaufseher[COLOR_REVERT] zu übernehmen.</German>
+		<German>Milord, unsere Plantagenbesitzer sind sehr zufrieden mit der Arbeitsleistung der ersten Sklaven, die in die Kolonien gebracht wurden. Nun wünschen sie, dass wir selbst in das profitable Geschäft des Slavenhandels einsteigen, anstatt es anderen zu überlassen. Sie schlagen daher vor, dass wir umgehend [COLOR_HIGHLIGHT_TEXT]zwei Slavenschiffe[COLOR_REVERT] erwerben, um den anderen Nationen zuvorzukommen. Sollte uns dies gelingen, versprechen sie sogar die Kosten für die Bezahlung [COLOR_HIGHLIGHT_TEXT]erfahrener Infanteristen[COLOR_REVERT] zu übernehmen.</German>
 		<Russian>Милорд, наши плантаторы в колониях очень довольны тем, что мы привезли в Новый Свет первых рабов. И теперь они хотят, чтобы мы сами занялись таким прибыльным бизнесом, как работорговля, а не отдавали его на откуп другим. Они предлагают нам приобрести [COLOR_HIGHLIGHT_TEXT]два невольничьих барка[COLOR_REVERT] прежде, чем это сделает любая другая колониальная держава. Если мы будем первыми, плантаторы обещают оплатить услуги опытных [COLOR_HIGHLIGHT_TEXT]надсмоторщиков за рабами[COLOR_REVERT].</Russian>
 	</TEXT>
 	<TEXT>
@@ -3331,16 +3331,16 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_SLAVE_TRADER_QUEST_DONE</Tag>
-		<English>Milord, you've acquired two slave barques before any other colony could. The plantation owners have kept their word and hired slave overseers.</English>
+		<English>Milord, you've acquired two slave barques before any other colony could. The plantation owners have kept their word and hired veteran infantrymen.</English>
 		<French>Sire, nous avons acquis deux navires négriers avant les autres. Les propriétaires-planteurs ont tenu parole et recruté des contre-maîtres d'esclaves.</French>
-		<German>Milord, Eure Kolonie konnte vor allen anderen zwei Sklavenschiffe erwerben. Die Plantagenbesitzer haben ihr Wort gehalten und Sklavenaufseher angeworben.</German>
+		<German>Milord, Eure Kolonie konnte vor allen anderen zwei Sklavenschiffe erwerben. Die Plantagenbesitzer haben ihr Wort gehalten und erfahrene Infanteristen angeworben.</German>
 		<Russian>Милорд, мы приобрели два невольничьих барка раньше, чем любая другая колониальная держава. Плантаторы сдержали свое слово и наняли надсмотрщиков за рабами.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FAIL_SLAVE_TRADER_QUEST</Tag>
-		<English>Milord, the governor of another colony has acquired two slave barques before you. You've missed the chance to let the planation owners pay for slave overseers.</English>
+		<English>Milord, the governor of another colony has acquired two slave barques before you. You've missed the chance to let the planation owners pay for veteran infantrymen.</English>
 		<French>Sire, le gouverneur d'une autre colonie a caquis des navires négriers avant vous. Vous avez laissé passer l'occasion de faire payer les planteurs pour les contre-maîtres.</French>
-		<German>Milord, der Gouverneur einer anderen Kolonie konnte vor Euch zwei Sklavenschiffe erwerben. Dadurch habt Ihr die Chance vertan, dass die Kosten für die Anwerbung von Sklavenaufsehern von den Plantagenbesitzern übernommen werden.</German>
+		<German>Milord, der Gouverneur einer anderen Kolonie konnte vor Euch zwei Sklavenschiffe erwerben. Dadurch habt Ihr die Chance vertan, dass die Kosten für die Anwerbung erfahrener Infanteristen von den Plantagenbesitzern übernommen werden.</German>
 		<Russian>Милорд, губернатор другой колониальной нации раньше нас приобрел два невольничьих барка. Мы упустили шанс получить надзирателей за рабами за счет плантаторов.</Russian>
 	</TEXT>
 	<TEXT>
@@ -3352,9 +3352,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_SLAVE_TRADER_QUEST_DONE_1</Tag>
-		<English>Wonderful! Tell the slave overseers to be careful not to damage our property.</English>
+		<English>Wonderful! Tell the infantrymen to be careful not to damage our property.</English>
 		<French>Merveilleux ! Dites aux contremaitres de faire attention à ne pas abîmer la « marchandise ».</French>
-		<German>Wundervoll, laßt den Sklavenaufsehern aber ausrichten, dass sie vorsichtig mit unserem Besitz sein sollen.</German>
+		<German>Wundervoll, laßt den Infanteristen aber ausrichten, dass sie vorsichtig mit unserem Besitz sein sollen.</German>
 		<Russian>Замечательно! И передайте надсмотрщикам за рабами, чтобы они были аккуратны в отношении нашего имущества.</Russian>
 	</TEXT>
 	<TEXT>
@@ -3583,9 +3583,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_NATIVE_TRAINING</Tag>
-		<English>Passing by an Indigenous village one of our Native mercenaries has been invited to visit to trade stories and exchange knowledge.</English>
+		<English>Passing by an Indigenous village, one of our veteran infantrymen has been invited to visit to trade stories and exchange knowledge.</English>
 		<French>En passant dans un village amérindien, l'un de nos mercenaires indigènes a été invité à rester un temps pour un échange d'histoire et de savoir.</French>
-		<German>Während einer unserer Indianischen Söldner ein anderes Ureinwohnerdorf durchwanderte, wurde er eingeladen, eine Weile zu bleiben, um Geschichten auszutauschen und neues Wissen zu erlangen.</German>
+		<German>Während einer unserer erfahrenen Infanteristen ein Ureinwohnerdorf durchwanderte, wurde er eingeladen, eine Weile zu bleiben, um Geschichten auszutauschen und neues Wissen zu erlangen.</German>
 		<Russian>Проезжая мимо деревни туземцев, один из наших индейских наемников был приглашен посетить ее, чтобы поделиться историями и обменяться знаниями.</Russian>
 	</TEXT>
 	<TEXT>
@@ -3632,16 +3632,16 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_BRAVE_NATIVE_SLAVE</Tag>
-		<English>A Native slave has saved the life of a colonist.</English>
+		<English>A slave has saved the life of a colonist.</English>
 		<French>Un esclave indigène a sauvé la vie d'un de nos colons.</French>
-		<German>Ein Ureinwohnersklave hat das Leben eines Siedlers gerettet.</German>
+		<German>Ein Sklave hat das Leben eines Siedlers gerettet.</German>
 		<Russian>Туземный раб спас жизнь колонисту.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_BRAVE_NATIVE_SLAVE</Tag>
-		<English>A Native slave has saved the life of one of our colonists who fell beneath the hooves of wild horses. The colonist now asks that this slave be set free for his bravery.</English>
+		<English>A slave has saved the life of one of our colonists who fell beneath the hooves of wild horses. The colonist now asks that this slave be set free for his bravery.</English>
 		<French>Un esclave indigène a sauvé la vie de l'un de nos colons lorsque des chevaux sont devenus fous et allaient le piétiner. Le colon demande que l'esclave recouvre sa liberté pour le remercier de son courage.</French>
-		<German>Ein Ureinwohnersklave hat das Leben eines unserer Siedler gerettet, als einige Pferde durchgingen und den Siedler beinahe überrannten. Der Siedler bittet nun, dass der Ureinwohnersklave aufgrund seines Mutes die Freiheit bekommt.</German>
+		<German>Ein Sklave hat das Leben eines unserer Siedler gerettet, als einige Pferde durchgingen und den Siedler beinahe überrannten. Der Siedler bittet nun, dass der Sklave aufgrund seines Mutes die Freiheit bekommt.</German>
 		<Russian>Туземный раб спас жизнь одному из наших колонистов, который попал под копыта диких лошадей. Теперь спасённый колонист просит, чтобы этого раба освободили за его храбрость.</Russian>
 	</TEXT>
 	<TEXT>
@@ -3758,7 +3758,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_POLITICAL_REFUGEE</Tag>
-		<English>It seems that a well-educated refugee intends to sail to the New World.</English>
+		<English>It seems that a well-educated statesman intends to sail to the New World.</English>
 		<French>Il semble qu'un réfugié bien éduqué ait l'intention de naviguer vers le Nouveau Monde.</French>
 		<German>Ein Studierter möchte in die Neue Welt reisen und sich [COLOR_SELECTED_TEXT]%s2_city[COLOR_REVERT] anschließen.</German>
 		<Russian>Кажется, хорошо образованный беженец собирается перебраться в Новый Свет.</Russian>
@@ -3835,7 +3835,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_PRIVATEER_3</Tag>
-		<English>Milord, one of our new privateers was captured by our neighbour's navy. The buccaneers have all been hanged.</English>
+		<English>Milord, one of our new privateers was captured by our neighbour's navy. The crew have all been hanged.</English>
 		<French>Seigneur, un de nos nouveaux corsaires a été capturé par la marine de notre voisin. Les flibustiers ont tous été pendus.</French>
 		<German>Milord, der Freibeuter, den wir kürzlich mit einem neuen Kaperbrief ausstatteten, wurde von der Marine unserer Konkurenten aufgebracht und die Besatzung wegen Piraterie gehängt.</German>
 		<Russian>Милорд, один из наших новых каперов был захвачен флотом нашего соседа. Весь экипаж был повешен...</Russian>
@@ -4093,9 +4093,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_MANY_SLAVES_QUEST</Tag>
-		<English>We've bought our first slaves. The plantation owners are very happy to have that additional work force and promise a reward if we can be the first colonial nation to own at least six Native or African slaves.</English>
+		<English>We've bought our first slaves. The plantation owners are very happy to have that additional work force and promise a reward if we can be the first colonial nation to own at least six slaves.</English>
 		<French>Nous avons acheté nos premiers esclaves. Les propriétaires de plantations sont très heureux d'avoir cette main-d'œuvre supplémentaire et promettent une récompense si nous pouvons être la première nation coloniale à posséder au moins six esclaves autochtones ou africains.</French>
-		<German>Ihr habt Eure ersten Sklaven erworben. Die Plantagenbesitzer der Kolonien fordern jedoch noch mehr. Wenn ihr als erste Nation mindestens sechs Ureinwohnersklaven oder Sklaven aus Afrika besitzt, versprechen sie einen Belohnung.</German>
+		<German>Ihr habt Eure ersten Sklaven erworben. Die Plantagenbesitzer der Kolonien fordern jedoch noch mehr. Wenn ihr als erste Nation mindestens sechs Sklaven besitzt, versprechen sie eine Belohnung.</German>
 		<Russian>Мы приобрели наших первых рабов. Владельцы плантаций очень рады иметь эту дополнительную рабочую силу и обещают вознаграждение, если мы сможем стать первой колониальной нацией, владеющей по крайней мере шестью туземными или африканскими рабами.</Russian>
 	</TEXT>
 	<TEXT>
@@ -4135,9 +4135,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MANY_SLAVES_QUEST_DONE_2</Tag>
-		<English>Now that we have so many slaves in the colonies, we need guards to keep them from escaping. The plantation owners should at least recruit some colonial militia for us.</English>
+		<English>Now that we have so many slaves in the colonies, we need guards to keep them from escaping. The plantation owners should at least recruit some veteran infantrymen for us.</English>
 		<French>Maintenant que nous avons tant d'esclaves dans les colonies, nous avons besoin de gardes pour les empêcher de s'échapper. Les propriétaires de plantations devraient au moins recruter une milice coloniale pour nous.</French>
-		<German>Nun, da wir so viele Sklaven in den Kolonien haben, benötigen wir auch mehr Wachen, um sie an der Flucht zu hindern. Die Plantagenbesitzer sollen zumindest ein paar Kolonialmilizen für uns anwerben.</German>
+		<German>Nun, da wir so viele Sklaven in den Kolonien haben, benötigen wir auch mehr Wachen, um sie an der Flucht zu hindern. Die Plantagenbesitzer sollen zumindest ein paar erfahrene Infanteristen für uns anwerben.</German>
 		<Russian>Теперь, когда в колониях так много рабов, нам нужна охрана, чтобы не дать им сбежать. Владельцы плантаций должны обеспечить наём колониального ополчения.</Russian>
 	</TEXT>
 	<TEXT>
@@ -4191,16 +4191,16 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_SELL_NATIVE_SLAVE</Tag>
-		<English>A Native slave has been accused of neglecting his duties.</English>
+		<English>A slave has been accused of neglecting his duties.</English>
 		<French>Un esclave autochtone a été accusé de négliger ses devoirs.</French>
-		<German>Ein Ureinwohnersklave wurde angeklagt, seine Pflichten vernachlässigt zu haben.</German>
+		<German>Ein Sklave wurde angeklagt, seine Pflichten vernachlässigt zu haben.</German>
 		<Russian>Туземного раба обвинили в отлынивании от своих обязанностей.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_SELL_NATIVE_SLAVE</Tag>
-		<English>Milord, a Native slave is before the court. The master, a wealthy gentleman, accuses him of neglecting his duties and "carrying on in an insolent manner". The gentleman argues therefore the term of indenture should be extended 90 years as is customary in such cases. Perhaps we should take this opportunity to establish some legal boundaries regarding the treatment of Native slaves.</English>
+		<English>Milord, a slave is before the court. The master, a wealthy gentleman, accuses him of neglecting his duties and "carrying on in an insolent manner". The gentleman argues therefore the term of indenture should be extended 90 years as is customary in such cases. Perhaps we should take this opportunity to establish some legal boundaries regarding the treatment of slaves.</English>
 		<French>Seigneur, un esclave indigène est devant la cour. Le maître, un riche gentleman, l'accuse de négliger ses devoirs et de "se comporter de manière insolente". Le gentilhomme soutient que la durée de l'engagement devrait être prolongée de 90 ans, comme il est d'usage dans de tels cas. Nous devrions peut-être profiter de cette occasion pour établir certaines limites juridiques concernant le traitement des esclaves autochtones.</French>
-		<German>Milord, ein Ureinwohnersklave wurde ins Gericht gebracht. Sein Besitzer, ein wohlhabender Gentleman, erklärte, dass er mehrere Verbrechen begannen hat, wie seine Pflichten zu vernachlässigen und auch aufrührerisches Verhalten. Der Gentleman verlangt daher, dass die Bedingungen des Sklavenvertrages auf 90 Jahre festgelegt werden, wie es in solchen Fällen üblich ist. Wir sollten diesen Fall als Gelegenheit sehen, die Rahmenbedingungen der Haltung von Ureinwohnersklaven zu klären.</German>
+		<German>Milord, ein Sklave wurde vor Gericht gebracht. Sein Besitzer, ein wohlhabender Gentleman, erklärte, dass er mehrere Verbrechen begannen hat, wie seine Pflichten zu vernachlässigen und auch aufrührerisches Verhalten. Der Gentleman verlangt daher, dass die Bedingungen des Sklavenvertrages auf 90 Jahre festgelegt werden, wie es in solchen Fällen üblich ist. Wir sollten diesen Fall als Gelegenheit sehen, die Rahmenbedingungen der Haltung von Sklaven zu klären.</German>
 		<Russian>Милорд, туземный раб предстал перед судом. Хозяин, состоятельный джентльмен, обвиняет его в том, что он пренебрегает своими обязанностями и "нагло себя ведет". В связи с этим джентльмен требует, чтобы срок контракта должен быть продлен на 90 лет, как это принято в таких случаях. Возможно, нам следует воспользоваться этой возможностью, чтобы установить некоторые юридические границы в отношении обращения с рабами из числа коренных народов.</Russian>
 	</TEXT>
 	<TEXT>
@@ -4226,16 +4226,16 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_SELL_AFRICAN_SLAVE</Tag>
-		<English>A deceased plantation owner has freed his African slaves.</English>
+		<English>A deceased plantation owner has freed his slaves.</English>
 		<French>Un propriétaire de plantation décédé a libéré ses esclaves africains.</French>
-		<German>Ein im Sterben liegender Plantagenbesitzer hat seine schwarzen Sklaven aus der Sklaverei entlassen.</German>
+		<German>Ein im Sterben liegender Plantagenbesitzer hat seine Sklaven aus der Sklaverei entlassen.</German>
 		<Russian>Владелец плантации перед смертью освободил своих африканских рабов.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_SELL_AFRICAN_SLAVE</Tag>
-		<English>Milord, a recently deceased plantation owner left a will in which he desires all of his African slaves be freed. No sooner had he passed away than a gang of bounty hunters arrived and put the poor people in chains. They say the planter was delirious with fever. They intend to sell the slaves to the highest bidder. Should we intervene? Be warned! Setting slaves free will be unpopular with the European settlers.</English>
+		<English>Milord, a recently deceased plantation owner left a will in which he desires all of his slaves be freed. No sooner had he passed away than a gang of bounty hunters arrived and put the poor people in chains. They say the planter was delirious with fever. They intend to sell the slaves to the highest bidder. Should we intervene? Be warned! Setting slaves free will be unpopular with the European settlers.</English>
 		<French>Seigneur, un propriétaire de plantation récemment décédé, a laissé un testament dans lequel il souhaite que tous ses esclaves africains soient libérés. A peine est-il décédé qu'une bande de chasseurs de primes arrive et enchaîne les pauvres gens. Ils disent que le planteur délirait de la fièvre. Ils ont l'intention de vendre les esclaves au plus offrant. Devons-nous intervenir ? Soyez avertis ! Libérer les esclaves sera impopulaire auprès des colons européens.</French>
-		<German>Milord, ein im Sterben liegender Plantagenbesitzer hat in seinem letzten Willen verfügt, dass seine schwarzen Sklaven aus der Sklaverei entlassen werden sollen. Kurz nachdem er verstarb, sind jedoch Sklaveneintreiber erschienen und haben seine Sklaven in Ketten gelegt. Sie behaupten, dass der alte Mann nicht mehr Herr seiner Sinne gewesen sei und wollen die Sklaven an den Höchstbietenden verkaufen. Sollen wir hier eingreifen?</German>
+		<German>Milord, ein im Sterben liegender Plantagenbesitzer hat in seinem letzten Willen verfügt, dass seine Sklaven aus der Sklaverei entlassen werden sollen. Kurz nachdem er verstarb, sind jedoch Sklaveneintreiber erschienen und haben seine Sklaven in Ketten gelegt. Sie behaupten, dass der alte Mann nicht mehr Herr seiner Sinne gewesen sei und wollen die Sklaven an den Höchstbietenden verkaufen. Sollen wir hier eingreifen?</German>
 		<Russian>Милорд, недавно умерший владелец плантации оставил завещание, в котором желает, чтобы все его африканские рабы были освобождены. Едва он скончался, как прибыла банда охотников за головами и заковала несчастных в цепи. Говорят, плантатор был в бреду от лихорадки. Они намерены продать рабов тому, кто предложит самую высокую цену. Должны ли мы вмешаться? Однако, имейте в виду - освобождение рабов не понравится европейским поселенцам!</Russian>
 	</TEXT>
 	<TEXT>
@@ -4256,7 +4256,7 @@
 		<Tag>TXT_KEY_EVENT_SELL_AFRICAN_SLAVE_SELL</Tag>
 		<English>Allow the sale to proceed, but sell them to a foreign plantation to avoid further incident.</English>
 		<French>Autorisez la vente, mais vendez-les à une plantation étrangère pour éviter tout autre incident.</French>
-		<German>Weist die Sklaveneintreiber an, die schwarzen Sklaven an eine Plantage einer anderen Nation zu verkaufen.</German>
+		<German>Weist die Sklaveneintreiber an, die Sklaven an eine Plantage einer anderen Nation zu verkaufen.</German>
 		<Russian>Разрешить продажу, но только на иностранную плантацию, чтобы избежать дальнейших инцидентов.</Russian>
 	</TEXT>
 	<TEXT>
@@ -4275,9 +4275,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_SOLDIERS_SON_IN_FORT_1</Tag>
-		<English>The young man must surely have learned something during his time in the fort. Take care that he finishes basic training in the militia, arm him and put him into service.</English>
+		<English>The young man must surely have learned something during his time in the fort. Take care that he finishes basic training as an infantryman, arm him and put him into service.</English>
 		<French>Ce jeune homme a du surement apprendre deux-t^rois choses dans sa jeunesee au fort. Faites en sorte qu'il finisse ses classes dans la milice, équipez le et mettez le au service.</French>
-		<German>Der junge Mann wird sicher etwas während seiner Zeit im Fort gelernt haben. Stellt sicher, dass er zumindest eine grundlegende Ausbildung in der Miliz bekommt, gebt ihm Waffen und lasst ihn in unsere Dienste treten.</German>
+		<German>Der junge Mann wird sicher etwas während seiner Zeit im Fort gelernt haben. Stellt sicher, dass er zumindest eine grundlegende Ausbildung als Infanterist bekommt, gebt ihm Waffen und lasst ihn in unsere Dienste treten.</German>
 		<Russian>Парень наверняка чему-то научился за время своего пребывания в форте. Позаботьтесь о том, чтобы он закончил базовую подготовку в ополчении, вооружите и назначьте на службу.</Russian>
 	</TEXT>
 	<TEXT>
@@ -4576,23 +4576,23 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_PORTROYAL_TRADE_QUEST_DONE_5</Tag>
-		<English>For the glory and wealth of our colonies! Let's hope the mercenaries don't turn against us!</English>
+		<English>For the glory and wealth of our colonies! Let's hope these veteran infantrymen don't turn against us!</English>
 		<French>Pour la gloire et la richesse de nos colonies !Espérons que les mercenaires ne se retournent pas contre nous.</French>
-		<German>Für Ruhm und Reichtum unserer Kolonien! Hoffentlich wenden sich die Söldner nicht gegen uns!</German>
+		<German>Für Ruhm und Reichtum unserer Kolonien! Hoffentlich wenden sich diese erfahrenen Infanteristen nicht gegen uns!</German>
 		<Russian>Во славу и богатство наших колоний! Будем надеяться, что наемники не повернутся против нас!</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_PORTROYAL_TRADE_QUEST_DONE_6</Tag>
-		<English>For the glory and wealth of our colonies! The Natives have skillful hands!</English>
+		<English>For the glory and wealth of our colonies! The slaves have skillful hands!</English>
 		<French>Pour la gloire et la richesse de nos colonies ! Les indigènes sont doués!</French>
-		<German>Für Ruhm und Reichtum unserer Kolonien! Die Ureinwohner scheinen geschickte Hände zu haben!</German>
+		<German>Für Ruhm und Reichtum unserer Kolonien! Die Sklaven scheinen geschickte Hände zu haben!</German>
 		<Russian>Нам бы пригодились работники, которых к ним привозят из ближайших индейских поселений.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_PORTROYAL_TRADE_QUEST_DONE_7</Tag>
-		<English>For the glory and wealth of our colonies! Mestizos? They certainly work hard!</English>
+		<English>For the glory and wealth of our colonies! Indentured servants? They certainly work hard!</English>
 		<French>Pour la gloire et la richesse de nos colonies! Les métis ? Ils travaiilent dur, pour sur!</French>
-		<German>Für Ruhm und Reichtum unserer Kolonien! Mestizen? Die können bestimmt auch gut zupacken!</German>
+		<German>Für Ruhm und Reichtum unserer Kolonien! Schuldknechte? Die können bestimmt auch gut zupacken!</German>
 		<Russian>Говорят, метисы будут повыносливее индейцев. Пожалуй, мы бы приняли в дар нескольких из них.</Russian>
 	</TEXT>
 	<TEXT>
@@ -4632,16 +4632,16 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_ECCENTRIC_ARCHITECT</Tag>
-		<English>There are rumours that his Majesty has sent an experienced architect to your colonies in order to support the development of the colonies.</English>
+		<English>There are rumours that his Majesty has sent a master carpenter to your colonies in order to support the development of the colonies.</English>
 		<French>Il paraitrait que sa Majesté a envoyé un architecte expérimenté dans vos colonies afin d'aider à les bâtir.</French>
-		<German>Es heißt, der König habe zur Förderung der Entwicklung seiner Kolonien in der Neuen Welt einen Architekten nach [COLOR_SELECTED_TEXT]%s2_city[COLOR_REVERT] entsandt.</German>
+		<German>Es heißt, der König habe zur Förderung der Entwicklung seiner Kolonien in der Neuen Welt einen Zimmermeister nach [COLOR_SELECTED_TEXT]%s2_city[COLOR_REVERT] entsandt.</German>
 		<Russian>Ходят слухи об отправке в колонии опытного архитектора, чтобы поддержать их развитие.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_ECCENTRIC_ARCHITECT</Tag>
-		<English>Sir, the number of colonies you manage in the New World is growing steadily, but construction is not going fast enough. His Majesty has therefore decided to send us an architect with an international reputation to oversee the construction work.</English>
+		<English>Sir, the number of colonies you manage in the New World is growing steadily, but construction is not going fast enough. His Majesty has therefore decided to send us a master carpenter with an international reputation to oversee the construction work.</English>
 		<French>Sire, le nombre de colonies que vous gérez dans le nouveau monde croît à allure régulière, mais le bâtiment ne suit pas assez vite. Sa Majesté a donc décidé de vous envoyer un architecte très expérimenté et jouissant de la meilleure réputation pour aider à la construction au sein des colonies. </French>
-		<German>Sir, die Anzahl der Kolonien in der Neuen Welt wächst stetig, aber der Aufbau geht nicht schnell genug voran. Seine Majestät hat daher entschieden, einen erfahrenen Architekten mit höchstem Ansehen in die Kolonien zu entsenden, um den Aufbau voranzutreiben.</German>
+		<German>Sir, die Anzahl der Kolonien in der Neuen Welt wächst stetig, aber der Aufbau geht nicht schnell genug voran. Seine Majestät hat daher entschieden, einen Zimmermeister mit höchstem Ansehen in die Kolonien zu entsenden, um den Aufbau voranzutreiben.</German>
 		<Russian>Милорд, количество управляемых вами колоний в Новом Свете неуклонно растёт, но строительство идёт недостаточно быстро. Поэтому Его Величество решил прислать к нам опытного архитектора с самой высокой репутацией для поддержки строительных работ в колониях.</Russian>
 	</TEXT>
 	<TEXT>
@@ -4975,23 +4975,23 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_SEASONED_TRADER_NATIVE_CITY_1</Tag>
-		<English>Your expert trader has entered an undiscovered Native village. The people regard him expectantly. What should he do?</English>
+		<English>Your experienced trader has entered an undiscovered Native village. The people regard him expectantly. What should he do?</English>
 		<French>Votre marchand expérimenté est entré dans un village indigène ignoré jusqu'à présent. Les habitants vous regardent dans l'expectative. Que faites-vous? </French>
-		<German>Euer couragierter Händler hat ein bisher unbeachtet gebliebenes Dorf der Ureinwohner betreten. Die Ureinwohner blicken Euch erwartungsvoll an. Was wollt Ihr tun?</German>
+		<German>Euer erfahrener Händler hat ein bisher unbeachtet gebliebenes Dorf der Ureinwohner betreten. Die Ureinwohner blicken Euch erwartungsvoll an. Was wollt Ihr tun?</German>
 		<Russian>Наш отважный торговец нашёл ранее незамеченную индейскую деревню. Её жители с интересом наблюдают за тем, что мы будем делать.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_SEASONED_TRADER_NATIVE_CITY_2</Tag>
-		<English>Your expert trader has stumbled unaware into a Native camp. He feels like an intruder. They look at him skeptically, but without hostility. People are obviously interested in his goods. Should he stay and trade?</English>
+		<English>Your experienced trader has stumbled unaware into a Native camp. He feels like an intruder. They look at him skeptically, but without hostility. People are obviously interested in his goods. Should he stay and trade?</English>
 		<French>Votre marchand expérimenté est entré dans un camp des Indiens. Ils vous prennent pour un intrus. Ils vous regardent avec méfiance mais sans hostilité. Les indigènes sont intéressés par vos biens, voulez vous rester et faire échange? </French>
-		<German>Euer couragierter Ureinwohnerhändler ist unversehens in ein Lager der Ureinwohner gestolpert. Hier seid Ihr offenbar der Eindringling. Man blickt Euch skeptisch, aber nicht feindlich an. Die Einwohner sind offenbar an Euren Waren interessiert. Wollt ihr bleiben und handeln?</German>
+		<German>Euer erfahrener Händler ist unversehens in ein Lager der Ureinwohner gestolpert. Hier seid Ihr offenbar der Eindringling. Man blickt Euch skeptisch, aber nicht feindlich an. Die Einwohner sind offenbar an Euren Waren interessiert. Wollt ihr bleiben und handeln?</German>
 		<Russian>Наш отважный торговец неожиданно наткнулся на лагерь индейцев. Они смотрят не враждебно и, кажется, даже готовы вести торговлю. Задержимся здесь ненадолго?</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_SEASONED_TRADER_NATIVE_CITY_3</Tag>
-		<English>Your expert trader has discovered a Native village. Their guards have been watching him for quite a while and could easily take him down. How should he behave?</English>
+		<English>Your experienced trader has discovered a Native village. Their guards have been watching him for quite a while and could easily take him down. How should he behave?</English>
 		<French>Votre marchand expérimenté a découvert un village indien. Mais les indigènes vous observent depuis longtemps et peuvent vous abattre sans coup férir. Comment vous tenez-vous ? </French>
-		<German>Euer couragierter Ureinwohnerhändler hat ein Dorf der Ureinwohner entdeckt. Die Ureinwohner beobachten Euch allerdings schon eine ganze Weile und könnten Euch mühelos überwältigen. Wie verhaltet Ihr Euch?</German>
+		<German>Euer erfahrener Händler hat ein Dorf der Ureinwohner entdeckt. Die Ureinwohner beobachten Euch allerdings schon eine ganze Weile und könnten Euch mühelos überwältigen. Wie verhaltet Ihr Euch?</German>
 		<Russian>Наш отважный торговец набрёл на одну деревню индейцев. Однако те уже давно наблюдают за ним и готовы атаковать. Как нам поступить?</Russian>
 	</TEXT>
 	<TEXT>
@@ -5289,20 +5289,20 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_DISCOVERY_EVENTS_START_CONQUISTADOR_HELP</Tag>
-		<English>[ICON_BULLET]Mounted conquistadores join the expedition.</English>
-		<German>[ICON_BULLET]Berittene Konquistadoren schließen sich der Expedition an.</German>
+		<English>[ICON_BULLET]A veteran dragoon joins the expedition.</English>
+		<German>[ICON_BULLET]Ein erfahrener Dragoner schließt sich der Expedition an.</German>
 		<Russian>[ICON_BULLET][COLOR_SELECTED_TEXT]Конные конкистадоры[COLOR_REVERT] присоединяются к нашей экспедиции.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_DISCOVERY_EVENTS_START_MISSIONARY_HELP</Tag>
-		<English>[ICON_BULLET]Missionaries join the expedition.</English>
-		<German>[ICON_BULLET]Missionare schließen sich der Expedition an.</German>
+		<English>[ICON_BULLET]An experienced missionary joins the expedition.</English>
+		<German>[ICON_BULLET]Ein erfahrener Missionar schließt sich der Expedition an.</German>
 		<Russian>[ICON_BULLET][COLOR_SELECTED_TEXT]Миссионеры[COLOR_REVERT] присоединяются к нашей экспедиции.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_DISCOVERY_EVENTS_START_SEASONED_TRADER_HELP</Tag>
-		<English>[ICON_BULLET]A courageous native trader joins the expedition.</English>
-		<German>[ICON_BULLET]Couragierte Ureinwohnerhändler schließen sich der Expedition an.</German>
+		<English>[ICON_BULLET]An experienced trader joins the expedition.</English>
+		<German>[ICON_BULLET]Ein erfahrener Händler schließt sich der Expedition an.</German>
 		<Russian>[ICON_BULLET][COLOR_SELECTED_TEXT]Отважный торговец с индейцами[COLOR_REVERT] присоединяется к нашей экспедиции.</Russian>
 	</TEXT>
 	<TEXT>
@@ -5397,8 +5397,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENTTRIGGER_DISCOVERY_EVENTS_ATTACK_TREASURE_1</Tag>
-		<English>A rumour is spreading: A [COLOR_HIGHLIGHT_TEXT]%s1_civ_adjective[COLOR_REVERT] treasure column was attacked by a roving band. Can the militiamen defend it?</English>
-		<German>Ein Gerücht macht die Runde: Eine [COLOR_HIGHLIGHT_TEXT]%s1:3_civ_adjective[COLOR_REVERT] Schatzkolonne wurde von einer vagabundierenden Bande angegriffen. Ob die Miliz ihn verteidigen kann?</German>
+		<English>A rumour is spreading: A [COLOR_HIGHLIGHT_TEXT]%s1_civ_adjective[COLOR_REVERT] treasure column was attacked by a roving band. Can the infantrymen defend it?</English>
+		<German>Ein Gerücht macht die Runde: Eine [COLOR_HIGHLIGHT_TEXT]%s1:3_civ_adjective[COLOR_REVERT] Schatzkolonne wurde von einer vagabundierenden Bande angegriffen. Ob die Infanterie sie verteidigen kann?</German>
 		<Russian>Ходят слухи, что [COLOR_HIGHLIGHT_TEXT]%s1_civ_adjective[COLOR_REVERT] обоз с сокровищами подверглась нападению бродячей банды. Смогут ли ополченцы защитить его?</Russian>
 	</TEXT>
 	<TEXT>
@@ -5421,8 +5421,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_DISCOVERY_EVENTS_TREASURE_ATTACK_HELP</Tag>
-		<English>A band of roving adventurers attacks the treasure column. A few brave militiamen and guards defend it.</English>
-		<German>Eine Bande umherstreifender Abenteurer greift die Schatzkolonne an. Ein paar mutige Milizionäre und Wachen verteidigen ihn.</German>
+		<English>A band of roving adventurers attacks the treasure column. A few brave infantrymen defend it.</English>
+		<German>Eine Bande umherstreifender Abenteurer greift die Schatzkolonne an. Ein paar mutige Infanteristen verteidigen sie.</German>
 		<Russian>Группа бродячих искателей приключений нападает на обоз с сокровищами. Его защищают несколько храбрых ополченцев и охранников.</Russian>
 	</TEXT>
   <TEXT>
@@ -5565,8 +5565,8 @@
 	</TEXT>	
 	<TEXT>to
 		<Tag>TXT_KEY_EVENT_REVOLUTIONARY_EVENTS_FAKE_NEWS_3</Tag>
-		<English>That is high treason! Long live the King! Line up the militia! We need to keep order! Arrest the ringleaders and restrict the newspapers to non-political local news.</English>
-		<German>Das ist Hochverrat! Verhaften wir die Rädelsführer und sorgen dafür, dass die Zeitungen nur noch unpolitische Lokalnachrichten drucken. Mobilisiert die Miliz!</German>
+		<English>That is high treason! Long live the King! Line up the infantry! We need to keep order! Arrest the ringleaders and restrict the newspapers to non-political local news.</English>
+		<German>Das ist Hochverrat! Verhaften wir die Rädelsführer und sorgen dafür, dass die Zeitungen nur noch unpolitische Lokalnachrichten drucken. Mobilisiert die Infanterie!</German>
 		<Russian>Это же государственная измена! Да здравствует Король! Прикажите ополчению арестовать зачинщиков и навести порядок. И распорядитесь, чтобы газеты печатали только местные неполитические новости.</Russian>
 	</TEXT>	
 	<TEXT>
@@ -5703,14 +5703,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_REVOLUTIONARY_EVENTS_START</Tag>
-		<English>Milord, we should definitely send an envoy to Europe to speak directly to the King about our situation, ideally a nobleman who knows how to talk to a King. At the very least we need tax concessions.</English>
-		<German>Milord, wir sollten unbedingt einen Gesandten nach Europa schicken, der direkt mit dem König über die Situation sprechen kann. Schickt am besten einen [COLOR_UNIT_TEXT]Adligen[COLOR_REVERT], der weiß wie man mit einem König spricht. Vielleicht können wir wenigstens Steuererleichterungen herausschlagen.</German>
+		<English>Milord, we should definitely send an envoy to Europe to speak directly to the King about our situation, ideally an elder statesman who knows how to talk to a King. At the very least we need tax concessions.</English>
+		<German>Milord, wir sollten unbedingt einen Gesandten nach Europa schicken, der direkt mit dem König über die Situation sprechen kann. Schickt am besten einen [COLOR_UNIT_TEXT]weisen Staatsmann[COLOR_REVERT], der weiß, wie man mit einem König spricht. Vielleicht können wir wenigstens Steuererleichterungen herausschlagen.</German>
 		<Russian>Влиятельные торговцы предлагают отправить [COLOR_UNIT_TEXT]посланника[COLOR_REVERT] в Европу для переговоров с Королём о напряжённой ситуации в колониях. Милорд, нам определенно стоит хорошенько подумать над этим предложением. И если уж кого и отправлять, то пусть это будет дворянин, который знает, как правильно разговаривать с монархом. Возможно, нам даже удастся договориться о налоговых льготах.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_REVOLUTIONARY_EVENTS_START_DONE</Tag>
-		<English>Milord, the nobleman is now at the harbour, ready to sail for Europe. Do we really dare to make demands on the King or are we better off as humble and obedient subjects? Timidity will probably lead to unrest.</English>
-		<German>Milord, der Adlige steht nun am Hafen und ist bereit zur Überfahrt nach Europa. Sollen wir es wirklich wagen, dem König durch einen Gesandten Forderungen zu stellen oder wollen wir doch lieber die treuen Untertanen bleiben? Das könnte allerdings zu Unruhen führen.</German>
+		<English>Milord, the statesman is now at the harbour, ready to sail for Europe. Do we really dare to make demands on the King or are we better off as humble and obedient subjects? Timidity will probably lead to unrest.</English>
+		<German>Milord, der Staatsmann steht nun am Hafen und ist bereit zur Überfahrt nach Europa. Sollen wir es wirklich wagen, dem König durch einen Gesandten Forderungen zu stellen oder wollen wir doch lieber die treuen Untertanen bleiben? Das könnte allerdings zu Unruhen führen.</German>
 		<Russian>Милорд, дворянин сейчас находится в гавани и готов отплыть в Европу. Действительно ли мы готовы предъявлять требования Королю или нам лучше остаться верными подданными Его Величества? Боюсь, однако, в любом случае нам надо быть готовыми к народным волнениям.</Russian>
 	</TEXT>
 	<TEXT>
@@ -5739,8 +5739,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLUTIONARY_EVENTS_DONE_2</Tag>
-		<English>Yes, send the nobleman to Europe. We have no intention of provoking the King. All we want is to create a good atmosphere, assure the King of our loyalty, and then lobby for trade and tax relief. That will be enough.</English>
-		<German>Ja, verschifft den Adligen nach Europa. Aber wir wollen den König auf keinen Fall provozieren. Der Gesandte soll nur ein wenig für gute Stimmung sorgen, dem König unsere Treue versichern und sich für den Handel und dann erst für Steuererleichterungen einsetzen. Dies muss reichen!</German>
+		<English>Yes, send the statesman to Europe. We have no intention of provoking the King. All we want is to create a good atmosphere, assure the King of our loyalty, and then lobby for trade and tax relief. That will be enough.</English>
+		<German>Ja, verschifft den Staatsmann nach Europa. Aber wir wollen den König auf keinen Fall provozieren. Der Gesandte soll nur ein wenig für gute Stimmung sorgen, dem König unsere Treue versichern und sich für den Handel und dann erst für Steuererleichterungen einsetzen. Dies muss reichen!</German>
 		<Russian>Да, отправьте дворянина в Европу. Но мы, конечно, не хотим провоцировать Короля. Нам нужно, чтобы посланник создал хорошую атмосферу на приёме, заверил Его Величество в нашей лояльности, а затем добился торговых и налоговых льгот. Этого должно быть достаточно для процветания колоний.</Russian>
 	</TEXT>
 	<TEXT>
@@ -5751,8 +5751,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_REVOLUTIONARY_EVENTS_DONE_3</Tag>
-		<English>I'm not going to make myself even more unpopular with the King! The nobleman can go back to spending time with his mistress. Long live His Majesty! I will continue to assert the King's power here.</English>
-		<German>Von wegen, ich mache mich beim König doch nicht noch unbeliebter! Der Adlige soll sich zu seiner Mätresse scheren. Es lebe der König! Ich werde die Macht des Königs hier weiter durchsetzen.</German>
+		<English>I'm not going to make myself even more unpopular with the King! The statesman can go back to spending time with his mistress. Long live His Majesty! I will continue to assert the King's power here.</English>
+		<German>Von wegen, ich mache mich beim König doch nicht noch unbeliebter! Der Staatsmann soll sich zu seiner Mätresse scheren. Es lebe der König! Ich werde die Macht des Königs hier weiter durchsetzen.</German>
 		<Russian>Я не собираюсь делать себя посмешищем в глазах Короля! Дворянин может отправиться к своей любовнице или куда пожелает его деятельная натура. Да здравствует Король! А я продолжу укреплять здесь королевскую власть.</Russian>
 	</TEXT>
 	<TEXT>
@@ -6265,14 +6265,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TREASURE_PROTECTION_NEW_MOUNTED_CONQUISTADOR_HELP</Tag>
-		<English>[ICON_BULLET]Mounted conquistadores join one of your treasure transports.</English>
-		<German>[ICON_BULLET]Berittene Konquistadoren machen sich auf den Weg und beschützen Euer Gold.</German>
+		<English>[ICON_BULLET]A veteran dragoon joins one of your treasure transports.</English>
+		<German>[ICON_BULLET]Ein erfahrener Dragoner macht sich auf den Weg und beschützt Euer Gold.</German>
 		<Russian>[ICON_BULLET]Конные конкистадоры присоединяются к одному из ваших транспортов с сокровищами.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TREASURE_PROTECTION_NEW_MILITIA_HELP</Tag>
-		<English>[ICON_BULLET]Mounted troops and wagon masters in the treasure transport arm themselves to form a militia.</English>
-		<German>[ICON_BULLET]Einige Wagenlenker und Begleiter eines Schatztransports bewaffnen sich und bilden eine Miliz.</German>
+		<English>[ICON_BULLET]The escorts of a treasure transport take up arms and form a unit of veteran infantrymen.</English>
+		<German>[ICON_BULLET]Einige Wagenlenker und Begleiter eines Schatztransports bewaffnen sich und bilden eine Einheit erfahrener Infanteristen.</German>
 		<Russian>[ICON_BULLET]Некоторые возничие и сопровождающие транспорт с сокровищами вооружаются и формируют ополчение.</Russian>
 	</TEXT>
 	<TEXT>
@@ -6283,14 +6283,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TREASURE_PROTECTION_1</Tag>
-		<English>Right, we're going to hire some [COLOR_HIGHLIGHT_TEXT]mounted conquistadors[COLOR_REVERT]. They'll saddle up and be on their way.</English>
-		<German>Sehr schön, wir sollten unbedingt ein paar [COLOR_HIGHLIGHT_TEXT]Berittene Konquistadoren[COLOR_REVERT] anheuern und sie sollten sich gleich auf den Weg machen.</German>
+		<English>Right, we're going to hire some [COLOR_HIGHLIGHT_TEXT]veteran dragoons[COLOR_REVERT]. They'll saddle up and be on their way.</English>
+		<German>Sehr schön, wir sollten unbedingt ein paar [COLOR_HIGHLIGHT_TEXT]erfahrene Dragoner[COLOR_REVERT] anheuern und sie sollten sich gleich auf den Weg machen.</German>
 		<Russian>Что же, нам определенно следует нанять несколько [COLOR_HIGHLIGHT_TEXT]конных конкистадоров[COLOR_REVERT]. И прикажите им отправляться как можно скорее!</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TREASURE_PROTECTION_2</Tag>
-		<English>I do see the problem, but I believe arming a few workers to form a [COLOR_HIGHLIGHT_TEXT]militia[COLOR_REVERT] should be enough.</English>
-		<German>Ich sehe das Problem, aber es reicht vollkommen aus, wenn wir ein paar Arbeiter bewaffnen und vorübergehend eine [COLOR_HIGHLIGHT_TEXT]Miliz[COLOR_REVERT] bilden lassen.</German>
+		<English>I do see the problem, but I believe arming a few men as [COLOR_HIGHLIGHT_TEXT]infantrymen[COLOR_REVERT] should be enough.</English>
+		<German>Ich sehe das Problem, aber es reicht vollkommen aus, wenn wir ein paar Männer bewaffnen und als [COLOR_HIGHLIGHT_TEXT]Infanteristen[COLOR_REVERT] mitschicken.</German>
 		<Russian>Да, это проблема, но вооружить нескольких рабочих, сформировав временное [COLOR_HIGHLIGHT_TEXT]ополчение[COLOR_REVERT], будет вполне достаточно.</Russian>
 	</TEXT>
 	<TEXT>
@@ -6301,14 +6301,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TREASURE_PROTECTION_1_News</Tag>
-		<English>Some [COLOR_HIGHLIGHT_TEXT]Mounted Conquistadors[COLOR_REVERT] now escort your treasures safely to the colonies.</English>
-		<German>Einige [COLOR_HIGHLIGHT_TEXT]Berittene Konquistadoren[COLOR_REVERT] begleiten Eure Schätze nun sicher in die Kolonien.</German>
+		<English>Some [COLOR_HIGHLIGHT_TEXT]Veteran Dragoons[COLOR_REVERT] now escort your treasures safely to the colonies.</English>
+		<German>Einige [COLOR_HIGHLIGHT_TEXT]erfahrene Dragoner[COLOR_REVERT] begleiten Eure Schätze nun sicher in die Kolonien.</German>
 		<Russian>[COLOR_HIGHLIGHT_TEXT]Конные конкистадоры[COLOR_REVERT] займутся охраной ваших сокровищ в пути.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TREASURE_PROTECTION_2_News</Tag>
-		<English>[COLOR_HIGHLIGHT_TEXT]Militias[COLOR_REVERT] now escort your treasures safely to the colonies.</English>
-		<German>Einige [COLOR_HIGHLIGHT_TEXT]Milizionäre[COLOR_REVERT] begleiten Eure Schätze nun sicher in die Kolonien.</German>
+		<English>[COLOR_HIGHLIGHT_TEXT]Veteran Infantrymen[COLOR_REVERT] now escort your treasures safely to the colonies.</English>
+		<German>Einige [COLOR_HIGHLIGHT_TEXT]erfahrene Infanteristen[COLOR_REVERT] begleiten Eure Schätze nun sicher in die Kolonien.</German>
 		<Russian>Сокровища направляются в колонии под охраной [COLOR_HIGHLIGHT_TEXT]ополченцев[COLOR_REVERT].</Russian>
 	</TEXT>
 	<TEXT>
@@ -6373,8 +6373,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_TRIGGER_DRAGOONS_TO_FRONTIER_START</Tag>
-		<English>Milord, the local population is very worried. We have many [COLOR_HIGHLIGHT_TEXT]slaves[COLOR_REVERT] in the colony with no mounted troops who could quickly recapture them. We should station a company of [COLOR_HIGHLIGHT_TEXT]dragoons[COLOR_REVERT] or [COLOR_HIGHLIGHT_TEXT]cavalry[COLOR_REVERT] there.</English>
-		<German>Milord, die örtliche Bevölkerung ist in großer Sorge. Es sind viele [COLOR_HIGHLIGHT_TEXT]Sklaven[COLOR_REVERT] in der Kolonie und keine Berittenen sind in der Kolonie stationiert, um sie notfalls einfangen zu können und mehr Sicherheit zu bieten. Wir sollten lieber eine Einheit [COLOR_HIGHLIGHT_TEXT]Dragoner[COLOR_REVERT] oder [COLOR_HIGHLIGHT_TEXT]Kavallerie[COLOR_REVERT] dort stationieren.</German>
+		<English>Milord, the local population is very worried. We have many [COLOR_HIGHLIGHT_TEXT]slaves[COLOR_REVERT] in the colony with no mounted troops who could quickly recapture them. We should station a company of [COLOR_HIGHLIGHT_TEXT]dragoons[COLOR_REVERT] there.</English>
+		<German>Milord, die örtliche Bevölkerung ist in großer Sorge. Es sind viele [COLOR_HIGHLIGHT_TEXT]Sklaven[COLOR_REVERT] in der Kolonie und keine Berittenen sind in der Kolonie stationiert, um sie notfalls einfangen zu können und mehr Sicherheit zu bieten. Wir sollten lieber eine Einheit [COLOR_HIGHLIGHT_TEXT]Dragoner[COLOR_REVERT] dort stationieren.</German>
 		<Russian>Милорд, местное население в большой тревоге. В колонии много [COLOR_HIGHLIGHT_TEXT]рабов[COLOR_REVERT] и нет конных войск, которые могли бы быстро поймать беглецов или усмирить мятежников. Хорошо было бы разместить там отряд [COLOR_HIGHLIGHT_TEXT]драгун[COLOR_REVERT] или [COLOR_HIGHLIGHT_TEXT]кавалерии[COLOR_REVERT].</Russian>
 	</TEXT>
 	<TEXT>
@@ -6415,14 +6415,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_DRAGOONS_TO_FRONTIER_DONE_2</Tag>
-		<English>Outstanding. But we still need to do more, like hiring extra slave overseers. The colonial troops have other tasks to fulfil.</English>
-		<German>Hervorragend. Aber wir sollten noch mehr tun und einige neue Sklavenaufseher anheuern. Die kolonialen Truppen haben auf Dauer andere Aufgaben zu erfüllen.</German>
+		<English>Outstanding. But we still need to do more, like hiring a veteran infantryman as a guard. The dragoons have other tasks to fulfil.</English>
+		<German>Hervorragend. Aber wir sollten noch mehr tun und einen erfahrenen Infanteristen als Wache anheuern. Die Dragoner haben auf Dauer andere Aufgaben zu erfüllen.</German>
 		<Russian>Замечательно. Но нам следует сделать больше и нанять новых надсмотрщиков. У колониальных войск в долгосрочной перспективе будут и другие задачи.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_DRAGOONS_TO_FRONTIER_HELP</Tag>
-		<English>[ICON_BULLET] Within [COLOR_UNIT_TEXT]10[COLOR_REVERT] turns, send a unit of [COLOR_UNIT_TEXT]Veteran Dragoons[COLOR_REVERT] or [COLOR_UNIT_TEXT]Veteran Cavalry[COLOR_REVERT] into the colony to protect the citizens and to guard the slaves. That will make the good citizens happy.</English>
-		<German>[ICON_BULLET] Entsendet innerhalb von [COLOR_UNIT_TEXT]10[COLOR_REVERT] Runden eine Einheit [COLOR_UNIT_TEXT]erfahrene Dragooner[COLOR_REVERT] oder [COLOR_UNIT_TEXT]erfahrene Kavallerie[COLOR_REVERT] in die Kolonie, um die Bürger zu schützen und die Sklaven zu bewachen. Das wird die braven Bürger glücklich machen.</German>
+		<English>[ICON_BULLET] Within [COLOR_UNIT_TEXT]10[COLOR_REVERT] turns, send a unit of [COLOR_UNIT_TEXT]Veteran Dragoons[COLOR_REVERT] into the colony to protect the citizens and to guard the slaves. That will make the good citizens happy.</English>
+		<German>[ICON_BULLET] Entsendet innerhalb von [COLOR_UNIT_TEXT]10[COLOR_REVERT] Runden eine Einheit [COLOR_UNIT_TEXT]erfahrene Dragoner[COLOR_REVERT] in die Kolonie, um die Bürger zu schützen und die Sklaven zu bewachen. Das wird die braven Bürger glücklich machen.</German>
 		<Russian>[ICON_BULLET] В течение [COLOR_UNIT_TEXT]10[COLOR_REVERT] ходов отправьте отряд [COLOR_UNIT_TEXT]Ветеран драгун[COLOR_REVERT] или [COLOR_UNIT_TEXT]Ветеран кавалерии[COLOR_REVERT] в колонию для охраны. Это сделает колонистов счастливыми.</Russian>
 	</TEXT>
 </Civ4GameText>

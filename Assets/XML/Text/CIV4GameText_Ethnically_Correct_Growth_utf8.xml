@@ -79,9 +79,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITIZEN_STATUS_ELITE</Tag>
-		<English>[ICON_BULLET]Social Status : [COLOR_HIGHLIGHT_TEXT]Privileged[COLOR_REVERT]</English>
+		<English>[ICON_BULLET]Social Status : [COLOR_HIGHLIGHT_TEXT]Free Citizen[COLOR_REVERT]</English>
 		<French>[ICON_BULLET]Statut Social : [COLOR_HIGHLIGHT_TEXT]Privilégié[COLOR_REVERT]</French>
-		<German>[ICON_BULLET]Sozialer Status : [COLOR_HIGHLIGHT_TEXT]Privilegiert[COLOR_REVERT]</German>
+		<German>[ICON_BULLET]Sozialer Status : [COLOR_HIGHLIGHT_TEXT]Freier Bürger[COLOR_REVERT]</German>
 		<Italian>[ICON_BULLET]Status Sociale : [COLOR_HIGHLIGHT_TEXT]Privilegiato[COLOR_REVERT]</Italian>
 		<Spanish>[ICON_BULLET]Estatus Social : [COLOR_HIGHLIGHT_TEXT]Privilegiado[COLOR_REVERT]</Spanish>
 		<Russian>[ICON_BULLET]Гражданский статус : [COLOR_HIGHLIGHT_TEXT]Привилегированный[COLOR_REVERT]</Russian>

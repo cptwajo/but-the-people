@@ -2865,7 +2865,7 @@
 			</YieldsConsumed>
 			<Button>,Art/Colonization_Civilizations_Leaders.dds,7,6</Button>
 			<bUseLbD>1</bUseLbD>
-			<ExpertUnit>UNITCLASS_PREACHER</ExpertUnit>
+			<ExpertUnit>UNITCLASS_CHRISTIAN_MISSIONARY</ExpertUnit>
 			<iLbDLearnLevel>3</iLbDLearnLevel>
 		</ProfessionInfo>
 		<ProfessionInfo>
@@ -3004,7 +3004,7 @@
 			<bUnarmed>1</bUnarmed>
 			<bNoDefensiveBonus>0</bNoDefensiveBonus>
 			<iCombatChange>1</iCombatChange>
-			<iMovesChange>0</iMovesChange>
+			<iMovesChange>1</iMovesChange>
 			<bMoveIntoPeak>0</bMoveIntoPeak>
 			<iWorkRate>0</iWorkRate>
 			<iMissionaryRate>0</iMissionaryRate>
@@ -3476,7 +3476,7 @@
 			</YieldsConsumed>
 			<Button>,Art/colonization_atlas_professions_bonus.dds,5,7</Button>
 			<bUseLbD>1</bUseLbD>
-			<ExpertUnit>UNITCLASS_VETERAN_TOWN_GUARD</ExpertUnit>
+			<ExpertUnit>UNITCLASS_VETERAN</ExpertUnit>
 			<iLbDLearnLevel>1</iLbDLearnLevel>
 		</ProfessionInfo>
 		<ProfessionInfo>
@@ -3530,7 +3530,7 @@
 			</YieldsConsumed>
 			<Button>,Art/colonization_atlas_professions_bonus.dds,8,8</Button>
 			<bUseLbD>1</bUseLbD>
-			<ExpertUnit>UNITCLASS_ROYAL_HALBERDIER</ExpertUnit>
+			<ExpertUnit>UNITCLASS_ROYAL_LINE_INFANTRY</ExpertUnit>
 			<iLbDLearnLevel>1</iLbDLearnLevel>
 		</ProfessionInfo>
 		<ProfessionInfo>
@@ -3629,7 +3629,7 @@
 			</YieldsConsumed>
 			<Button>,Art/colonization_atlas_professions_bonus.dds,2,7</Button>
 			<bUseLbD>1</bUseLbD>
-			<ExpertUnit>UNITCLASS_EUROPEAN_LINE_INFANTRY</ExpertUnit>
+			<ExpertUnit>UNITCLASS_VETERAN</ExpertUnit>
 			<iLbDLearnLevel>1</iLbDLearnLevel>
 		</ProfessionInfo>
 		<ProfessionInfo>
@@ -3674,7 +3674,7 @@
 			</YieldsConsumed>
 			<Button>,Art/colonization_atlas_professions_bonus.dds,3,8</Button>
 			<bUseLbD>1</bUseLbD>
-			<ExpertUnit>UNITCLASS_ROYAL_LIGHT_INFANTRY</ExpertUnit>
+			<ExpertUnit>UNITCLASS_ROYAL_LINE_INFANTRY</ExpertUnit>
 			<iLbDLearnLevel>1</iLbDLearnLevel>
 		</ProfessionInfo>
 		<ProfessionInfo>
@@ -3695,7 +3695,7 @@
 			<bCanFound>0</bCanFound>
 			<bUnarmed>0</bUnarmed>
 			<bNoDefensiveBonus>1</bNoDefensiveBonus>
-			<iCombatChange>12</iCombatChange>
+			<iCombatChange>9</iCombatChange>
 			<iBarracksSpaceNeededChange>1</iBarracksSpaceNeededChange>
 			<iMovesChange>0</iMovesChange>
 			<bMoveIntoPeak>0</bMoveIntoPeak>
@@ -3803,7 +3803,7 @@
 			<bCanFound>0</bCanFound>
 			<bUnarmed>0</bUnarmed>
 			<bNoDefensiveBonus>1</bNoDefensiveBonus>
-			<iCombatChange>8</iCombatChange>
+			<iCombatChange>9</iCombatChange>
 			<iBarracksSpaceNeededChange>2</iBarracksSpaceNeededChange>
 			<iMovesChange>2</iMovesChange>
 			<bMoveIntoPeak>0</bMoveIntoPeak>
@@ -3890,7 +3890,7 @@
 			</YieldsConsumed>
 			<Button>,Art/colonization_atlas_professions_bonus.dds,4,7</Button>
 			<bUseLbD>1</bUseLbD>
-			<ExpertUnit>UNITCLASS_VETERAN_CAVALRY</ExpertUnit>
+			<ExpertUnit>UNITCLASS_VETERAN_DRAGOON</ExpertUnit>
 			<iLbDLearnLevel>1</iLbDLearnLevel>
 		</ProfessionInfo>
 		<ProfessionInfo>
@@ -3944,7 +3944,7 @@
 			</YieldsConsumed>
 			<Button>,Art/colonization_atlas_professions_bonus.dds,5,8</Button>
 			<bUseLbD>1</bUseLbD>
-			<ExpertUnit>UNITCLASS_ROYAL_CAVALRY</ExpertUnit>
+			<ExpertUnit>UNITCLASS_ROYAL_DRAGOON</ExpertUnit>
 			<iLbDLearnLevel>1</iLbDLearnLevel>
 		</ProfessionInfo>
 		<ProfessionInfo>
@@ -3995,7 +3995,7 @@
 			</YieldsConsumed>
 			<Button>,Art/colonization_atlas_professions_bonus.dds,7,8</Button>
 			<bUseLbD>1</bUseLbD>
-			<ExpertUnit>UNITCLASS_LIGHT_ARTILLERY</ExpertUnit>
+			<ExpertUnit>UNITCLASS_HEAVY_ARTILLERY</ExpertUnit>
 			<iLbDLearnLevel>1</iLbDLearnLevel>
 		</ProfessionInfo>
 		<ProfessionInfo>

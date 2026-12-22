@@ -519,7 +519,7 @@
 		<UnitClassInfo>
 			<Type>UNITCLASS_REVOLTING_NATIVE_SLAVE</Type>
 			<Description>TXT_KEY_UNITCLASS_REVOLTING_NATIVE_SLAVE</Description>
-			<DefaultUnit>UNIT_REVOLTING_NATIVE_SLAVE</DefaultUnit>
+			<DefaultUnit>UNIT_REVOLTING_SLAVE</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_REVOLTING_CRIMINAL</Type>
@@ -529,7 +529,7 @@
 		<UnitClassInfo>
 			<Type>UNITCLASS_REVOLTING_PRISONER_OF_WAR</Type>
 			<Description>TXT_KEY_UNITCLASS_REVOLTING_PRISONER_OF_WAR</Description>
-			<DefaultUnit>UNIT_REVOLTING_PRISONER_OF_WAR</DefaultUnit>
+			<DefaultUnit>UNIT_REVOLTING_CRIMINAL</DefaultUnit>
 		</UnitClassInfo>
 		<UnitClassInfo>
 			<Type>UNITCLASS_HOSTILE_NATIVE</Type>

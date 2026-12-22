@@ -1835,9 +1835,9 @@ void CvUnit::updateCombat(bool bQuick)
 				//a POW, as that POW would ALWAYS be generated on the defender's plot, no matter what.
 				if (bCreatePOW)
 				{
-					UnitTypes eCapturedPrisonerOfWar = kOwner.getUnitType(UNITCLASS_PRISONER_OF_WAR);
+					const UnitTypes eCapturedPrisonerOfWar = kOwner.getUnitType(UNITCLASS_CRIMINAL); // Casual 0.4: captured soldiers are criminals
 
-					CvUnit* PrisonerOfWarUnit = kOwner.initUnit(eCapturedPrisonerOfWar, GC.getUnitInfo(eCapturedPrisonerOfWar).getDefaultProfession(), this->plot()->coord(), NO_UNITAI);
+					CvUnit* PrisonerOfWarUnit = eCapturedPrisonerOfWar == NO_UNIT ? NULL : kOwner.initUnit(eCapturedPrisonerOfWar, GC.getUnitInfo(eCapturedPrisonerOfWar).getDefaultProfession(), this->plot()->coord(), NO_UNITAI);
 					// WTP, ray, Prisoners of War should also get some damage and a Negative Promotion
 					if (PrisonerOfWarUnit != NULL)
 					{
@@ -1884,9 +1884,9 @@ void CvUnit::updateCombat(bool bQuick)
 			{
 				if (bCreatePOW)
 				{
-					UnitTypes eCapturedPrisonerOfWar = kOwner.getUnitType(UNITCLASS_PRISONER_OF_WAR);
+					const UnitTypes eCapturedPrisonerOfWar = kOwner.getUnitType(UNITCLASS_CRIMINAL); // Casual 0.4: captured soldiers are criminals
 
-					CvUnit* PrisonerOfWarUnit = kOwner.initUnit(eCapturedPrisonerOfWar, GC.getUnitInfo(eCapturedPrisonerOfWar).getDefaultProfession(), pDefender->plot()->coord(), NO_UNITAI);
+					CvUnit* PrisonerOfWarUnit = eCapturedPrisonerOfWar == NO_UNIT ? NULL : kOwner.initUnit(eCapturedPrisonerOfWar, GC.getUnitInfo(eCapturedPrisonerOfWar).getDefaultProfession(), pDefender->plot()->coord(), NO_UNITAI);
 					// WTP, ray, Prisoners of War should also get some damage and a Negative Promotion
 					if (PrisonerOfWarUnit != NULL)
 					{
@@ -6108,7 +6108,7 @@ void CvUnit::establishMission()
 		//Ramstormp, Disillusioned missionary - START
 		if (GC.getGameINLINE().getSorenRandNum(100, "Dis mission roll") < getFailedMissionarySurvivalPercent())
 		{
-			UnitTypes FailedMissionaryType = kUnitOwner.getUnitType(UNITCLASS_FAILED_MISSIONARY);
+			UnitTypes FailedMissionaryType = kUnitOwner.getUnitType(UNITCLASS_COLONIST);
 			// WTP, ray, just for safety
 			if (FailedMissionaryType != NO_UNIT)
 			{
@@ -6143,7 +6143,7 @@ void CvUnit::establishMission()
 			//Ramstormp, Disillusioned Missionary - START
 			if (GC.getGameINLINE().getSorenRandNum(100, "Dis missal roll") < GLOBAL_DEFINE_EXPELLED_MISSIONARY_SURVIVAL_CHANCE)
 			{
-				const UnitTypes FailedMissionaryType = kUnitOwner.getUnitType(UNITCLASS_FAILED_MISSIONARY);
+				const UnitTypes FailedMissionaryType = kUnitOwner.getUnitType(UNITCLASS_COLONIST);
 				if (FailedMissionaryType != NO_UNIT)
 				{
 					CvUnit* FailedMissionaryUnit = oldMissionaryPlayer.initUnit(FailedMissionaryType, GC.getUnitInfo(FailedMissionaryType).getDefaultProfession(), pCity->getX_INLINE(), pCity->getY_INLINE());
@@ -6203,7 +6203,7 @@ void CvUnit::establishTradePost()
 		// we use the same configurations for the survival of Trader as for Missionary
 		if (GC.getGameINLINE().getSorenRandNum(100, "Dis mission roll") < getFailedTraderSurvivalPercent())
 		{
-			UnitTypes FailedTraderType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_FAILED_TRADER);
+			UnitTypes FailedTraderType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_COLONIST);
 			// WTP, ray, just for safety
 			if (FailedTraderType != NO_UNIT)
 			{
@@ -6240,7 +6240,7 @@ void CvUnit::establishTradePost()
 			// we use the same configurations for expelling existing Trader as for Missionary
 			if (GC.getGameINLINE().getSorenRandNum(100, "Dis missal roll") < GLOBAL_DEFINE_EXPELLED_MISSIONARY_SURVIVAL_CHANCE)
 			{
-				const UnitTypes FailedTraderType = kUnitOwner.getUnitType(UNITCLASS_FAILED_TRADER);
+				const UnitTypes FailedTraderType = kUnitOwner.getUnitType(UNITCLASS_COLONIST);
 				if (FailedTraderType != NO_UNIT)
 				{
 					//  WTP, ray, we still need to display a message - your trader was thrown out because new Trader and became a Failed Trader
@@ -7680,14 +7680,8 @@ bool CvUnit::doFound(bool bBuyLand)
 		int iFreeUnitRand = GC.getGameINLINE().getSorenRandNum(10, "Pick Free Unit");
 		UnitTypes eFreeDefender = NO_UNIT;
 
-		// Militia
-		if (iFreeUnitRand <= 3)
-		{
-			eFreeDefender = kPlayer.getUnitType(UNITCLASS_MILITIA);
-		}
-
-		// Veteran
-		else if (iFreeUnitRand <= 7)
+		// Casual 0.4: militia, veterans and light artillery were merged: veteran infantry or artillery
+		if (iFreeUnitRand <= 7)
 		{
 			eFreeDefender = kPlayer.getUnitType(UNITCLASS_VETERAN);
 		}
@@ -7695,24 +7689,7 @@ bool CvUnit::doFound(bool bBuyLand)
 		// currently usually a cannon
 		else
 		{
-			int iLowestCost = MAX_INT;
-
-			for (UnitClassTypes eUnitClass = FIRST_UNITCLASS; eUnitClass < NUM_UNITCLASS_TYPES; ++eUnitClass)
-			{
-				UnitTypes eLoopUnit = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(eUnitClass);
-				if (eLoopUnit != NO_UNIT)
-				{
-					if (GC.getUnitInfo(eLoopUnit).getDefaultUnitAIType() == UNITAI_DEFENSIVE)
-					{
-						int iCost = kPlayer.getEuropeUnitBuyPrice(eLoopUnit);
-						if (iCost < iLowestCost && iCost >= 0)
-						{
-							iLowestCost = iCost;
-							eFreeDefender = eLoopUnit;
-						}
-					}
-				}
-			}
+			eFreeDefender = kPlayer.getUnitType(UNITCLASS_HEAVY_ARTILLERY);
 		}
 
 		// now create the unit
@@ -8017,18 +7994,16 @@ bool CvUnit::canPromote(PromotionTypes ePromotion, int iLeaderUnitId) const
 
 		// WTP, ray, Lieutenants and Captains - START
 		bool bAlradyHasLeader = false;
-		const UnitTypes eGeneralUnit = kPlayer.getUnitType(UNITCLASS_GREAT_GENERAL);
-		const UnitTypes eAdmiralUnit = kPlayer.getUnitType(UNITCLASS_GREAT_ADMIRAL);
-		const UnitTypes eLieutenantUnit = kPlayer.getUnitType(UNITCLASS_BRAVE_LIEUTENANT);
-		const UnitTypes eCaptainUnit = kPlayer.getUnitType(UNITCLASS_CAPABLE_CAPTAIN);
+		// Casual 0.4: no lieutenants and captains any more; a class without a unit is skipped
+		const UnitClassTypes aeLeaderClasses[] = { UNITCLASS_GREAT_GENERAL, UNITCLASS_GREAT_ADMIRAL };
 
-		if (   isHasPromotion(GC.getUnitInfo(eGeneralUnit)   .getLeaderPromotion()) 
-			|| isHasPromotion(GC.getUnitInfo(eAdmiralUnit)   .getLeaderPromotion())
-			|| isHasPromotion(GC.getUnitInfo(eLieutenantUnit).getLeaderPromotion())
-			|| isHasPromotion(GC.getUnitInfo(eCaptainUnit)   .getLeaderPromotion())
-			)
+		for (int i = 0; i < 2; ++i)
 		{
-			bAlradyHasLeader = true;
+			const UnitTypes eLeader = kPlayer.getUnitType(aeLeaderClasses[i]);
+			if (eLeader != NO_UNIT && isHasPromotion(GC.getUnitInfo(eLeader).getLeaderPromotion()))
+			{
+				bAlradyHasLeader = true;
+			}
 		}
 
 		if (bAlradyHasLeader == true)
@@ -15870,7 +15845,7 @@ bool CvUnit::raidCity(CvCity* pCity)
 			{
 				CvPlayer& kPlayer = GET_PLAYER(pCity->getOwnerINLINE());
 
-				UnitTypes SlaveType = kPlayer.getUnitType(UNITCLASS_NATIVE_SLAVE);
+				UnitTypes SlaveType = kPlayer.getUnitType(UNITCLASS_AFRICAN_SLAVE);
 				CvUnit* SlaveUnit = kPlayer.initUnit(SlaveType, GC.getUnitInfo(SlaveType).getDefaultProfession(), pCity->getX_INLINE(), pCity->getY_INLINE(), NO_UNITAI);
 
 				CvWString szString = gDLL->getText("TXT_KEY_RAIDING_NATIVE_CAPTURED", GC.getCivilizationInfo(getCivilizationType()).getAdjectiveKey(), pCity->getNameKey());
@@ -16811,7 +16786,7 @@ bool CvUnit::isPrisonerOrSlave() const
 {
 	const UnitClassTypes unitClassIntToBeChecked = m_pUnitInfo->getUnitClassType();
 
-	if (unitClassIntToBeChecked == UNITCLASS_PRISONER_OF_WAR || unitClassIntToBeChecked == UNITCLASS_NATIVE_SLAVE || unitClassIntToBeChecked == UNITCLASS_AFRICAN_SLAVE)
+	if (unitClassIntToBeChecked == UNITCLASS_CRIMINAL || unitClassIntToBeChecked == UNITCLASS_AFRICAN_SLAVE)
 	{
 		return true;
 	}

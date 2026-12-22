@@ -155,6 +155,17 @@ Außerdem:
 - **Kaufpreise in Europa:** steigen nur noch mit den eigenen Käufen, nicht mit denen der Mitspieler im Team.
 - Ureinwohner bleiben, wie sie sind.
 
+### Neu in 0.4
+
+**Neue Partie nötig**, alte Spielstände passen nicht mehr.
+
+- **Weniger Einheiten:** höchstens zwei je Art. Es gibt noch einen Sklaven, einen Missionar, einen Staatsmann und einen Händler. Soldaten sind Infanterist, Dragoner und Artillerist, jeweils auch als erfahrene Einheit. Die ganze Zuordnung steht in [NAMEN.md](NAMEN.md).
+- **Gründerväter, Ereignisse und Ruinen** geben die neuen Einheiten; sechs Gründerväter bringen jetzt wirklich zwei Einheiten, wie es im Text steht.
+- **Status „Privilegiert“** ist weg, er hatte keine Wirkung.
+- **Galeone:** trägt 3 Schätze statt 2.
+- **Siedlungsgründer:** 1 Feld mehr Bewegung.
+- **Landstraße bis zum Ziel:** Pionier wählen, `Strg`+`Shift`+`R`, Ziel anklicken. Er baut den ganzen Weg allein. Fehlt Gold, hält er an und meldet es.
+
 ### Neu in 0.30
 
 - **Schiffe laden Personen und Waren:** Das gilt für jedes Schiff, auch Sklavenbarke, Kriegsschiffe, Kaper- und Schmugglerschiff. Eine Person braucht 1 Frachtplatz. Schätze lädt weiter nur die Galeone.
@@ -177,4 +188,4 @@ Außerdem:
 
 ## 3. Was gleich bleibt
 
-Regeln, Einheiten, Gründerväter, KI und Unabhängigkeitskrieg sind die von BTP. Casual ändert vor allem Tempo, Startbedingungen und Bedienung, nicht das Spielprinzip.
+Regeln, Gründerväter, KI und Unabhängigkeitskrieg sind im Kern die von BTP; die Zahl der Einheiten ist seit 0.4 kleiner. Casual ändert vor allem Tempo, Startbedingungen und Bedienung, nicht das Spielprinzip.

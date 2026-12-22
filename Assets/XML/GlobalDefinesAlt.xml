@@ -263,7 +263,7 @@
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_FREED_SLAVE</DefineName>
-		<DefineTextVal>UNITCLASS_FREED_SLAVE</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_CONVERTED_NATIVE</DefineName>
@@ -327,7 +327,7 @@
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_NATIVE_MERC</DefineName>
-		<DefineTextVal>UNITCLASS_NATIVE_MERC</DefineTextVal>
+		<DefineTextVal>UNITCLASS_VETERAN</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>BASE_NATIVE_MERC_PRICE</DefineName>
@@ -347,7 +347,7 @@
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_REV_SUPPORT_LAND</DefineName>
-		<DefineTextVal>UNITCLASS_EUROPEAN_LINE_INFANTRY</DefineTextVal>
+		<DefineTextVal>UNITCLASS_VETERAN</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_REV_SUPPORT_SEA</DefineName>
@@ -379,7 +379,7 @@
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_KING_REINFORCEMENT_LAND</DefineName>
-		<DefineTextVal>UNITCLASS_HESSIAN</DefineTextVal>
+		<DefineTextVal>UNITCLASS_VETERAN</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>KING_REINFORCEMENT_LAND</DefineName>
@@ -488,7 +488,7 @@
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_DIPLOMAT_1</DefineName>
-		<DefineTextVal>UNITCLASS_NOBLE</DefineTextVal>
+		<DefineTextVal>UNITCLASS_STATESMAN</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_DIPLOMAT_2</DefineName>
@@ -628,7 +628,7 @@
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_NOBLE</DefineName>
-		<DefineTextVal>UNITCLASS_NOBLE</DefineTextVal>
+		<DefineTextVal>UNITCLASS_STATESMAN</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>MIN_ROUND_REVOLUTIONARY_NOBLE</DefineName>
@@ -640,7 +640,7 @@
 	</Define>
 	<Define>
 		<DefineName>BASE_NOBLE_PRICE</DefineName>
-		<iDefineIntVal>3000</iDefineIntVal>
+		<iDefineIntVal>2000</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>RaR_MAP_PRICE_MODIFIER</DefineName>
@@ -704,7 +704,7 @@
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_RANGER</DefineName>
-		<DefineTextVal>UNITCLASS_RANGER</DefineTextVal>
+		<DefineTextVal>UNITCLASS_VETERAN</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>BASE_CHANCE_RANGERS_AVAILABLE</DefineName>
@@ -712,15 +712,15 @@
 	</Define>
 	<Define>
 		<DefineName>PRICE_RANGERS</DefineName>
-		<iDefineIntVal>1800</iDefineIntVal>
+		<iDefineIntVal>1500</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_CONQUISTADOR</DefineName>
-		<DefineTextVal>UNITCLASS_CONQUISTADOR</DefineTextVal>
+		<DefineTextVal>UNITCLASS_VETERAN</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_MOUNTED_CONQUISTADOR</DefineName>
-		<DefineTextVal>UNITCLASS_MOUNTED_CONQUISTADOR</DefineTextVal>
+		<DefineTextVal>UNITCLASS_VETERAN_DRAGOON</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>BASE_CHANCE_CONQUISTADORS_AVAILABLE</DefineName>
@@ -776,7 +776,7 @@
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_NATIVE_SLAVE</DefineName>
-		<DefineTextVal>UNITCLASS_NATIVE_SLAVE</DefineTextVal>
+		<DefineTextVal>UNITCLASS_AFRICAN_SLAVE</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>BASE_NATIVE_SLAVE_PRICE</DefineName>
@@ -808,11 +808,11 @@
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_BISHOP</DefineName>
-		<DefineTextVal>UNITCLASS_BISHOP</DefineTextVal>
+		<DefineTextVal>UNITCLASS_CHRISTIAN_MISSIONARY</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>BASE_BISHOP_PRICE</DefineName>
-		<iDefineIntVal>3000</iDefineIntVal>
+		<iDefineIntVal>2000</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>MIN_ROUND_BISHOP</DefineName>
@@ -960,7 +960,7 @@
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_CONTINENTAL_GUARD</DefineName>
-		<DefineTextVal>UNITCLASS_CONTINENTAL_GUARD</DefineTextVal>
+		<DefineTextVal>UNITCLASS_VETERAN</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>BUILDINGCLASS_PALACE</DefineName>
@@ -976,11 +976,11 @@
 	</Define>
 	<Define>
 		<DefineName>PRICE_CONTINENTAL_GUARD</DefineName>
-		<iDefineIntVal>3000</iDefineIntVal>
+		<iDefineIntVal>1500</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_MORTAR</DefineName>
-		<DefineTextVal>UNITCLASS_MORTAR</DefineTextVal>
+		<DefineTextVal>UNITCLASS_HEAVY_ARTILLERY</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>BASE_CHANCE_MORTAR</DefineName>
@@ -992,11 +992,11 @@
 	</Define>
 	<Define>
 		<DefineName>PRICE_MORTAR</DefineName>
-		<iDefineIntVal>3000</iDefineIntVal>
+		<iDefineIntVal>2200</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_MILITIA</DefineName>
-		<DefineTextVal>UNITCLASS_MILITIA</DefineTextVal>
+		<DefineTextVal>UNITCLASS_VETERAN</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>MIN_CITY_SIZE_MILITIA_OR_UNREST</DefineName>
@@ -1044,7 +1044,7 @@
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_CHURCH_REWARD2</DefineName>
-		<DefineTextVal>UNITCLASS_PREACHER</DefineTextVal>
+		<DefineTextVal>UNITCLASS_CHRISTIAN_MISSIONARY</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>BASE_CHURCH_FAVOUR_PRICE</DefineName>
@@ -1274,11 +1274,11 @@
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_FAILED_MISSIONARY</DefineName>
-		<DefineTextVal>UNITCLASS_FAILED_MISSIONARY</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_FAILED_TRADER</DefineName>
-		<DefineTextVal>UNITCLASS_FAILED_TRADER</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_PROTECTOR_HOSTILE_VILLAGE</DefineName>
@@ -1367,19 +1367,19 @@
 	<!-- BRAVE LIEUTENANT AND CAPABLE CAPTAIN -->
 	<Define>
 		<DefineName>UNITCLASS_BRAVE_LIEUTENANT</DefineName>
-		<DefineTextVal>UNITCLASS_BRAVE_LIEUTENANT</DefineTextVal>
+		<DefineTextVal>UNITCLASS_GREAT_GENERAL</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_CAPABLE_CAPTAIN</DefineName>
-		<DefineTextVal>UNITCLASS_CAPABLE_CAPTAIN</DefineTextVal>
+		<DefineTextVal>UNITCLASS_GREAT_ADMIRAL</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>LIEUTENANT_CHANCE_PER_LAND_COMBAT_IN_PERCENT</DefineName>
-		<iDefineIntVal>10</iDefineIntVal>
+		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>CAPTAIN_CHANCE_PER_SHIP_COMBAT_IN_PERCENT</DefineName>
-		<iDefineIntVal>10</iDefineIntVal>
+		<iDefineIntVal>0</iDefineIntVal>
 	</Define>
 	<Define>
 		<DefineName>CHANCE_FOR_NEGATIVE_PROMOTION_IN_PER_MILLE</DefineName>
@@ -1461,7 +1461,7 @@
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_NATIVE_WARRIORS</DefineName>
-		<DefineTextVal>UNITCLASS_NATIVE_MERC</DefineTextVal>
+		<DefineTextVal>UNITCLASS_VETERAN</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>NATIVE_WARRIORS_RECEIVED_COLONIES_AND_NATIVE_ALLIES_WAR</DefineName>
@@ -1607,79 +1607,79 @@
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_EUROPEAN_INDENTURED</DefineName>
-		<DefineTextVal>UNITCLASS_INDENTURED_SERVANT</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_EUROPEAN_ENSLAVED</DefineName>
-		<DefineTextVal>UNITCLASS_CRIMINAL</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_EUROPEAN_ELITE</DefineName>
-		<DefineTextVal>UNITCLASS_EMIGRANT</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_INDIO_FREE</DefineName>
-		<DefineTextVal>UNITCLASS_CONVERTED_NATIVE</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_INDIO_INDENTURED</DefineName>
-		<DefineTextVal>UNITCLASS_MESTIZZO</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_INDIO_ENSLAVED</DefineName>
-		<DefineTextVal>UNITCLASS_NATIVE_SLAVE</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_INDIO_ELITE</DefineName>
-		<DefineTextVal>UNITCLASS_CONVERTED_NATIVE</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_AFRICAN_FREE</DefineName>
-		<DefineTextVal>UNITCLASS_FREED_SLAVE</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_AFRICAN_INDENTURED</DefineName>
-		<DefineTextVal>UNITCLASS_MULATTO</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_AFRICAN_ENSLAVED</DefineName>
-		<DefineTextVal>UNITCLASS_AFRICAN_SLAVE</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_AFRICAN_ELITE</DefineName>
-		<DefineTextVal>UNITCLASS_FREED_SLAVE</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_MESTIZZO_FREE</DefineName>
-		<DefineTextVal>UNITCLASS_MESTIZZO</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_MESTIZZO_INDENTURED</DefineName>
-		<DefineTextVal>UNITCLASS_MESTIZZO</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_MESTIZZO_ENSLAVED</DefineName>
-		<DefineTextVal>UNITCLASS_NATIVE_SLAVE</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_MESTIZZO_ELITE</DefineName>
-		<DefineTextVal>UNITCLASS_MESTIZZO</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_MULATTO_FREE</DefineName>
-		<DefineTextVal>UNITCLASS_MULATTO</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_MULATTO_INDENTURED</DefineName>
-		<DefineTextVal>UNITCLASS_MULATTO</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_MULATTO_ENSLAVED</DefineName>
-		<DefineTextVal>UNITCLASS_AFRICAN_SLAVE</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>UNITCLASS_MULATTO_ELITE</DefineName>
-		<DefineTextVal>UNITCLASS_MULATTO</DefineTextVal>
+		<DefineTextVal>UNITCLASS_COLONIST</DefineTextVal>
 	</Define>
 	<Define>
 		<!-- warning: can create a huge log -->
@@ -1699,7 +1699,7 @@
 	<!-- PRISONERS of WAR -->
 	<Define>
 		<DefineName>UNITCLASS_PRISONER_OF_WAR</DefineName>
-		<DefineTextVal>UNITCLASS_PRISONER_OF_WAR</DefineTextVal>
+		<DefineTextVal>UNITCLASS_CRIMINAL</DefineTextVal>
 	</Define>
 	<Define>
 		<DefineName>BASE_CHANCE_CAPTURING_PRISONER_OF_WAR</DefineName>

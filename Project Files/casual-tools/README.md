@@ -9,6 +9,8 @@ Python 3 (`C:\Users\<Name>\AppData\Local\Programs\Python\Python312\python.exe`).
 | `clrow.py` | `python clrow.py docs/casual/CHANGELOG.md 0.3 "| Punkt | Datei | Alt | Neu |"` | Zeile im CHANGELOG-Abschnitt einer Version anhängen |
 | `nl.py` | `python nl.py docs/casual/NIGHTLOG.md --dec "Frage|Entscheidung|Begründung" --log "Punkt|Ergebnis|Commit"` | Entscheidung bzw. Verlaufszeile mit Uhrzeit ins NIGHTLOG |
 | `dupcheck.py` | `python dupcheck.py` (vom Mod-Ordner aus; `-v`: auch gleiche Doppel) | Text-Tags, die in mehreren Dateien unter `Assets/XML/Text` stehen; meldet „DIFFER“ und endet mit Fehler, wenn sich Englisch oder Deutsch der Kopien unterscheiden (welche Kopie das Spiel nimmt, hängt von der Ladereihenfolge ab) |
+| `units_apply.py` | `python units_apply.py` (vom Mod-Ordner aus, nach `economy_apply.py`) | Legt Einheiten und Soldatenberufe zusammen (0.4); kann beliebig oft laufen |
+| `units_check.py` | `python units_check.py` | Meldet jede Stelle in XML, Code und Texten, die noch auf eine entfernte Einheit zeigt (erwartet: `0 open problems`) |
 
 C++-Dateien (Latin-1, CRLF) nicht mit `sed -i` aus Git Bash bearbeiten: das entfernt die CR. Besser ein kleines Python-Skript mit `io.open(p, encoding='latin-1', newline='')` und exaktem Suchen/Ersetzen mit `assert s.count(alt) == 1`.
 

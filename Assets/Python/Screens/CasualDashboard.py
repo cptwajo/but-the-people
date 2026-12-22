@@ -142,8 +142,7 @@ def collectItems(iPlayer):
 	iBells = 0
 	# 0.20: enslaved citizens of all colonies - one low-priority line per player, the number first
 	szSlaveClassA = "UNITCLASS_AFRICAN_SLAVE"
-	szSlaveClassN = "UNITCLASS_NATIVE_SLAVE"
-	slaveClasses = (gc.getInfoTypeForString(szSlaveClassA), gc.getInfoTypeForString(szSlaveClassN))
+	slaveClasses = (gc.getInfoTypeForString(szSlaveClassA),)
 	iSlaves = 0
 	(city, iter) = player.firstCity(False)
 	while city:
@@ -1309,7 +1308,7 @@ INDEP_ARMY_REBELS_HIGH = 65
 INDEP_ARTILLERY_WANTED = 2	# artillery recommended in the colony where the king lands
 INDEP_COLONY_LINES = 3		# colonies listed with a gap; the rest is one line
 INDEP_FORTS = ["BUILDING_STOCKADE", "BUILDING_FORT", "BUILDING_FORTRESS"]	# fort levels 1..3
-INDEP_ARTILLERY = ["UNITCLASS_LIGHT_ARTILLERY", "UNITCLASS_HEAVY_ARTILLERY", "UNITCLASS_MORTAR"]
+INDEP_ARTILLERY = ["UNITCLASS_HEAVY_ARTILLERY"]
 g_bIndepExpanded = True
 g_indepActions = []	# (help text, city id or -1) of the clickable lines of the last draw
 

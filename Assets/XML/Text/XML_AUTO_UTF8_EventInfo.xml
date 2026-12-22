@@ -202,9 +202,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_BRAVE_NATIVE_SLAVE_2</Tag>
-		<English>Give this Native weapons and promise him a good salary if he will serve in our army. Such bravery is exemplary.</English>
+		<English>Give this man weapons and promise him a good salary if he will serve in our army. Such bravery is exemplary.</English>
 		<French>Donnez à cet indigène des armes et promettez lui un bon salaire en servant dans l'armée. Nous avons besoin d'hommes courageux.</French>
-		<German>Gebt diesem Wilden Waffen und versprecht ihm einen gerechten Lohn, wenn er in unserer Armee dient. Solcher Mut muss eingesetzt werden.</German>
+		<German>Gebt diesem Mann Waffen und versprecht ihm einen gerechten Lohn, wenn er in unserer Armee dient. Solcher Mut muss eingesetzt werden.</German>
 		<Russian>Дайте этому Туземцу оружие и пообещайте ему хорошее жалованье, если он будет служить в нашей армии. Такая храбрость является образцовой.</Russian>
 	</TEXT>
 	<TEXT>
@@ -818,9 +818,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FIRST_CATHEDRAL_1</Tag>
-		<English>Send this repentant sinner to our chapel as a lay preacher.</English>
+		<English>Take this repentant sinner into the service of our church as a missionary.</English>
 		<French>Envoyez ce pêcheur repentant à notre chapelle en tant que prédicateur laïc.</French>
-		<German>Schickt diesen reuigen Sünder als Laienprediger in unser Gotteshaus.</German>
+		<German>Nehmt diesen reuigen Sünder als Missionar in den Dienst unserer Kirche auf.</German>
 		<Russian>Пошлите этого кающегося грешника в нашу церковь проповедником-мирянином.</Russian>
 	</TEXT>
 	<TEXT>
@@ -921,9 +921,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FIVE_CATHEDRALS_DONE_2</Tag>
-		<English>What good are our cathedrals if we have no experienced preachers?</English>
+		<English>What good are our cathedrals if we have no experienced missionaries to preach there?</English>
 		<French>A quoi servent nos cathédrales si nous ne disposons pas de prédicateurs experimentés ?</French>
-		<German>Was nutzen die schönsten Kathedralen, wenn dort niemand auf der Kanzel steht und das Wort Gottes verkündet?</German>
+		<German>Was nutzen die schönsten Kathedralen, wenn dort kein erfahrener Missionar auf der Kanzel steht und das Wort Gottes verkündet?</German>
 		<Russian>Что толку в наших соборах, если у нас нет опытных проповедников?</Russian>
 	</TEXT>
 	<TEXT>
@@ -984,9 +984,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_FIVE_MARKETS_DONE_1</Tag>
-		<English>We now have the markets, but we should also expand trade with the Natives. It's time to hire a courageous native trader.</English>
+		<English>We now have the markets, but we should also expand trade with the Natives. It's time to hire an experienced trader.</English>
 		<French>Nous avons maintenant les places de marché, mais nous devrions également développer le commerce avec les autochtones. Nous voulons que vous engagiez un marchand aborigène courageux.</French>
-		<German>Wir haben zwar nun die Marktplätze, aber wir sollten den Handel mit den Ureinwohnern noch zusätzlich ausbauen. Sie sollen einen couragierten Ureinwohnerhändler anheuern.</German>
+		<German>Wir haben zwar nun die Marktplätze, aber wir sollten den Handel mit den Ureinwohnern noch zusätzlich ausbauen. Sie sollen einen erfahrenen Händler anheuern.</German>
 		<Russian>Теперь, когда у нас есть множество рынков, нужно расширять торговлю с местными племенами. Пусть пришлют нам самого опытного торговца с индейцами.</Russian>
 	</TEXT>
 	<TEXT>
@@ -1422,9 +1422,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_MAN_FROM_THE_WILDERNESS_3</Tag>
-		<English>Try to convince them to join our forces as rangers.</English>
+		<English>Try to convince them to join our forces as infantrymen.</English>
 		<French>Essayez de les convaincre de rejoindre nos forces en tant que gardes-forestiers.</French>
-		<German>Versucht sie zu überzeugen, unseren Truppen als Rangers zu dienen.</German>
+		<German>Versucht sie zu überzeugen, unseren Truppen als Infanteristen zu dienen.</German>
 		<Russian>Попытайтесь убедить их присоединиться к нам в качестве рейнджеров.</Russian>
 	</TEXT>
 	<TEXT>
@@ -1549,16 +1549,16 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_NATIVE_TRAINING_1</Tag>
-		<English>Our Native mercenary should stay for a while. Gaining further knowledge is always a good idea.</English>
+		<English>Our infantryman should stay for a while. Gaining further knowledge is always a good idea.</English>
 		<French>Notre mercenaire peut rester quelques temps. Gagner davantage de connaissances est toujours une bonne chose.</French>
-		<German>Der Indianischen Söldner kann ruhig eine Weile in dem Dorf bleiben. Der Austausch von Wissen ist immer sinnvoll.</German>
+		<German>Der Infanterist kann ruhig eine Weile in dem Dorf bleiben. Der Austausch von Wissen ist immer sinnvoll.</German>
 		<Russian>Наш индейский наемник должен остаться на некоторое время. Получение дополнительных знаний — это всегда хорошая идея.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_NATIVE_TRAINING_2</Tag>
-		<English>That is not possible. This Native mercenary is urgently needed elsewhere.</English>
+		<English>That is not possible. This infantryman is urgently needed elsewhere.</English>
 		<French>Ce n'est pas possible. On a besoin immédiatement de notre unité de mercenaire.</French>
-		<German>Das ist leider nicht möglich. Der Indianischen Söldner wird dringend an anderer Stelle gebraucht.</German>
+		<German>Das ist leider nicht möglich. Der Infanterist wird dringend an anderer Stelle gebraucht.</German>
 		<Russian>Это невозможно. Этот индейский наемник срочно нужен в другом месте.</Russian>
 	</TEXT>
 	<TEXT>
@@ -2522,9 +2522,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_WILD_ANIMAL_1</Tag>
-		<English>Give them the weapons stored in the city. They shall form a militia and protect themselves.</English>
+		<English>Give them the weapons stored in the city. They shall serve as infantrymen and protect themselves.</English>
 		<French>Donnez leur les armes stockés dans la ville. Ils doivent former une milice et se protéger par eux-mêmes.</French>
-		<German>Gebt ihnen einige der gelagterten Waffen. Sie sollen eine Miliz aufstellen und sich selbst beschützen.</German>
+		<German>Gebt ihnen einige der gelagerten Waffen. Sie sollen als Infanteristen dienen und sich selbst beschützen.</German>
 		<Russian>Выдайте им оружие, хранящееся в городе. Они сформируют ополчение и будут защищать себя.</Russian>
 	</TEXT>
 	<TEXT>
@@ -2742,8 +2742,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_ECCENTRIC_ARCHITECT_1</Tag>
-		<English>Inform His Majesty we are extremely grateful for his support. Indeed, an experienced architect will be of great help to us. We will gratefully receive the man, along with the King's bill. We would not expect to get such a man free of charge.</English>
-		<German>Richten Sie Seiner Majestät aus, wir sind ihm für seine Unterstützung äußerst dankbar. In der Tat würde uns ein erfahrener Architekt sehr helfen. Man möge uns gnädigerweise den Mann und die Kostennote des Königs übersenden. Vermutlich wird man uns den Mann ja nicht kostenlos übersenden.</German>
+		<English>Inform His Majesty we are extremely grateful for his support. Indeed, a master carpenter will be of great help to us. We will gratefully receive the man, along with the King's bill. We would not expect to get such a man free of charge.</English>
+		<German>Richten Sie Seiner Majestät aus, wir sind ihm für seine Unterstützung äußerst dankbar. In der Tat würde uns ein Zimmermeister sehr helfen. Man möge uns gnädigerweise den Mann und die Kostennote des Königs übersenden. Vermutlich wird man uns den Mann ja nicht kostenlos übersenden.</German>
 		<Russian>Сообщите Его Величеству, что мы чрезвычайно благодарны за Его поддержку. Действительно, опытный архитектор был бы нам очень полезен. Мы с радостью примем и этого специалиста и Королевский счет. Думается, бесплатно такого человека к нам не пришлют...</Russian>
 	</TEXT>
 	<TEXT>

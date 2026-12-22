@@ -46,7 +46,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_RANGER</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -85,7 +85,7 @@
 			</RevealImprovements>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_NATIVE_MERC</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -222,12 +222,8 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_EXPERT_SETTLER</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
-				</FreeUnit>
-				<FreeUnit>
 					<UnitClass>UNITCLASS_COLONIST</UnitClass>
-					<iFreeUnits>5</iFreeUnits>
+					<iFreeUnits>7</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
 					<UnitClass>UNITCLASS_INDENTURED_SERVANT</UnitClass>
@@ -374,7 +370,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_CAPABLE_CAPTAIN</UnitClass>
+					<UnitClass>UNITCLASS_GREAT_ADMIRAL</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
@@ -408,7 +404,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_EMIGRANT</UnitClass>
+					<UnitClass>UNITCLASS_STATESMAN</UnitClass>
 					<iFreeUnits>3</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -493,7 +489,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_BUCCANNEER</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
@@ -685,7 +681,7 @@
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_BUCCANNEER</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -894,11 +890,7 @@
 			<FreeUnits>
 				<FreeUnit>
 					<UnitClass>UNITCLASS_HUNTER</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
-				</FreeUnit>
-				<FreeUnit>
-					<UnitClass>UNITCLASS_HUNTER</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
+					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
 			<FatherPointCosts>
@@ -962,11 +954,7 @@
 			<FreeUnits>
 				<FreeUnit>
 					<UnitClass>UNITCLASS_RANCHER</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
-				</FreeUnit>
-				<FreeUnit>
-					<UnitClass>UNITCLASS_RANCHER</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
+					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
 			<FatherPointCosts>
@@ -1101,7 +1089,7 @@
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_NATIVE_SLAVE</UnitClass>
+					<UnitClass>UNITCLASS_AFRICAN_SLAVE</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -1293,12 +1281,8 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_MESTIZZO</UnitClass>
-					<iFreeUnits>2</iFreeUnits>
-				</FreeUnit>
-				<FreeUnit>
-					<UnitClass>UNITCLASS_MULATTO</UnitClass>
-					<iFreeUnits>2</iFreeUnits>
+					<UnitClass>UNITCLASS_INDENTURED_SERVANT</UnitClass>
+					<iFreeUnits>4</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
 			<FatherPointCosts>
@@ -1543,7 +1527,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_PREACHER</UnitClass>
+					<UnitClass>UNITCLASS_CHRISTIAN_MISSIONARY</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -1573,7 +1557,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_PREACHER</UnitClass>
+					<UnitClass>UNITCLASS_CHRISTIAN_MISSIONARY</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
@@ -1948,7 +1932,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_BISHOP</UnitClass>
+					<UnitClass>UNITCLASS_CHRISTIAN_MISSIONARY</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -2058,7 +2042,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_MOUNTED_CONQUISTADOR</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN_DRAGOON</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -2093,7 +2077,7 @@
 			</RevealImprovements>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_CONQUISTADOR</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -2123,7 +2107,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_MOUNTED_CONQUISTADOR</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN_DRAGOON</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -2153,7 +2137,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_VETERAN_TOWN_GUARD</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
@@ -2187,7 +2171,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_CONQUISTADOR</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -2217,7 +2201,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_MILITIA</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
@@ -2324,7 +2308,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_NATIVE_SLAVE</UnitClass>
+					<UnitClass>UNITCLASS_AFRICAN_SLAVE</UnitClass>
 					<iFreeUnits>4</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -2355,11 +2339,7 @@
 			<FreeUnits>
 				<FreeUnit>
 					<UnitClass>UNITCLASS_FRIGATE</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
-				</FreeUnit>
-				<FreeUnit>
-					<UnitClass>UNITCLASS_FRIGATE</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
+					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
 			<FatherPointCosts>
@@ -2388,12 +2368,8 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_SLAVE_HUNTER</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
-				</FreeUnit>
-				<FreeUnit>
-					<UnitClass>UNITCLASS_SLAVE_MASTER</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
+					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
 					<UnitClass>UNITCLASS_SLAVE_BARQUE</UnitClass>
@@ -2426,8 +2402,8 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_MILITIA</UnitClass>
-					<iFreeUnits>5</iFreeUnits>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
+					<iFreeUnits>3</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
 			<FatherPointCosts>
@@ -2456,7 +2432,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_RANGER</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -2511,11 +2487,11 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_BRAVE_LIEUTENANT</UnitClass>
+					<UnitClass>UNITCLASS_GREAT_GENERAL</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_CAPABLE_CAPTAIN</UnitClass>
+					<UnitClass>UNITCLASS_GREAT_ADMIRAL</UnitClass>
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -2636,14 +2612,10 @@
 			<FreeUnits>
 				<FreeUnit>
 					<UnitClass>UNITCLASS_HEAVY_ARTILLERY</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
+					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_MORTAR</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
-				</FreeUnit>
-				<FreeUnit>
-					<UnitClass>UNITCLASS_VETERAN_TOWN_GUARD</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -2673,12 +2645,8 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_LIGHT_ARTILLERY</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
-				</FreeUnit>
-				<FreeUnit>
 					<UnitClass>UNITCLASS_HEAVY_ARTILLERY</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
+					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
 			<FatherPointCosts>
@@ -2738,19 +2706,11 @@
 			<FreeUnits>
 				<FreeUnit>
 					<UnitClass>UNITCLASS_VETERAN</UnitClass>
-					<iFreeUnits>3</iFreeUnits>
-				</FreeUnit>
-				<FreeUnit>
-					<UnitClass>UNITCLASS_VETERAN_CAVALRY</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
+					<iFreeUnits>4</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
 					<UnitClass>UNITCLASS_VETERAN_DRAGOON</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
-				</FreeUnit>
-				<FreeUnit>
-					<UnitClass>UNITCLASS_CONTINENTAL_GUARD</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
+					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
 			<FatherPointCosts>
@@ -2779,12 +2739,8 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_HESSIAN</UnitClass>
-					<iFreeUnits>3</iFreeUnits>
-				</FreeUnit>
-				<FreeUnit>
-					<UnitClass>UNITCLASS_EUROPEAN_LINE_INFANTRY</UnitClass>
-					<iFreeUnits>4</iFreeUnits>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
+					<iFreeUnits>7</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
 			<FatherPointCosts>
@@ -2817,12 +2773,8 @@
 					<iFreeUnits>1</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_VETERAN_CAVALRY</UnitClass>
-					<iFreeUnits>2</iFreeUnits>
-				</FreeUnit>
-				<FreeUnit>
 					<UnitClass>UNITCLASS_VETERAN_DRAGOON</UnitClass>
-					<iFreeUnits>2</iFreeUnits>
+					<iFreeUnits>4</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
 			<FatherPointCosts>
@@ -2877,7 +2829,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_VETERAN_TOWN_GUARD</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -2929,7 +2881,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_FREED_SLAVE</UnitClass>
+					<UnitClass>UNITCLASS_COLONIST</UnitClass>
 					<iFreeUnits>4</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -2956,11 +2908,7 @@
 			<FreeUnits>
 				<FreeUnit>
 					<UnitClass>UNITCLASS_RANCHER</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
-				</FreeUnit>
-				<FreeUnit>
-					<UnitClass>UNITCLASS_RANCHER</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
+					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
 			<FatherPointCosts>
@@ -3016,11 +2964,7 @@
 			<FreeUnits>
 				<FreeUnit>
 					<UnitClass>UNITCLASS_RANCHER</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
-				</FreeUnit>
-				<FreeUnit>
-					<UnitClass>UNITCLASS_RANCHER</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
+					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
 			<FatherPointCosts>
@@ -3046,11 +2990,7 @@
 			<FreeUnits>
 				<FreeUnit>
 					<UnitClass>UNITCLASS_PRIVATEER</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
-				</FreeUnit>
-				<FreeUnit>
-					<UnitClass>UNITCLASS_PRIVATEER</UnitClass>
-					<iFreeUnits>1</iFreeUnits>
+					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 				<FreeUnit>
 					<UnitClass>UNITCLASS_GREAT_ADMIRAL</UnitClass>
@@ -3228,7 +3168,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_NOBLE</UnitClass>
+					<UnitClass>UNITCLASS_STATESMAN</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>
@@ -3301,7 +3241,7 @@
 			<RevealImprovements/>
 			<FreeUnits>
 				<FreeUnit>
-					<UnitClass>UNITCLASS_NOBLE</UnitClass>
+					<UnitClass>UNITCLASS_STATESMAN</UnitClass>
 					<iFreeUnits>2</iFreeUnits>
 				</FreeUnit>
 			</FreeUnits>

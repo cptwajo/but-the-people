@@ -88,18 +88,11 @@ Alle Waren, Berufe, kaufbaren oder baubaren Einheiten und Gebäude, die es nach 
 | `MOUNTED_BRAVE` | Mounted Warrior:Mounted Warriors | Berittener Krieger:Berittene Krieger |
 | `ARMED_BRAVE` | Armed Warrior:Armed Warriors | Bewaffneter Krieger:Bewaffnete Krieger |
 | `ARMED_MOUNTED_BRAVE` | Armed Mounted Warrior:Armed Mounted Warriors | Bewaffneter berittener Krieger:Bewaffnete berittene Krieger |
-| `TOWN_GUARD` | Town Guard:Town Guards | Stadtwache:Stadtwachen |
-| `ROYAL_HALBERDIER` | Royal Halberdier:Royal Halberdiers | Königlicher Hellebardenträger:Königliche Hellebardenträger |
-| `COLONIAL_MILITIA` | Colonial Militia:Colonial Militias | Kolonialmiliz:Kolonialmilizen |
-| `LINE_INFANTRY` | Line Infantry | Linieninfanterie:Linieninfanterie |
-| `ROYAL_LIGHT_INFANTRY` | Royal Light Infantry:Royal Light Infantry | Königliche Leichte Infanterie:Königliche Leichte Infanterie |
-| `ROYAL_LINE_INFANTRY` | Royal Line Infantry:Royal Line Infantry | Königliche Linieninfanterie:Königliche Linieninfanterie |
+| `COLONIAL_MILITIA` | **Infantryman:Infantrymen** | **Infanterist:Infanteristen** |
+| `ROYAL_LINE_INFANTRY` | **Royal Infantry:Royal Infantry** | **Königliche Infanterie:Königliche Infanterie** |
 | `DRAGOON` | Dragoon:Dragoons | Dragoner:Dragoner |
 | `ROYAL_DRAGOON` | Royal Dragoon:Royal Dragoons | Königlicher Dragoner:Königliche Dragoner |
-| `HEAVY_CAVALRY` | Heavy Cavalry:Heavy Cavalry | Schwere Kavallerie:Schwere Kavallerie |
-| `ROYAL_CAVALRY` | Royal Cavalry:Royal Cavalry | Königliche Kavallerie:Königliche Kavallerie |
-| `LIGHT_ARTILLERY` | Light Artillery:Light Artilleries | Leichte Artillerie:Leichte Artillerie |
-| `HEAVY_ARTILLERY` | Heavy Artillery:Heavy Artilleries | Schwere Artillerie:Schwere Artillerie |
+| `HEAVY_ARTILLERY` | **Artilleryman:Artillerymen** | **Artillerist:Artilleristen** |
 | `ROYAL_ARTILLERY` | Royal Artillery:Royal Artilleries | Königliche Artillerie:Königliche Artillerie |
 
 ## Einheiten und Schiffe
@@ -108,10 +101,7 @@ Alle Waren, Berufe, kaufbaren oder baubaren Einheiten und Gebäude, die es nach 
 | --- | --- | --- |
 | `COLONIST` | Free Colonist:Free Colonists | Freier Kolonist:Freie Kolonisten |
 | `INDENTURED_SERVANT` | Indentured Servant:Indentured Servants | Schuldknecht:Schuldknechte |
-| `MESTIZZO` | Mestizo:Mestizos | Mestize:Mestizen |
-| `MULATTO` | Mulatto:Mulattos | Mulatte:Mulatten |
-| `NATIVE_SLAVE` | Native Slave:Native Slaves | Versklavter Ureinwohner:Versklavte Ureinwohner |
-| `AFRICAN_SLAVE` | African Slave:African Slaves | Versklavter Afrikaner:Versklavte Afrikaner |
+| `AFRICAN_SLAVE` | **Slave:Slaves** | **Sklave:Sklaven** |
 | `MINER` | Expert Miner:Expert Miners | Erfahrener Bergmann:Erfahrene Bergleute |
 | `PROSPECTOR` | Expert Prospector:Expert Prospectors | Erfahrener Schürfer:Erfahrene Schürfer |
 | `LUMBERJACK` | Expert Lumberjack:Expert Lumberjacks | Erfahrener Holzfäller:Erfahrene Holzfäller |
@@ -136,20 +126,11 @@ Alle Waren, Berufe, kaufbaren oder baubaren Einheiten und Gebäude, die es nach 
 | `SPICE_TRADER` | **Master Silversmith:Master Silversmiths** | **Silberschmiedemeister:Silberschmiedemeister** |
 | `TOBACCONIST` | Master Tobacconist:Master Tobacconists | Meister-Zigarrendreher:Meister-Zigarrendreher |
 | `RANCHER` | **Expert Horse Breeder:Expert Horse Breeders** | **Erfahrener Pferdezüchter:Erfahrene Pferdezüchter** |
-| `VETERAN_TOWN_GUARD` | Veteran Town Guard:Veteran Town Guards | Erfahrene Stadtwache:Erfahrene Stadtwachen |
-| `BUCCANNEER` | Buccaneer:Buccaneers | Bukanier:Bukaniere |
-| `SLAVE_HUNTER` | Slave Hunter:Slave Hunters | Sklavenjäger:Sklavenjäger |
-| `SLAVE_MASTER` | Slave Overseer:Slave Overseers | Sklavenaufseher:Sklavenaufseher |
-| `VETERAN_INFANTRY` | Veteran Infantry Soldier:Veteran Infantry Soldiers | Erfahrener Infanterist:Erfahrene Infanteristen |
-| `EUROPEAN_LINE_INFANTRY` | European Line Infantry:European Line Infantry | Europäische Linieninfanterie:Europäische Linieninfanterie |
+| `VETERAN_INFANTRY` | **Veteran Infantryman:Veteran Infantrymen** | **Erfahrener Infanterist:Erfahrene Infanteristen** |
 | `VETERAN_DRAGOON` | Veteran Dragoon:Veteran Dragoons | Erfahrener Dragoner:Erfahrene Dragoner |
-| `VETERAN_CAVALRY` | Veteran Cavalryman:Veteran Cavalrymen | Erfahrener Kavallerist:Erfahrene Kavalleristen |
-| `LIGHT_ARTILLERY_VETERAN` | Veteran Light Artillerist:Veteran Light Artillerists | Leichte Artillerie Veteran:Leichte Artillerie Veteranen |
-| `HEAVY_ARTILLERY_VETERAN` | Veteran Heavy Artillerist:Veteran Heavy Artillerists | Schwere Artillerie Veteran:Schwere Artillerie Veteranen |
+| `HEAVY_ARTILLERY_VETERAN` | **Veteran Artilleryman:Veteran Artillerymen** | **Erfahrener Artillerist:Erfahrene Artilleristen** |
 | `PIONEER` | Hardy Pioneer:Hardy Pioneers | Kühner Pionier:Kühne Pioniere |
-| `EXPERT_SETTLER` | Prepared Settler:Prepared Settlers | Vorbereiteter Siedler:Vorbereitete Siedler |
-| `PREACHER` | Firebrand Preacher:Firebrand Preachers | Mitreißender Prediger:Mitreißende Prediger |
-| `PRIEST` | Devout Priest:Devout Priests | Frommer Priester:Fromme Priester |
+| `CHRISTIAN_MISSIONARY` | **Experienced Missionary:Experienced Missionaries** | **Erfahrener Missionar:Erfahrene Missionare** |
 | `STATESMAN` | Elder Statesman:Elder Statesmen | Weiser Staatsmann:Weise Staatsmänner |
 | `DOCTOR` | **Renowned Medic:Renowned Medics** | **Angesehener Arzt:Angesehene Ärzte** |
 | `JUDGE` | Honourable Judge:Honourable Judges | Ehrenwerter Richter:Ehrenwerte Richter |
@@ -169,6 +150,30 @@ Alle Waren, Berufe, kaufbaren oder baubaren Einheiten und Gebäude, die es nach 
 | `PIRATE_CUTTER` | Pirate Cutter:Pirate Cutters | Piratenkutter:Piratenkutter |
 | `SMUGGLING_SHIP` | Smuggling Ship:Smuggling Ships | Schmugglerschiff:Schmugglerschiffe |
 | `FRIGATE` | Frigate:Frigates | Fregatte:Fregatten |
+
+## Einheiten seit 0.4
+
+Rund die Hälfte der Personen und Soldaten ist zusammengelegt (`casual-tools/units_apply.py`, geprüft von `units_check.py`). Die alten Typen bleiben im XML, weil die DLL ihre Nummern kennt, sind aber nirgends mehr erreichbar.
+
+| Bleibt | Ersetzt |
+| --- | --- |
+| Sklave | Versklavter Afrikaner, Versklavter Ureinwohner |
+| Freier Kolonist | Freigelassener, gescheiterter Missionar, gescheiterter Händler, Vorbereiteter Siedler |
+| Schuldknecht | Mestize, Mulatte |
+| Sträfling | Kriegsgefangener |
+| Staatsmann | Adliger, Gouverneur, Auswanderer |
+| Erfahrener Missionar | protestantischer und russischer Missionar, Prediger, Priester, russischer Priester, Bischof |
+| Erfahrener Händler | zweiter Händler (Seasoned Trader) |
+| Späher | Explorador |
+| Zimmermeister | Exzentrischer Architekt |
+| Erfahrener Infanterist | Linieninfanterie, Stadtwache, Miliz, Hesse, Kontinentalgarde, Söldner, Waldläufer, Konquistador, Bukanier, Sklavenjäger, Sklavenaufseher |
+| Erfahrener Dragoner | Kavallerist, berittener Konquistador |
+| Erfahrener Artillerist | leichte Artillerie, Mörser |
+| Großer General / Großer Admiral | Tapferer Leutnant / Fähiger Kapitän |
+| Königliche Infanterie | Königliche Hellebardenträger, Königliche Leichte Infanterie |
+| Königlicher Dragoner | Königliche Kavallerie |
+
+Berufe: Stadtwache und Linieninfanterie gehen im Infanteristen auf, Schwere Kavallerie im Dragoner, Leichte Artillerie im Artilleristen.
 
 ## Gebäude
 

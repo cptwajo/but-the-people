@@ -7070,7 +7070,7 @@ def CheckNobleInCity(argsList):
 		return False
 
 	# you could add checks for several Units like this
-	iUnitType = CvUtil.findInfoTypeNum('UNIT_NOBLE')
+	iUnitType = CvUtil.findInfoTypeNum('UNIT_STATESMAN')
 	iUnitsCurrent = countUnitsInCityForCityTrigger(argsList, iUnitType)
 	if iUnitsCurrent == 0:
 		return False
@@ -7095,7 +7095,7 @@ def getHelpRevolutionaryQuest(argsList):
 	kTriggeredData = argsList[0]
 	player = gc.getPlayer(kTriggeredData.ePlayer)
 	city = player.getCity(kTriggeredData.iCityId)
-	UnitClass = gc.getUnitClassInfo(CvUtil.findInfoTypeNum('UNITCLASS_NOBLE'))
+	UnitClass = gc.getUnitClassInfo(CvUtil.findInfoTypeNum('UNITCLASS_STATESMAN'))
 	szHelp = localText.getText("TXT_KEY_EVENT_REVOLUTIONARY_START_EVENT_HELP", (UnitClass.getTextKey(), city.getNameKey(), event.getGenericParameter(1)))
 	return szHelp
 
@@ -7179,7 +7179,7 @@ def CheckInfantryTheRoyals(argsList):
 	if player.isInRevolution():
 		return False
 
-	iUnitType = CvUtil.findInfoTypeNum('UNIT_EUROPEAN_LINE_INFANTRY')
+	iUnitType = CvUtil.findInfoTypeNum('UNIT_VETERAN_INFANTRY')
 	iUnitsCurrent = countUnits(argsList, iUnitType)
 	if not iUnitsCurrent > 5:
 		return False
@@ -7253,11 +7253,6 @@ def CheckAfricanSlaveInCity(argsList):
 		return False
 
 	iUnitType = CvUtil.findInfoTypeNum('UNIT_VETERAN_DRAGOON')
-	iUnitsCurrent = countUnitsInCityForCityTrigger(argsList, iUnitType)
-	if not iUnitsCurrent == 0:
-		return False
-
-	iUnitType = CvUtil.findInfoTypeNum('UNIT_VETERAN_CAVALRY')
 	iUnitsCurrent = countUnitsInCityForCityTrigger(argsList, iUnitType)
 	if not iUnitsCurrent == 0:
 		return False

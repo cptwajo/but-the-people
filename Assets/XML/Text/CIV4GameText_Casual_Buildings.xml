@@ -35,9 +35,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_BUILDING_FOR_SCHOOL_3</Tag>
-		<English>[ICON_BULLET]%d1 [NUM1:place:places] for students: trades of all 3 levels, also statesmen, preachers and veterans</English>
+		<English>[ICON_BULLET]%d1 [NUM1:place:places] for students: trades of all 3 levels, also statesmen, missionaries and veterans</English>
 		<French>[ICON_BULLET]%d1 [NUM1:place:places] for students: trades of all 3 levels, also statesmen, preachers and veterans</French>
-		<German>[ICON_BULLET]%d1 [NUM1:Platz:Plätze] für Schüler: Berufe aller 3 Stufen, auch Staatsmänner, Prediger und Veteranen</German>
+		<German>[ICON_BULLET]%d1 [NUM1:Platz:Plätze] für Schüler: Berufe aller 3 Stufen, auch Staatsmänner, Missionare und Veteranen</German>
 		<Italian>[ICON_BULLET]%d1 [NUM1:place:places] for students: trades of all 3 levels, also statesmen, preachers and veterans</Italian>
 		<Spanish>[ICON_BULLET]%d1 [NUM1:place:places] for students: trades of all 3 levels, also statesmen, preachers and veterans</Spanish>
 	</TEXT>

@@ -15488,7 +15488,9 @@ void CvPlayerAI::AI_updateNextBuyUnit(bool bPriceLimit)
 			{
 				// Only consider units that default to this unit ai
 				const CvUnitInfo& kUnitInfo = GC.getUnitInfo(eLoopUnit);
-				if (kUnitInfo.getDefaultUnitAIType() != eLoopUnitAI)
+				// Casual 0.4: town guards and light artillery are gone, veterans are bought as city defenders too
+				const bool bVeteranAsDefender = eLoopUnitAI == UNITAI_DEFENSIVE && kUnitInfo.getDefaultUnitAIType() == UNITAI_OFFENSIVE && kUnitInfo.getUnitAIType(UNITAI_DEFENSIVE);
+				if (kUnitInfo.getDefaultUnitAIType() != eLoopUnitAI && !bVeteranAsDefender)
 					continue;
 
 				//if (kUnitInfo.getDefaultProfession() == NO_PROFESSION || kUnitInfo.getDefaultUnitAIType() == UNITAI_DEFENSIVE || kUnitInfo.getDefaultUnitAIType() == UNITAI_COUNTER)

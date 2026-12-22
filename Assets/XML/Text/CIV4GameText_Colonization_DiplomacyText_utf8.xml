@@ -5840,18 +5840,18 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_REVOLUTIONARY_NOBLE</Tag>
-		<English>A well-known nobleman has lost his mind. Against all sense of reality, he talks about how "All men are created equal". We have decided that it is best that he disappears from Our sight. We would be grateful if you would support Us in this matter. He needs %d1[ICON_GOLD] to start a new life in the New World.</English>
+		<English>A well-known nobleman has lost his mind. Against all sense of reality, he talks about how "All men are created equal". We have decided that it is best that he disappears from Our sight. We would be grateful if you would support Us in this matter. He would serve you as an elder statesman and needs %d1[ICON_GOLD] to start a new life in the New World.</English>
 		<French>Un noble célèbre a perdu la tête. Dans un déni de la réalité, il avance des idées farfelues comme « tous les hommes sont égaux » ! Il est de Notre plaisir de l'envoyer voir du pays, loin de Notre vue. Nous vous serions reconnaissant de nous aider en cette tâche. Il aurait besoin de %d1[ICON_GOLD] pour recommencer sa vie dans le Nouveau Monde.</French>
-		<German>Ein bekannter Edelmann hat den Verstand verloren. Gegen jedes Rechtsempfinden spricht er darüber, dass "alle Menschen gleich geschaffen sind". Wir haben entschieden, dass es dass Beste ist, wenn er aus Unseren Augen verschwindet. Wir wären Euch dankbar, wenn Ihr Uns in dieser Sache unterstützt. Er benötigt %d1[ICON_GOLD], um in der Neuen Welt ein neues Leben zu beginnen.</German>
+		<German>Ein bekannter Edelmann hat den Verstand verloren. Gegen jedes Rechtsempfinden spricht er darüber, dass "alle Menschen gleich geschaffen sind". Wir haben entschieden, dass es das Beste ist, wenn er aus Unseren Augen verschwindet. Wir wären Euch dankbar, wenn Ihr Uns in dieser Sache unterstützt. Er würde Euch als Weiser Staatsmann dienen und benötigt %d1[ICON_GOLD], um in der Neuen Welt ein neues Leben zu beginnen.</German>
 		<Italian>Un noto nobile ha perso la testa. Contro ogni senso di giustizia, parla di come "tutti gli uomini sono creati uguali". Abbiamo deciso che sarebbe meglio che sparisse dalla nostra vista. Vi saremmo grati se ci sosteneste in questa faccenda. Ha bisogno di %d1[ICON_GOLD] per iniziare una nuova vita nel Nuovo Mondo.</Italian>
 		<Spanish>Un conocido noble ha perdido la cabeza. Contra todo sentido de la justicia, habla de que "todos los hombres son creados iguales". Hemos decidido que lo mejor sería que desapareciera de nuestra vista. Le agradeceríamos que nos apoyara en este asunto. Necesita %d1[ICON_GOLD] para empezar una nueva vida en el Nuevo Mundo.</Spanish>
 		<Russian>Один потомственный дворянин потерял рассудок. Вопреки всякому чувству реальности, он говорит о том, что "все люди созданы равными". Мы решили, что будет лучше, если он исчезнет из поля Нашего зрения. Мы будем благодарны, если вы поддержите Нас в этом вопросе. Ему нужно %d1[ICON_GOLD], чтобы начать новую жизнь в Новом Мире.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_BISHOP</Tag>
-		<English>Your Mother Church is pleased with your progress in spreading Christianity in the New World. We therefore offer you, for only %d1[ICON_GOLD], to send a bishop to the New World to guide the faithful safely on the path of the righteous.</English>
+		<English>Your Mother Church is pleased with your progress in spreading Christianity in the New World. We therefore offer you, for only %d1[ICON_GOLD], to send an experienced missionary to the New World to guide the faithful safely on the path of the righteous.</English>
 		<French>Notre Saint-Mère l'Église est ravie de voir vos efforts pour faire prospérer la Chrétienté au Nouveau Monde. Nous proposons de vous envoyer un évêque guider vos ouailles pour la modique somme de %d1[ICON_GOLD].</French>
-		<German>Die Heilige Mutter Kirche ist erfreut über Eure Fortschritte, das Christentum in der Neuen Welt zu verbreiten. Wir bieten Euch daher an, für nur %d1[ICON_GOLD] einen Bischof in die Neue Welt zu entsenden, um die Gläubigen sicher auf den Pfad der Gerechten zu geleiten.</German>
+		<German>Die Heilige Mutter Kirche ist erfreut über Eure Fortschritte, das Christentum in der Neuen Welt zu verbreiten. Wir bieten Euch daher an, für nur %d1[ICON_GOLD] einen erfahrenen Missionar in die Neue Welt zu entsenden, um die Gläubigen sicher auf den Pfad der Gerechten zu geleiten.</German>
 		<Italian>La Santa Madre Chiesa si compiace dei vostri progressi nella diffusione del cristianesimo nel Nuovo Mondo. Ti offriamo quindi, per solo %d1[ICON_GOLD], di inviare un vescovo nel Nuovo Mondo per guidare i fedeli in modo sicuro sul sentiero dei giusti.</Italian>
 		<Spanish>La Santa Madre Iglesia está complacida con su progreso en la difusión del cristianismo en el Nuevo Mundo. Por lo tanto, te ofrecemos, por sólo %d1[ICON_GOLD], enviar un obispo al Nuevo Mundo para guiar a los fieles con seguridad en el camino de los justos.</Spanish>
 		<Russian>Святая Церковь довольна вашими успехами в распространении христианства в Новом Свете. Поэтому за скромную плату в %d1[ICON_GOLD] мы предлагаем направить в колонии [COLOR_HIGHLIGHT_TEXT]епископа[COLOR_REVERT], чтобы он помогал вам направлять верующих на путь праведный.</Russian>
@@ -5924,30 +5924,30 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_DONATE_CONTINENTAL_GUARD</Tag>
-		<English>You have proven to be a friend of Our colonies. Therefore, We offer you some of Our most experienced officers to train a military elite.[NEWLINE](HINT: Training will cost %d1_gold[ICON_GOLD])</English>
+		<English>You have proven to be a friend of Our colonies. Therefore, We offer you some of Our most experienced officers to train a unit of Veteran Infantrymen.[NEWLINE](HINT: Training will cost %d1_gold[ICON_GOLD])</English>
 		<French>L'expérience témoigne que vous êtes un ami de nos colonies. C'est pourquoi nous offrons à votre fière et grandissante nation quelques-uns de nos meilleurs officiers pour entraîner votre élite militaire.[NEWLINE](NOTE: l'entraînement coûtera %d1_gold[ICON_GOLD])</French>
-		<German>Ihr habt Euch als Freund Unserer Kolonien erwiesen. Daher bieten Wir an, Euch einige Unserer erfahrensten Offiziere zu schicken, damit Ihr eine militärische Elite ausbilden könnt.[NEWLINE](Hinweis: Training kostet %d1_gold[ICON_GOLD])</German>
+		<German>Ihr habt Euch als Freund Unserer Kolonien erwiesen. Daher bieten Wir an, Euch einige Unserer erfahrensten Offiziere zu schicken, damit Ihr eine Einheit Erfahrener Infanteristen ausbilden könnt.[NEWLINE](Hinweis: Die Ausbildung kostet %d1_gold[ICON_GOLD])</German>
 		<Russian>Вы доказали, что являетесь другом Наших колоний. Поэтому Мы предлагаем вам некоторых из Наших самых опытных офицеров для обучения военной элиты.[NEWLINE](ПОДСКАЗКА: обучение будет стоить %d1_gold[ICON_GOLD])</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_DONATE_MORTAR</Tag>
-		<English>We have just concluded a costly war and now must sell some of Our surplus weapons. Since you have been a friend of Our colonies, We coul sell one to you.[NEWLINE](HINT: A mortar will cost %d1_gold[ICON_GOLD])</English>
+		<English>We have just concluded a costly war and can now spare some of Our gunners. Since you have been a friend of Our colonies, We could send you one of them with his cannons.[NEWLINE](HINT: A Veteran Artilleryman will cost %d1_gold[ICON_GOLD])</English>
 		<French>Nous venons de mettre fin à une guerre fort coûteuse et nous devons vendre nos surplus militaires. Comme vous êtes montrés amical à notre égard et celui de nos colonies, nous vous proposons la vente de quelques équipements militaires.[NEWLINE](HINT: l'unité de mortier vous coûtera %d1_gold[ICON_GOLD])</French>
-		<German>Wir haben erst vor Kurzem einen kostspieligen Krieg beendet und planen, Kriegsgerät zu verkaufen. Da Ihr ein Freund Unserer Kolonien zu sein scheint, bieten Wir Euch dieses an.[NEWLINE](Hinweis: Mörser kostet %d1_gold[ICON_GOLD])</German>
+		<German>Wir haben erst vor Kurzem einen kostspieligen Krieg beendet und können nun einige Unserer Kanoniere entbehren. Da Ihr ein Freund Unserer Kolonien zu sein scheint, bieten Wir Euch einen von ihnen samt seinen Kanonen an.[NEWLINE](Hinweis: Ein Erfahrener Artillerist kostet %d1_gold[ICON_GOLD])</German>
 		<Russian>Мы только что завершили крайне дорогостоящую войну и теперь вынуждены продавать излишки оружия. Поскольку вы дружите с Нашими колониями, Мы можем продать вам что-нибудь из армейских запасов.[NEWLINE](ПОДСКАЗКА: [COLOR_HIGHLIGHT_TEXT]Мортира[COLOR_REVERT] будет стоить %d1_gold[ICON_GOLD])</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_RANGERS</Tag>
-		<English>The settlers from Our overseas possessions in America have sent Us a petition. They call for Royal troops to protect their possessions. Let these lazy fools protect their lands themselves![NEWLINE](HINT: Training and equipping rangers will cost %d1_gold[ICON_GOLD])</English>
+		<English>The settlers from Our overseas possessions in America have sent Us a petition. They call for Royal troops to protect their possessions. Let these lazy fools protect their lands themselves![NEWLINE](HINT: Training and equipping a Veteran Infantryman will cost %d1_gold[ICON_GOLD])</English>
 		<French>Une pétition provenant de vos colonies à l'intérieur des terres est arrivée à notre court. Elles demandent l'envoi de troupes royales pour assurer leur sécurité. Ces incapables ne peuvent-ils pas protéger leurs maisons seuls ?[NEWLINE](NOTE: l'entraînement de gardes-forestiers coûtera %d1_gold[ICON_GOLD])</French>
-		<German>Die Siedler aus Unseren überseeischen Besitzungen in Amerika haben Uns eine Petition übersandt. Sie rufen nach königlichen Truppen, um ihre Besitzungen zu schützen. Diese faulen Narren sollen ihre Ländereien gefälligst selbst beschützen![NEWLINE](Hinweis: Rekrutierung und Ausrüstung von Rangern kostet %d1_gold[ICON_GOLD])</German>
+		<German>Die Siedler aus Unseren überseeischen Besitzungen in Amerika haben Uns eine Petition übersandt. Sie rufen nach königlichen Truppen, um ihre Besitzungen zu schützen. Diese faulen Narren sollen ihre Ländereien gefälligst selbst beschützen![NEWLINE](Hinweis: Ausbildung und Ausrüstung eines Erfahrenen Infanteristen kosten %d1_gold[ICON_GOLD])</German>
 		<Russian>Переселенцы из Наших заморских владений в Америке прислали Нам петицию. Они призывают Королевские войска для защиты своих владений. Неужели эти ленивые дураки не в состоянии защитить свои же земли собственными силами?![NEWLINE](ПОДСКАЗКА: обучение и оснащение [COLOR_HIGHLIGHT_TEXT]Рейнджеров[COLOR_REVERT] будет стоить %d1_gold[ICON_GOLD])</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_CONQUISTADORS</Tag>
-		<English>Rumours of your war against the devilish savages are making the rounds everywhere. Guided by God's true and righteous will to bring the gold of the heathen into Christian hands, conquistadors wish to join Our cause and fight the pagans under Our command.[NEWLINE]For the small amount of %d1_gold[ICON_GOLD] We will pay for their equipment and passage to the New World.</English>
+		<English>Rumours of your war against the devilish savages are making the rounds everywhere. Guided by God's true and righteous will to bring the gold of the heathen into Christian hands, veteran soldiers wish to join Our cause and fight the pagans under Our command.[NEWLINE]For the small amount of %d1_gold[ICON_GOLD] We will pay for their equipment and passage to the New World.</English>
 		<French>Nos sujets entendent parler de votre guerre contre les païens indigènes qui vous entourent. Guidés par la seule vraie volonté divine d'amener l'or des païens en des maisn chrétiennes, certains conquistadors se sont portés volontaires pour rejoindre votre commandement.[NEWLINE]Pour le montant raisonnable de %d1_gold[ICON_GOLD], nous nous chargerons de les équiper et de vous les amener.</French>
-		<German>Gerüchte über Euren Krieg gegen die teuflischen, heidnischen Wilden machen überall die Runde. Geführt von Gottes wahrem und gerechtem Willen, das Gold dieser Wilden in christliche Hände zu bringen, möchten sich einige Konquistadoren Unserer Sache anschließen und unter Unserem Banner gegen die Wilden kämpfen.[NEWLINE]Für den geringen Betrag in Gold von %d1_gold[ICON_GOLD] werden wir ihre Ausrüstung und ihre Passage in die Neue Welt bezahlen.</German>
+		<German>Gerüchte über Euren Krieg gegen die teuflischen, heidnischen Wilden machen überall die Runde. Geführt von Gottes wahrem und gerechtem Willen, das Gold dieser Wilden in christliche Hände zu bringen, möchten sich einige erfahrene Soldaten Unserer Sache anschließen und unter Unserem Banner gegen die Wilden kämpfen.[NEWLINE]Für den geringen Betrag in Gold von %d1_gold[ICON_GOLD] werden wir ihre Ausrüstung und ihre Passage in die Neue Welt bezahlen.</German>
 		<Russian>Слухи о вашей войне против дьявольских дикарей достигли самых глухих мест Европы. Ведомые истинной и праведной волей Бога передать золото язычников в руки христиан, [COLOR_HIGHLIGHT_TEXT]конкистадоры[COLOR_REVERT] желают присоединиться к Нашему делу и сражаться с язычниками под Нашим командованием.[NEWLINE]За небольшую плату в %d1_gold[ICON_GOLD] Мы оплатим их снаряжение и перевозку в Новый Свет.</Russian>
 	</TEXT>
 	<TEXT>
@@ -6797,27 +6797,27 @@
 	</TEXT>
 	<TEXT>
 		<Tag>USER_DIPLO_ACQUIRE_MERC</Tag>
-		<English>Excellent, we can make good use of your warriors! (Hire mercenaries)</English>
+		<English>Excellent, we can make good use of your warriors! (Hire a Veteran Infantryman)</English>
 		<French>Excellent, nous pouvons utiliser vos combattants ! (Recruter des mercenaires)</French>
-		<German>Hervorragend, wir können Eure Kämpfer gut gebrauchen! (Söldner anwerben)</German>
+		<German>Hervorragend, wir können Eure Kämpfer gut gebrauchen! (Erfahrenen Infanteristen anwerben)</German>
 		<Italian>Eccellente, possiamo fare buon uso dei vostri guerrieri! (Assumere mercenari)</Italian>
 		<Spanish>¡Excelente, podemos hacer buen uso de sus guerreros! (Contratar mercenarios)</Spanish>
 		<Russian>Отлично, мы найдем применение вашим воинам! (Нанять индейцев)</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>USER_DIPLO_ACQUIRE_MERC_CHEAP</Tag>
-		<English>That's a lot for inexperienced warriors. We can give you half of that. (Recruit mercenaries at half price, 50% probability for relationship penalty of -1)</English>
+		<English>That's a lot for inexperienced warriors. We can give you half of that. (Hire a Veteran Infantryman at half price, 50% probability for relationship penalty of -1)</English>
 		<French>C'est très cher pour de la bleusaille. Nous vous en offrons la moitié. (Recrutement de mercenaires à moitié prix, 50% de chances pour une pénalité de relation de -1)</French>
-		<German>Das ist viel Gold für solche unerfahrenen Burschen. Wir geben euch die Hälfte. (Söldner zum halben Preis anwerben, 50% Wahrscheinlichkeit für Beziehungsmalus von -1)</German>
+		<German>Das ist viel Gold für solche unerfahrenen Burschen. Wir geben euch die Hälfte. (Erfahrenen Infanteristen zum halben Preis anwerben, 50% Wahrscheinlichkeit für Beziehungsmalus von -1)</German>
 		<Italian>È un sacco di oro per gente così inesperta. Vi daremo la metà. (Reclutamento di mercenari a metà prezzo, 50% di possibilità di penalità di relazione di -1)</Italian>
 		<Spanish>Es mucho oro para unos tipos tan inexpertos. Te daremos la mitad. (Reclutar mercenarios a mitad de precio, 50% de posibilidades de penalización por relación de -1)</Spanish>
 		<Russian>Это слишком много для таких неопытных воинов. Мы дадим вам половину того, что вы просите. (Нанять индейцев за полцены, 50% вероятность штрафа к отношениям в -1)</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>USER_DIPLO_ACQUIRE_MERC_CANNOT</Tag>
-		<English>A friendly offer! But not at present. (Do not recruit mercenaries)</English>
+		<English>A friendly offer! But not at present. (Do not hire a Veteran Infantryman)</English>
 		<French>Une offre généreuse ! Mais pas pour le moment. (Ne pas recruter de mercenaires)</French>
-		<German>Ein freundliches Angebot! Derzeit aber nicht. (Söldner nicht anwerben)</German>
+		<German>Ein freundliches Angebot! Derzeit aber nicht. (Erfahrenen Infanteristen nicht anwerben)</German>
 		<Italian>Un'offerta amichevole! Ma non al momento. (Non reclutare mercenari)</Italian>
 		<Spanish>¡Una oferta amistosa! Pero no en este momento. (No reclutar mercenarios)</Spanish>
 		<Russian>Чудесное предложение! Но не сейчас. (Отказаться от наемников)</Russian>
@@ -7067,9 +7067,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>USER_DIPLO_ACQUIRE_RANGERS</Tag>
-		<English>What a brilliant idea, Your Majesty! (Train Rangers)</English>
+		<English>What a brilliant idea, Your Majesty! (Train a Veteran Infantryman)</English>
 		<French>Quelle idée brillante, votre Majesté ! (Entraîner des gardes-forestiers)</French>
-		<German>Dies ist eine brilliante Idee, Eure Majestät ! (Ranger ausbilden)</German>
+		<German>Dies ist eine brillante Idee, Eure Majestät! (Erfahrenen Infanteristen ausbilden)</German>
 		<Italian>Che idea geniale, Vostra Maestà! (Rangers del treno)</Italian>
 		<Spanish>¡Qué idea tan brillante, Su Majestad! (Guardias del tren)</Spanish>
 		<Russian>Какая блестящая идея, Ваше Величество! (нанять Рейнджеров)</Russian>
@@ -7085,18 +7085,18 @@
 	</TEXT>
 	<TEXT>
 		<Tag>USER_DIPLO_ACQUIRE_CONQUISTADORS</Tag>
-		<English>We will welcome these brave fighters in the name of Christianity, Your Majesty! (Hire Conquistadors)</English>
+		<English>We will welcome these brave fighters in the name of Christianity, Your Majesty! (Hire veteran soldiers)</English>
 		<French>Nous accueillons ses combattants courageux au nom de la Chrétienté, votre Majesté ! (Engager des conquistadors)</French>
-		<German>Im Namen des Herrn heißen wir diese tapferen Kämpfer bei uns willkommen, Eure Majestät ! (Konquistadoren anwerben)</German>
+		<German>Im Namen des Herrn heißen wir diese tapferen Kämpfer bei uns willkommen, Eure Majestät! (Erfahrene Soldaten anwerben)</German>
 		<Italian>Daremo il benvenuto a questi coraggiosi combattenti in nome della cristianità, Vostra Maestà! (Noleggia i conquistatori)</Italian>
 		<Spanish>¡Daremos la bienvenida a estos valientes combatientes en nombre de la cristiandad, Su Majestad! (Contratar conquistadores)</Spanish>
 		<Russian>Мы приветствуем этих храбрых бойцов во имя христианства, Ваше Величество! (нанять Конкистадоров)</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>USER_DIPLO_NOT_ACQUIRE_CONQUISTADORS</Tag>
-		<English>Your Majesty, unfortunately we cannot afford these mercenaries at the moment.</English>
+		<English>Your Majesty, unfortunately we cannot afford these soldiers at the moment.</English>
 		<French>Votre Majesté, nous ne pouvons malheureusement pas nous offrir ces mercenaires pour le moment.</French>
-		<German>Eure Majestät, wir können uns diese Söldner bedauerlicherweise derzeit nicht leisten.</German>
+		<German>Eure Majestät, wir können uns diese Soldaten bedauerlicherweise derzeit nicht leisten.</German>
 		<Italian>Vostra Maestà, purtroppo non possiamo permetterci questi mercenari al momento.</Italian>
 		<Spanish>Su Majestad, desafortunadamente no podemos permitirnos estos mercenarios en este momento.</Spanish>
 		<Russian>Ваше Величество, к сожалению, в данный момент мы не можем позволить себе этих наемников.</Russian>
@@ -7758,9 +7758,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>AI_DIPLO_ROYAL_INTERVENTION</Tag>
-		<English>We wonder why the conflict against [COLOR_HIGHLIGHT_TEXT]%s1_other_colony[COLOR_REVERT] is taking so long. Do you require more troops? If yes, we are willing to send you a ship and two battalions for just [COLOR_HIGHLIGHT_TEXT]%d2_gold[COLOR_REVERT][ICON_GOLD]. If you prefer, we could levy a tax increase of [COLOR_HIGHLIGHT_TEXT]%d3_tax_increase%%[COLOR_REVERT] instead of the gold.</English>
+		<English>We wonder why the conflict against [COLOR_HIGHLIGHT_TEXT]%s1_other_colony[COLOR_REVERT] is taking so long. Do you require more troops? If yes, we are willing to send you a ship, a Veteran Infantryman and a Veteran Dragoon for just [COLOR_HIGHLIGHT_TEXT]%d2_gold[COLOR_REVERT][ICON_GOLD]. If you prefer, we could levy a tax increase of [COLOR_HIGHLIGHT_TEXT]%d3_tax_increase%%[COLOR_REVERT] instead of the gold.</English>
 		<French>Nous nous demandons pourquoi la guerre contre [COLOR_HIGHLIGHT_TEXT]%s1_other_colony[COLOR_REVERT] perdure. Avez-vous besoin de renforts? Si oui, nous vous donnerons un navire et deux bataillons pour [COLOR_HIGHLIGHT_TEXT]%d2_gold[COLOR_REVERT][ICON_GOLD]. Si vous le souhaitez, il est également possible de financer cette expédition via une hausse des taxes de [COLOR_HIGHLIGHT_TEXT]%d3_tax_increase%%[COLOR_REVERT].</French>
-		<German>Wir fragen uns warum der Konflikt mit [COLOR_HIGHLIGHT_TEXT]%s1_other_colony[COLOR_REVERT] so lange andauert. Benötigt ihr mehr Truppen? Falls ja, sind wir bereit euch ein Schiff und zwei ein Battallione Truppen für lediglich [COLOR_HIGHLIGHT_TEXT]%d2_gold[COLOR_REVERT][ICON_GOLD] zu überlassen. Als Alternative zu der Goldzahlung bieten wir euch eine Steuererhöhung von [COLOR_HIGHLIGHT_TEXT]%d3_tax_increase%%[COLOR_REVERT] an.</German>
+		<German>Wir fragen uns warum der Konflikt mit [COLOR_HIGHLIGHT_TEXT]%s1_other_colony[COLOR_REVERT] so lange andauert. Benötigt ihr mehr Truppen? Falls ja, sind wir bereit euch ein Schiff, einen Erfahrenen Infanteristen und einen Erfahrenen Dragoner für lediglich [COLOR_HIGHLIGHT_TEXT]%d2_gold[COLOR_REVERT][ICON_GOLD] zu überlassen. Als Alternative zu der Goldzahlung bieten wir euch eine Steuererhöhung von [COLOR_HIGHLIGHT_TEXT]%d3_tax_increase%%[COLOR_REVERT] an.</German>
 		<Russian>Мы удивляемся, почему конфликт с [COLOR_HIGHLIGHT_TEXT]%s1_other_colony[COLOR_REVERT] длится так долго. Вам нужно больше войск? Если да, Мы готовы отправить вам корабль и несколько батальонов всего за [COLOR_HIGHLIGHT_TEXT]%d2_gold[COLOR_REVERT][ICON_GOLD]. Если хотите, вместо оплаты золотом Мы можем увеличить налог на [COLOR_HIGHLIGHT_TEXT]%d3_tax_increase%%[COLOR_REVERT].</Russian>
 	</TEXT>
 	<TEXT>

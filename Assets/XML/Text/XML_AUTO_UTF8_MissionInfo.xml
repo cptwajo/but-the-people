@@ -281,13 +281,13 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_ROUTE_TO_COUNTRY_ROAD</Tag>
-		<English>Route to (country road)</English>
-		<German>Straße nach-Modus (Landstraße)</German>
+		<English>Country road to target</English>
+		<German>Landstraße bis zum Ziel</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_ROUTE_TO_COUNTRY_ROAD_HELP</Tag>
 		<English>This order causes the pioneer to build a country road to the location selected. The pioneer will follow the shortest path to the location. The pioneer wakes when it has completed the assignment.</English>
-		<German>Durch diesen Befehl wird der Pionier eine Landstraße zum angegebenen Ziel bauen. Er wird dabei den kürzesten Pfad nehmen. Wenn der Befehl ausgeführt ist wird er sich für neue Befehle melden.</German>
+		<German>Der Pionier baut eine Landstraße bis zum gewählten Ort. Er nimmt den kürzesten Weg und wartet danach wieder auf Befehle.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISSION_SENTRY</Tag>

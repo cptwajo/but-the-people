@@ -321,8 +321,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_SIR_JOHN_HARVEY_STRATEGY</Tag>
-		<English>[COLOR_TECH_TEXT]Sir John Harvey[COLOR_REVERT] brings a [LINK=UNIT_VETERAN_TOWN_GUARD]veteran town guard[\LINK] and a [LINK=UNIT_LEATHER_TAYLOR]master upholsterer[\LINK]. In the [LINK=BUILDING_LEATHER_PADDER_HOUSE]upholsterer's house[\LINK], [LINK=BUILDING_LEATHER_PADDER_SHOP]upholstery[\LINK] and [LINK=BUILDING_LEATHER_PADDER_FACTORY]upholstery works[\LINK] your colonists make 1, 2 and 3 more [LINK=YIELD_PADDED_LEATHER_COATS]lined coats[\LINK].</English>
-		<German>[COLOR_TECH_TEXT]Sir John Harvey[COLOR_REVERT] bringt eine [LINK=UNIT_VETERAN_TOWN_GUARD]Erfahrene Stadtwache[\LINK] und einen [LINK=UNIT_LEATHER_TAYLOR]Polsterermeister[\LINK]. In dem [LINK=BUILDING_LEATHER_PADDER_HOUSE]Haus des Polsterers[\LINK], der [LINK=BUILDING_LEATHER_PADDER_SHOP]Polsterei[\LINK] und der [LINK=BUILDING_LEATHER_PADDER_FACTORY]Polstermanufaktur[\LINK] stellen Ihre Kolonisten 1, 2 und 3 [LINK=YIELD_PADDED_LEATHER_COATS]Gefütterte Mäntel[\LINK] mehr her.</German>
+		<English>[COLOR_TECH_TEXT]Sir John Harvey[COLOR_REVERT] brings a [LINK=UNIT_VETERAN_INFANTRY]Veteran Infantryman[\LINK] and a [LINK=UNIT_LEATHER_TAYLOR]master upholsterer[\LINK]. In the [LINK=BUILDING_LEATHER_PADDER_HOUSE]upholsterer's house[\LINK], [LINK=BUILDING_LEATHER_PADDER_SHOP]upholstery[\LINK] and [LINK=BUILDING_LEATHER_PADDER_FACTORY]upholstery works[\LINK] your colonists make 1, 2 and 3 more [LINK=YIELD_PADDED_LEATHER_COATS]lined coats[\LINK].</English>
+		<German>[COLOR_TECH_TEXT]Sir John Harvey[COLOR_REVERT] bringt einen [LINK=UNIT_VETERAN_INFANTRY]Erfahrenen Infanteristen[\LINK] und einen [LINK=UNIT_LEATHER_TAYLOR]Polsterermeister[\LINK]. In dem [LINK=BUILDING_LEATHER_PADDER_HOUSE]Haus des Polsterers[\LINK], der [LINK=BUILDING_LEATHER_PADDER_SHOP]Polsterei[\LINK] und der [LINK=BUILDING_LEATHER_PADDER_FACTORY]Polstermanufaktur[\LINK] stellen Ihre Kolonisten 1, 2 und 3 [LINK=YIELD_PADDED_LEATHER_COATS]Gefütterte Mäntel[\LINK] mehr her.</German>
 	</TEXT>
 	<!-- JOHN_MAURICE -->
 	<TEXT>
@@ -361,8 +361,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_JOHN_MAURICE_STRATEGY</Tag>
-		<English>[COLOR_TECH_TEXT]Johann Moritz[COLOR_REVERT] brings a [LINK=UNIT_MILITIA]settler militia[\LINK] and an [LINK=UNIT_RANCHER]expert horse breeder[\LINK]. [LINK=BUILDING_STABLE]Stables[\LINK], [LINK=BUILDING_RANCH]large stables[\LINK] and the [LINK=BUILDING_HORSE_MARKET]Grand Horse Market[\LINK] breed 1, 2 and 3 more [LINK=YIELD_HORSES]horses[\LINK].</English>
-		<German>[COLOR_TECH_TEXT]Johann Moritz[COLOR_REVERT] bringt eine [LINK=UNIT_MILITIA]Siedlermiliz[\LINK] und einen [LINK=UNIT_RANCHER]Erfahrenen Pferdezüchter[\LINK]. [LINK=BUILDING_STABLE]Stallungen[\LINK], [LINK=BUILDING_RANCH]Große Stallungen[\LINK] und der [LINK=BUILDING_HORSE_MARKET]Große Pferdemarkt[\LINK] züchten 1, 2 und 3 [LINK=YIELD_HORSES]Pferde[\LINK] mehr.</German>
+		<English>[COLOR_TECH_TEXT]Johann Moritz[COLOR_REVERT] brings a [LINK=UNIT_VETERAN_INFANTRY]Veteran Infantryman[\LINK] and an [LINK=UNIT_RANCHER]expert horse breeder[\LINK]. [LINK=BUILDING_STABLE]Stables[\LINK], [LINK=BUILDING_RANCH]large stables[\LINK] and the [LINK=BUILDING_HORSE_MARKET]Grand Horse Market[\LINK] breed 1, 2 and 3 more [LINK=YIELD_HORSES]horses[\LINK].</English>
+		<German>[COLOR_TECH_TEXT]Johann Moritz[COLOR_REVERT] bringt einen [LINK=UNIT_VETERAN_INFANTRY]Erfahrenen Infanteristen[\LINK] und einen [LINK=UNIT_RANCHER]Erfahrenen Pferdezüchter[\LINK]. [LINK=BUILDING_STABLE]Stallungen[\LINK], [LINK=BUILDING_RANCH]Große Stallungen[\LINK] und der [LINK=BUILDING_HORSE_MARKET]Große Pferdemarkt[\LINK] züchten 1, 2 und 3 [LINK=YIELD_HORSES]Pferde[\LINK] mehr.</German>
 	</TEXT>
 	<!-- WILLIAM_TAILER -->
 	<TEXT>
@@ -441,8 +441,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_SAMUEL_NICHOLAS_STRATEGY</Tag>
-		<English>[COLOR_TECH_TEXT]Samuel Nicholas[COLOR_REVERT] brings a [LINK=UNIT_BRAVE_LIEUTENANT]brave lieutenant[\LINK] and an [LINK=UNIT_CAPABLE_CAPTAIN]able captain[\LINK]. The [LINK=BUILDING_TAVERN]tavern[\LINK] and its upgrades produce 1 to 4 more culture and happiness.</English>
-		<German>[COLOR_TECH_TEXT]Samuel Nicholas[COLOR_REVERT] bringt einen [LINK=UNIT_BRAVE_LIEUTENANT]Mutigen Leutnant[\LINK] und einen [LINK=UNIT_CAPABLE_CAPTAIN]Fähigen Kapitän[\LINK]. Die [LINK=BUILDING_TAVERN]Taverne[\LINK] und ihre Ausbaustufen erzeugen 1 bis 4 Kultur und Zufriedenheit mehr.</German>
+		<English>[COLOR_TECH_TEXT]Samuel Nicholas[COLOR_REVERT] brings a [LINK=UNIT_GREAT_GENERAL]great general[\LINK] and a [LINK=UNIT_GREAT_ADMIRAL]great admiral[\LINK]. The [LINK=BUILDING_TAVERN]tavern[\LINK] and its upgrades produce 1 to 4 more culture and happiness.</English>
+		<German>[COLOR_TECH_TEXT]Samuel Nicholas[COLOR_REVERT] bringt einen [LINK=UNIT_GREAT_GENERAL]Großen General[\LINK] und einen [LINK=UNIT_GREAT_ADMIRAL]Großen Admiral[\LINK]. Die [LINK=BUILDING_TAVERN]Taverne[\LINK] und ihre Ausbaustufen erzeugen 1 bis 4 Kultur und Zufriedenheit mehr.</German>
 	</TEXT>
 	<!-- JOHN_WINTHROP_THE_YOUNGER -->
 	<TEXT>
@@ -561,7 +561,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FATHER_JUAN_DE_PAREJA_STRATEGY</Tag>
-		<English>[COLOR_TECH_TEXT]Juan de Pareja[COLOR_REVERT] brings two [LINK=UNIT_MESTIZZO]mestizos[\LINK] and two [LINK=UNIT_MULATTO]mulattos[\LINK]. Indentured servants, mestizos and mulattos fight 10% better, learning by doing is 10% faster, and one more emigrant waits on the docks in Europe.</English>
-		<German>[COLOR_TECH_TEXT]Juan de Pareja[COLOR_REVERT] bringt zwei [LINK=UNIT_MESTIZZO]Mestizen[\LINK] und zwei [LINK=UNIT_MULATTO]Mulatten[\LINK]. Schuldknechte, Mestizen und Mulatten kämpfen 10 % besser, Lernen durch Arbeit geht 10 % schneller, und in Europa wartet ein Auswanderer mehr am Hafen.</German>
+		<English>[COLOR_TECH_TEXT]Juan de Pareja[COLOR_REVERT] brings four [LINK=UNIT_INDENTURED_SERVANT]indentured servants[\LINK]. Indentured servants fight 10% better, learning by doing is 10% faster, and one more emigrant waits on the docks in Europe.</English>
+		<German>[COLOR_TECH_TEXT]Juan de Pareja[COLOR_REVERT] bringt vier [LINK=UNIT_INDENTURED_SERVANT]Schuldknechte[\LINK]. Schuldknechte kämpfen 10 % besser, Lernen durch Arbeit geht 10 % schneller, und in Europa wartet ein Auswanderer mehr am Hafen.</German>
 	</TEXT>
 </Civ4GameText>

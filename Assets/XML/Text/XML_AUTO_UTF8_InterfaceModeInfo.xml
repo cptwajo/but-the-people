@@ -114,9 +114,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INTERFACEMODE_ROUTE_TO_ROAD</Tag>
-		<English>Route To Mode (simple road)</English>
+		<English>Simple road to target</English>
 		<French>Mode Route vers... (basique)</French>
-		<German>Straße nach-Modus (einfache Straße)</German>
+		<German>Einfache Straße bis zum Ziel</German>
 		<Russian>Строить дорогу до точки ([COLOR_HIGHLIGHT_TEXT]обычная дорога[COLOR_REVERT])</Russian>
 	</TEXT>
 	<TEXT>
@@ -128,16 +128,16 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INTERFACEMODE_ROUTE_TO_COUNTRY_ROAD</Tag>
-		<English>Route To Mode (country road)</English>
+		<English>Country road to target</English>
 		<French>Mode Route vers... (route de gravier)</French>
-		<German>Straße nach-Modus (Landstraße)</German>
+		<German>Landstraße bis zum Ziel</German>
 		<Russian>Строить дорогу до точки ([COLOR_HIGHLIGHT_TEXT]гравийная дорога[COLOR_REVERT])</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_INTERFACEMODE_ROUTE_TO_COUNTRY_ROAD_HELP</Tag>
-		<English>Order the unit to build country roads to the selected tile</English>
+		<English>The pioneer builds a country road to the selected tile.</English>
 		<French>Construire une route de gravier jusqu'à la case choisie.</French>
-		<German>Befehlen Sie der Einheit, Landstraßen bis zum gewählten Geländefeld zu bauen.</German>
+		<German>Der Pionier baut eine Landstraße bis zum gewählten Geländefeld.</German>
 		<Russian>Приказывает юниту строить [COLOR_HIGHLIGHT_TEXT]гравийную дорогу[COLOR_REVERT] к выбранной клетке</Russian>
 	</TEXT>
 	<TEXT>

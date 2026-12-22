@@ -14,6 +14,11 @@ import sys, os, re, glob
 root = sys.argv[1] if len(sys.argv) > 1 else '.'
 text_dir = os.path.join(root, 'Assets', 'XML', 'Text')
 
+# Casual 0.4: units and professions were merged after this script (units_apply.py). Its texts still name
+# light artillery, town guards and preachers, so a rerun would bring them back.
+if '--force' not in sys.argv:
+	sys.exit('names_apply.py is history since 0.4: it would bring back texts about removed units (--force to run it anyway)')
+
 # tag: (English or None to keep, German or None to keep)
 FIX = {
 	'TXT_KEY_PROFESSION_GOLD_MINER': ('Miner (Silver):Miners (Silver)', 'Schürfer (Silber):Schürfer (Silber)'),

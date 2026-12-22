@@ -624,39 +624,11 @@
 			<BuildingRequiredYieldModifiers/>
 			<UnitStrengthModifiers>
 				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_MILITIA</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_RANGER</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_ROYAL_LIGHT_INFANTRY</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_EUROPEAN_LINE_INFANTRY</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_ROYAL_LINE_INFANTRY</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_HESSIAN</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_CONTINENTAL_GUARD</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_LIGHT_ARTILLERY</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
@@ -665,18 +637,6 @@
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_ROYAL_ARTILLERY</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_MORTAR</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_VETERAN_CAVALRY</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_ROYAL_CAVALRY</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
@@ -812,23 +772,11 @@
 					<iModifier>-20</iModifier>
 				</ProfessionEquipmentModifier>
 				<ProfessionEquipmentModifier>
-					<ProfessionType>PROFESSION_LIGHT_ARTILLERY</ProfessionType>
-					<iModifier>-20</iModifier>
-				</ProfessionEquipmentModifier>
-				<ProfessionEquipmentModifier>
 					<ProfessionType>PROFESSION_HEAVY_ARTILLERY</ProfessionType>
 					<iModifier>-20</iModifier>
 				</ProfessionEquipmentModifier>
 				<ProfessionEquipmentModifier>
-					<ProfessionType>PROFESSION_HEAVY_CAVALRY</ProfessionType>
-					<iModifier>-20</iModifier>
-				</ProfessionEquipmentModifier>
-				<ProfessionEquipmentModifier>
 					<ProfessionType>PROFESSION_SCOUT</ProfessionType>
-					<iModifier>-20</iModifier>
-				</ProfessionEquipmentModifier>
-				<ProfessionEquipmentModifier>
-					<ProfessionType>PROFESSION_TOWN_GUARD</ProfessionType>
 					<iModifier>-20</iModifier>
 				</ProfessionEquipmentModifier>
 				<ProfessionEquipmentModifier>
@@ -2946,7 +2894,7 @@
 			<BuildingYieldChanges/>
 			<UnitMoveChanges>
 				<UnitMoveChange>
-					<UnitClass>UNITCLASS_RANGER</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iChange>1</iChange>
 				</UnitMoveChange>
 			</UnitMoveChanges>
@@ -6078,16 +6026,11 @@
 			<BuildingYieldChanges/>
 			<UnitMoveChanges>
 				<UnitMoveChange>
-					<UnitClass>UNITCLASS_MOUNTED_CONQUISTADOR</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN_DRAGOON</UnitClass>
 					<iChange>1</iChange>
 				</UnitMoveChange>
 			</UnitMoveChanges>
-			<ProfessionMoveChanges>
-				<ProfessionMoveChange>
-					<ProfessionType>PROFESSION_HEAVY_CAVALRY</ProfessionType>
-					<iChange>1</iChange>
-				</ProfessionMoveChange>
-			</ProfessionMoveChanges>
+			<ProfessionMoveChanges/>
 			<BuildingProductionModifiers/>
 			<BuildingRequiredYieldModifiers/>
 			<UnitStrengthModifiers/>
@@ -6460,7 +6403,7 @@
 					<iCombatModifier>50</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_NATIVE_MERC</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 			</UnitStrengthModifiers>
@@ -6527,14 +6470,6 @@
 			<UnitStrengthModifiers>
 				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_INDENTURED_SERVANT</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_MESTIZZO</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_MULATTO</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 			</UnitStrengthModifiers>
@@ -6676,13 +6611,13 @@
 			<YieldModifiers/>
 			<TaxYieldModifiers/>
 			<BuildingYieldChanges/>
-			<UnitMoveChanges>
-				<UnitMoveChange>
-					<UnitClass>UNITCLASS_EXPERT_SETTLER</UnitClass>
+			<UnitMoveChanges/>
+			<ProfessionMoveChanges>
+				<ProfessionMoveChange>
+					<ProfessionType>PROFESSION_SETTLER</ProfessionType>
 					<iChange>1</iChange>
-				</UnitMoveChange>
-			</UnitMoveChanges>
-			<ProfessionMoveChanges/>
+				</ProfessionMoveChange>
+			</ProfessionMoveChanges>
 			<BuildingProductionModifiers/>
 			<BuildingRequiredYieldModifiers/>
 			<UnitStrengthModifiers/>
@@ -7518,19 +7453,11 @@
 			<BuildingRequiredYieldModifiers/>
 			<UnitStrengthModifiers>
 				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_LIGHT_ARTILLERY</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_HEAVY_ARTILLERY</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_ROYAL_ARTILLERY</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_MORTAR</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 			</UnitStrengthModifiers>
@@ -7808,7 +7735,7 @@
 			<BuildingRequiredYieldModifiers/>
 			<UnitStrengthModifiers>
 				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_MILITIA</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 			</UnitStrengthModifiers>
@@ -8108,11 +8035,11 @@
 			<BuildingRequiredYieldModifiers/>
 			<UnitStrengthModifiers>
 				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_CONQUISTADOR</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_MOUNTED_CONQUISTADOR</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN_DRAGOON</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 			</UnitStrengthModifiers>
@@ -8709,11 +8636,7 @@
 			<BuildingRequiredYieldModifiers/>
 			<UnitStrengthModifiers>
 				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_HESSIAN</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_EUROPEAN_LINE_INFANTRY</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
@@ -8786,27 +8709,7 @@
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_ROYAL_LIGHT_INFANTRY</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_EUROPEAN_LINE_INFANTRY</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
 					<UnitClass>UNITCLASS_ROYAL_LINE_INFANTRY</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_CONTINENTAL_GUARD</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_VETERAN_CAVALRY</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_ROYAL_CAVALRY</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
@@ -9382,7 +9285,7 @@
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_BUCCANNEER</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 			</UnitStrengthModifiers>
@@ -10812,11 +10715,11 @@
 			<BuildingRequiredYieldModifiers/>
 			<UnitStrengthModifiers>
 				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_VETERAN_TOWN_GUARD</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_ROYAL_HALBERDIER</UnitClass>
+					<UnitClass>UNITCLASS_ROYAL_LINE_INFANTRY</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 			</UnitStrengthModifiers>
@@ -11281,11 +11184,7 @@
 			<BuildingRequiredYieldModifiers/>
 			<UnitStrengthModifiers>
 				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_SLAVE_HUNTER</UnitClass>
-					<iCombatModifier>10</iCombatModifier>
-				</UnitStrengthModifier>
-				<UnitStrengthModifier>
-					<UnitClass>UNITCLASS_SLAVE_MASTER</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 					<iCombatModifier>10</iCombatModifier>
 				</UnitStrengthModifier>
 			</UnitStrengthModifiers>

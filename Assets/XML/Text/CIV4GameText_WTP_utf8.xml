@@ -146,30 +146,30 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FAILED_MISSIONARY_SPAWNED_FROM_FAIL</Tag>
-		<English>Milord, your missionary failed to establish a mission in [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT]. The Natives almost killed him for insulting their gods. They beat him badly, leaving him broken and disillusioned.</English>
+		<English>Milord, your missionary failed to establish a mission in [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT]. The Natives almost killed him for insulting their gods. They beat him badly, and he returns to us as a Free Colonist.</English>
 		<French>Sire, notre missionnaire a échoué dans sa mission à [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT]. Même si les indigènes auraient pu le tuer pour avoir insulté leurs dieux, ils se sont contentés de le rosser si violemment qu'il en est ressorti brisé et désabusé.</French>
-		<German>Milord, Euer Missionar ist dabei gescheitert, die Ureinwohner in [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT] zu missionieren. Trotz der Beleidigung ihrer Götter haben die Ureinwohner Euren Missionar nicht getötet, sondern sie haben ihn nur schwer verprügelt, so daß er nun komplett gebrochen und desillusioniert ist.</German>
+		<German>Milord, Euer Missionar ist dabei gescheitert, die Ureinwohner in [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT] zu missionieren. Trotz der Beleidigung ihrer Götter haben die Ureinwohner Euren Missionar nicht getötet, sondern nur schwer verprügelt. Er kehrt als Freier Kolonist zu uns zurück.</German>
 		<Russian>Милорд, нашему миссионеру не удалось установить миссию в [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT]. Хотя индейцы и могли убить его за оскорбление их богов, вместо этого они, сильно избив его, выбросили за пределы деревни полностью сломленным и разочарованным.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FAILED_TRADER_SPAWNED_FROM_FAIL</Tag>
-		<English>Milord, your trader failed to establish a trading post in [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT]. He gave too much alcohol to the Natives. Some of them got drunk, and violent. He's lucky they didn't kill him.[NEWLINE][NEWLINE]They did beat him up and then stole all his goods. It's no surprise he's now broken and traumatised.</English>
+		<English>Milord, your trader failed to establish a trading post in [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT]. He gave too much alcohol to the Natives. Some of them got drunk, and violent. He's lucky they didn't kill him.[NEWLINE][NEWLINE]They did beat him up and then stole all his goods. He returns to us as a Free Colonist.</English>
 		<French>Sire, notre marchand a échoué à établir un poste commercial à [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT]. Il a donné de l'alcool aux indigènes, et l'ivresse les a rendus violent. Heureusement, ils ne l'ont pas tué; mais ils l'ont battu et dépouillé de tous ses biens. Cette mésaventure l'a ruiné financièrement et moralement.</French>
-		<German>Milord, Euer Ureinwohnerhändler ist dabei gescheitert, einen Handelsposten in [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT] zu errichten. Er gab den Männdern des Stammes Alkohol. Als sie betrunken waren wurden sie gewalttätig. Glücklicherweise haben sie ihn nicht getötet. Jedoch schlugen sie ihn und stahlen alle seine Güter. Er ist nun mittellos und traumatisiert.</German>
+		<German>Milord, Euer Ureinwohnerhändler ist dabei gescheitert, einen Handelsposten in [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT] zu errichten. Er gab den Männern des Stammes Alkohol. Als sie betrunken waren, wurden sie gewalttätig. Glücklicherweise haben sie ihn nicht getötet. Jedoch schlugen sie ihn und stahlen alle seine Güter. Er kehrt als Freier Kolonist zu uns zurück.</German>
 		<Russian>Милорд, нашему торговцу не удалось открыть торговый пост в [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT]. Он давал алкоголь мужчинам племени и когда они напивались, становились ужасно буйными. К счастью, они не убили его, но избили, отобрали все имущество и выгнали из деревни. Мы должны помочь ему восстановиться телесно и духовно.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FAILED_MISSIONARY_SPAWNED_FROM_MISSION_REPLACED</Tag>
-		<English>Milord, the Natives in [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT] have beaten and chased away your missionary. A missionary from another nation managed to replace him, after accusing him of heresy and other devilish deeds.</English>
+		<English>Milord, the Natives in [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT] have beaten and chased away your missionary. A missionary from another nation managed to replace him, after accusing him of heresy and other devilish deeds. Our man returns as a Free Colonist.</English>
 		<French>Sire, les indigènes à [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT] ont rossé et expulsé notre missionnaire. Un missionnaire issu d'une autre nation l'a remplacé, après l'avoir accusé d'hérésie et d'autres diableries.</French>
-		<German>Milord, die Ureinwohner von [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT] haben Euren Missionar mit Prügeln aus dem Dorf verjagt, nachdem ein Missionar einer anderen Nation seinen Platz eingenommen hat und ihn der Teufelsanbetung beschuldigte.</German>
+		<German>Milord, die Ureinwohner von [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT] haben Euren Missionar mit Prügeln aus dem Dorf verjagt, nachdem ein Missionar einer anderen Nation seinen Platz eingenommen hat und ihn der Teufelsanbetung beschuldigte. Unser Mann kehrt als Freier Kolonist zurück.</German>
 		<Russian>Милорд, индейцы в [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT] избили и прогнали нашего миссионера. Его место занял другой европейский миссионер, обвинив нашего в ереси и других бесовских делах.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_FAILED_TRADER_SPAWNED_FROM_TRADE_POST_REPLACED</Tag>
-		<English>Milord, the Natives in [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT] have beaten and chased away your trader. A trader from another nation managed to replace him, by giving the Natives presents and accusing our own trader of greediness.</English>
+		<English>Milord, the Natives in [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT] have beaten and chased away your trader. A trader from another nation managed to replace him, by giving the Natives presents and accusing our own trader of greediness. Our man returns as a Free Colonist.</English>
 		<French>Sire, les indigènes à [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT] ont battu et renvoyé votre marchand. Un marchand d'une autre nation est parvenu à le remplacer, en couvrant les indigènes de cadeaux et en accusant le nôtre de gloutonnerie.</French>
-		<German>Milord, die Ureinwohner von [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT] haben Euren Ureinwohnderhändler mit Prügeln aus dem Dorf verjagt. Ein anderer Ureinwohnderhändler hat ihn verdrängt indem er dem Stamm Geschenke machte und unseren Mann der Gier beschuldigte.</German>
+		<German>Milord, die Ureinwohner von [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT] haben Euren Ureinwohnerhändler mit Prügeln aus dem Dorf verjagt. Ein anderer Ureinwohnerhändler hat ihn verdrängt, indem er dem Stamm Geschenke machte und unseren Mann der Gier beschuldigte. Er kehrt als Freier Kolonist zurück.</German>
 		<Russian>Милорд, торговец из другой страны оклеветал нашего торговца в деревне [COLOR_SELECTED_TEXT]%s1_CityName[COLOR_REVERT]. Он подкупил вождей подарками и обвинил нашего торговца в обмане. Туземцы жестоко избили и прогнали нашего торговца. </Russian>
 	</TEXT>
 	<TEXT>

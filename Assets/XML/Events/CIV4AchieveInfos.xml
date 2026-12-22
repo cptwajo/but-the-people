@@ -1877,7 +1877,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_FIVE_NATIVE_MERC</Type>
 		<Description>TXT_KEY_ACHIEVE_FIVE_NATIVE_MERC</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_FIVE_NATIVE_MERC_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_FIVE_NATIVE_MERC_TEXT</BodyTextKey>
@@ -2032,7 +2032,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_FIRST_CAPABLE_CAPTAIN</Type>
 		<Description>TXT_KEY_ACHIEVE_FIRST_CAPABLE_CAPTAIN</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>1</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_FIRST_CAPABLE_CAPTAIN_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_FIRST_CAPABLE_CAPTAIN_TEXT</BodyTextKey>
@@ -2063,7 +2063,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_FIRST_BRAVE_LIEUTENANT</Type>
 		<Description>TXT_KEY_ACHIEVE_FIRST_BRAVE_LIEUTENANT</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>1</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_FIRST_BRAVE_LIEUTENANT_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_FIRST_BRAVE_LIEUTENANT_TEXT</BodyTextKey>
@@ -2552,10 +2552,6 @@
 				<UnitType>UNIT_SCOUT</UnitType>
 				<iNumber>2</iNumber>
 			</NumUnits>
-			<NumUnits>
-				<UnitType>UNIT_EXPLORADOR</UnitType>
-				<iNumber>2</iNumber>
-			</NumUnits>
 		</NumUnits>
 		<NumProfessions/>
 		<YieldProduced/>
@@ -2563,7 +2559,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_TEN_LIGHT_CANNONS</Type>
 		<Description>TXT_KEY_ACHIEVE_TEN_LIGHT_CANNONS</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_TEN_LIGHT_CANNONS_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_TEN_LIGHT_CANNONS_TEXT</BodyTextKey>
@@ -2625,7 +2621,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_FIRST_CONTINENTAL_GUARD</Type>
 		<Description>TXT_KEY_ACHIEVE_FIRST_CONTINENTAL_GUARD</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_FIRST_CONTINENTAL_GUARD_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_FIRST_CONTINENTAL_GUARD_TEXT</BodyTextKey>
@@ -2656,7 +2652,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_THREE_RANGER</Type>
 		<Description>TXT_KEY_ACHIEVE_THREE_RANGER</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_THREE_RANGER_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_THREE_RANGER_TEXT</BodyTextKey>
@@ -2687,7 +2683,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_THREE_MILITIAS</Type>
 		<Description>TXT_KEY_ACHIEVE_THREE_MILITIAS</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_THREE_MILITIAS_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_THREE_MILITIAS_TEXT</BodyTextKey>
@@ -3482,7 +3478,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_FIRST_MORTAR</Type>
 		<Description>TXT_KEY_ACHIEVE_FIRST_MORTAR</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_FIRST_MORTAR_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_FIRST_MORTAR_TEXT</BodyTextKey>
@@ -4035,7 +4031,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_THREE_HESSIAN</Type>
 		<Description>TXT_KEY_ACHIEVE_THREE_HESSIAN</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_THREE_HESSIAN_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_THREE_HESSIAN_TEXT</BodyTextKey>
@@ -4066,7 +4062,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_FIRST_REFUGEE</Type>
 		<Description>TXT_KEY_ACHIEVE_FIRST_REFUGEE</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_FIRST_REFUGEE_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_FIRST_REFUGEE_TEXT</BodyTextKey>
@@ -4097,7 +4093,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_GOVERNOR</Type>
 		<Description>TXT_KEY_ACHIEVE_GOVERNOR</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_GOVERNOR_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_GOVERNOR_TEXT</BodyTextKey>
@@ -4283,7 +4279,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_FIRST_BUCCANEER</Type>
 		<Description>TXT_KEY_ACHIEVE_FIRST_BUCCANEER</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_FIRST_BUCCANEER_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_FIRST_BUCCANEER_TEXT</BodyTextKey>
@@ -4407,7 +4403,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_FIRST_EUROPEAN_LINE_INFANTRY</Type>
 		<Description>TXT_KEY_ACHIEVE_FIRST_EUROPEAN_LINE_INFANTRY</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_FIRST_EUROPEAN_LINE_INFANTRY_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_FIRST_EUROPEAN_LINE_INFANTRY_TEXT</BodyTextKey>
@@ -4438,7 +4434,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_SECOND_CONQUISTADOR</Type>
 		<Description>TXT_KEY_ACHIEVE_SECOND_CONQUISTADOR</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_SECOND_CONQUISTADOR_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_SECOND_CONQUISTADOR_TEXT</BodyTextKey>
@@ -4535,7 +4531,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_FIRST_TOWN_GUARD</Type>
 		<Description>TXT_KEY_ACHIEVE_FIRST_TOWN_GUARD</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_FIRST_TOWN_GUARD_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_FIRST_TOWN_GUARD_TEXT</BodyTextKey>
@@ -4597,7 +4593,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_FIRST_SLAVE_HUNTER</Type>
 		<Description>TXT_KEY_ACHIEVE_FIRST_SLAVE_HUNTER</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_FIRST_SLAVE_HUNTER_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_FIRST_SLAVE_HUNTER_TEXT</BodyTextKey>
@@ -4628,7 +4624,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_FIRST_SLAVE_MASTER</Type>
 		<Description>TXT_KEY_ACHIEVE_FIRST_SLAVE_MASTER</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_FIRST_SLAVE_MASTER_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_FIRST_SLAVE_MASTER_TEXT</BodyTextKey>
@@ -4690,7 +4686,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_FIVE_FREED_SLAVES</Type>
 		<Description>TXT_KEY_ACHIEVE_FIVE_FREED_SLAVES</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_FIVE_FREED_SLAVES_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_FIVE_FREED_SLAVES_TEXT</BodyTextKey>
@@ -4938,7 +4934,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_MULATTOS</Type>
 		<Description>TXT_KEY_ACHIEVE_MULATTOS</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_MULATTOS_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_MULATTOS_TEXT</BodyTextKey>
@@ -4969,7 +4965,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_MESTIZZOS</Type>
 		<Description>TXT_KEY_ACHIEVE_MESTIZZOS</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_MESTIZZOS_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_MESTIZZOS_TEXT</BodyTextKey>
@@ -5062,7 +5058,7 @@
    <AchieveInfo>
 		<Type>ACHIEVE_COLONIAL_LINE_INFANTRY</Type>
 		<Description>TXT_KEY_ACHIEVE_COLONIAL_LINE_INFANTRY</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_COLONIAL_LINE_INFANTRY_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_COLONIAL_LINE_INFANTRY_TEXT</BodyTextKey>
@@ -5118,17 +5114,13 @@
 				<ProfessionType>PROFESSION_DRAGOON</ProfessionType>
 				<iNumber>15</iNumber>
 			</NumProfession>
-			<NumProfession>
-				<ProfessionType>PROFESSION_HEAVY_CAVALRY</ProfessionType>
-				<iNumber>15</iNumber>
-			</NumProfession>
 	    </NumProfessions>
 		<YieldProduced/>
 	</AchieveInfo>
    <AchieveInfo>
 		<Type>ACHIEVE_COLONIAL_LIGHT_ARTILLERY</Type>
 		<Description>TXT_KEY_ACHIEVE_COLONIAL_LIGHT_ARTILLERY</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_COLONIAL_LIGHT_ARTILLERY_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_COLONIAL_LIGHT_ARTILLERY_TEXT</BodyTextKey>
@@ -5211,15 +5203,7 @@
 		<NumBuildings/>
 		<NumUnits>
 			<NumUnits>
-				<UnitType>UNIT_PREACHER</UnitType>
-				<iNumber>5</iNumber>
-			</NumUnits>
-			<NumUnits>
-				<UnitType>UNIT_PRIEST</UnitType>
-				<iNumber>5</iNumber>
-			</NumUnits>
-			<NumUnits>
-				<UnitType>UNIT_RUSSIAN_PRIEST</UnitType>
+				<UnitType>UNIT_CHRISTIAN_MISSIONARY</UnitType>
 				<iNumber>5</iNumber>
 			</NumUnits>
 		</NumUnits>
@@ -5229,7 +5213,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_FIRST_BISHOP</Type>
 		<Description>TXT_KEY_ACHIEVE_FIRST_BISHOP</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_FIRST_BISHOP_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_FIRST_BISHOP_TEXT</BodyTextKey>
@@ -5260,7 +5244,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_THIRD_NOBLE</Type>
 		<Description>TXT_KEY_ACHIEVE_THIRD_NOBLE</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_THIRD_NOBLE_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_THIRD_NOBLE_TEXT</BodyTextKey>
@@ -5986,7 +5970,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_THIRD_FAILED_TRADER</Type>
 		<Description>TXT_KEY_ACHIEVE_THIRD_FAILED_TRADER</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_THIRD_FAILED_TRADER_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_THIRD_FAILED_TRADER_TEXT</BodyTextKey>
@@ -6079,7 +6063,7 @@
 	<AchieveInfo>
 		<Type>ACHIEVE_THIRD_PRISONER_OF_WAR</Type>
 		<Description>TXT_KEY_ACHIEVE_THIRD_PRISONER_OF_WAR</Description>
-		<bActive>1</bActive>
+		<bActive>0</bActive>
 		<bAfterMove>0</bAfterMove>
 		<HeaderTextKey>TXT_KEY_ACHIEVE_THIRD_PRISONER_OF_WAR_HEAD</HeaderTextKey>
 		<BodyTextKey>TXT_KEY_ACHIEVE_THIRD_PRISONER_OF_WAR_TEXT</BodyTextKey>

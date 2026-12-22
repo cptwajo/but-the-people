@@ -527,8 +527,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -1829,9 +1829,7 @@
 				<UnitsRequired>
 					<UnitClass>UNITCLASS_CONVERTED_NATIVE</UnitClass>
 					<UnitClass>UNITCLASS_VETERAN</UnitClass>
-					<UnitClass>UNITCLASS_EUROPEAN_LINE_INFANTRY</UnitClass>
 					<UnitClass>UNITCLASS_SCOUT</UnitClass>
-					<UnitClass>UNITCLASS_LIGHT_ARTILLERY</UnitClass>
 					<UnitClass>UNITCLASS_HEAVY_ARTILLERY</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
@@ -2183,8 +2181,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>1</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -2197,7 +2195,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_PRISONER_OF_WAR</UnitClass>
+					<UnitClass>UNITCLASS_CRIMINAL</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -2258,8 +2256,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>1</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -2272,7 +2270,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_PRISONER_OF_WAR</UnitClass>
+					<UnitClass>UNITCLASS_CRIMINAL</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -2428,7 +2426,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_RANGER</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -2503,7 +2501,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_CONQUISTADOR</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -7540,7 +7538,7 @@
 			<UnitTriggerConditions>
 				<UnitsRequired>
 					<UnitClass>UNITCLASS_SCOUT</UnitClass>
-					<UnitClass>UNITCLASS_NATIVE_MERC</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -7765,8 +7763,6 @@
 			<UnitTriggerConditions>
 				<UnitsRequired>
 					<UnitClass>UNITCLASS_VETERAN</UnitClass>
-					<UnitClass>UNITCLASS_EUROPEAN_LINE_INFANTRY</UnitClass>
-					<UnitClass>UNITCLASS_LIGHT_ARTILLERY</UnitClass>
 					<UnitClass>UNITCLASS_HEAVY_ARTILLERY</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>5</iNumUnits>
@@ -8059,13 +8055,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_NATIVE_MERC</UnitClass>
-					<UnitClass>UNITCLASS_HESSIAN</UnitClass>
-					<UnitClass>UNITCLASS_RANGER</UnitClass>
 					<UnitClass>UNITCLASS_VETERAN</UnitClass>
-					<UnitClass>UNITCLASS_EUROPEAN_LINE_INFANTRY</UnitClass>
-					<UnitClass>UNITCLASS_MILITIA</UnitClass>
-					<UnitClass>UNITCLASS_LIGHT_ARTILLERY</UnitClass>
 					<UnitClass>UNITCLASS_HEAVY_ARTILLERY</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
@@ -8141,13 +8131,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_NATIVE_MERC</UnitClass>
-					<UnitClass>UNITCLASS_HESSIAN</UnitClass>
-					<UnitClass>UNITCLASS_RANGER</UnitClass>
 					<UnitClass>UNITCLASS_VETERAN</UnitClass>
-					<UnitClass>UNITCLASS_EUROPEAN_LINE_INFANTRY</UnitClass>
-					<UnitClass>UNITCLASS_MILITIA</UnitClass>
-					<UnitClass>UNITCLASS_LIGHT_ARTILLERY</UnitClass>
 					<UnitClass>UNITCLASS_HEAVY_ARTILLERY</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
@@ -8223,13 +8207,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_NATIVE_MERC</UnitClass>
-					<UnitClass>UNITCLASS_HESSIAN</UnitClass>
-					<UnitClass>UNITCLASS_RANGER</UnitClass>
 					<UnitClass>UNITCLASS_VETERAN</UnitClass>
-					<UnitClass>UNITCLASS_EUROPEAN_LINE_INFANTRY</UnitClass>
-					<UnitClass>UNITCLASS_MILITIA</UnitClass>
-					<UnitClass>UNITCLASS_LIGHT_ARTILLERY</UnitClass>
 					<UnitClass>UNITCLASS_HEAVY_ARTILLERY</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
@@ -8306,13 +8284,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_NATIVE_MERC</UnitClass>
-					<UnitClass>UNITCLASS_HESSIAN</UnitClass>
-					<UnitClass>UNITCLASS_RANGER</UnitClass>
 					<UnitClass>UNITCLASS_VETERAN</UnitClass>
-					<UnitClass>UNITCLASS_EUROPEAN_LINE_INFANTRY</UnitClass>
-					<UnitClass>UNITCLASS_MILITIA</UnitClass>
-					<UnitClass>UNITCLASS_LIGHT_ARTILLERY</UnitClass>
 					<UnitClass>UNITCLASS_HEAVY_ARTILLERY</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
@@ -11570,7 +11542,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_NATIVE_MERC</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -11860,7 +11832,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_NATIVE_SLAVE</UnitClass>
+					<UnitClass>UNITCLASS_AFRICAN_SLAVE</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -12150,8 +12122,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>1000</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -12164,7 +12136,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_PREACHER</UnitClass>
+					<UnitClass>UNITCLASS_CHRISTIAN_MISSIONARY</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>2</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -12372,7 +12344,7 @@
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
-			<iMinTreasury>4000</iMinTreasury>
+			<iMinTreasury>2500</iMinTreasury>
 			<iMinPopulation>15</iMinPopulation>
 			<iMaxPopulation>0</iMaxPopulation>
 			<iMinMapLandmass>0</iMinMapLandmass>
@@ -12443,8 +12415,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Governor.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -12457,7 +12429,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_GOVERNOR</UnitClass>
+					<UnitClass>UNITCLASS_STATESMAN</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -13066,7 +13038,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_PREACHER</UnitClass>
+					<UnitClass>UNITCLASS_CHRISTIAN_MISSIONARY</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -13832,7 +13804,6 @@
 			<UnitTriggerConditions>
 				<UnitsRequired>
 					<UnitClass>UNITCLASS_AFRICAN_SLAVE</UnitClass>
-					<UnitClass>UNITCLASS_NATIVE_SLAVE</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>6</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -14224,7 +14195,6 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_NATIVE_SLAVE</UnitClass>
 					<UnitClass>UNITCLASS_AFRICAN_SLAVE</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>2</iNumUnits>
@@ -14685,8 +14655,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>2000</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>1</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -14699,7 +14669,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_NATIVE_SLAVE</UnitClass>
+					<UnitClass>UNITCLASS_AFRICAN_SLAVE</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -27304,7 +27274,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_FOOD_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_FOOD_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_FOOD_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_FOOD_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_FOOD_DONE_5</Event>
 			</Events>
 			<PrereqEvents>
@@ -27448,7 +27417,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_LUMBER_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_LUMBER_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_LUMBER_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_LUMBER_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_LUMBER_DONE_5</Event>
 			</Events>
 			<PrereqEvents>
@@ -27592,7 +27560,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_STONE_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_STONE_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_STONE_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_STONE_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_STONE_DONE_5</Event>
 			</Events>
 			<PrereqEvents>
@@ -27736,7 +27703,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_HORSES_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_HORSES_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_HORSES_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_HORSES_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_HORSES_DONE_5</Event>
 			</Events>
 			<PrereqEvents>
@@ -27880,7 +27846,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_ORE_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_ORE_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_ORE_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_ORE_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_ORE_DONE_5</Event>
 			</Events>
 			<PrereqEvents>
@@ -28024,7 +27989,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_CATTLE_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_CATTLE_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_CATTLE_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_CATTLE_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_CATTLE_DONE_5</Event>
 			</Events>
 			<PrereqEvents>
@@ -28168,7 +28132,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_SHEEP_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_SHEEP_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_SHEEP_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_SHEEP_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_SHEEP_DONE_5</Event>
 			</Events>
 			<PrereqEvents>
@@ -28312,7 +28275,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_TOOLS_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_TOOLS_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_TOOLS_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_TOOLS_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_TOOLS_DONE_5</Event>
 			</Events>
 			<PrereqEvents>
@@ -28456,7 +28418,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_GUNS_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_GUNS_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_GUNS_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_GUNS_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_GUNS_DONE_5</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_GUNS_DONE_7</Event>
 			</Events>
@@ -28601,7 +28562,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_CLOTH_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_CLOTH_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_CLOTH_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_CLOTH_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_CLOTH_DONE_5</Event>
 			</Events>
 			<PrereqEvents>
@@ -28745,7 +28705,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_SALT_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_SALT_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_SALT_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_SALT_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_SALT_DONE_5</Event>
 			</Events>
 			<PrereqEvents>
@@ -28889,7 +28848,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_SPICES_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_SPICES_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_SPICES_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_SPICES_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_SPICES_DONE_5</Event>
 			</Events>
 			<PrereqEvents>
@@ -29033,7 +28991,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_COCA_LEAVES_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_COCA_LEAVES_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_COCA_LEAVES_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_COCA_LEAVES_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_COCA_LEAVES_DONE_5</Event>
 			</Events>
 			<PrereqEvents>
@@ -29177,7 +29134,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_COTTON_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_COTTON_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_COTTON_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_COTTON_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_COTTON_DONE_5</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_COTTON_DONE_6</Event>
 			</Events>
@@ -29322,7 +29278,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_INDIGO_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_INDIGO_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_INDIGO_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_INDIGO_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_INDIGO_DONE_5</Event>
 			</Events>
 			<PrereqEvents>
@@ -29466,7 +29421,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_COFFEE_BERRIES_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_COFFEE_BERRIES_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_COFFEE_BERRIES_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_COFFEE_BERRIES_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_COFFEE_BERRIES_DONE_5</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_COFFEE_BERRIES_DONE_6</Event>
 			</Events>
@@ -29611,7 +29565,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_RED_PEPPER_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_RED_PEPPER_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_RED_PEPPER_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_RED_PEPPER_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_RED_PEPPER_DONE_5</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_RED_PEPPER_DONE_6</Event>
 			</Events>
@@ -29756,7 +29709,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_MAPLE_SIRUP_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_MAPLE_SIRUP_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_MAPLE_SIRUP_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_MAPLE_SIRUP_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_MAPLE_SIRUP_DONE_5</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_MAPLE_SIRUP_DONE_6</Event>
 			</Events>
@@ -29901,7 +29853,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_BLACK_POWDER_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_BLACK_POWDER_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_BLACK_POWDER_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_BLACK_POWDER_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_BLACK_POWDER_DONE_5</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_BLACK_POWDER_DONE_7</Event>
 			</Events>
@@ -30046,7 +29997,6 @@
 				<Event>EVENT_AFRICA_TRADE_QUEST_CANNONS_DONE_1</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_CANNONS_DONE_2</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_CANNONS_DONE_3</Event>
-				<Event>EVENT_AFRICA_TRADE_QUEST_CANNONS_DONE_4</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_CANNONS_DONE_5</Event>
 				<Event>EVENT_AFRICA_TRADE_QUEST_CANNONS_DONE_7</Event>
 			</Events>
@@ -30231,7 +30181,7 @@
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
-			<iMinTreasury>6000</iMinTreasury>
+			<iMinTreasury>2500</iMinTreasury>
 			<iMinPopulation>20</iMinPopulation>
 			<iMaxPopulation>0</iMaxPopulation>
 			<iMinMapLandmass>0</iMinMapLandmass>
@@ -30300,8 +30250,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>300</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -30314,7 +30264,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_ECCENTRIC_ARCHITECT</UnitClass>
+					<UnitClass>UNITCLASS_CARPENTER</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -30376,8 +30326,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>300</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>0</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -30390,7 +30340,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_ECCENTRIC_ARCHITECT</UnitClass>
+					<UnitClass>UNITCLASS_CARPENTER</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -30451,8 +30401,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>300</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>1</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -30465,7 +30415,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_BRAVE_LIEUTENANT</UnitClass>
+					<UnitClass>UNITCLASS_GREAT_GENERAL</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -30600,8 +30550,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>400</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>1</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -30614,7 +30564,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_BRAVE_LIEUTENANT</UnitClass>
+					<UnitClass>UNITCLASS_GREAT_GENERAL</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -30743,8 +30693,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>300</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>1</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -30757,7 +30707,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_BRAVE_LIEUTENANT</UnitClass>
+					<UnitClass>UNITCLASS_GREAT_GENERAL</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -30886,8 +30836,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>1000</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>1</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -31060,7 +31010,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_SEASONED_TRADER</UnitClass>
+					<UnitClass>UNITCLASS_EXPERT_TRADER</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -31132,7 +31082,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_SEASONED_TRADER</UnitClass>
+					<UnitClass>UNITCLASS_EXPERT_TRADER</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -31262,8 +31212,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>500</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>1</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -31276,7 +31226,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_FAILED_TRADER</UnitClass>
+					<UnitClass>UNITCLASS_COLONIST</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -31339,8 +31289,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>500</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>1</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -31353,7 +31303,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_FAILED_TRADER</UnitClass>
+					<UnitClass>UNITCLASS_COLONIST</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -31420,8 +31370,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>500</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>1</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -31434,7 +31384,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_FAILED_MISSIONARY</UnitClass>
+					<UnitClass>UNITCLASS_COLONIST</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -31603,12 +31553,8 @@
 				<UnitsRequired>
 					<UnitClass>UNITCLASS_SCOUT</UnitClass>
 					<UnitClass>UNITCLASS_INDENTURED_SERVANT</UnitClass>
-					<UnitClass>UNITCLASS_MESTIZZO</UnitClass>
-					<UnitClass>UNITCLASS_MULATTO</UnitClass>
 					<UnitClass>UNITCLASS_COLONIST</UnitClass>
 					<UnitClass>UNITCLASS_CONVERTED_NATIVE</UnitClass>
-					<UnitClass>UNITCLASS_FREED_SLAVE</UnitClass>
-					<UnitClass>UNITCLASS_EXPERT_SETTLER</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -31691,12 +31637,8 @@
 				<UnitsRequired>
 					<UnitClass>UNITCLASS_SCOUT</UnitClass>
 					<UnitClass>UNITCLASS_INDENTURED_SERVANT</UnitClass>
-					<UnitClass>UNITCLASS_MESTIZZO</UnitClass>
-					<UnitClass>UNITCLASS_MULATTO</UnitClass>
 					<UnitClass>UNITCLASS_COLONIST</UnitClass>
 					<UnitClass>UNITCLASS_CONVERTED_NATIVE</UnitClass>
-					<UnitClass>UNITCLASS_FREED_SLAVE</UnitClass>
-					<UnitClass>UNITCLASS_EXPERT_SETTLER</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -31918,8 +31860,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>1000</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>1</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -31932,7 +31874,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_FAILED_TRADER</UnitClass>
+					<UnitClass>UNITCLASS_COLONIST</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -31995,8 +31937,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/EventImages/Event_Image1.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>1000</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>1</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -32009,7 +31951,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_FAILED_MISSIONARY</UnitClass>
+					<UnitClass>UNITCLASS_COLONIST</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -32158,7 +32100,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_NOBLE</UnitClass>
+					<UnitClass>UNITCLASS_STATESMAN</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -32234,8 +32176,6 @@
 			<UnitTriggerConditions>
 				<UnitsRequired>
 					<UnitClass>UNITCLASS_STATESMAN</UnitClass>
-					<UnitClass>UNITCLASS_NOBLE</UnitClass>
-					<UnitClass>UNITCLASS_GOVERNOR</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>20</iNumUnits>
 				<iNumUnitsGlobal>20</iNumUnitsGlobal>
@@ -32397,7 +32337,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_EUROPEAN_LINE_INFANTRY</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>15</iNumUnits>
 				<iNumUnitsGlobal>15</iNumUnitsGlobal>
@@ -32545,7 +32485,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_EUROPEAN_LINE_INFANTRY</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>15</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -32618,7 +32558,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_EUROPEAN_LINE_INFANTRY</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>5</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -32694,7 +32634,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_EUROPEAN_LINE_INFANTRY</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>5</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -32769,7 +32709,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_EUROPEAN_LINE_INFANTRY</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>5</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -32844,7 +32784,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_EUROPEAN_LINE_INFANTRY</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>5</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -32919,7 +32859,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_EUROPEAN_LINE_INFANTRY</UnitClass>
+					<UnitClass>UNITCLASS_VETERAN</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>5</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -33625,7 +33565,6 @@
 			<UnitTriggerConditions>
 				<UnitsRequired>
 					<UnitClass>UNITCLASS_VETERAN_DRAGOON</UnitClass>
-					<UnitClass>UNITCLASS_VETERAN_CAVALRY</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>15</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -33696,7 +33635,6 @@
 			<UnitTriggerConditions>
 				<UnitsRequired>
 					<UnitClass>UNITCLASS_VETERAN</UnitClass>
-					<UnitClass>UNITCLASS_EUROPEAN_LINE_INFANTRY</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>25</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -34069,8 +34007,8 @@
 			<bTutorial>0</bTutorial>
 			<bSinglePlayer>0</bSinglePlayer>
 			<EventArt>,Art/achievements/many_crosses.dds</EventArt>
-			<iPercentGamesActive>100</iPercentGamesActive>
-			<iWeight>-1</iWeight>
+			<iPercentGamesActive>0</iPercentGamesActive>
+			<iWeight>0</iWeight>
 			<bProbabilityUnitMultiply>1</bProbabilityUnitMultiply>
 			<bProbabilityBuildingMultiply>0</bProbabilityBuildingMultiply>
 			<eCivic>NONE</eCivic>
@@ -34083,7 +34021,7 @@
 			<eMinDifficulty>NONE</eMinDifficulty>
 			<UnitTriggerConditions>
 				<UnitsRequired>
-					<UnitClass>UNITCLASS_FAILED_MISSIONARY</UnitClass>
+					<UnitClass>UNITCLASS_COLONIST</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>2</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>
@@ -34102,7 +34040,7 @@
 			<RequirementLists>
 				<RequiredUnitList>
 					<RequiredUnit>
-						<RequiredUnitClass>UNITCLASS_FAILED_MISSIONARY</RequiredUnitClass>
+						<RequiredUnitClass>UNITCLASS_COLONIST</RequiredUnitClass>
 						<iRequiredCount>2</iRequiredCount>
 						<bCountCitizens>0</bCountCitizens>
 						<bCountUnitsOnMap>1</bCountUnitsOnMap>
@@ -34317,7 +34255,6 @@
 			<UnitTriggerConditions>
 				<UnitsRequired>
 					<UnitClass>UNITCLASS_VETERAN_DRAGOON</UnitClass>
-					<UnitClass>UNITCLASS_VETERAN_CAVALRY</UnitClass>
 				</UnitsRequired>
 				<iNumUnits>1</iNumUnits>
 				<iNumUnitsGlobal>0</iNumUnitsGlobal>

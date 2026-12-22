@@ -676,7 +676,7 @@ bool CvSelectionGroup::canStartMission(int iMission, int iData1, int iData2, CvP
 
 		case MISSION_ROUTE_TO_COUNTRY_ROAD:
 			{
-				if (!(pPlot->at(iData1, iData2)) || canBuildRoute(pPlot, ROUTE_COUNTRY_ROAD))
+				if (!(pPlot->at(iData1, iData2)) || getBestBuildRouteBuild(pPlot, ROUTE_COUNTRY_ROAD) != NO_BUILD)
 				{
 					return true;
 				}
@@ -1294,7 +1294,8 @@ void CvSelectionGroup::continueMission(int iSteps)
 			case MISSION_ROUTE_TO_COUNTRY_ROAD:
 				if (at(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
 				{
-					if (!canBuildRoute(plot(), ROUTE_COUNTRY_ROAD))
+					// Casual 0.4: a bare plot needs the path first, so ask for any step up to the country road
+					if (getBestBuildRouteBuild(plot(), ROUTE_COUNTRY_ROAD) == NO_BUILD && !isRouteGoldMissing(plot(), ROUTE_COUNTRY_ROAD))
 					{
 						bDone = true;
 					}
@@ -3049,6 +3050,39 @@ bool CvSelectionGroup::groupPathTo(int iX, int iY, int iFlags)
 }
 
 
+// Casual 0.4: true if the group would build a route up to ePreferredRoute here, but the player lacks the gold
+bool CvSelectionGroup::isRouteGoldMissing(const CvPlot* pPlot, RouteTypes ePreferredRoute) const
+{
+	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
+	for (CLLNode<IDInfo>* pUnitNode = headUnitNode(); pUnitNode != NULL; pUnitNode = nextUnitNode(pUnitNode))
+	{
+		const CvUnit* pLoopUnit = ::getUnit(pUnitNode->m_data);
+		if (pLoopUnit == NULL)
+		{
+			continue;
+		}
+		for (BuildTypes eLoopBuild = FIRST_BUILD; eLoopBuild < NUM_BUILD_TYPES; ++eLoopBuild)
+		{
+			const CvBuildInfo& kBuild = GC.getBuildInfo(eLoopBuild);
+			if (!kBuild.isRoute())
+			{
+				continue;
+			}
+			const RouteTypes eRoute = (RouteTypes)kBuild.getRoute();
+			if (eRoute != ePreferredRoute && eRoute != ROUTE_RAFT_STATION && GC.getRouteInfo(ePreferredRoute).getValue() <= GC.getRouteInfo(eRoute).getValue())
+			{
+				continue;
+			}
+			if (pLoopUnit->canBuild(pPlot, eLoopBuild, true) && pPlot->canBuild(eLoopBuild, getOwnerINLINE(), false)
+				&& std::max(0, kOwner.getGold()) < kOwner.getBuildCost(pPlot, eLoopBuild))
+			{
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
 // Returns true if move was made... --> WTP, jooe, 2023-04-17: really?
 bool CvSelectionGroup::groupRouteTo(int iX, int iY, int iFlags, RouteTypes ePreferredRoute)
 {
@@ -3060,6 +3094,14 @@ bool CvSelectionGroup::groupRouteTo(int iX, int iY, int iFlags, RouteTypes ePref
 		{
 			groupBuild(eBestBuild);
 			return true;
+		}
+		// Casual 0.4: a road to a target must not get gaps: without gold the pioneers of a human player stop and report
+		if (isHuman() && !isAutomated() && isRouteGoldMissing(pPlot, ePreferredRoute))
+		{
+			const CvUnit* pHeadUnit = getHeadUnit();
+			gDLL->UI().addPlayerMessage(getOwnerINLINE(), true, GC.getEVENT_MESSAGE_TIME(), gDLL->getText("TXT_KEY_CASUAL_ROUTE_NO_GOLD"), "AS2D_DEAL_CANCELLED",
+				MESSAGE_TYPE_INFO, pHeadUnit != NULL ? pHeadUnit->getButton() : NULL, COLOR_WARNING_TEXT, pPlot->getX_INLINE(), pPlot->getY_INLINE(), true, true);
+			return false;
 		}
 	}
 

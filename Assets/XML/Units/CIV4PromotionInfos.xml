@@ -6310,15 +6310,7 @@
 			<FeatureDefenses/>
 			<UnitClassAttackMods>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_LIGHT_ARTILLERY</UnitClassType>
-					<iUnitClassMod>10</iUnitClassMod>
-				</UnitClassAttackMod>
-				<UnitClassAttackMod>
 					<UnitClassType>UNITCLASS_HEAVY_ARTILLERY</UnitClassType>
-					<iUnitClassMod>10</iUnitClassMod>
-				</UnitClassAttackMod>
-				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_MORTAR</UnitClassType>
 					<iUnitClassMod>10</iUnitClassMod>
 				</UnitClassAttackMod>
 			</UnitClassAttackMods>
@@ -6403,15 +6395,7 @@
 			<FeatureDefenses/>
 			<UnitClassAttackMods>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_LIGHT_ARTILLERY</UnitClassType>
-					<iUnitClassMod>20</iUnitClassMod>
-				</UnitClassAttackMod>
-				<UnitClassAttackMod>
 					<UnitClassType>UNITCLASS_HEAVY_ARTILLERY</UnitClassType>
-					<iUnitClassMod>20</iUnitClassMod>
-				</UnitClassAttackMod>
-				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_MORTAR</UnitClassType>
 					<iUnitClassMod>20</iUnitClassMod>
 				</UnitClassAttackMod>
 			</UnitClassAttackMods>
@@ -6524,15 +6508,7 @@
 			<FeatureDefenses/>
 			<UnitClassAttackMods>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_LIGHT_ARTILLERY</UnitClassType>
-					<iUnitClassMod>20</iUnitClassMod>
-				</UnitClassAttackMod>
-				<UnitClassAttackMod>
 					<UnitClassType>UNITCLASS_HEAVY_ARTILLERY</UnitClassType>
-					<iUnitClassMod>20</iUnitClassMod>
-				</UnitClassAttackMod>
-				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_MORTAR</UnitClassType>
 					<iUnitClassMod>20</iUnitClassMod>
 				</UnitClassAttackMod>
 			</UnitClassAttackMods>
@@ -7782,10 +7758,6 @@
 					<iUnitClassMod>20</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_NATIVE_SLAVE</UnitClassType>
-					<iUnitClassMod>20</iUnitClassMod>
-				</UnitClassAttackMod>
-				<UnitClassAttackMod>
 					<UnitClassType>UNITCLASS_AFRICAN_SLAVE</UnitClassType>
 					<iUnitClassMod>20</iUnitClassMod>
 				</UnitClassAttackMod>
@@ -7809,10 +7781,6 @@
 				</UnitClassDefenseMod>
 				<UnitClassDefenseMod>
 					<UnitClassType>UNITCLASS_INDENTURED_SERVANT</UnitClassType>
-					<iUnitClassMod>20</iUnitClassMod>
-				</UnitClassDefenseMod>
-				<UnitClassDefenseMod>
-					<UnitClassType>UNITCLASS_NATIVE_SLAVE</UnitClassType>
 					<iUnitClassMod>20</iUnitClassMod>
 				</UnitClassDefenseMod>
 				<UnitClassDefenseMod>
@@ -7900,10 +7868,6 @@
 					<iUnitClassMod>20</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_NATIVE_SLAVE</UnitClassType>
-					<iUnitClassMod>20</iUnitClassMod>
-				</UnitClassAttackMod>
-				<UnitClassAttackMod>
 					<UnitClassType>UNITCLASS_AFRICAN_SLAVE</UnitClassType>
 					<iUnitClassMod>20</iUnitClassMod>
 				</UnitClassAttackMod>
@@ -7927,10 +7891,6 @@
 				</UnitClassDefenseMod>
 				<UnitClassDefenseMod>
 					<UnitClassType>UNITCLASS_INDENTURED_SERVANT</UnitClassType>
-					<iUnitClassMod>20</iUnitClassMod>
-				</UnitClassDefenseMod>
-				<UnitClassDefenseMod>
-					<UnitClassType>UNITCLASS_NATIVE_SLAVE</UnitClassType>
 					<iUnitClassMod>20</iUnitClassMod>
 				</UnitClassDefenseMod>
 				<UnitClassDefenseMod>
@@ -8018,10 +7978,6 @@
 					<iUnitClassMod>20</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_NATIVE_SLAVE</UnitClassType>
-					<iUnitClassMod>20</iUnitClassMod>
-				</UnitClassAttackMod>
-				<UnitClassAttackMod>
 					<UnitClassType>UNITCLASS_AFRICAN_SLAVE</UnitClassType>
 					<iUnitClassMod>20</iUnitClassMod>
 				</UnitClassAttackMod>
@@ -8045,10 +8001,6 @@
 				</UnitClassDefenseMod>
 				<UnitClassDefenseMod>
 					<UnitClassType>UNITCLASS_INDENTURED_SERVANT</UnitClassType>
-					<iUnitClassMod>20</iUnitClassMod>
-				</UnitClassDefenseMod>
-				<UnitClassDefenseMod>
-					<UnitClassType>UNITCLASS_NATIVE_SLAVE</UnitClassType>
 					<iUnitClassMod>20</iUnitClassMod>
 				</UnitClassDefenseMod>
 				<UnitClassDefenseMod>
@@ -8136,10 +8088,6 @@
 					<iUnitClassMod>10</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_NATIVE_SLAVE</UnitClassType>
-					<iUnitClassMod>10</iUnitClassMod>
-				</UnitClassAttackMod>
-				<UnitClassAttackMod>
 					<UnitClassType>UNITCLASS_AFRICAN_SLAVE</UnitClassType>
 					<iUnitClassMod>10</iUnitClassMod>
 				</UnitClassAttackMod>
@@ -8163,10 +8111,6 @@
 				</UnitClassDefenseMod>
 				<UnitClassDefenseMod>
 					<UnitClassType>UNITCLASS_INDENTURED_SERVANT</UnitClassType>
-					<iUnitClassMod>10</iUnitClassMod>
-				</UnitClassDefenseMod>
-				<UnitClassDefenseMod>
-					<UnitClassType>UNITCLASS_NATIVE_SLAVE</UnitClassType>
 					<iUnitClassMod>10</iUnitClassMod>
 				</UnitClassDefenseMod>
 				<UnitClassDefenseMod>
@@ -8254,10 +8198,6 @@
 					<iUnitClassMod>10</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_NATIVE_SLAVE</UnitClassType>
-					<iUnitClassMod>10</iUnitClassMod>
-				</UnitClassAttackMod>
-				<UnitClassAttackMod>
 					<UnitClassType>UNITCLASS_AFRICAN_SLAVE</UnitClassType>
 					<iUnitClassMod>10</iUnitClassMod>
 				</UnitClassAttackMod>
@@ -8281,10 +8221,6 @@
 				</UnitClassDefenseMod>
 				<UnitClassDefenseMod>
 					<UnitClassType>UNITCLASS_INDENTURED_SERVANT</UnitClassType>
-					<iUnitClassMod>10</iUnitClassMod>
-				</UnitClassDefenseMod>
-				<UnitClassDefenseMod>
-					<UnitClassType>UNITCLASS_NATIVE_SLAVE</UnitClassType>
 					<iUnitClassMod>10</iUnitClassMod>
 				</UnitClassDefenseMod>
 				<UnitClassDefenseMod>
@@ -8372,10 +8308,6 @@
 					<iUnitClassMod>10</iUnitClassMod>
 				</UnitClassAttackMod>
 				<UnitClassAttackMod>
-					<UnitClassType>UNITCLASS_NATIVE_SLAVE</UnitClassType>
-					<iUnitClassMod>10</iUnitClassMod>
-				</UnitClassAttackMod>
-				<UnitClassAttackMod>
 					<UnitClassType>UNITCLASS_AFRICAN_SLAVE</UnitClassType>
 					<iUnitClassMod>10</iUnitClassMod>
 				</UnitClassAttackMod>
@@ -8399,10 +8331,6 @@
 				</UnitClassDefenseMod>
 				<UnitClassDefenseMod>
 					<UnitClassType>UNITCLASS_INDENTURED_SERVANT</UnitClassType>
-					<iUnitClassMod>10</iUnitClassMod>
-				</UnitClassDefenseMod>
-				<UnitClassDefenseMod>
-					<UnitClassType>UNITCLASS_NATIVE_SLAVE</UnitClassType>
 					<iUnitClassMod>10</iUnitClassMod>
 				</UnitClassDefenseMod>
 				<UnitClassDefenseMod>

@@ -339,30 +339,30 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BOUGHT_NOBLE</Tag>
-		<English>Milord, the [COLOR_UNIT_TEXT]famous noble[COLOR_REVERT] has arrived in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</English>
+		<English>Milord, the [COLOR_UNIT_TEXT]elder statesman[COLOR_REVERT] has arrived in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</English>
 		<French>Sire, le [COLOR_UNIT_TEXT]Noble célèbre[COLOR_REVERT] est arrivé à [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</French>
-		<German>Milord, der [COLOR_UNIT_TEXT]berühmte Edelmann[COLOR_REVERT] ist in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] angekommen.</German>
+		<German>Milord, der [COLOR_UNIT_TEXT]Weise Staatsmann[COLOR_REVERT] ist in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] angekommen.</German>
 		<Russian>Милорд, [COLOR_UNIT_TEXT]потомственный дворянин[COLOR_REVERT] прибыл в [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_TRAINED_RANGERS</Tag>
-		<English>Milord, a new unit of [COLOR_UNIT_TEXT]rangers[COLOR_REVERT] awaits your commands in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</English>
+		<English>Milord, a [COLOR_UNIT_TEXT]Veteran Infantryman[COLOR_REVERT] awaits your commands in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</English>
 		<French>Sire, une nouvelle unité de [COLOR_UNIT_TEXT]gardes-forestiers[COLOR_REVERT] attend vos ordres à [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</French>
-		<German>Milord, eine neue Einheit [COLOR_UNIT_TEXT]Ranger[COLOR_REVERT] erwartet Ihre Befehle in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</German>
+		<German>Milord, ein [COLOR_UNIT_TEXT]Erfahrener Infanterist[COLOR_REVERT] erwartet Eure Befehle in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</German>
 		<Russian>Милорд, новый отряд [COLOR_UNIT_TEXT]рейнджеров[COLOR_REVERT] ожидает ваших приказов в [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_HIRED_CONQUISTADORS</Tag>
-		<English>Milord, the [COLOR_UNIT_TEXT]conquistadors[COLOR_REVERT] from Europe have arrived in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</English>
+		<English>Milord, the [COLOR_UNIT_TEXT]veteran soldiers[COLOR_REVERT] from Europe have arrived in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</English>
 		<French>Sire, les [COLOR_UNIT_TEXT]conquistadors[COLOR_REVERT] venus d'Europe sont arrivés à [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</French>
-		<German>Milord, die [COLOR_UNIT_TEXT]Konquistadoren[COLOR_REVERT] aus Europe sind in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] ausgeschifft worden.</German>
+		<German>Milord, die [COLOR_UNIT_TEXT]erfahrenen Soldaten[COLOR_REVERT] aus Europa sind in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] ausgeschifft worden.</German>
 		<Russian>Милорд, [COLOR_UNIT_TEXT]конкистадоры[COLOR_REVERT] из Европы прибыли в [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BOUGHT_NATIVE_SLAVE</Tag>
-		<English>Milord, the [COLOR_UNIT_TEXT]Native slaves[COLOR_REVERT] we bought have been delivered to [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</English>
+		<English>Milord, the [COLOR_UNIT_TEXT]slaves[COLOR_REVERT] we bought have been delivered to [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</English>
 		<French>Sire, les [COLOR_UNIT_TEXT]esclaves indigènes[COLOR_REVERT] que nous avons achetés sont arrivés à [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</French>
-		<German>Milord, die [COLOR_UNIT_TEXT]Versklavten Ureinwohner[COLOR_REVERT], die wir gekauft haben, wurden nach [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] gebracht.</German>
+		<German>Milord, die [COLOR_UNIT_TEXT]Sklaven[COLOR_REVERT], die wir gekauft haben, wurden nach [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] gebracht.</German>
 		<Italian>I nativi schiavi che abbiamo comprato sono stati consegnati a %s1_city, Mylord.</Italian>
 		<Spanish>Los esclavos nativos compramos han sido entregados a %s1_city, Mylord.</Spanish>
 		<Russian>Милорд, купленные нами [COLOR_UNIT_TEXT]туземные рабы[COLOR_REVERT] были доставлены в [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</Russian>
@@ -378,16 +378,16 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACQUIRED_CONTINENTAL_GUARD</Tag>
-		<English>Milord, with the help of our European allies, we have successfully trained a [COLOR_UNIT_TEXT]Continental Guard[COLOR_REVERT] in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</English>
+		<English>Milord, with the help of our European allies, we have successfully trained a [COLOR_UNIT_TEXT]Veteran Infantryman[COLOR_REVERT] in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</English>
 		<French>Seigneur, avec l'aide de nos alliés européens, nous avons formé avec succès une [COLOR_UNIT_TEXT]garde continentale[COLOR_REVERT] à  [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</French>
-		<German>Milord, mit der Hilfe unserer europäischen Alliierten haben wir erfolgreich eine [COLOR_UNIT_TEXT]Kontinentalgarde[COLOR_REVERT] in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] ausgebildet.</German>
+		<German>Milord, mit der Hilfe unserer europäischen Alliierten haben wir erfolgreich einen [COLOR_UNIT_TEXT]Erfahrenen Infanteristen[COLOR_REVERT] in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] ausgebildet.</German>
 		<Russian>Милорд, благодаря помощи наших европейских союзников в [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] мы успешно обучили [COLOR_UNIT_TEXT]континентальную гвардию[COLOR_REVERT].</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_ACQUIRED_MORTAR</Tag>
-		<English>Milord, the [COLOR_UNIT_TEXT]mortar[COLOR_REVERT] we have bought from our European allies has arrived in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</English>
+		<English>Milord, the [COLOR_UNIT_TEXT]Veteran Artilleryman[COLOR_REVERT] we have hired from our European allies has arrived in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</English>
 		<French>Sire, le [COLOR_UNIT_TEXT]mortier[COLOR_REVERT] que nous avons acheté à nos alliés européens sont arrivés à [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</French>
-		<German>Milord, der [COLOR_UNIT_TEXT]Mörser[COLOR_REVERT], den wir von unseren europäischen Alliierten gekauft haben, ist nach [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] geliefert worden.</German>
+		<German>Milord, der [COLOR_UNIT_TEXT]Erfahrene Artillerist[COLOR_REVERT], den wir von unseren europäischen Alliierten angeworben haben, ist in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] eingetroffen.</German>
 		<Russian>Милорд, [COLOR_UNIT_TEXT]мортира[COLOR_REVERT], купленная у наших европейских союзников, прибыла в [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</Russian>
 	</TEXT>
 	<TEXT>
@@ -470,9 +470,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_SEE_RANGER</Tag>
-		<English>[ICON_BULLET]Can see rangers.</English>
+		<English>[ICON_BULLET]Can see hidden soldiers.</English>
 		<French>[ICON_BULLET]Peut voir les gardes-forestiers.</French>
-		<German>[ICON_BULLET]Kann Ranger sehen.</German>
+		<German>[ICON_BULLET]Kann versteckte Soldaten sehen.</German>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNIT_COASTAL_TRANSPORT_STRATEGY</Tag>
@@ -544,9 +544,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BOUGHT_BISHOP</Tag>
-		<English>Milord, the newly appointed [COLOR_UNIT_TEXT]bishop[COLOR_REVERT] has arrived in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</English>
+		<English>Milord, the [COLOR_UNIT_TEXT]experienced missionary[COLOR_REVERT] has arrived in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</English>
 		<French>Seigneur, le nouvel [COLOR_UNIT_TEXT]évêque[COLOR_REVERT] est arrivé à [COLOR_SELECTED_TEXT]%s1_city.[COLOR_REVERT]</French>
-		<German>Milord, der neu ernannte [COLOR_UNIT_TEXT]Bischof[COLOR_REVERT] ist in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] eingetroffen.</German>
+		<German>Milord, der [COLOR_UNIT_TEXT]Erfahrene Missionar[COLOR_REVERT] ist in [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] eingetroffen.</German>
 		<Russian>Милорд, новый [COLOR_UNIT_TEXT]епископ[COLOR_REVERT] прибыл в [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT].</Russian>
 	</TEXT>
 	<TEXT>
@@ -1329,9 +1329,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CITY_LEVIED_MILITIA_FOR_PROTECTION</Tag>
-		<English>Milord, the city [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] has levied a [COLOR_UNIT_TEXT]settler's militia[COLOR_REVERT] because they felt unprotected.[NEWLINE]To do so, they have taken food from the storage and money from the treasury.</English>
+		<English>Milord, the city [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] has armed a [COLOR_UNIT_TEXT]Free Colonist[COLOR_REVERT] with guns because the citizens felt unprotected.[NEWLINE]To do so, they have taken food from the storage and money from the treasury.</English>
 		<French>Sire, la ville de [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] a levé [COLOR_UNIT_TEXT]une milice coloniale[COLOR_REVERT] à partir de simples colons car ils ne se sentaient pas protégés.[NEWLINE]À cette fin, ils se sont servis en nourriture et en argent.</French>
-		<German>Milord, die Stadt [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] hat eine [COLOR_UNIT_TEXT]Siedlermiliz[COLOR_REVERT] ausgehoben, weil sie sich unzureichend geschützt fühlte.[NEWLINE]Dafür haben sie Nahrung aus den Lagern und Gold aus der Schatzkammer entnommen.</German>
+		<German>Milord, die Stadt [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] hat einen [COLOR_UNIT_TEXT]Freien Kolonisten[COLOR_REVERT] als Infanteristen bewaffnet, weil sie sich unzureichend geschützt fühlte.[NEWLINE]Dafür haben sie Nahrung aus den Lagern und Gold aus der Schatzkammer entnommen.</German>
 		<Russian>Милорд! Жители города [COLOR_SELECTED_TEXT]%s1_city[COLOR_REVERT] чувствовали себя беззащитными и потому сами организовали отряд [COLOR_UNIT_TEXT]вооруженных колонистов[COLOR_REVERT]. [NEWLINE]Для обеспечения отряда они взяли еду со склада и деньги из казны города.</Russian>
 	</TEXT>
 	<TEXT>
@@ -1371,16 +1371,16 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CHURCH_REWARD_MISSIONARY</Tag>
-		<English>[NEWLINE]A missionary hearing those words has spontaneously decided to join your cause.</English>
+		<English>[NEWLINE]An experienced missionary hearing those words has spontaneously decided to join your cause.</English>
 		<French>[NEWLINE]Un missionnaire ayant eu échos de la nouvelle a décidé de se joindre à votre cause.</French>
-		<German>[NEWLINE]Ein Missionar, der diese Worte hörte, hat spontan entschieden, sich Eurer Sache anzuschliessen.</German>
+		<German>[NEWLINE]Ein erfahrener Missionar, der diese Worte hörte, hat spontan entschieden, sich Eurer Sache anzuschliessen.</German>
 		<Russian>[NEWLINE]Услышав об этом, миссионер решил присоединиться к нашему делу.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_PAYED_CHURCH_REWARD_PREACHER</Tag>
-		<English>[NEWLINE]A preacher hearing those words has spontaneously decided to join your cause.</English>
+		<English>[NEWLINE]An experienced missionary hearing those words has spontaneously decided to join your cause.</English>
 		<French>[NEWLINE]Un prêtre ayant eu échos de la nouvelle a décidé de se joindre à votre cause.</French>
-		<German>[NEWLINE]Ein Prediger, der diese Worte hörte, hat spontan entschieden, sich Eurer Sache anzuschliessen.</German>
+		<German>[NEWLINE]Ein erfahrener Missionar, der diese Worte hörte, hat spontan entschieden, sich Eurer Sache anzuschliessen.</German>
 		<Russian>[NEWLINE]Услышав об этом, проповедник решил присоединиться к нашему делу.</Russian>
 	</TEXT>
 	<TEXT>

@@ -1119,9 +1119,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_YIELD_USAGE_CONSTRUCTION_UNITS</Tag>
-		<English>Needed to build %d1 units (ships, wagons, artillery)</English>
+		<English>Needed to build %d1 units (ships, wagons)</English>
 		<French>Needed to build %d1 units (ships, wagons, artillery)</French>
-		<German>Gebraucht für den Bau von %d1 Einheiten (Schiffe, Wagen, Artillerie)</German>
+		<German>Gebraucht für den Bau von %d1 Einheiten (Schiffe, Wagen)</German>
 		<Italian>Needed to build %d1 units (ships, wagons, artillery)</Italian>
 		<Spanish>Needed to build %d1 units (ships, wagons, artillery)</Spanish>
 	</TEXT>
@@ -2002,16 +2002,16 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CHIEF_FAILED_MISSIONARY</Tag>
-		<English>Just last spring one of your black robes came to us. But he was rude and insulted our ancestors' spirits. So we had to beat and tie him. Take him with you. (Receive a disillusioned missionary)</English>
+		<English>Just last spring one of your black robes came to us. But he was rude and insulted our ancestors' spirits. So we had to beat and tie him. Take him with you. (Receive a Free Colonist)</English>
 		<French>Au printemps derniers, un de vos hommes-corbeaux. Mais il s'est montré rustre et a insulté les esprits de nos ancêtres. Nous avons donc du le tabasser et le ligoter. Prenez-le avec vous(Recevez un missionnaire désabusé).</French>
-		<German>Im letzten Frühjahr kam bereits einer eurer Schwarzroben zu uns. Aber er war unhöflich und beleidigte die Geister unserer Ahnen. Wir mussten ihn schlagen und fesseln. Nehmt ihn mit euch. (Desillusionierten Missionar erhalten)</German>
+		<German>Im letzten Frühjahr kam bereits einer eurer Schwarzroben zu uns. Aber er war unhöflich und beleidigte die Geister unserer Ahnen. Wir mussten ihn schlagen und fesseln. Nehmt ihn mit euch. (Freien Kolonisten erhalten)</German>
 		<Russian>Буквально прошлой весной к нам пришла одна из ваших черных мантий. Но он был груб и к тому же оскорблял наших предков. Так что нам пришлось немного побить его и связать. Возьми его с собой, пока он еще жив. (Забрать разочаровавшегося миссионера)</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CHIEF_FAILED_TRADER</Tag>
-		<English>Just last spring one of your traders came to us. But he was trading evil water for our goods and our men became possessed by evil spirits. Our women then became angry and beat him up. Take him with you. (Receive a failed trader)</English>
+		<English>Just last spring one of your traders came to us. But he was trading evil water for our goods and our men became possessed by evil spirits. Our women then became angry and beat him up. Take him with you. (Receive a Free Colonist)</English>
 		<French>Au printemps dernier, un de vos marchands vint chez nous. Mais il chercha à vendre de l'eau méchante et nos hommes furent possedé par de mauvais esprits. Nos femmes se mirent en colère et le rossèrent. Prenez-le avec vous (Recevez unn marchand en banqueroute)</French>
-		<German>Im letzten Frühjahr kam bereits einer eurer Händler zu uns. Aber er tauschte schlechtes Wasser für unsere Güter. Unser Männer wurde von bösen Geistern bessessen. Daraufhin wurde unsere Frauen wütend and schlugen ihn. Nehmt ihn mit euch. (Gescheiterten Ureinwohnerhändler erhalten)</German>
+		<German>Im letzten Frühjahr kam bereits einer eurer Händler zu uns. Aber er tauschte schlechtes Wasser für unsere Güter. Unsere Männer wurden von bösen Geistern besessen. Daraufhin wurden unsere Frauen wütend und schlugen ihn. Nehmt ihn mit euch. (Freien Kolonisten erhalten)</German>
 		<Russian>Недавно к нам приехал один из ваших торговцев. Он обменял огненную воду на наши товары и наши люди стали одержимы злыми духами. Тогда наши женщины рассердились и избили его. Забери его, пока он не лишился возможности дышать. (Получите неудачливого торговца)</Russian>
 	</TEXT>
 	<TEXT>
@@ -4626,9 +4626,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>INTERFACE_REVOLUTION_SCREEN_CANNONS</Tag>
-		<English>%d1 [NUM1:Cannon:Cannons]</English>
+		<English>%d1 [NUM1:Artilleryman:Artillerymen]</English>
 		<French>%d1 [NUM1:Canon:Canons]</French>
-		<German>%d1 [NUM1:Leichte Artillerie:Leichte Artillerien]</German>
+		<German>%d1 [NUM1:Artillerist:Artilleristen]</German>
 		<Italian>%d1 [NUM1:cannone:cannoni]</Italian>
 		<Spanish>%d1 [NUM1:Cañón:Cañones]</Spanish>
 		<Russian>%d1 [NUM1:Пушки:Пушек]</Russian>
@@ -4637,16 +4637,16 @@
 		<Tag>INTERFACE_REVOLUTION_SCREEN_ARTY</Tag>
 		<English>%d1 [NUM1:Artillery:Artillery]</English>
 		<French>%d1 [NUM1:Artillerie lourde:Artilleries lourdes]</French>
-		<German>%d1 [NUM1:Schwere Artillerie:Schwere Artillerien]</German>
+		<German>%d1 [NUM1:Artillerist:Artilleristen]</German>
 		<Italian>%d1 [NUM1:unità d'artiglieria:unità d'artiglieria]</Italian>
 		<Spanish>%d1 de [NUM1:Artillería:Artillería]</Spanish>
 		<Russian>%d1 [NUM1:Артиллерии:Артиллерии]</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>INTERFACE_REVOLUTION_SCREEN_VETERAN_MILITIA</Tag>
-		<English>%d1 [NUM1:Veteran:Veterans] / %d2 Militia</English>
+		<English>%d1 [NUM1:Veteran:Veterans] / %d2 Infantry</English>
 		<French>%d1 [NUM1:Vétéran:Vétérans] / %d2 Milice</French>
-		<German>%d1 [NUM1:Veteran:Veteranen] / %d2 Miliz</German>
+		<German>%d1 [NUM1:Veteran:Veteranen] / %d2 Infanterie</German>
 		<Italian>%d1 [NUM1:veterano:veterani] / %d2 milizia</Italian>
 		<Spanish>%d1 [NUM1:Veterano:Veteranos] / %d2 Milicia</Spanish>
 	</TEXT>

@@ -3,7 +3,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_UNITCLASS_AFRICAN_SLAVE</Tag>
 		<English>
-			<Text>African Slave:African Slaves</Text>
+			<Text>Slave:Slaves</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</English>
@@ -13,7 +13,7 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Versklavter Afrikaner:Versklavte Afrikaner</Text>
+			<Text>Sklave:Sklaven</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>
@@ -474,8 +474,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNITCLASS_CHRISTIAN_MISSIONARY</Tag>
-		<English>Jesuit Missionary:Jesuit Missionaries
-			<Text>Jesuit Missionary:Jesuit Missionaries</Text>
+		<English>
+			<Text>Experienced Missionary:Experienced Missionaries</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</English>
@@ -485,7 +485,7 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Jesuitenmissionar:Jesuitenmissionare</Text>
+			<Text>Erfahrener Missionar:Erfahrene Missionare</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>
@@ -1639,7 +1639,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_UNITCLASS_HEAVY_ARTILLERY</Tag>
 		<English>
-			<Text>Heavy Artillery:Heavy Artilleries</Text>
+			<Text>Veteran Artilleryman:Veteran Artillerymen</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</English>
@@ -1649,8 +1649,8 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Schwere Artillerie:Schwere Artillerie</Text>
-			<Gender>Female</Gender>
+			<Text>Erfahrener Artillerist:Erfahrene Artilleristen</Text>
+			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>
 		<Italian>
@@ -2747,7 +2747,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_UNITCLASS_ROYAL_LINE_INFANTRY</Tag>
 		<English>
-			<Text>Royal Line Infantryman:Royal Line Infantrymen</Text>
+			<Text>Royal Infantry:Royal Infantry</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</English>
@@ -2757,8 +2757,8 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Königlicher Linieninfanterist:Königliche Linieninfanteristen</Text>
-			<Gender>Male</Gender>
+			<Text>Königliche Infanterie:Königliche Infanterie</Text>
+			<Gender>Female</Gender>
 			<Plural>0:1</Plural>
 		</German>
 		<Italian>
@@ -3455,7 +3455,7 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_UNITCLASS_VETERAN</Tag>
-		<English>Veteran Infantry Soldier:Veteran Infantry Soldiers</English>
+		<English>Veteran Infantryman:Veteran Infantrymen</English>
 		<French>
 			<Text>Soldat d'infanterie vétéran:Soldats d'infanteries vétérans</Text>
 			<Gender>Male</Gender>
@@ -3872,7 +3872,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_UNITCLASS_REVOLTING_SLAVE</Tag>
 		<English>
-			<Text>Rebelling African Slave:Rebelling African Slaves</Text>
+			<Text>Rebelling Slave:Rebelling Slaves</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</English>
@@ -3882,7 +3882,7 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Revoltierender Afrikanischer Sklave:Revoltierende Afrikanische Sklaven</Text>
+			<Text>Revoltierender Sklave:Revoltierende Sklaven</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>
@@ -3955,7 +3955,7 @@
 	<TEXT>
 		<Tag>TXT_KEY_UNITCLASS_EXPERT_TRADER</Tag>
 		<English>
-			<Text>Expert Native Trader:Expert Native Traders</Text>
+			<Text>Experienced Trader:Experienced Traders</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</English>
@@ -3965,7 +3965,7 @@
 			<Plural>0:1</Plural>
 		</French>
 		<German>
-			<Text>Erfahrener Ureinwohnerhändler:Erfahrene Ureinwohnerhändler</Text>
+			<Text>Erfahrener Händler:Erfahrene Händler</Text>
 			<Gender>Male</Gender>
 			<Plural>0:1</Plural>
 		</German>

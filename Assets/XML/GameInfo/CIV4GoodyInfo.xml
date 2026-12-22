@@ -374,7 +374,7 @@
 			<iDamagePrereq>0</iDamagePrereq>
 			<bBad>0</bBad>
 			<bWar>0</bWar>
-			<UnitClass>UNITCLASS_NATIVE_SLAVE</UnitClass>
+			<UnitClass>UNITCLASS_AFRICAN_SLAVE</UnitClass>
 			<TeachUnitClass>NONE</TeachUnitClass>
 			<iCityGoodyWeight>1000</iCityGoodyWeight>
 			<bWaterGoody>0</bWaterGoody>
@@ -405,7 +405,7 @@
 			<iDamagePrereq>0</iDamagePrereq>
 			<bBad>0</bBad>
 			<bWar>0</bWar>
-			<UnitClass>UNITCLASS_NATIVE_MERC</UnitClass>
+			<UnitClass>UNITCLASS_VETERAN</UnitClass>
 			<TeachUnitClass>NONE</TeachUnitClass>
 			<iCityGoodyWeight>1000</iCityGoodyWeight>
 			<bWaterGoody>0</bWaterGoody>
@@ -467,7 +467,7 @@
 			<iDamagePrereq>0</iDamagePrereq>
 			<bBad>0</bBad>
 			<bWar>0</bWar>
-			<UnitClass>UNITCLASS_MESTIZZO</UnitClass>
+			<UnitClass>UNITCLASS_INDENTURED_SERVANT</UnitClass>
 			<TeachUnitClass>NONE</TeachUnitClass>
 			<iCityGoodyWeight>0</iCityGoodyWeight>
 			<bWaterGoody>0</bWaterGoody>
@@ -498,7 +498,7 @@
 			<iDamagePrereq>0</iDamagePrereq>
 			<bBad>0</bBad>
 			<bWar>0</bWar>
-			<UnitClass>UNITCLASS_MULATTO</UnitClass>
+			<UnitClass>UNITCLASS_INDENTURED_SERVANT</UnitClass>
 			<TeachUnitClass>NONE</TeachUnitClass>
 			<iCityGoodyWeight>0</iCityGoodyWeight>
 			<bWaterGoody>0</bWaterGoody>
@@ -529,7 +529,7 @@
 			<iDamagePrereq>0</iDamagePrereq>
 			<bBad>0</bBad>
 			<bWar>0</bWar>
-			<UnitClass>UNITCLASS_CONQUISTADOR</UnitClass>
+			<UnitClass>UNITCLASS_VETERAN</UnitClass>
 			<TeachUnitClass>NONE</TeachUnitClass>
 			<iCityGoodyWeight>0</iCityGoodyWeight>
 			<bWaterGoody>0</bWaterGoody>
@@ -560,7 +560,7 @@
 			<iDamagePrereq>0</iDamagePrereq>
 			<bBad>0</bBad>
 			<bWar>0</bWar>
-			<UnitClass>UNITCLASS_BUCCANNEER</UnitClass>
+			<UnitClass>UNITCLASS_VETERAN</UnitClass>
 			<TeachUnitClass>NONE</TeachUnitClass>
 			<iCityGoodyWeight>0</iCityGoodyWeight>
 			<bWaterGoody>0</bWaterGoody>
@@ -591,7 +591,7 @@
 			<iDamagePrereq>0</iDamagePrereq>
 			<bBad>0</bBad>
 			<bWar>0</bWar>
-			<UnitClass>UNITCLASS_SLAVE_HUNTER</UnitClass>
+			<UnitClass>UNITCLASS_VETERAN</UnitClass>
 			<TeachUnitClass>NONE</TeachUnitClass>
 			<iCityGoodyWeight>0</iCityGoodyWeight>
 			<bWaterGoody>0</bWaterGoody>
@@ -622,7 +622,7 @@
 			<iDamagePrereq>0</iDamagePrereq>
 			<bBad>0</bBad>
 			<bWar>0</bWar>
-			<UnitClass>UNITCLASS_SLAVE_MASTER</UnitClass>
+			<UnitClass>UNITCLASS_VETERAN</UnitClass>
 			<TeachUnitClass>NONE</TeachUnitClass>
 			<iCityGoodyWeight>0</iCityGoodyWeight>
 			<bWaterGoody>0</bWaterGoody>
@@ -684,7 +684,7 @@
 			<iDamagePrereq>0</iDamagePrereq>
 			<bBad>0</bBad>
 			<bWar>0</bWar>
-			<UnitClass>UNITCLASS_FAILED_MISSIONARY</UnitClass>
+			<UnitClass>UNITCLASS_COLONIST</UnitClass>
 			<TeachUnitClass>NONE</TeachUnitClass>
 			<iCityGoodyWeight>1000</iCityGoodyWeight>
 			<bWaterGoody>0</bWaterGoody>
@@ -715,7 +715,7 @@
 			<iDamagePrereq>0</iDamagePrereq>
 			<bBad>0</bBad>
 			<bWar>0</bWar>
-			<UnitClass>UNITCLASS_FAILED_TRADER</UnitClass>
+			<UnitClass>UNITCLASS_COLONIST</UnitClass>
 			<TeachUnitClass>NONE</TeachUnitClass>
 			<iCityGoodyWeight>1000</iCityGoodyWeight>
 			<bWaterGoody>0</bWaterGoody>
@@ -1025,7 +1025,7 @@
 			<iDamagePrereq>0</iDamagePrereq>
 			<bBad>0</bBad>
 			<bWar>0</bWar>
-			<UnitClass>UNITCLASS_RANGER</UnitClass>
+			<UnitClass>UNITCLASS_VETERAN</UnitClass>
 			<TeachUnitClass>NONE</TeachUnitClass>
 			<iCityGoodyWeight>0</iCityGoodyWeight>
 			<bWaterGoody>0</bWaterGoody>
@@ -1118,7 +1118,7 @@
 			<iDamagePrereq>0</iDamagePrereq>
 			<bBad>1</bBad>
 			<bWar>0</bWar>
-			<UnitClass>UNITCLASS_RANGER</UnitClass>
+			<UnitClass>UNITCLASS_VETERAN</UnitClass>
 			<TeachUnitClass>NONE</TeachUnitClass>
 			<iCityGoodyWeight>0</iCityGoodyWeight>
 			<bWaterGoody>0</bWaterGoody>
@@ -1149,7 +1149,7 @@
 			<iDamagePrereq>0</iDamagePrereq>
 			<bBad>0</bBad>
 			<bWar>0</bWar>
-			<UnitClass>UNITCLASS_CONQUISTADOR</UnitClass>
+			<UnitClass>UNITCLASS_VETERAN</UnitClass>
 			<TeachUnitClass>NONE</TeachUnitClass>
 			<iCityGoodyWeight>0</iCityGoodyWeight>
 			<bWaterGoody>0</bWaterGoody>
@@ -1180,7 +1180,7 @@
 			<iDamagePrereq>0</iDamagePrereq>
 			<bBad>0</bBad>
 			<bWar>0</bWar>
-			<UnitClass>UNITCLASS_MOUNTED_CONQUISTADOR</UnitClass>
+			<UnitClass>UNITCLASS_VETERAN_DRAGOON</UnitClass>
 			<TeachUnitClass>NONE</TeachUnitClass>
 			<iCityGoodyWeight>0</iCityGoodyWeight>
 			<bWaterGoody>0</bWaterGoody>
@@ -1304,7 +1304,7 @@
 			<iDamagePrereq>0</iDamagePrereq>
 			<bBad>1</bBad>
 			<bWar>0</bWar>
-			<UnitClass>UNITCLASS_MILITIA</UnitClass>
+			<UnitClass>UNITCLASS_VETERAN</UnitClass>
 			<TeachUnitClass>NONE</TeachUnitClass>
 			<iCityGoodyWeight>0</iCityGoodyWeight>
 			<bWaterGoody>0</bWaterGoody>
@@ -1335,7 +1335,7 @@
 			<iDamagePrereq>0</iDamagePrereq>
 			<bBad>0</bBad>
 			<bWar>0</bWar>
-			<UnitClass>UNITCLASS_NATIVE_SLAVE</UnitClass>
+			<UnitClass>UNITCLASS_AFRICAN_SLAVE</UnitClass>
 			<TeachUnitClass>NONE</TeachUnitClass>
 			<iCityGoodyWeight>0</iCityGoodyWeight>
 			<bWaterGoody>0</bWaterGoody>
@@ -1490,7 +1490,7 @@
 			<iDamagePrereq>0</iDamagePrereq>
 			<bBad>1</bBad>
 			<bWar>0</bWar>
-			<UnitClass>UNITCLASS_NATIVE_MERC</UnitClass>
+			<UnitClass>UNITCLASS_VETERAN</UnitClass>
 			<TeachUnitClass>NONE</TeachUnitClass>
 			<iCityGoodyWeight>0</iCityGoodyWeight>
 			<bWaterGoody>0</bWaterGoody>

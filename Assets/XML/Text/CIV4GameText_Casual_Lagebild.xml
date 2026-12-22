@@ -1180,9 +1180,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_AUTO</Tag>
-		<English>You make soldiers yourself (colonist + %d1 guns) and station them in the colonies. Colonies on automatic build stockade, fort and artillery when war comes and then make guns and horses; when a colony is attacked, one colonist can take up stored guns.</English>
+		<English>You make soldiers yourself (colonist + %d1 guns) and station them in the colonies. Colonies on automatic build stockade and fort when war comes and then make guns and horses; when a colony is attacked, one colonist can take up stored guns.</English>
 		<French>You make soldiers yourself (colonist + %d1 guns) and station them in the colonies. Colonies on automatic build stockade, fort and artillery when war comes and then make guns and horses; when a colony is attacked, one colonist can take up stored guns.</French>
-		<German>Soldaten machst du selbst (Kolonist + %d1 Schusswaffen) und stellst sie in die Kolonien. Kolonien auf Automatik bauen Palisade, Fort und Artillerie, wenn Krieg droht, und stellen danach Schusswaffen und Pferde her; wird eine Kolonie angegriffen, kann ein Kolonist gelagerte Schusswaffen nehmen.</German>
+		<German>Soldaten machst du selbst (Kolonist + %d1 Schusswaffen) und stellst sie in die Kolonien. Kolonien auf Automatik bauen Palisade und Fort, wenn Krieg droht, und stellen danach Schusswaffen und Pferde her; wird eine Kolonie angegriffen, kann ein Kolonist gelagerte Schusswaffen nehmen.</German>
 		<Italian>You make soldiers yourself (colonist + %d1 guns) and station them in the colonies. Colonies on automatic build stockade, fort and artillery when war comes and then make guns and horses; when a colony is attacked, one colonist can take up stored guns.</Italian>
 		<Spanish>You make soldiers yourself (colonist + %d1 guns) and station them in the colonies. Colonies on automatic build stockade, fort and artillery when war comes and then make guns and horses; when a colony is attacked, one colonist can take up stored guns.</Spanish>
 	</TEXT>
@@ -1212,9 +1212,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_INDEP_ARTILLERY_NONE</Tag>
-		<English>Artillery: none - build or buy</English>
+		<English>Artillery: none - equip or buy</English>
 		<French>Artillery: none - build or buy</French>
-		<German>Artillerie: keine - bauen/kaufen</German>
+		<German>Artillerie: keine - ausrüsten/kaufen</German>
 		<Italian>Artillery: none - build or buy</Italian>
 		<Spanish>Artillery: none - build or buy</Spanish>
 	</TEXT>
@@ -1438,15 +1438,15 @@
 		<Tag>TXT_KEY_CASUAL_HINT_SLAVES</Tag>
 		<English>%d1 enslaved in your colonies</English>
 		<French>%d1 enslaved in your colonies</French>
-		<German>%d1 Versklavte in deinen Kolonien</German>
+		<German>%d1 Sklaven in deinen Kolonien</German>
 		<Italian>%d1 enslaved in your colonies</Italian>
 		<Spanish>%d1 enslaved in your colonies</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_HINT_SLAVES_REC</Tag>
-		<English>Each enslaved citizen: +1 unhappiness, no bells, no soldier; they count in the rebel percentage. After about 40 turns of field work they become free. You do not need overseers or slave hunters.</English>
+		<English>Each enslaved citizen: +1 unhappiness, no bells, no soldier; they count in the rebel percentage. After about 40 turns of field work they become free.</English>
 		<French>Each enslaved citizen: +1 unhappiness, no bells, no soldier; they count in the rebel percentage. After about 40 turns of field work they become free. You do not need overseers or slave hunters.</French>
-		<German>Je Versklavtem +1 Unzufriedenheit, keine Glocken, kein Soldat; sie zählen beim Rebellenanteil mit. Nach etwa 40 Runden Feldarbeit werden sie frei. Aufseher und Sklavenjäger brauchst du nicht.</German>
+		<German>Je Sklave +1 Unzufriedenheit, keine Glocken, kein Soldat; sie zählen beim Rebellenanteil mit. Nach etwa 40 Runden Feldarbeit werden sie frei.</German>
 		<Italian>Each enslaved citizen: +1 unhappiness, no bells, no soldier; they count in the rebel percentage. After about 40 turns of field work they become free. You do not need overseers or slave hunters.</Italian>
 		<Spanish>Each enslaved citizen: +1 unhappiness, no bells, no soldier; they count in the rebel percentage. After about 40 turns of field work they become free. You do not need overseers or slave hunters.</Spanish>
 	</TEXT>

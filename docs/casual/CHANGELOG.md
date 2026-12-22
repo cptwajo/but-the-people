@@ -541,3 +541,37 @@ Anlass: Rückmeldung zur Partie vom 21.12.2026: Schiffe sollen alles laden, Fehl
 | Ausbildung | GlobalDefinesAlt.xml (EDUCATION_THRESHOLD) | 60; Casual M: Schule 10, College 8, Universität 5, Große Universität 4 Runden | 36; 6, 5, 3 und 3 Runden (ohne Boni) |
 | Texte | XML_AUTO_UTF8_UnitInfo.xml, XML_AUTO_UTF8_ConceptInfo.xml, Hinweise, CvGameTextMgr.cpp | „nur Waren“, „nur Waren und Sklaven“ usw. | an die neuen Regeln angepasst |
 | Build | CasualVersion.h | CASUAL_DLL_BUILD 1492 | 1493 |
+
+### Version 0.4 (Build 1500): weniger Einheiten
+
+Anlass: Rückmeldung zur Partie vom 21.12.2026 und der abgestimmte Plan „höchstens zwei Einheiten je Art“. Viele Personen und Soldaten unterschieden sich nur in kleinen Zahlen. **Neue Partie nötig:** Spielstände aus 0.30 und älter enthalten entfernte Einheiten.
+
+| Änderung | Datei | Alter Wert | Neuer Wert |
+| --- | --- | --- | --- |
+| Sklaven | units_apply.py (alle XML-Dateien der Spieldaten) | Versklavter Afrikaner, Versklavter Ureinwohner | eine Einheit „Sklave“; freigelassen wird er Freier Kolonist |
+| Einfache Leute | wie oben | Freigelassener, gescheiterter Missionar, gescheiterter Händler, Vorbereiteter Siedler; Mestize, Mulatte; Kriegsgefangener | Freier Kolonist; Schuldknecht; Sträfling |
+| Missionare | wie oben, CvPlayer.cpp | 7 Einheiten (Missionare nach Konfession, Prediger, Priester, Bischof) | eine Einheit „Erfahrener Missionar“: Mission +100 %, Kreuze +100 % |
+| Staatsleute, Händler, Späher, Zimmerleute | wie oben | Adliger, Gouverneur, Auswanderer (Emigrant); zweiter Händler; Explorador; Exzentrischer Architekt | Staatsmann; Erfahrener Händler; Späher; Zimmermeister |
+| Soldaten | wie oben, CvPlayer.cpp, CvUnit.cpp, CvCity.cpp | 18 Einheiten | Erfahrener Infanterist, Erfahrener Dragoner, Erfahrener Artillerist |
+| Soldatenberufe | CIV4ProfessionInfos.xml, CIV4CivEffectsInfos.xml | Stadtwache, Kolonialmiliz, Linieninfanterie, Dragoner, Schwere Kavallerie, leichte und schwere Artillerie | Infanterist, Dragoner, Artillerist |
+| Aufständische | CIV4UnitClassInfos.xml (DefaultUnit) | Revoltierender Sklave, Revoltierender Versklavter Ureinwohner, Revoltierender Kriegsgefangener, Kleinkrimineller | Revoltierender Sklave, Kleinkrimineller |
+| Truppen des Königs | wie oben | Hellebardenträger, leichte Infanterie, Linieninfanterie, Dragoner, Kavallerie, Artillerie | Königliche Infanterie, Königlicher Dragoner, Königliche Artillerie |
+| Anführer | CvUnit.cpp, GlobalDefinesAlt.xml (LIEUTENANT_…, CAPTAIN_CHANCE_PER_…) | zusätzlich Tapferer Leutnant und Fähiger Kapitän, 10 % je Kampf | nur Großer General und Großer Admiral |
+| Status „Privilegiert“ | CIV4UnitInfos.xml | eigener Status ohne Wirkung | „Frei“ |
+| Miliz bei Bedrohung | CvPlayer.cpp (checkForMilitiaOrUnrest) | eigene Einheit Miliz | Freier Kolonist, als Infanterist ausgerüstet; die Schusswaffen kommen aus dem Lager der Kolonie, soweit vorhanden |
+| Eingreifen fremder Mächte im Indianerkrieg | CvPlayer.cpp (DIPLOEVENT_COLONIAL_INTERVENTION_NATIVE_WAR) | Ureinwohner bekamen Söldner und Waldläufer | bewaffnete Krieger des eigenen Stamms |
+| Gründerväter, Eigenschaften, Ereignisse, Ruinen, Erfolge, Startausrüstung | CIV4FatherInfos.xml, CIV4TraitInfos.xml, CIV4EventInfos.xml, CIV4EventTriggerInfos.xml, CIV4GoodyInfo.xml, CIV4AchieveInfos.xml, CIV4CivilizationInfos.xml | nannten entfernte Einheiten | nennen die Einheit, die sie ersetzt; gleichbedeutende Auswahlen in Ereignissen entfallen |
+| Doppelte Zeilen bei Gründervätern | CIV4FatherInfos.xml | Astor, Bakewell, Penn, Gates, De La Warr und Krusenstern: zwei Zeilen „1 Einheit“, das Spiel las nur eine | 2 Einheiten wie im Text |
+| Siedlungsgründer | CIV4ProfessionInfos.xml (PROFESSION_SETTLER, iMovesChange) | normale Bewegung | +1 Bewegung |
+| Schätze | CIV4UnitInfos.xml (UNIT_TREASURE, iBerthSize) | 3 Plätze, 2 Schätze je Galeone | 2 Plätze, 3 Schätze je Galeone |
+| Landstraße bis zum Ziel | CIV4InterfaceModeInfos.xml, CvSelectionGroup.cpp (groupRouteTo, isRouteGoldMissing) | Knopf ausgeblendet; ohne Gold lief der Pionier weiter und ließ Lücken, das Zielfeld selbst blieb ohne Straße | Knopf wieder da (`Strg`+`Shift`+`R`): der Pionier baut bis zum gewählten Feld durch; fehlt Gold, hält er an und meldet es |
+| Preise | CIV4UnitInfos.xml | – | Missionar in Europa 2000 (+200); Port Royal: Infanterist 1200 (+300), Sklave 150, Schuldknecht 300 (auch Afrika) |
+| Angebote (Bischof, Waldläufer, Mörser, Kontinentalgarde) | CvPlayer.cpp (checkForBishop, checkForRangers, checkForMortar, checkForContinentalGuard) | Obergrenze nach Zahl der jeweiligen Sondereinheit | bringen Missionar, Infanteristen und Artilleristen; Obergrenze nach Zahl der Kolonien |
+| Preise der Angebote | GlobalDefinesAlt.xml | Kontinentalgarde, Mörser, Adliger, Bischof 3000; Waldläufer 1800 | Infanteristen 1500, Artillerist 2200, Staatsmann und Missionar 2000 |
+| Preise in Ereignissen | CIV4EventInfos.xml, CIV4EventTriggerInfos.xml | Architekt 5000, Gouverneur 4000, Waldläufer und Miliz 400 bis 500 | Zimmermeister 1500, Staatsmann 2000, Infanterist 800; „Erfahrene Händler treffen sich“ und der zweite Sklavenverkauf sind abgeschaltet (brachten nichts mehr) |
+| Computergegner kaufen Verteidiger | CvPlayerAI.cpp (AI_updateNextBuyUnit) | Stadtwache und leichte Artillerie | Erfahrene Infanteristen und Dragoner |
+| Absturz bei Einwanderern | CvPlayer.cpp (getRandomForeignImmigrantClassTypeID) | Prüfung auf NULL statt NO_UNIT | richtig geprüft |
+| Zivilopädie | CvPediaScreen.py | – | entfernte Einheiten und Berufe ausgeblendet |
+| Texte | Assets/XML/Text | – | Deutsch und Englisch an die neuen Einheiten angepasst |
+| Prüfung | casual-tools/units_check.py (neu) | – | meldet jede Stelle, die noch auf eine entfernte Einheit zeigt |
+| Build | CasualVersion.h | CASUAL_DLL_BUILD 1493 | 1500 |

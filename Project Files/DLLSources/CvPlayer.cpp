@@ -1804,7 +1804,7 @@ bool CvPlayer::initEuropeTransport(bool bPay)
 		ProfessionTypes eLoopUnitProfession = kCivilizationInfo.getCivilizationFreeUnitsProfession(iI);
 		UnitTypes eLoopUnit = (UnitTypes)kCivilizationInfo.getCivilizationUnits(eLoopUnitClass);
 
-		if (GC.getUnitInfo(eLoopUnit).getDefaultUnitAIType() == UNITAI_TRANSPORT_SEA)
+		if (eLoopUnit != NO_UNIT && GC.getUnitInfo(eLoopUnit).getDefaultUnitAIType() == UNITAI_TRANSPORT_SEA)
 		{
 			int iPrice = 0;
 			if(bPay)
@@ -3615,7 +3615,7 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 
 	// R&R, ray, Native Slave, START
 	case DIPLOEVENT_ACQUIRE_NATIVE_SLAVE:
-		GET_PLAYER(ePlayer).buyUnitFromPlayer(getID(), UNITCLASS_NATIVE_SLAVE, 1, "TXT_KEY_BOUGHT_NATIVE_SLAVE", iData1);
+		GET_PLAYER(ePlayer).buyUnitFromPlayer(getID(), UNITCLASS_AFRICAN_SLAVE, 1, "TXT_KEY_BOUGHT_NATIVE_SLAVE", iData1);
 		break;
 	// R&R, ray, Native Slave, END
 
@@ -3712,13 +3712,13 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 
 	// R&R, ray, Revolutionary Noble - START
 	case DIPLOEVENT_ACQUIRE_NOBLE:
-		GET_PLAYER(ePlayer).buyUnitFromPlayer(getID(), UNITCLASS_NOBLE, 1, "TXT_KEY_BOUGHT_NOBLE", iData1);
+		GET_PLAYER(ePlayer).buyUnitFromPlayer(getID(), UNITCLASS_STATESMAN, 1, "TXT_KEY_BOUGHT_NOBLE", iData1);
 		break;
 	// R&R, ray, Revolutionary Noble - END
 
 	// R&R, ray, Bishop - START
 	case DIPLOEVENT_ACQUIRE_BISHOP:
-		GET_PLAYER(ePlayer).buyUnitFromPlayer(getID(), UNITCLASS_BISHOP, 1, "TXT_KEY_BOUGHT_BISHOP", iData1);
+		GET_PLAYER(ePlayer).buyUnitFromPlayer(getID(), UNITCLASS_CHRISTIAN_MISSIONARY, 1, "TXT_KEY_BOUGHT_BISHOP", iData1);
 		break;
 	// R&R, ray, Bishop - END
 
@@ -3995,8 +3995,8 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 				if (locationToAppear != NULL)
 				{
 
-					const UnitTypes ChurchReinforcementTypeInfantery = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_CONQUISTADOR);
-					const UnitTypes ChurchReinforcementTypeCavalery = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_MOUNTED_CONQUISTADOR);
+					const UnitTypes ChurchReinforcementTypeInfantery = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_VETERAN);
+					const UnitTypes ChurchReinforcementTypeCavalery = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_VETERAN_DRAGOON);
 					const UnitTypes ChurchReinforcementTypeArtillery = GC.getCivilizationInfo(GET_PLAYER(kPlayer.getParent()).getCivilizationType()).getCivilizationUnits(GLOBAL_DEFINE_UNITCLASS_KING_REINFORCEMENT_ARTIL);
 
 					CvUnit* ChurchReinforcementUnitInfantery = kPlayer.initUnit(ChurchReinforcementTypeInfantery, GC.getUnitInfo(ChurchReinforcementTypeInfantery).getDefaultProfession(), locationToAppear->coord(), NO_UNITAI);
@@ -4083,8 +4083,8 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 
 				if (locationToAppear != NULL)
 				{
-					const UnitTypes Colonial_Intervention_Unit1 = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_NATIVE_MERC);
-					const UnitTypes Colonial_Intervention_Unit2 = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_RANGER);
+					// Casual 0.4: mercenaries and rangers are gone, the natives get armed braves of their own people
+					const UnitTypes Colonial_Intervention_Unit1 = kNativePlayer.getUnitType(GLOBAL_DEFINE_DEFAULT_POPULATION_UNIT);
 					const UnitTypes Colonial_Intervention_Unit3 = GC.getCivilizationInfo(kNativePlayer.getCivilizationType()).getCivilizationUnits(UNITCLASS_GREAT_GENERAL);
 
 					// now let us see how much Gold the Natives have and how many Native Soldiers can be acquired
@@ -4092,11 +4092,11 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 					while (kNativePlayer.getGold() > iGoldCostPerUnit)
 					{
 						kNativePlayer.changeGold(-iGoldCostPerUnit);
-						CvUnit* Intervention_Unit_Native = kNativePlayer.initUnit(Colonial_Intervention_Unit1, GC.getUnitInfo(Colonial_Intervention_Unit1).getDefaultProfession(), locationToAppear->coord(), NO_UNITAI);
+						CvUnit* Intervention_Unit_Native = kNativePlayer.initUnit(Colonial_Intervention_Unit1, PROFESSION_ARMED_BRAVE, locationToAppear->coord(), UNITAI_OFFENSIVE);
 					}
 
 					// these 2 are for free
-					CvUnit* Intervention_Unit_Colonial = kNativePlayer.initUnit(Colonial_Intervention_Unit2, GC.getUnitInfo(Colonial_Intervention_Unit2).getDefaultProfession(), locationToAppear->coord(), NO_UNITAI);
+					CvUnit* Intervention_Unit_Colonial = kNativePlayer.initUnit(Colonial_Intervention_Unit1, PROFESSION_ARMED_BRAVE, locationToAppear->coord(), UNITAI_OFFENSIVE);
 					CvUnit* Intervention_Unit_Native_Leader = kNativePlayer.initUnit(Colonial_Intervention_Unit3, GC.getUnitInfo(Colonial_Intervention_Unit3).getDefaultProfession(), locationToAppear->coord(), NO_UNITAI);
 
 					//sending message
@@ -4182,7 +4182,7 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 				for (int i=0;i<iNumNativeWarriorsCreated;i++)
 				{
 					OOS_LOG("Added native units", getTypeStr(NativeWarriorUnitType));
-					CvUnit* NativeWarriorUnit = HumanPlayer.initUnit(NativeWarriorUnitType, NO_PROFESSION, pOurOwnCapitolCity->getX_INLINE(), pOurOwnCapitolCity->getY_INLINE(), NO_UNITAI);
+					CvUnit* NativeWarriorUnit = HumanPlayer.initUnit(NativeWarriorUnitType, GC.getUnitInfo(NativeWarriorUnitType).getDefaultProfession(), pOurOwnCapitolCity->getX_INLINE(), pOurOwnCapitolCity->getY_INLINE(), NO_UNITAI);
 				}
 			}
 
@@ -4253,7 +4253,7 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 
 	// R&R, ray, Rangers - START
 	case DIPLOEVENT_ACQUIRE_RANGERS:
-		GET_PLAYER(ePlayer).buyUnitFromPlayer(getID(), UNITCLASS_RANGER, 1, "TXT_KEY_TRAINED_RANGERS", iData1, LocationFlags::LocationFlagDeepCoastal);
+		GET_PLAYER(ePlayer).buyUnitFromPlayer(getID(), UNITCLASS_VETERAN, 1, "TXT_KEY_TRAINED_RANGERS", iData1, LocationFlags::LocationFlagDeepCoastal);
 		break;
 	// R&R, ray, Rangers - END
 
@@ -4264,11 +4264,11 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 			int conquistUnitRand = GC.getGameINLINE().getSorenRandNum(3, "Conquistadors Available");
 			if (conquistUnitRand == 1)
 			{
-				GET_PLAYER(ePlayer).buyUnitFromPlayer(getID(), UNITCLASS_MOUNTED_CONQUISTADOR, 1, "TXT_KEY_HIRED_CONQUISTADORS", iData1, LocationFlags::LocationFlagDeepCoastal);
+				GET_PLAYER(ePlayer).buyUnitFromPlayer(getID(), UNITCLASS_VETERAN_DRAGOON, 1, "TXT_KEY_HIRED_CONQUISTADORS", iData1, LocationFlags::LocationFlagDeepCoastal);
 			}
 			else
 			{
-				GET_PLAYER(ePlayer).buyUnitFromPlayer(getID(), UNITCLASS_CONQUISTADOR, 1, "TXT_KEY_HIRED_CONQUISTADORS", iData1, LocationFlags::LocationFlagDeepCoastal);
+				GET_PLAYER(ePlayer).buyUnitFromPlayer(getID(), UNITCLASS_VETERAN, 1, "TXT_KEY_HIRED_CONQUISTADORS", iData1, LocationFlags::LocationFlagDeepCoastal);
 			}
 		}
 		break;
@@ -4328,13 +4328,13 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 
 	// R&R, ray, Continental Guard - START
 	case DIPLOEVENT_ACQUIRE_CONTINENTAL_GUARD:
-		GET_PLAYER(ePlayer).buyUnitFromPlayer(getID(), UNITCLASS_CONTINENTAL_GUARD, 1, "TXT_KEY_ACQUIRED_CONTINENTAL_GUARD", iData1, LocationFlags::LocationFlagDeepCoastal);
+		GET_PLAYER(ePlayer).buyUnitFromPlayer(getID(), UNITCLASS_VETERAN, 1, "TXT_KEY_ACQUIRED_CONTINENTAL_GUARD", iData1, LocationFlags::LocationFlagDeepCoastal);
 		break;
 	// R&R, ray, Continental Guard - END
 
 	// R&R, ray, Mortar - START
 	case DIPLOEVENT_ACQUIRE_MORTAR:
-		GET_PLAYER(ePlayer).buyUnitFromPlayer(getID(), UNITCLASS_MORTAR, 1, "TXT_KEY_ACQUIRED_MORTAR", iData1, LocationFlags::LocationFlagDeepCoastal);
+		GET_PLAYER(ePlayer).buyUnitFromPlayer(getID(), UNITCLASS_HEAVY_ARTILLERY, 1, "TXT_KEY_ACQUIRED_MORTAR", iData1, LocationFlags::LocationFlagDeepCoastal);
 		break;
 	// R&R, ray, Mortar - END
 
@@ -5347,7 +5347,7 @@ void CvPlayer::raze(CvCity* pCity)
 						// R&R, ray, Native Slaves, START
 						if (GET_PLAYER(pCity->getPreviousOwner()).isNative())
 						{
-							UnitTypes SlaveType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_NATIVE_SLAVE);
+							UnitTypes SlaveType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_AFRICAN_SLAVE);
 							initUnit(SlaveType, GC.getUnitInfo(SlaveType).getDefaultProfession(), pCity->coord());
 
 						}
@@ -14098,6 +14098,11 @@ void CvPlayer::createGreatAdmiral(UnitTypes eGreatAdmirallUnit, bool bIncrementE
 // R&R, ray, Great Admirals - END
 void CvPlayer::createBraveLieutenant(UnitTypes eBraveLieutentantUnit, const Coordinates coord)
 {
+	// Casual 0.4: merged into the great general and admiral
+	if (eBraveLieutentantUnit == NO_UNIT)
+	{
+		return;
+	}
 	CvUnit* pGreatUnit = initUnit(eBraveLieutentantUnit, GC.getUnitInfo(eBraveLieutentantUnit).getDefaultProfession(), coord);
 	if (NULL == pGreatUnit)
 	{
@@ -14144,6 +14149,11 @@ void CvPlayer::createBraveLieutenant(UnitTypes eBraveLieutentantUnit, const Coor
 
 void CvPlayer::createCapableCaptain(UnitTypes eCapableCaptainUnit, const Coordinates coord)
 {
+	// Casual 0.4: merged into the great general and admiral
+	if (eCapableCaptainUnit == NO_UNIT)
+	{
+		return;
+	}
 	CvUnit* pGreatUnit = initUnit(eCapableCaptainUnit, GC.getUnitInfo(eCapableCaptainUnit).getDefaultProfession(), coord);
 	if (NULL == pGreatUnit)
 	{
@@ -21753,7 +21763,7 @@ void CvPlayer::checkForNativeSlaves()
 							m_iTimerNativeSlave = GC.getTIMER_NATIVE_SLAVE() * gamespeedMod / 100; // WTP, ray, small correction in balancing
 
 							//creating unit
-							UnitTypes DefaultSlaveUnitType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_NATIVE_SLAVE);
+							UnitTypes DefaultSlaveUnitType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_AFRICAN_SLAVE);
 							FAssert(DefaultSlaveUnitType != NO_UNIT);
 							CvUnit* SlaveUnit = initUnit(DefaultSlaveUnitType, GC.getUnitInfo(DefaultSlaveUnitType).getDefaultProfession(), locationToAppear->coord(), NO_UNITAI);
 						}
@@ -22146,7 +22156,8 @@ void CvPlayer::checkForBishop()
 		return;
 	}
 
-	if (getNumCities() <= getUnitClassCount((UnitClassTypes)GC.getDefineINT("UNITCLASS_BISHOP")))
+	// Casual 0.4: all missionaries are one unit now, so the limit is higher
+	if (2 * getNumCities() <= getUnitClassCount(UNITCLASS_CHRISTIAN_MISSIONARY))
 	{
 		return;
 	}
@@ -22192,7 +22203,7 @@ void CvPlayer::checkForBishop()
 			if (!AI().AI_isStrategy(STRATEGY_MILITARY_BUILDUP))
 			{
 				//create the bishop
-				UnitTypes BishopType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_BISHOP);
+				UnitTypes BishopType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_CHRISTIAN_MISSIONARY);
 				CvUnit* BishopUnit;
 				BishopUnit = initUnit(BishopType, GC.getUnitInfo(BishopType).getDefaultProfession(), locationToAppear->coord(), NO_UNITAI);
 				//pay the king
@@ -22233,7 +22244,7 @@ void CvPlayer::checkForBishop()
 
 void CvPlayer::buyNativeMercs(PlayerTypes sellingPlayer, int price, bool mightbeangry)
 {
-	buyUnitFromPlayer(sellingPlayer, UNITCLASS_NATIVE_MERC, 1, "TXT_KEY_BOUGHT_NATIVE_MERC", price, LocationFlags::LocationFlagNone);
+	buyUnitFromPlayer(sellingPlayer, UNITCLASS_VETERAN, 1, "TXT_KEY_BOUGHT_NATIVE_MERC", price, LocationFlags::LocationFlagNone);
 
 	//now lets see if this player is angry because of low price
 	if(mightbeangry)
@@ -22435,7 +22446,7 @@ void CvPlayer::checkForEuropeanWars()
 		}
 		else
 		{
-			KingReinforcementType = GC.getCivilizationInfo(GET_PLAYER(getParent()).getCivilizationType()).getCivilizationUnits(GLOBAL_DEFINE_UNITCLASS_KING_REINFORCEMENT_LAND);
+			KingReinforcementType = getUnitType(GLOBAL_DEFINE_UNITCLASS_KING_REINFORCEMENT_LAND);
 		}
 		FAssert(KingReinforcementType != NO_UNIT);
 		CvUnit* ReinforcementUnit = initUnit(KingReinforcementType, GC.getUnitInfo(KingReinforcementType).getDefaultProfession(), locationToAppear->coord(), NO_UNITAI);
@@ -22705,7 +22716,8 @@ void CvPlayer::checkForRangers()
 		return;
 	}
 
-	if ((getNumCities() - countNumCoastalCities()) <= getUnitClassCount((UnitClassTypes)GC.getDefineINT("UNITCLASS_RANGER")))
+	// Casual 0.4: rangers are veterans now, so the limit counts all colonies
+	if (getNumCities() <= countNumCoastalCities() || 2 * getNumCities() <= getUnitClassCount(UNITCLASS_VETERAN))
 	{
 		return;
 	}
@@ -22742,7 +22754,7 @@ void CvPlayer::checkForRangers()
 			{
 				m_iTimerRanger = GC.getTIMER_RANGER() * gamespeedMod/100;
 				//create the ranger
-				UnitTypes RangerType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_RANGER);
+				UnitTypes RangerType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_VETERAN);
 				CvUnit* RangerUnit = initUnit(RangerType, GC.getUnitInfo(RangerType).getDefaultProfession(), locationToAppear->coord(), NO_UNITAI);
 				//pay
 				OOS_LOG("CvPlayer::checkForRangers AI", pricetopay);
@@ -22859,11 +22871,11 @@ void CvPlayer::checkForConquistadors()
 					int conquistUnitRand = GC.getGameINLINE().getSorenRandNum(3, "Conquistadors Available");
 					if (conquistUnitRand == 1)
 					{
-						ConquistadorType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_MOUNTED_CONQUISTADOR);
+						ConquistadorType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_VETERAN_DRAGOON);
 					}
 					else
 					{
-						ConquistadorType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_CONQUISTADOR);
+						ConquistadorType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_VETERAN);
 					}
 					CvUnit* ConquistadorUnit;
 					ConquistadorUnit = initUnit(ConquistadorType, GC.getUnitInfo(ConquistadorType).getDefaultProfession(), locationToAppear->coord(), NO_UNITAI);
@@ -23577,7 +23589,8 @@ void CvPlayer::checkForContinentalGuard()
 
 	// check if enough Palaces
 	int countPalaces = getBuildingClassCount((BuildingClassTypes)GC.getDefineINT("BUILDINGCLASS_PALACE"));
-	if (countPalaces <= getUnitClassCount((UnitClassTypes)GC.getDefineINT("UNITCLASS_CONTINENTAL_GUARD")))
+	// Casual 0.4: the offer brings veterans now, so one palace and fewer veterans than colonies
+	if (countPalaces <= 0 || getNumCities() <= getUnitClassCount(UNITCLASS_VETERAN))
 	{
 		return;
 	}
@@ -23714,7 +23727,8 @@ void CvPlayer::checkForMortar()
 		}
 	}
 
-	if (countPrereqBuildings <= getUnitClassCount((UnitClassTypes)GC.getDefineINT("UNITCLASS_MORTAR")))
+	// Casual 0.4: mortars are veteran artillery now
+	if (countPrereqBuildings <= 0 || getNumCities() <= getUnitClassCount(UNITCLASS_HEAVY_ARTILLERY))
 	{
 		return;
 	}
@@ -23750,7 +23764,7 @@ void CvPlayer::checkForMortar()
 		if (!AI().AI_isStrategy(STRATEGY_MILITARY_BUILDUP))
 		{
 			//create the Mortar
-			UnitTypes MortarType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_MORTAR);
+			UnitTypes MortarType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_HEAVY_ARTILLERY);
 			CvUnit* MortarUnit;
 			MortarUnit = initUnit(MortarType, GC.getUnitInfo(MortarType).getDefaultProfession(), locationToAppear->coord(), NO_UNITAI);
 			//pay
@@ -23785,7 +23799,8 @@ void CvPlayer::checkForMilitiaOrUnrest()
 	int minCitySize = GC.getMIN_CITY_SIZE_MILITIA_OR_UNREST();
 	int chanceForMilitia = GC.getCHANCE_MILITIA();
 	int chanceForUnrest = GC.getCHANCE_UNREST();
-	UnitTypes MilitiaType = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(UNITCLASS_MILITIA);
+	// Casual 0.4: the militia are free colonists with muskets
+	const UnitTypes MilitiaType = getUnitType(UNITCLASS_COLONIST);
 
 	int iLoop;
 	CvCity* pLoopCity = NULL;
@@ -23823,7 +23838,9 @@ void CvPlayer::checkForMilitiaOrUnrest()
 					{
 						//create the Militia
 						OOS_LOG_3("Creating militia", CvString(pLoopCity->getName()).c_str(), getTypeStr(MilitiaType));
-						CvUnit* MilitiaUnit = initUnit(MilitiaType, GC.getUnitInfo(MilitiaType).getDefaultProfession(), pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), NO_UNITAI);
+						CvUnit* MilitiaUnit = initUnit(MilitiaType, PROFESSION_COLONIAL_MILITIA, pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), NO_UNITAI);
+						// Casual 0.4: the muskets come from the store if there are any, otherwise each levy would bring 50 for free
+						pLoopCity->changeYieldStored(YIELD_MUSKETS, -std::min(pLoopCity->getYieldStored(YIELD_MUSKETS), getYieldEquipmentAmount(PROFESSION_COLONIAL_MILITIA, YIELD_MUSKETS)));
 						//pay
 						OOS_LOG("CvPlayer::checkForMilitiaOrUnrest Human get militia", pricetopay);
 						changeGold(-pricetopay);
@@ -23853,7 +23870,9 @@ void CvPlayer::checkForMilitiaOrUnrest()
 					if (getGold() > pricetopay && pLoopCity->getYieldStored(YIELD_FOOD) > foodQty)
 					{
 						//create the Militia
-						CvUnit* MilitiaUnit = initUnit(MilitiaType, GC.getUnitInfo(MilitiaType).getDefaultProfession(), pLoopCity->coord(), NO_UNITAI);
+						CvUnit* MilitiaUnit = initUnit(MilitiaType, PROFESSION_COLONIAL_MILITIA, pLoopCity->coord(), NO_UNITAI);
+						// Casual 0.4: the muskets come from the store if there are any, otherwise each levy would bring 50 for free
+						pLoopCity->changeYieldStored(YIELD_MUSKETS, -std::min(pLoopCity->getYieldStored(YIELD_MUSKETS), getYieldEquipmentAmount(PROFESSION_COLONIAL_MILITIA, YIELD_MUSKETS)));
 						//pay
 						OOS_LOG("CvPlayer::checkForMilitiaOrUnrest AI get militia", pricetopay);
 						changeGold(-pricetopay);
@@ -24423,7 +24442,7 @@ UnitClassTypes CvPlayer::getRandomForeignImmigrantClassTypeID(PlayerTypes eKing)
 		{
 			UnitTypes eUnit = GC.getCivilizationInfo(getCivilizationType()).getCivilizationUnits(iI);
 
-			if (eUnit != NULL && GC.getUnitInfo(eUnit).getDomainType() == DOMAIN_LAND && GC.getUnitInfo(eUnit).getEuropeCost() > 0 && getGold() > GC.getUnitInfo(eUnit).getEuropeCost())
+			if (eUnit != NO_UNIT && GC.getUnitInfo(eUnit).getDomainType() == DOMAIN_LAND && GC.getUnitInfo(eUnit).getEuropeCost() > 0 && getGold() > GC.getUnitInfo(eUnit).getEuropeCost())
 			{
 				// we are looking only for Experts, but also for Colonists thus check isFound
 				// Casual 0.24: no experts whose trade is off in the "Simple" economy
@@ -24728,7 +24747,7 @@ void CvPlayer::checkForChurchWar()
 		}
 		else
 		{
-			ChurchReinforcementType = GC.getCivilizationInfo(GET_PLAYER(getParent()).getCivilizationType()).getCivilizationUnits(GLOBAL_DEFINE_UNITCLASS_MOUNTED_CONQUISTADOR);
+			ChurchReinforcementType = getUnitType(UNITCLASS_VETERAN_DRAGOON);
 		}
 		//FAssert(ChurchReinforcementType != NO_UNIT);
 		CvUnit* ReinforcementUnit = initUnit(ChurchReinforcementType, GC.getUnitInfo(ChurchReinforcementType).getDefaultProfession(), locationToAppear->coord(), NO_UNITAI);

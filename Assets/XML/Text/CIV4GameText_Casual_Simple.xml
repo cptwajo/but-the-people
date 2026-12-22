@@ -25,4 +25,12 @@
 		<Italian>Furs, silver or much ore: hunters and miners. Furs become coats, ore becomes tools, silver is sold as it is.</Italian>
 		<Spanish>Furs, silver or much ore: hunters and miners. Furs become coats, ore becomes tools, silver is sold as it is.</Spanish>
 	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_CASUAL_ROUTE_NO_GOLD</Tag>
+		<English>Not enough gold for the next piece of road: the pioneers stop here. Give the order again when there is gold.</English>
+		<French>Not enough gold for the next piece of road: the pioneers stop here. Give the order again when there is gold.</French>
+		<German>Für das nächste Straßenstück fehlt das Gold: Die Pioniere halten hier an. Gib den Befehl erneut, sobald wieder Gold da ist.</German>
+		<Italian>Not enough gold for the next piece of road: the pioneers stop here. Give the order again when there is gold.</Italian>
+		<Spanish>Not enough gold for the next piece of road: the pioneers stop here. Give the order again when there is gold.</Spanish>
+	</TEXT>
 </Civ4GameText>

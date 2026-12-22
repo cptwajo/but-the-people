@@ -1533,9 +1533,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_MISC_YOU_UNIT_CAPTURED_PRISONER_OF_WAR</Tag>
-		<English>A few wounded enemy soldiers survived the battle and were taken as [COLOR_WARNING_TEXT]prisoners of war[COLOR_REVERT].</English>
+		<English>A few wounded enemy soldiers survived the battle and were captured. They now work for us as [COLOR_WARNING_TEXT]petty criminals[COLOR_REVERT].</English>
 		<French>Une unité ennemie a été capturé après le combat.</French>
-		<German>Einige verletzte feindliche Soldaten haben die Schlacht überlebt und wurden als [COLOR_WARNING_TEXT]Kriegsgefangene[COLOR_REVERT] genommen.</German>
+		<German>Einige verletzte feindliche Soldaten haben die Schlacht überlebt und wurden gefangen genommen. Sie arbeiten nun als [COLOR_WARNING_TEXT]Kleinkriminelle[COLOR_REVERT] für uns.</German>
 		<Russian>Несколько раненых солдат противника выжили в бою и были взяты в качестве [COLOR_WARNING_TEXT]военнопленных[COLOR_REVERT].</Russian>
 	</TEXT>
 	<TEXT>
@@ -1565,9 +1565,9 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_BOUGHT_NATIVE_MERC</Tag>
-		<English>Milord, you have acquired [COLOR_UNIT_TEXT]Native Mercenaries[COLOR_REVERT].</English>
+		<English>Milord, you have hired a [COLOR_UNIT_TEXT]Veteran Infantryman[COLOR_REVERT].</English>
 		<French>Vous avez acquis une unité de [COLOR_UNIT_TEXT]mercenaires indigènes[COLOR_REVERT].</French>
-		<German>Milord, unsere [COLOR_UNIT_TEXT]Indianischen Söldner[COLOR_REVERT] stehen bereit.</German>
+		<German>Milord, unser [COLOR_UNIT_TEXT]Erfahrener Infanterist[COLOR_REVERT] steht bereit.</German>
 		<Russian>Милорд, мы приобрели [COLOR_UNIT_TEXT]Индейских наемников[COLOR_REVERT].</Russian>
 	</TEXT>
 	<TEXT>

@@ -72,16 +72,8 @@
 			<BuildingClassNeededs/>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_GOVERNOR</eUnitClass>
-					<iWeight>50</iWeight>
-				</AIUnitClassWeight>
-				<AIUnitClassWeight>
 					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>50</iWeight>
-				</AIUnitClassWeight>
-				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
-					<iWeight>25</iWeight>
 				</AIUnitClassWeight>
 			</AIUnitClassWeights>
 			<HotKey/>
@@ -172,16 +164,8 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_GOVERNOR</eUnitClass>
-					<iWeight>50</iWeight>
-				</AIUnitClassWeight>
-				<AIUnitClassWeight>
 					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>50</iWeight>
-				</AIUnitClassWeight>
-				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
-					<iWeight>25</iWeight>
 				</AIUnitClassWeight>
 			</AIUnitClassWeights>
 			<HotKey/>
@@ -273,16 +257,8 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_GOVERNOR</eUnitClass>
-					<iWeight>50</iWeight>
-				</AIUnitClassWeight>
-				<AIUnitClassWeight>
 					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>50</iWeight>
-				</AIUnitClassWeight>
-				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
-					<iWeight>25</iWeight>
 				</AIUnitClassWeight>
 			</AIUnitClassWeights>
 			<HotKey/>
@@ -385,16 +361,8 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_GOVERNOR</eUnitClass>
-					<iWeight>50</iWeight>
-				</AIUnitClassWeight>
-				<AIUnitClassWeight>
 					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>50</iWeight>
-				</AIUnitClassWeight>
-				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
-					<iWeight>25</iWeight>
 				</AIUnitClassWeight>
 			</AIUnitClassWeights>
 			<HotKey/>
@@ -493,16 +461,8 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_GOVERNOR</eUnitClass>
-					<iWeight>50</iWeight>
-				</AIUnitClassWeight>
-				<AIUnitClassWeight>
 					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>50</iWeight>
-				</AIUnitClassWeight>
-				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
-					<iWeight>25</iWeight>
 				</AIUnitClassWeight>
 			</AIUnitClassWeights>
 			<HotKey/>
@@ -606,16 +566,8 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_GOVERNOR</eUnitClass>
-					<iWeight>50</iWeight>
-				</AIUnitClassWeight>
-				<AIUnitClassWeight>
 					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>50</iWeight>
-				</AIUnitClassWeight>
-				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
-					<iWeight>25</iWeight>
 				</AIUnitClassWeight>
 			</AIUnitClassWeights>
 			<HotKey/>
@@ -8483,14 +8435,6 @@
 					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>50</iWeight>
 				</AIUnitClassWeight>
-				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
-					<iWeight>25</iWeight>
-				</AIUnitClassWeight>
-				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_GOVERNOR</eUnitClass>
-					<iWeight>50</iWeight>
-				</AIUnitClassWeight>
 			</AIUnitClassWeights>
 			<HotKey/>
 			<bAltDown>0</bAltDown>
@@ -8594,14 +8538,6 @@
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
 					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
-					<iWeight>50</iWeight>
-				</AIUnitClassWeight>
-				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
-					<iWeight>25</iWeight>
-				</AIUnitClassWeight>
-				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_GOVERNOR</eUnitClass>
 					<iWeight>50</iWeight>
 				</AIUnitClassWeight>
 			</AIUnitClassWeights>
@@ -8714,14 +8650,6 @@
 					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>50</iWeight>
 				</AIUnitClassWeight>
-				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
-					<iWeight>25</iWeight>
-				</AIUnitClassWeight>
-				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_GOVERNOR</eUnitClass>
-					<iWeight>50</iWeight>
-				</AIUnitClassWeight>
 			</AIUnitClassWeights>
 			<HotKey/>
 			<bAltDown>0</bAltDown>
@@ -8806,11 +8734,11 @@
 			<BuildingClassNeededs/>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_PREACHER</eUnitClass>
+					<eUnitClass>UNITCLASS_CHRISTIAN_MISSIONARY</eUnitClass>
 					<iWeight>50</iWeight>
 				</AIUnitClassWeight>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
+					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>25</iWeight>
 				</AIUnitClassWeight>
 			</AIUnitClassWeights>
@@ -8906,11 +8834,11 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_PREACHER</eUnitClass>
+					<eUnitClass>UNITCLASS_CHRISTIAN_MISSIONARY</eUnitClass>
 					<iWeight>50</iWeight>
 				</AIUnitClassWeight>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
+					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>25</iWeight>
 				</AIUnitClassWeight>
 			</AIUnitClassWeights>
@@ -9014,11 +8942,11 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_PREACHER</eUnitClass>
+					<eUnitClass>UNITCLASS_CHRISTIAN_MISSIONARY</eUnitClass>
 					<iWeight>50</iWeight>
 				</AIUnitClassWeight>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
+					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>25</iWeight>
 				</AIUnitClassWeight>
 			</AIUnitClassWeights>
@@ -9127,11 +9055,11 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_PREACHER</eUnitClass>
+					<eUnitClass>UNITCLASS_CHRISTIAN_MISSIONARY</eUnitClass>
 					<iWeight>50</iWeight>
 				</AIUnitClassWeight>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
+					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>25</iWeight>
 				</AIUnitClassWeight>
 			</AIUnitClassWeights>
@@ -9240,11 +9168,11 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_PREACHER</eUnitClass>
+					<eUnitClass>UNITCLASS_CHRISTIAN_MISSIONARY</eUnitClass>
 					<iWeight>50</iWeight>
 				</AIUnitClassWeight>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
+					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>25</iWeight>
 				</AIUnitClassWeight>
 			</AIUnitClassWeights>
@@ -9336,7 +9264,7 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
+					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>50</iWeight>
 				</AIUnitClassWeight>
 			</AIUnitClassWeights>
@@ -9436,7 +9364,7 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
+					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>50</iWeight>
 				</AIUnitClassWeight>
 			</AIUnitClassWeights>
@@ -9536,7 +9464,7 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
+					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>50</iWeight>
 				</AIUnitClassWeight>
 			</AIUnitClassWeights>
@@ -9641,7 +9569,7 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
+					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>50</iWeight>
 				</AIUnitClassWeight>
 			</AIUnitClassWeights>
@@ -10297,7 +10225,7 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
+					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>25</iWeight>
 				</AIUnitClassWeight>
 				<AIUnitClassWeight>
@@ -10397,7 +10325,7 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
+					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>25</iWeight>
 				</AIUnitClassWeight>
 				<AIUnitClassWeight>
@@ -10502,7 +10430,7 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
+					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>25</iWeight>
 				</AIUnitClassWeight>
 				<AIUnitClassWeight>
@@ -10594,7 +10522,7 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
+					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>25</iWeight>
 				</AIUnitClassWeight>
 				<AIUnitClassWeight>
@@ -10694,7 +10622,7 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
+					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>25</iWeight>
 				</AIUnitClassWeight>
 				<AIUnitClassWeight>
@@ -10799,7 +10727,7 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
+					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>25</iWeight>
 				</AIUnitClassWeight>
 				<AIUnitClassWeight>
@@ -10909,7 +10837,7 @@
 			</BuildingClassNeededs>
 			<AIUnitClassWeights>
 				<AIUnitClassWeight>
-					<eUnitClass>UNITCLASS_EMIGRANT</eUnitClass>
+					<eUnitClass>UNITCLASS_STATESMAN</eUnitClass>
 					<iWeight>25</iWeight>
 				</AIUnitClassWeight>
 				<AIUnitClassWeight>

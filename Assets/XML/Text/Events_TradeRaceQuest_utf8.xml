@@ -2726,14 +2726,14 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_AFRICA_TRADE_QUEST_DONE_2</Tag>
-		<English>For the glory and wealth of our colonies! The African natives are said to be hard workers!</English>
-		<German>Für Ruhm und Reichtum unserer Kolonien! Die afikanischen Eingeborenen sollen sehr fleißig sein!</German>
+		<English>For the glory and wealth of our colonies! The slaves are said to be hard workers!</English>
+		<German>Für Ruhm und Reichtum unserer Kolonien! Die Sklaven sollen sehr fleißig sein!</German>
 		<Russian>Во славу и богатство наших колоний! Говорят, что аборигены Африки очень трудолюбивы. Мы проверим это на практике.</Russian>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_AFRICA_TRADE_QUEST_DONE_3</Tag>
-		<English>For the glory and wealth of our colonies! Aha, mulattos! Let's see what they're good for...</English>
-		<German>Für Ruhm und Reichtum unserer Kolonien! Oha, Mulatten! Mal sehen, für was die gut sind...</German>
+		<English>For the glory and wealth of our colonies! Aha, indentured servants! Let's see what they're good for...</English>
+		<German>Für Ruhm und Reichtum unserer Kolonien! Oha, Schuldknechte! Mal sehen, für was die gut sind...</German>
 		<Russian>Во славу и богатство наших колоний! Мулаты. Посмотрим, на что они годятся...</Russian>
 	</TEXT>
 	<TEXT>
@@ -2744,8 +2744,8 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_EVENT_AFRICA_TRADE_QUEST_DONE_5</Tag>
-		<English>For the glory and wealth of our colonies! Slave hunters will certainly be useful!</English>
-		<German>Für Ruhm und Reichtum unserer Kolonien! Sklavenjäger könnten auch nützlich sein!</German>
+		<English>For the glory and wealth of our colonies! Veteran infantrymen will certainly be useful!</English>
+		<German>Für Ruhm und Reichtum unserer Kolonien! Erfahrene Infanteristen könnten auch nützlich sein!</German>
 		<Russian>Во славу и богатство наших колоний! Охотники за рабами наверняка пригодятся!</Russian>
 	</TEXT>
 	<TEXT>

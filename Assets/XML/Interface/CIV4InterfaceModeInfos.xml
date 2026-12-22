@@ -208,7 +208,7 @@
 			<bShiftDownAlt>0</bShiftDownAlt>
 			<bCtrlDownAlt>0</bCtrlDownAlt>
 			<iHotKeyPriorityAlt>0</iHotKeyPriorityAlt>
-			<bVisible>0</bVisible>
+			<bVisible>1</bVisible>
 			<bGotoPlot>1</bGotoPlot>
 			<bHighlightPlot>0</bHighlightPlot>
 			<bSelectType>0</bSelectType>
