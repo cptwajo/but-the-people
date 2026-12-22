@@ -2,6 +2,7 @@
 
 #include "CvGameCoreDLL.h"
 #include "CasualDynamics.h"
+#include "CasualEconomy.h"
 #include "CvGameAI.h"
 #include "CvPlayerAI.h"
 #include "CvMap.h"
@@ -470,7 +471,7 @@ void CasualDynamics::doCrownOrder()
 	std::vector<TeamGood> aOrders;
 	for (uint i = 0; i < aGoods.size(); ++i)
 	{
-		if (aGoods[i].iStock + aGoods[i].iNet * orderTurns(aGoods[i].eYield, iDuration) >= ORDER_MIN * 3 / 2)
+		if (aGoods[i].iStock + aGoods[i].iNet * orderTurns(aGoods[i].eYield, iDuration) >= CasualEconomy::scaleToSpeed(ORDER_MIN) * 3 / 2)
 		{
 			aOrders.push_back(aGoods[i]);
 		}
@@ -484,8 +485,9 @@ void CasualDynamics::doCrownOrder()
 	const TeamGood kGood = aOrders[kGame.getSorenRandNum(aOrders.size(), "Casual crown order good")];
 	int iTarget = kGood.iStock * ORDER_STOCK_PERCENT / 100 + kGood.iNet * orderTurns(kGood.eYield, iDuration) * ORDER_PRODUCTION_PERCENT / 100;
 	iTarget = iTarget / ORDER_STEP * ORDER_STEP;
-	iTarget = std::min(iTarget, ORDER_MAX_PER_PLAYER * iPlayers);
-	iTarget = std::max(iTarget, ORDER_MIN);
+	// Casual 0.41: limits and rewards follow the speed (an order lasts 8, 12 or 18 turns)
+	iTarget = std::min(iTarget, CasualEconomy::scaleToSpeed(ORDER_MAX_PER_PLAYER) * iPlayers);
+	iTarget = std::max(iTarget, CasualEconomy::scaleToSpeed(ORDER_MIN));
 
 	// value of the goods at the mean price of the kings; the lowest tax decides whether a tax cut is worth anything
 	int iPrice = 0;
@@ -525,8 +527,8 @@ void CasualDynamics::doCrownOrder()
 		break;
 	default:
 		// iPrice is the sum over the players, so the division by their number happens twice: mean price and share
-		m_iOrderAmount = std::max(ORDER_GOLD_MIN, iTarget * iPrice / iPlayers * ORDER_REWARD_PERCENT / 100 / iPlayers);
-		m_iOrderAmount = std::min(ORDER_GOLD_MAX, m_iOrderAmount) / 10 * 10;
+		m_iOrderAmount = std::max(CasualEconomy::scaleToSpeed(ORDER_GOLD_MIN), iTarget * iPrice / iPlayers * ORDER_REWARD_PERCENT / 100 / iPlayers);
+		m_iOrderAmount = std::min(CasualEconomy::scaleToSpeed(ORDER_GOLD_MAX), m_iOrderAmount) / 10 * 10;
 		break;
 	}
 
@@ -744,6 +746,18 @@ int CasualDynamics::milestoneTarget(int iMilestone) const
 	return 1;	// school and university
 }
 
+// the number the milestone text names (gold or tools); 0 = the text names none
+int CasualDynamics::milestoneReward(int iMilestone) const
+{
+	switch (iMilestone)
+	{
+	case MILESTONE_COLONIES: return CasualEconomy::scaleToSpeed(MILESTONE_GOLD_COLONIES);
+	case MILESTONE_TRADE: return CasualEconomy::scaleToSpeed(MILESTONE_GOLD_TRADE);
+	case MILESTONE_VARIETY: return CasualEconomy::scaleToSpeed(MILESTONE_TOOLS);
+	}
+	return 0;
+}
+
 int CasualDynamics::milestoneProgress(int iMilestone) const
 {
 	int iCount = 0;
@@ -813,7 +827,7 @@ void CasualDynamics::giveMilestone(int iMilestone)
 	// the texts name the reward: keep TXT_KEY_CASUAL_MILESTONE_<n> in step with the cases below
 	CvWString szKey;
 	szKey.Format(L"TXT_KEY_CASUAL_MILESTONE_%d", iMilestone);
-	const CvWString szWhat = gDLL->getText(szKey, milestoneTarget(iMilestone));
+	const CvWString szWhat = gDLL->getText(szKey, milestoneTarget(iMilestone), milestoneReward(iMilestone));
 
 	for (PlayerTypes ePlayer = FIRST_PLAYER; ePlayer < NUM_PLAYER_TYPES; ++ePlayer)
 	{
@@ -826,25 +840,25 @@ void CasualDynamics::giveMilestone(int iMilestone)
 		switch (iMilestone)
 		{
 		case MILESTONE_COLONIES:
-			kPlayer.changeGold(MILESTONE_GOLD_COLONIES);
+			kPlayer.changeGold(CasualEconomy::scaleToSpeed(MILESTONE_GOLD_COLONIES));
 			break;
 		case MILESTONE_TRADE:
-			kPlayer.changeGold(MILESTONE_GOLD_TRADE);
+			kPlayer.changeGold(CasualEconomy::scaleToSpeed(MILESTONE_GOLD_TRADE));
 			break;
 		case MILESTONE_VARIETY:
 			if (kPlayer.getCapitalCity() != NULL)
 			{
-				kPlayer.getCapitalCity()->changeYieldStored(YIELD_TOOLS, MILESTONE_TOOLS);
+				kPlayer.getCapitalCity()->changeYieldStored(YIELD_TOOLS, CasualEconomy::scaleToSpeed(MILESTONE_TOOLS));
 			}
 			else
 			{
-				kPlayer.changeGold(MILESTONE_GOLD_COLONIES);
+				kPlayer.changeGold(CasualEconomy::scaleToSpeed(MILESTONE_GOLD_COLONIES));
 			}
 			break;
 		case MILESTONE_BELLS:
 			if (kPlayer.isInRevolution())
 			{
-				kPlayer.changeGold(MILESTONE_GOLD_TRADE);
+				kPlayer.changeGold(CasualEconomy::scaleToSpeed(MILESTONE_GOLD_TRADE));
 			}
 			else
 			{
@@ -856,7 +870,7 @@ void CasualDynamics::giveMilestone(int iMilestone)
 		case MILESTONE_UNIVERSITY:
 			if (!kPlayer.canTradeWithEurope())
 			{
-				kPlayer.changeGold(MILESTONE_GOLD_TRADE);	// nobody sails from Europe any more
+				kPlayer.changeGold(CasualEconomy::scaleToSpeed(MILESTONE_GOLD_TRADE));	// nobody sails from Europe any more
 			}
 			else
 			{
@@ -904,13 +918,14 @@ int CasualDynamics::getValue(int iKey, int iIndex) const
 		case KEY_SILVER_RUSH: return std::max(0, kMine.iStart + speedTurns(SILVER_RUSH_TURNS) - GC.getGameINLINE().getGameTurn());
 		}
 	}
-	if (iKey >= KEY_MILESTONE_TURN && iKey <= KEY_MILESTONE_TARGET && iIndex >= 0 && iIndex < NUM_MILESTONES)
+	if (iKey >= KEY_MILESTONE_TURN && iKey <= KEY_MILESTONE_REWARD && iIndex >= 0 && iIndex < NUM_MILESTONES)
 	{
 		switch (iKey)
 		{
 		case KEY_MILESTONE_TURN: return m_aiMilestoneTurn[iIndex];
 		case KEY_MILESTONE_PROGRESS: return milestoneProgress(iIndex);
 		case KEY_MILESTONE_TARGET: return milestoneTarget(iIndex);
+		case KEY_MILESTONE_REWARD: return milestoneReward(iIndex);
 		}
 	}
 	return -1;

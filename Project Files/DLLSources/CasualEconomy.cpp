@@ -1734,6 +1734,16 @@ bool CasualEconomy::isFastPlayer(PlayerTypes ePlayer)
 	return kPlayer.isPlayable() || kPlayer.isEurope();
 }
 
+int CasualEconomy::scaleToSpeed(int iMediumValue)
+{
+	const CvGameSpeedInfo& kSpeed = GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType());
+	if (strncmp(kSpeed.getType(), "GAMESPEED_CASUAL", 16) != 0)
+	{
+		return iMediumValue;
+	}
+	return (iMediumValue * kSpeed.getTrainPercent() + 25) / 50;
+}
+
 int CasualEconomy::movementPercent(const CvUnit& kUnit)
 {
 	if (!isFastPlayer(kUnit.getOwnerINLINE()))

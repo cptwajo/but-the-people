@@ -22,7 +22,7 @@ Colonization Casual baut auf **But the People (BTP)** auf, einer schlanken Fassu
 | Spielgeschwindigkeit Casual S/M/L: etwa 110/160/240 Züge (2–3, 3–4, 4–6 Stunden zu viert), kein Zeitlimit | Spieleinstellungen | andere Geschwindigkeit wählen |
 | Siedlungsplan: grün Hauptstadt, grau Nebenkolonien, Tooltip mit Grund | Karte | Optionen → Spiel → Keine Einheitenempfehlungen |
 | Lagebild: Erste Schritte, Hinweise nach Dringlichkeit (Kritisch, Warnung, Info); darunter zuklappbar „Vergleich und Unabhängigkeit“ (zu: schmal, Ratschlag im Tooltip); „Hintergrund“ wechselt Pergament / durchscheinend / ohne | Karte oben links | `[-]` oder Titel: auf eine Zeile zuklappen, `[+]` wieder auf; ✕ je Hinweis, „Bereinigen“ |
-| Kartenskript „Casual_Faire_Streifen“: gleicher Landstreifen je Kolonialmacht, drei vorbereitete Küstenplätze, Dörfer nur im Ureinwohnerland | Spiel einrichten → Karte | Streifengröße als Kartenoption; Größe Klein + 8 Plätze = 4 Nationen mit je 1 Stamm |
+| Vier faire Karten („Casual_Faire_Streifen“, „Casual_Kleeblatt“, „Casual_Inseln“, „Casual_Flussland“): gleiches Land für jede Kolonialmacht, vorbereitete Kolonieplätze, zwei Stämme je Nation im eigenen Hinterland | Spiel einrichten → Karte | Größe Klein, Standard oder Groß = 2, 3 oder 4 Kolonialmächte; Plätze und Team belegt das Spiel selbst |
 | Erste Schritte: 12 Aufgaben für die Anfangsphase | im Lagebild | ✕ neben der Überschrift (bis zum nächsten Laden) |
 | Kleineres Königliches Expeditionskorps verkleinert auch die Startarmee auf 30 % (etwa 12 Landeinheiten je König) | Spieloptionen | Option aus |
 | Lagebild: Zeile Königsarmee gegen eigene Kampfeinheiten; Hinweise zu Einheiten ohne Befehl und gelagerten Waffen | Karte oben links | wie Lagebild |

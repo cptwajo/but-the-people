@@ -1609,8 +1609,6 @@ namespace
 	const int CASUAL_PLAN_CAPITAL_DISTANCE = 20;	// capital: value x 20 / (20 + distance to start), so it is founded early
 	const int CASUAL_PLAN_NO_SITE_RETRY_TURNS = 5;	// no capital site found: search again only after 5 turns or when the cities change
 	const int CASUAL_PLAN_MAX_CLAIMED = 3;		// Casual: at most 3 sites of a player are taboo for the players after him
-	// Casual: map script with one land stripe per colonial player (Entwurf 5.5, docs/casual/KARTE-FAIRE-STREIFEN.md)
-	const wchar_t* CASUAL_STRIPE_MAP_SCRIPT = L"Casual_Faire_Streifen";
 
 	std::vector<CasualSite> s_aCasualSites[MAX_PLAYERS];
 	// early overview: all good sites on the revealed map, for the first CASUAL_OVERVIEW_TURNS turns (human players only)
@@ -1664,6 +1662,8 @@ namespace
 	// A plot therefore belongs to the stripe of the nearest colonial start plot (squared distance, map wrap;
 	// ties: lower player index). With equal start columns this is a cut by rows halfway between two starts,
 	// which always falls into the strait. Uses only saved data (start plots, map script name).
+	// Casual 0.41: the other fair maps (clover, islands, rivers) keep the same rule: their scripts put water halfway between
+	// two starts.
 	// Casual: the start plots are collected on every map: elsewhere the same rule splits the land of
 	// teammates whose regions overlap, but only until the player has founded a city (casualInOwnStripe).
 	// Casual: on other maps only the start plots of human players count (computer players must not cut
@@ -1672,7 +1672,7 @@ namespace
 	{
 		s_aiCasualStripeStarts.clear();
 		s_aeCasualStripePlayers.clear();
-		s_bCasualStripeMap = (GC.getInitCore().getMapScriptName().find(CASUAL_STRIPE_MAP_SCRIPT) != CvWString::npos);
+		s_bCasualStripeMap = GC.getInitCore().isCasualMap();
 		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; ++iPlayer)
 		{
 			s_abCasualStripeIgnore[iPlayer] = false;

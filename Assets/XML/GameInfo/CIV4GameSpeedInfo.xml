@@ -128,12 +128,12 @@
 				</GameTurnInfo>
 			</GameTurnInfos>
 		</GameSpeedInfo>
-		<!-- Colonization Casual S: 110 turns, 3 years per turn; growth stays at 50 percent so the Europe crossing keeps at least 1 turn -->
+		<!-- Colonization Casual S: 110 turns, 3 years per turn; everything at 35 percent (0.41: growth too) -->
 		<GameSpeedInfo>
 			<Type>GAMESPEED_CASUAL_SHORT</Type>
 			<Description>TXT_KEY_GAMESPEED_CASUAL_SHORT</Description>
 			<Help>TXT_KEY_GAMESPEED_CASUAL_SHORT_HELP</Help>
-			<iGrowthPercent>50</iGrowthPercent>
+			<iGrowthPercent>35</iGrowthPercent>
 			<iStoragePercent>100</iStoragePercent>
 			<iTrainPercent>35</iTrainPercent>
 			<iConstructPercent>25</iConstructPercent>

@@ -1,58 +1,81 @@
-# Karte „Faire Streifen“ (Casual)
+# Faire Karten (Casual)
 
-Ein Kartenskript für faire Partien unter Freunden. Jede Partie ist neu gewürfelt, aber für alle Kolonialmächte gleich.
+Vier Kartenskripte für faire Partien unter Freunden (seit 0.41; vorher nur „Faire Streifen“). Jede Partie ist neu gewürfelt, aber für alle Kolonialmächte gleich: Das Skript baut ein Stück Land und kopiert es für jede Nation, mit gleicher Küste, gleichem Gelände, gleichen Wäldern, Flüssen, Ressourcen und Gerüchten (verlorene Städte).
 
-## So ist die Karte gebaut
+| Karte | Form | Kolonieplätze je Nation | Europa |
+|---|---|---|---|
+| **Casual_Faire_Streifen** | gleiche Landstreifen übereinander, im Westen verbunden | 2 an der Küste | im Osten |
+| **Casual_Kleeblatt** | vier Blätter, die Stiele treffen sich in der Mitte (Landweg) | 2 an der Außenküste | im Westen und im Osten |
+| **Casual_Inseln** | vier rundliche Inseln, dazwischen Meer: zum Nachbarn nur per Schiff | 2 an der Außenküste | im Westen und im Osten |
+| **Casual_Flussland** | je Nation ein Flussnetz mit Kanälen, ein Feld breit | 3, alle per Schiff erreichbar: 1 an der Küste, 2 im Landesinneren | im Osten |
 
-- **Ein Streifen pro Kolonialmacht.** Das Skript würfelt einen Landstreifen und kopiert ihn für jede Nation: gleiche Küste, gleiches Gelände, gleiche Wälder, Flüsse, Ressourcen und Gerüchte (verlorene Städte).
-- **Europa im Osten**, für alle gleich weit: von den Kolonieplätzen 7 Felder bis zur Europa-Zone.
-- **Zwei vorbereitete Küstenplätze** pro Streifen (bis 0.27 drei), 6 Reihen auseinander (Groß 7); vor einem davon starten die Schiffe (Hauptstadtplatz; seit 0.29 zwei bis drei Reihen zur Streifenmitte hin versetzt). Jeder Platz hat
-  - flaches, fruchtbares Land (Grasland oder fruchtbare Ebene) direkt am Meer,
-  - drei Meeresfelder davor (Hafen, Fisch),
+## Die Größe bestimmt die Zahl der Spieler
+
+| Größe | Kolonialmächte | Stämme | belegte Plätze |
+|---|---|---|---|
+| Winzig, **Klein** | 2 | 4 | 6 |
+| **Standard** | 3 | 6 | 9 |
+| **Groß** und darüber | 4 | 8 | 12 |
+
+- **Das Spiel belegt die Plätze selbst** (seit 0.41), sobald Karte oder Größe gewählt ist: vorn die Plätze für Menschen („Offen“), dahinter die KI-Plätze für die Stämme, der Rest ist geschlossen. Alle Menschen stehen in **Fraktion 1**, auch wer später beitritt. Ändern geht weiter von Hand; erst ein Wechsel der Karte oder der Größe belegt neu.
+- Jede Nation hat immer gleich viel eigenes Land und **zwei Stämme**, egal ob zwei, drei oder vier spielen.
+- **Eigene Teams:** Wer beitritt, kommt immer in Fraktion 1, auch wenn der Gastgeber selbst eine andere gewählt hat. Verteilt die Fraktionen deshalb erst, wenn alle im Raum sind.
+- **Zurück auf eine normale Karte:** Öffnet sich der Raum gleich mit einer fairen Karte, bleiben beim Wechsel auf eine andere Karte die KI-Plätze und geschlossenen Plätze stehen. Prüft dann die Plätze von Hand.
+- **Fehlt ein Mitspieler**, kann der Gastgeber dessen Platz auf „KI“ stellen: Die KI spielt dann als Kolonialmacht mit. Sie steht wie die Menschen in Fraktion 1, ist also Teammitglied. Soll sie Gegner sein, gebt ihr eine andere Fraktion.
+- Einen freien Platz ohne Mitspieler schließt das Spiel beim Start. Dann gibt es eine Kolonialmacht weniger; ihre beiden Stämme verteilen sich reihum auf die anderen.
+- Wechselt der Gastgeber auf eine andere Karte, stehen die Plätze wieder wie vorher.
+- **Kleeblatt und Inseln haben immer vier Stücke Land.** Zu dritt bleibt eines frei, zu zweit bleiben zwei frei: dort gibt es weder Stämme noch Silber noch Startausstattung. Zu dritt liegt das freie Stück nicht für alle gleich nah.
+- Mehr als vier Kolonialmächte gehen auf diesen Karten nicht mehr. Die Kartenoptionen „Streifengröße“ und „Kolonialmächte“ sind entfallen; ein Streifen ist immer 15 Reihen hoch (bis 0.40 „Mittel“).
+
+## So ist das Land gebaut
+
+- **Europa ist für alle gleich weit:** von den Kolonieplätzen an der Küste 7 Felder, von den beiden Plätzen im Flussland 14. Afrika und Port Royal erreicht man aus jeder Europa-Zone. Die Fahrzeit ist im Westen und Osten gleich.
+- **Vorbereitete Plätze**, mindestens 6 Reihen auseinander; vor dem Hauptstadtplatz starten die Schiffe. Jeder Platz hat
+  - flaches, fruchtbares Land (Grasland oder fruchtbare Ebene) direkt am Wasser,
   - daneben 2 fruchtbare Ebenen und 2 Grasland ohne Wald, dazu einen bewaldeten Hügel (erst Holz, später Erz),
-  - mindestens 5 Waldfelder im Umkreis von 2 Feldern (der Hügel zählt mit; fehlender Wald kommt auf den äußeren Ring, nie auf ein Feld mit Ressource), in jedem Streifen gleich,
+  - mindestens 5 Waldfelder im Umkreis von 2 Feldern (der Hügel zählt mit),
   - eine Nahrungsressource im Wasser und eine an Land (wo das Gelände es erlaubt),
   - keinen Sumpf und keine Berge in der Nähe.
 - **Silber am Hauptstadtplatz** (seit 0.28): Am Hauptstadtplatz liegt im Stadtradius, zwei Felder landeinwärts, immer ein Hügel mit Silbervorkommen. Jede Nation kann also mit ihrer ersten Stadt Silber schürfen.
-- **Startausstattung am Hauptstadtplatz** (seit 0.29): Im Stadtradius liegen immer 2 Fische, eine Nahrungsressource an Land, Holz (Bauholz-Ressource im Wald), Erz (Eisen am Hügel, sonst Erzgestein), Pelze (Hirsch im Wald, sonst Dickhornschaf) und genau eine Handelsressource: Tabak oder Zuckerrohr, nie beides (Zuckerrohr braucht Savanne, daher meist Tabak). Wo das Gelände nicht passt, macht die Karte ein Feld im äußeren Ring passend (Grasland, Wald), in allen Streifen gleich.
-- **Grenzen** (seit 0.29): Die Schiffe starten vor dem Hauptstadtplatz, aber zwei bis drei Reihen zur Streifenmitte hin. So liegt die Grenze zum Nachbarn für den Siedlungsplan in der Meerenge (vorher im Land des Nachbarn: dort fehlten die grauen Felder). Normale Dörfer bleiben mindestens 2 Spalten vom Kolonistenland weg; nur das erste Dorf steht 6 Felder vor dem Hauptstadtplatz.
-- **Nord-Süd verbunden:** Die Karte hat oben und unten keinen Rand. Jede Nation hat zwei Nachbarn, niemand sitzt in einer Ecke.
-- Zwischen den Streifen liegt eine Meerenge (3 Felder). Im Westen verbindet eine schmale Landbrücke die Streifen.
-- **Ureinwohner im Westen:** Jeder Streifen hat sein eigenes Ureinwohner-Land. Dörfer entstehen nur dort, nicht auf den Kolonieplätzen, und ohne Würfel: Jeder Streifen hat dieselben Dörfer an denselben Stellen zum Ausbilden und Handeln.
+- **Startausstattung am Hauptstadtplatz** (seit 0.29): Im Stadtradius liegen immer 2 Fische, eine Nahrungsressource an Land, Holz (Bauholz-Ressource im Wald), Erz (Eisen am Hügel, sonst Erzgestein), Pelze (Hirsch im Wald, sonst Dickhornschaf) und genau eine Handelsressource: Tabak oder Zuckerrohr, nie beides (Zuckerrohr braucht Savanne, daher meist Tabak). Wo das Gelände nicht passt, macht die Karte ein Feld im äußeren Ring passend (Grasland, Wald), bei allen Nationen gleich.
+- **Ureinwohner im Hinterland:** Jede Nation hat ihre beiden Stämme mit eigenem Land hinter sich. Dörfer entstehen ohne Würfel, bei allen an denselben Stellen: das erste Dorf 6 Felder von einem Kolonieplatz, die anderen mindestens 2 Spalten vom Kolonistenland entfernt.
+- **Streifen und Flussland** haben oben und unten keinen Rand: Niemand sitzt in einer Ecke. **Kleeblatt und Inseln** sind an beiden Mittelachsen gespiegelt.
+- **Flussland:** Die Kanäle sind Küstengewässer, dort fährt jedes Schiff. Im Westen bleibt das Land zusammenhängend, Wagen kommen also überall hin.
+- **Arbeitsradius:** Städte bewirtschaften immer 2 Felder rund um sich (24 Felder). Die vorbereiteten Plätze liegen so weit auseinander, dass sich Nachbarstädte kein Feld teilen.
 
 ## Einstellungen für die Partie
 
-- **Benutzerdefiniertes Spiel** (im Mehrspieler: Neues Spiel), Karte **Casual_Faire_Streifen**.
-- **Streifengröße** (Kartenoption): Klein, Mittel (Standard) oder Groß. Sie bestimmt, wie viel Land jede Nation bekommt: Streifen 14, 15 oder 17 Reihen hoch, Kolonistenland 6, 6 oder 7 Felder breit (bis 0.27: 18/20/24 Reihen, 7/9/11 Felder; seit 0.28 Platz für zwei Küstenstädte und eine dritte versetzt oder im Hinterland), dahinter das Land der Ureinwohner (12, 13 oder 16, bis 0.27: 8, 10 oder 12; seit 0.28 stehen die Stämme nebeneinander). Das erste Dorf liegt in jedem Streifen genau 6 Felder vom nächsten Kolonieplatz entfernt (seit 0.23; vorher je nach Größe 7, 9 oder 11).
-- **Arbeitsradius:** Städte bewirtschaften immer 2 Felder rund um sich (24 Felder), auch große Städte nicht mehr. Die Spieloption dafür ist fest eingeschaltet und im Einrichtungsbildschirm nicht mehr zu sehen; auch das Kartenskript FaireWeatherTweakEx bietet keinen eigenen Radius mehr an. Die vorbereiteten Plätze liegen deshalb mindestens 5 Reihen auseinander (seit 0.28 6 oder 7), damit sich Nachbarstädte kein Feld teilen. Rinder liegen nicht mehr als Nahrung an den Plätzen, weil es die Ware nicht mehr gibt.
-- **Fische:** Der Hauptstadtplatz hat im Stadtradius 2 Fische (seit 0.29; Krabben oder Garnelen nur, wenn kein Fisch passt); der andere Platz mindestens 1 Meeresnahrung. Ein Fischer bearbeitet sie direkt von der Kolonie aus.
-- **Größe** (die normale Kartengröße) bestimmt hier nur, wie viele Ureinwohner-Stämme das Spiel anlegt. Das Spiel füllt die offenen KI-Plätze zuerst mit Ureinwohnern, der Rest sind Kolonialmächte:
-
-| Größe | Stämme | Plätze offen lassen (Menschen + KI) | ergibt |
-|---|---|---|---|
-| Winzig | 3 | 6 | 3 Kolonialmächte, je 1 Stamm |
-| Klein | 4 | 8 (einen Platz schließen) | 4 Kolonialmächte, je 1 Stamm |
-| Klein | 4 | 6 | 2 Kolonialmächte, je 2 Stämme |
-| Groß | 9 | 12 (4 Menschen + 8 KI) | 4 Kolonialmächte, je 2 Stämme |
-| Groß | 9 | 12 (3 Menschen + 9 KI) | 3 Kolonialmächte, je 3 Stämme |
-| Riesig | 12 | 16 | 4 Kolonialmächte, je 3 Stämme |
-
-- Fair ist es, wenn die Zahl der Stämme durch die Zahl der Kolonialmächte teilbar ist. Für vier Spieler:
-  - mit 4 Stämmen: **Größe Klein, 8 Plätze offen (Platz 9 schließen), Streifengröße Mittel**. Das ganze Einstellungsblatt für die Koop-Partie zu viert steht in `MEHRSPIELER.md` („Einstellungen für die LAN (4 Spieler, Koop)“);
-  - mit 8 Stämmen: **Größe Groß, 12 Plätze offen, Streifengröße Mittel oder Groß**. Bei Streifengröße Klein haben 2 Stämme je Streifen wenig Platz (etwa 4 Dörfer je Streifen).
+- **Benutzerdefiniertes Spiel** (im Mehrspieler: Neues Spiel), Karte wählen, dann die Größe nach der Zahl der Spieler. Das ganze Einstellungsblatt für die Koop-Partie steht in `MEHRSPIELER.md`.
+- Die Spielgeschwindigkeit (Casual S, M oder L) hat mit der Größe nichts zu tun: Auf jeder Karte spielt sich S wie M, nur kürzer, und L wie M, nur länger.
 - Seit 0.9 kommt jeder Stamm nur einmal vor, und es gibt nur friedliche Stämme (18 von 31).
-- Menschen sind immer Kolonialmächte. Im Einzelspieler zum Ausprobieren: einem KI-Platz eine Nation geben, dann wird er Kolonialmacht.
-- Die Kartenoption „Kolonialmächte (falls nicht erkannt)“ gilt nur, wenn das Spiel die Zahl beim Kartenbau nicht kennt.
-- Bleibt ein Platz offen, den niemand nehmen soll, macht das Spiel daraus eine KI-Kolonialmacht. Dann gibt es einen Streifen mehr, und die Stämme lassen sich nicht mehr gleich verteilen. Das Skript bricht nicht ab: Stamm 1 kommt in Streifen 1, Stamm 2 in Streifen 2 usw., reihum; jeder Streifen hat gleich viele Stämme oder einen weniger. In `PythonDbg.log` steht dann eine Zeile „WARNING … colonial nations … bands … tribes“.
+- Im Einzelspieler besetzt das Spiel die übrigen Kolonialmächte und die Stämme mit der KI. Es füllt KI-Plätze zuerst mit Ureinwohnern, der Rest sind Kolonialmächte.
+- Passen Kolonialmächte und Stämme nicht zusammen, bricht das Skript nicht ab: Die Stämme gehen reihum an die Nationen. In `PythonDbg.log` steht dann eine Zeile „WARNING …“. Alle Zeilen der Karte beginnen dort mit „Casual map“.
 - Empfohlen dazu: Option **Ureinwohner im Landesinneren** und **Fairer Start**.
 
 ## Was nicht ganz gleich sein kann
 
 - Welcher Stamm wo lebt, entscheidet das Spiel. Stämme unterscheiden sich (Lehrberufe, Laune).
-- Wer in welchem Streifen startet, wird ausgelost.
+- Wer auf welchem Stück Land startet, wird ausgelost.
 - Spätere Ereignisse und Würfe im Spiel sind für jeden anders.
 
 ## Im Spiel getestet
+
+Stand 0.41 (Build 1510), Casual S, drei Fenster auf einem PC im LAN-Modus. Eine Prüf-DLL spielt selbst, schickt zufällige Spielerbefehle und vergleicht jede Runde den ganzen Spielzustand der drei Fenster.
+
+| Karte | Größe | Kolonialmächte | Runden | Abweichungen |
+| --- | --- | --- | --- | --- |
+| Flussland | Standard | 3 Menschen | 105 | keine |
+| Kleeblatt | Groß | 3 Menschen, 1 KI | 105 | keine |
+| Kleeblatt | Groß | 3 Menschen, 1 KI | 124, mit Wiedereinstieg in Runde 109 | keine |
+| Vier Inseln | Standard | 3 Menschen | 106 | keine |
+| Faire Streifen | Groß | 3 Menschen, 1 KI | 106 | keine |
+
+- Start in jeder Partie: Plätze und Fraktion 1 richtig belegt, alle Dörfer auf allen drei Fenstern gleich, jede Nation mit gleich vielen Dörfern an gleicher Stelle.
+- Ein erster Lauf auf Flussland stürzte in Runde 36 ab. Der Fehler steckte auch in 0.40 und ist behoben (CHANGELOG, „Absturz in der Einheitenschleife“).
+- Ohne Spiel gerechnet: 300 Karten (4 Karten × 2, 3 und 4 Nationen × 25 Zufallswerte), alle mit gleichen Startbedingungen und Schiffswegen zu jedem Stadtplatz.
+- Nicht geprüft: mehrere echte PCs, Casual M und L über eine ganze Partie, der Unabhängigkeitskrieg auf den neuen Karten.
+
+Ältere Prüfungen der Karte „Faire Streifen“ (bis 0.40):
 
 - Klein mit 4 Kolonialmächten und 4 Stämmen, Streifen Groß: alle Streifen gleich, je 12 Dörfer an denselben Stellen, alle Schiffe 3 Felder vor dem mittleren Platz (Stand vor 0.28).
 - Winzig mit 3 + 3, Streifen Riesig: je 16 Dörfer, alle gleich.

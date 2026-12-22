@@ -2,11 +2,11 @@
 <Civ4GameText xmlns="http://www.firaxis.com">
 	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_CASUAL_LONG_HELP</Tag>
-		<English>Colonization Casual, long: about 240 turns, 16 months per turn - for two evenings (4–6 hours with four players). Everything at 75 percent. No turn limit: the game goes on until independence is won.</English>
-		<French>Colonization Casual, long: about 240 turns, 16 months per turn - for two evenings (4–6 hours with four players). Everything at 75 percent. No turn limit: the game goes on until independence is won.</French>
-		<German>Colonization Casual, lang: etwa 240 Runden, 16 Monate pro Runde - für zwei Abende (4–6 Stunden zu viert). Alles 75 Prozent. Kein Rundenlimit: Die Partie läuft, bis die Unabhängigkeit gewonnen ist.</German>
-		<Italian>Colonization Casual, long: about 240 turns, 16 months per turn - for two evenings (4–6 hours with four players). Everything at 75 percent. No turn limit: the game goes on until independence is won.</Italian>
-		<Spanish>Colonization Casual, long: about 240 turns, 16 months per turn - for two evenings (4–6 hours with four players). Everything at 75 percent. No turn limit: the game goes on until independence is won.</Spanish>
+		<English>Colonization Casual, long: about 240 turns, 16 months per turn - for two evenings (4–6 hours with four players). Growth, training and founding fathers at 75 percent, buildings at 55 percent. Plays like Casual M, only longer. No turn limit: the game goes on until independence is won.</English>
+		<French>Colonization Casual, long: about 240 turns, 16 months per turn - for two evenings (4–6 hours with four players). Growth, training and founding fathers at 75 percent, buildings at 55 percent. Plays like Casual M, only longer. No turn limit: the game goes on until independence is won.</French>
+		<German>Colonization Casual, lang: etwa 240 Runden, 16 Monate pro Runde - für zwei Abende (4–6 Stunden zu viert). Wachstum, Ausbildung und Gründerväter 75 Prozent, Gebäude 55 Prozent. Spielt sich wie Casual M, nur länger. Kein Rundenlimit: Die Partie läuft, bis die Unabhängigkeit gewonnen ist.</German>
+		<Italian>Colonization Casual, long: about 240 turns, 16 months per turn - for two evenings (4–6 hours with four players). Growth, training and founding fathers at 75 percent, buildings at 55 percent. Plays like Casual M, only longer. No turn limit: the game goes on until independence is won.</Italian>
+		<Spanish>Colonization Casual, long: about 240 turns, 16 months per turn - for two evenings (4–6 hours with four players). Growth, training and founding fathers at 75 percent, buildings at 55 percent. Plays like Casual M, only longer. No turn limit: the game goes on until independence is won.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_CASUAL_LONG</Tag>
@@ -18,11 +18,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_CASUAL_SHORT_HELP</Tag>
-		<English>Colonization Casual, short: about 110 turns, 3 years per turn - for one evening (2–3 hours with four players). Training, buildings and founding fathers at 35 percent, growth at 50 percent. No turn limit: the game goes on until independence is won.</English>
-		<French>Colonization Casual, short: about 110 turns, 3 years per turn - for one evening (2–3 hours with four players). Training, buildings and founding fathers at 35 percent, growth at 50 percent. No turn limit: the game goes on until independence is won.</French>
-		<German>Colonization Casual, kurz: etwa 110 Runden, 3 Jahre pro Runde - für einen Abend (2–3 Stunden zu viert). Ausbildung, Gebäude und Gründerväter 35 Prozent, Wachstum 50 Prozent. Kein Rundenlimit: Die Partie läuft, bis die Unabhängigkeit gewonnen ist.</German>
-		<Italian>Colonization Casual, short: about 110 turns, 3 years per turn - for one evening (2–3 hours with four players). Training, buildings and founding fathers at 35 percent, growth at 50 percent. No turn limit: the game goes on until independence is won.</Italian>
-		<Spanish>Colonization Casual, short: about 110 turns, 3 years per turn - for one evening (2–3 hours with four players). Training, buildings and founding fathers at 35 percent, growth at 50 percent. No turn limit: the game goes on until independence is won.</Spanish>
+		<English>Colonization Casual, short: about 110 turns, 3 years per turn - for one evening (2–3 hours with four players). Growth, training and founding fathers at 35 percent, buildings at 25 percent. Plays like Casual M, only shorter. No turn limit: the game goes on until independence is won.</English>
+		<French>Colonization Casual, short: about 110 turns, 3 years per turn - for one evening (2–3 hours with four players). Growth, training and founding fathers at 35 percent, buildings at 25 percent. Plays like Casual M, only shorter. No turn limit: the game goes on until independence is won.</French>
+		<German>Colonization Casual, kurz: etwa 110 Runden, 3 Jahre pro Runde - für einen Abend (2–3 Stunden zu viert). Wachstum, Ausbildung und Gründerväter 35 Prozent, Gebäude 25 Prozent. Spielt sich wie Casual M, nur kürzer. Kein Rundenlimit: Die Partie läuft, bis die Unabhängigkeit gewonnen ist.</German>
+		<Italian>Colonization Casual, short: about 110 turns, 3 years per turn - for one evening (2–3 hours with four players). Growth, training and founding fathers at 35 percent, buildings at 25 percent. Plays like Casual M, only shorter. No turn limit: the game goes on until independence is won.</Italian>
+		<Spanish>Colonization Casual, short: about 110 turns, 3 years per turn - for one evening (2–3 hours with four players). Growth, training and founding fathers at 35 percent, buildings at 25 percent. Plays like Casual M, only shorter. No turn limit: the game goes on until independence is won.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_GAMESPEED_CASUAL_SHORT</Tag>

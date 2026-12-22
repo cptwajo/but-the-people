@@ -50,6 +50,7 @@ namespace CasualEconomy
 	// Casual 0.27: the colonial powers (players and their kings) move, build and learn faster; natives and
 	// barbarians as before. Read-only, same result on every computer.
 	bool isFastPlayer(PlayerTypes ePlayer);
+	int scaleToSpeed(int iMediumValue);                      // Casual 0.41: a value set for Casual M, adapted to Casual S (70 %) and L (150 %)
 	int movementPercent(const CvUnit& kUnit);                // percent of the movement cost of a plot (land 60, sea 80)
 
 	int dataFingerprint();                                   // Casual 0.26: fingerprint of all global defines, part of CvGame::calculateSyncChecksum

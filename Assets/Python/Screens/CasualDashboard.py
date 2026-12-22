@@ -261,7 +261,7 @@ def collectItems(iPlayer):
 				items.append((iSev, sKey + "material", text("TXT_KEY_CASUAL_HINT_MATERIAL", (szName, city.getProductionName(), szMissing)), "TXT_KEY_CASUAL_HINT_MATERIAL_REC", iCity))
 
 			# advisor: the AI never leaves a colony without a soldier
-			if gc.getGame().getElapsedGameTurns() >= ADVICE_DEFENCE_TURN and not hasDefender(city, iPlayer):
+			if gc.getGame().getElapsedGameTurns() >= speedTurns(ADVICE_DEFENCE_TURN) and not hasDefender(city, iPlayer):
 				items.append((SEV_INFO, sKey + "defence", text("TXT_KEY_CASUAL_HINT_DEFENCE", (szName,)), "TXT_KEY_CASUAL_HINT_DEFENCE_REC", iCity))
 			iBells += netList[YieldTypes.YIELD_BELLS]
 
@@ -287,7 +287,7 @@ def collectItems(iPlayer):
 		items.append((SEV_INFO, "slaves", text("TXT_KEY_CASUAL_HINT_SLAVES", (iSlaves,)), (text("TXT_KEY_CASUAL_HINT_SLAVES", (iSlaves,)), text("TXT_KEY_CASUAL_HINT_SLAVES_REC", ())), -1))
 
 	# advisor: no liberty bells at all (founding fathers and the production bonus at 50 % rebels need them)
-	if player.getNumCities() > 0 and iBells <= 0 and not player.isInRevolution() and gc.getGame().getElapsedGameTurns() >= ADVICE_BELLS_TURN:
+	if player.getNumCities() > 0 and iBells <= 0 and not player.isInRevolution() and gc.getGame().getElapsedGameTurns() >= speedTurns(ADVICE_BELLS_TURN):
 		items.append((SEV_INFO, "bells", text("TXT_KEY_CASUAL_HINT_BELLS", ()), "TXT_KEY_CASUAL_HINT_BELLS_REC", -1))
 
 	# 0.17: mid and late game - rebels stuck below 50 %, boycotted goods, slow growth, no ship to Europe
@@ -312,6 +312,14 @@ ADVICE_GROWTH_TURN = 30		# 0.17: from this turn on ...
 ADVICE_GROWTH_TURNS = 25	# ... a note when no colony grows within this many turns
 ADVICE_BELLS_TURN = 15
 ADVICE_TEACH_RANGE = 10
+def speedTurns(iTurns):
+	"""0.41: a number of turns meant for Casual M, adapted to the other speeds (train percent 50 on Casual M)."""
+	kSpeed = gc.getGameSpeedInfo(gc.getGame().getGameSpeedType())
+	if not kSpeed.getType().startswith(CASUAL_SPEED_PREFIX):
+		return iTurns
+	return max(1, (iTurns * kSpeed.getTrainPercent() + 25) / 50)
+
+
 NOT_CASUAL_TURNS = 5		# the "not Casual difficulty/speed" note is shown during these first turns
 CASUAL_HANDICAP = "HANDICAP_CASUAL"
 CASUAL_SPEED_PREFIX = "GAMESPEED_CASUAL"	# GAMESPEED_CASUAL, _SHORT, _LONG
@@ -384,9 +392,10 @@ def collectLateHints(player, team, items):
 			args = (gc.getYieldInfo(iYield).getDescription(), iLift)
 			items.append((SEV_INFO, "boycott" + str(iYield), text("TXT_KEY_CASUAL_HINT_BOYCOTT_SHORT", args), (text("TXT_KEY_CASUAL_HINT_BOYCOTT", args), text("TXT_KEY_CASUAL_HINT_BOYCOTT_REC", ())), -1))
 
-	# growth: the food box depends on the speed (iGrowthPercent: 100 food on Casual and Casual S, 150 on Casual L)
+	# growth: the food box depends on the speed (iGrowthPercent: on Casual S 70 and on Casual L 150 percent of Casual M)
 	# and on health and happiness (CvCity::growthThreshold); the recommendation names the smallest box of the colonies
-	if gc.getGame().getElapsedGameTurns() >= ADVICE_GROWTH_TURN:
+	if gc.getGame().getElapsedGameTurns() >= speedTurns(ADVICE_GROWTH_TURN):
+		iLimit = speedTurns(ADVICE_GROWTH_TURNS)
 		iSoonest = -1
 		iBox = -1
 		(city, iter) = player.firstCity(False)
@@ -400,9 +409,9 @@ def collectLateHints(player, team, items):
 					if iSoonest < 0 or iTurns < iSoonest:
 						iSoonest = iTurns
 			(city, iter) = player.nextCity(iter, False)
-		if (iSoonest < 0 or iSoonest > ADVICE_GROWTH_TURNS) and iBox > 0:
+		if (iSoonest < 0 or iSoonest > iLimit) and iBox > 0:
 			szRec = text("TXT_KEY_CASUAL_HINT_SLOW_GROWTH_REC", (iBox, (iBox + 1) / 2))
-			items.append((SEV_INFO, "slowgrowth", text("TXT_KEY_CASUAL_HINT_SLOW_GROWTH_SHORT", (ADVICE_GROWTH_TURNS,)), (text("TXT_KEY_CASUAL_HINT_SLOW_GROWTH", (ADVICE_GROWTH_TURNS,)), szRec), -1))
+			items.append((SEV_INFO, "slowgrowth", text("TXT_KEY_CASUAL_HINT_SLOW_GROWTH_SHORT", (iLimit,)), (text("TXT_KEY_CASUAL_HINT_SLOW_GROWTH", (iLimit,)), szRec), -1))
 
 	# no ship that can sail to Europe and not enough gold for the cheapest one
 	if player.canTradeWithEurope() and not hasOceanShip(player):
@@ -1210,7 +1219,7 @@ def showGuideTarget(szStep):
 
 def isChecklistExpanded():
 	if g_iCheckExpanded < 0:
-		return gc.getGame().getElapsedGameTurns() <= GUIDE_TURNS
+		return gc.getGame().getElapsedGameTurns() <= speedTurns(GUIDE_TURNS)
 	return g_iCheckExpanded == 1
 
 
@@ -3095,7 +3104,7 @@ def collectDecisions(iPlayer):
 DYN_MARKET_YIELD, DYN_MARKET_PERCENT, DYN_MARKET_START, DYN_MARKET_END = 0, 1, 2, 3
 DYN_ORDER_YIELD, DYN_ORDER_TARGET, DYN_ORDER_DELIVERED, DYN_ORDER_END, DYN_ORDER_REWARD, DYN_ORDER_AMOUNT, DYN_ORDER_UNIT = 10, 11, 12, 13, 14, 15, 16
 DYN_SILVER_COUNT, DYN_SILVER_PLOT, DYN_SILVER_TURNS, DYN_SILVER_WARN, DYN_SILVER_RUSH = 20, 21, 22, 23, 24
-DYN_MILESTONE_COUNT, DYN_MILESTONE_TURN, DYN_MILESTONE_PROGRESS, DYN_MILESTONE_TARGET = 30, 31, 32, 33
+DYN_MILESTONE_COUNT, DYN_MILESTONE_TURN, DYN_MILESTONE_PROGRESS, DYN_MILESTONE_TARGET, DYN_MILESTONE_REWARD = 30, 31, 32, 33, 34
 
 
 def dynamicsOption(szOption):
@@ -3189,7 +3198,7 @@ def collectDynamics(iPlayer):
 			if i in (2, 3) and player.isInRevolution() and get(DYN_MILESTONE_TURN, i) < 0:
 				continue
 			iTarget = max(1, get(DYN_MILESTONE_TARGET, i))
-			szGoal = text("TXT_KEY_CASUAL_MILESTONE_%d" % i, (iTarget,))
+			szGoal = text("TXT_KEY_CASUAL_MILESTONE_%d" % i, (iTarget, get(DYN_MILESTONE_REWARD, i)))
 			if get(DYN_MILESTONE_TURN, i) >= 0:
 				szHelp += u"\n<color=120,230,120>[x]</color> <color=150,150,150>" + szGoal + u"</color>"
 				continue

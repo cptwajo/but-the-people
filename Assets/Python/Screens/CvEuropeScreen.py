@@ -1812,6 +1812,7 @@ class CvEuropeScreen:
 	def getMaxTravelTimer(self, transportPlot):
 		player = gc.getPlayer(gc.getGame().getActivePlayer())
 		iMaxTravelTimer = (gc.getEuropeInfo(transportPlot.getEurope()).getTripLength() * gc.getGameSpeedInfo(CyGame().getGameSpeedType()).getGrowthPercent()) / 100
+		iMaxTravelTimer = max(1, iMaxTravelTimer)	# as CvPlayer::calculateEuropeTravelTime
 	
 		for i in range(gc.getNumTraitInfos()):
 			if player.hasTrait(i):

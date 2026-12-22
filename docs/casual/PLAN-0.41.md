@@ -1,8 +1,8 @@
-# Plan für Version 0.50 (Arbeitstitel „0.5“)
+# Plan für Version 0.41 (geplant als „0.5“)
 
-Stand: 22.12.2026, Grundlage ist casual-v0.40. Das ist ein Plan, noch nichts davon ist im Spiel. (Der Abschnitt „0.5“ in `ROADMAP-1.0.md` ist älter, umgesetzt und hat hiermit nichts zu tun.)
+Stand: 22.12.2026, umgesetzt in Version 0.41. Die Grundlage war casual-v0.40. Was genau geändert ist, steht in `CHANGELOG.md`, die Karten beschreibt `KARTE-FAIRE-STREIFEN.md`. Dieser Plan bleibt als Begründung stehen.
 
-**Zur Nummer:** Der Updater in 0.30 und 0.4 vergleicht Zahlen und hält 0.5 für älter als 0.40. Wer noch dort steht, bekäme 0.5 per Doppelklick nicht angeboten. **0.50** finden alle.
+**Entscheidungen von wajo:** alles in einer Version, Nummer 0.41, bei drei Spielern bleibt das vierte Blatt frei. Die neuen Karten ändern keine Spielmechanik; S, M und L sollen überall gleich und fair sein, nur verschieden lang.
 
 ## Ziel
 
@@ -54,12 +54,11 @@ Nur eine echte Partie zeigt: in welcher Runde 50 % Rebellen erreicht werden, ob 
 | Standard | 3 | 6 | 9 |
 | Groß und darüber | 4 | 8 | 12 |
 
-Noch zu lösen:
+Im Prototyp noch offen, jetzt gelöst:
 
-- **Wechsel der Größe im offenen Raum:** Die Gesamtzahl stimmte, aber neue Plätze standen auf „Offen“, und Platz 3 blieb KI. Ursache: Das Spiel ändert die Größe, ohne `setWorldSize` der DLL aufzurufen, ruft danach aber `setMapScriptName`. Dort muss die DLL prüfen, ob sich Karte **oder** Größe seit der letzten Belegung geändert hat. Eigene Änderungen des Gastgebers bleiben sonst erhalten.
-- **KI als Kolonialmacht:** Der Gastgeber stellt einen offenen Platz auf KI. Muss eine Kolonialmacht ergeben, keinen weiteren Stamm. Noch nicht erprobt.
-- **Gemeinsames Team:** Alle Menschen automatisch in Team 1. Noch nicht erprobt; klappt es nicht, bleibt es bei der Handeinstellung.
-- **Hinweisfenster** „Keine KI-Kolonialmächte im Spiel“ auf Casual-Karten unterdrücken.
+- **Wechsel von Größe oder Karte im offenen Raum:** Die DLL belegt neu, wenn sich Karte oder Größe seit der letzten Belegung geändert hat. Eigene Änderungen des Gastgebers bleiben sonst erhalten.
+- **Gemeinsames Team:** Wer beitritt, trägt sich auf seinem eigenen Rechner mit einer eigenen Fraktion ein und meldet das den anderen. Deshalb setzt die DLL dort beim Beitritt Fraktion 1.
+- **Hinweisfenster** „Keine KI-Kolonialmächte im Spiel“ ist auf den fairen Karten unterdrückt.
 - Andere Karten behalten das normale Verhalten. Die Schwierigkeit stellt weiter jeder selbst ein.
 
 ## 3. Karten
@@ -129,9 +128,3 @@ Vorher zu klären ist bei Paket C, ob das Spiel ein gemeinsames Modul im Ordner 
 **Prüfungen je neuer Karte:** 20 gewürfelte Karten je Größe; Vorlage in jedem Gebiet gleich (gespiegelt verglichen), Fahrzeit und Entfernung nach Europa gleich, beide Stadtplätze mit Startausstattung, Dörfer auf eigenem Land, alle Plätze per Schiff erreichbar. Dann ein Start im Spiel je Größe mit Blick auf die Karte.
 
 **Stabilität vor der Veröffentlichung:** LAN-Dauertest mit 3 Fenstern, mindestens 100 Runden je Karte, ohne OOS, dazu Speichern, Laden und Neubeitritt. Danach eine Partie auf den vier echten PCs mit eingeschalteter OOS-Aufzeichnung. **Erst diese Partie schließt die Lücke aus Abschnitt 1**; sie geht schon mit 0.40.
-
-## 5. Offene Entscheidungen
-
-1. Nummer 0.50 statt 0.5 (Empfehlung: 0.50).
-2. Alles in einer Version, oder zuerst A bis C als 0.50 und die drei neuen Karten als 0.51 (Empfehlung: zwei Schritte).
-3. Freies viertes Blatt bei 3 Spielern in Ordnung (Empfehlung: ja), oder ein dreiblättriges Kleeblatt.

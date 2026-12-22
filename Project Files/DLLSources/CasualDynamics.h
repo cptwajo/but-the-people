@@ -58,7 +58,8 @@ public:
 		KEY_MILESTONE_COUNT = 30,
 		KEY_MILESTONE_TURN = 31,	// -1: not reached
 		KEY_MILESTONE_PROGRESS = 32,
-		KEY_MILESTONE_TARGET = 33
+		KEY_MILESTONE_TARGET = 33,
+		KEY_MILESTONE_REWARD = 34
 	};
 
 	CasualDynamics();
@@ -91,6 +92,7 @@ private:
 	void finishOrder(bool bSuccess);
 	void giveMilestone(int iMilestone);
 	int milestoneTarget(int iMilestone) const;
+	int milestoneReward(int iMilestone) const;
 	int milestoneProgress(int iMilestone) const;
 
 	// market event

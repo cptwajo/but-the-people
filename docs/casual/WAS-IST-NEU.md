@@ -34,14 +34,15 @@ Im Spiel steht eine Kurzfassung in der Zivilopädie unter **Konzepte → Casual:
 - **Auswandererschiff:** Knopf im Europa-Bildschirm; alle Wartenden am Kai fahren gegen eine Gebühr (Casual 100 Gold je Person, 2 Runden) zur Hauptkolonie, ohne eigenes Schiff.
 - Weitere Spieloptionen: **Aufgedeckte Karte**, **Ureinwohner im Landesinneren**.
 
-### Faire Karte für Partien unter Freunden
+### Faire Karten für Partien unter Freunden
 
-- Kartenskript **Casual_Faire_Streifen**: jede Kolonialmacht bekommt einen gleichen Landstreifen mit drei vorbereiteten Küstenplätzen, gleichen Ressourcen und gleichem Weg nach Europa; Ureinwohner-Dörfer liegen im gemeinsamen Westen. Siehe `KARTE-FAIRE-STREIFEN.md`.
+- Vier Karten (seit 0.41): **Casual_Faire_Streifen**, **Casual_Kleeblatt** (vier Blätter, in der Mitte verbunden), **Casual_Inseln** (vier rundliche Inseln) und **Casual_Flussland** (Kanäle zu allen Kolonieplätzen). Jede Kolonialmacht bekommt das gleiche Stück Land mit vorbereiteten Plätzen, gleichen Ressourcen, gleichem Weg nach Europa und zwei Stämmen im eigenen Hinterland. Siehe `KARTE-FAIRE-STREIFEN.md`.
+- **Größe wählen genügt** (seit 0.41): Klein, Standard und Groß sind für 2, 3 und 4 Spieler. Das Spiel öffnet die passenden Plätze, setzt die Stämme und stellt alle Menschen in ein Team.
 
 ### Hilfen auf der Karte
 
 - **Siedlungsplan (neu in 0.11):** grünes Feld = vorgeschlagene Hauptstadt (Hafenstadt mit Fisch und Nahrung), graue Kreise = zwei Nebenkolonien, die sie ergänzen (Waldstadt, Pflanzerstadt oder Jäger- und Bergstadt). Bewertet wird jedes Feld des Gebiets nach Gewinn: Ertrag mit Experte und Modernisierung mal Wert der Ware samt Verarbeitung (Tabak zählt als Zigarren). Der Tooltip nennt Rolle, Hauptware mit Kette, erwarteten Gewinn je Runde und die Waldfelder.
-- **Gute Gründungsplätze (gelbe Kreise):** In den ersten 5 Runden alle guten Plätze auf dem bisher gesehenen Land, unabhängig von der Entfernung; auf der Karte „Faire Streifen“ nur im eigenen Streifen. Gedacht zum fairen Aufteilen im Mehrspieler. Kein Vorschlag auf ungesundem Gelände (Sumpf).
+- **Gute Gründungsplätze (gelbe Kreise):** In den ersten 5 Runden alle guten Plätze auf dem bisher gesehenen Land, unabhängig von der Entfernung; auf den fairen Karten nur im eigenen Gebiet. Gedacht zum fairen Aufteilen im Mehrspieler. Kein Vorschlag auf ungesundem Gelände (Sumpf).
 - Alles nur Anzeige; ausblenden unter **Optionen → Spiel → Keine Einheitenempfehlungen**.
 
 ### Lagebild (Feld links oben)
@@ -154,6 +155,16 @@ Außerdem:
 - **Missionen:** bekehren doppelt so schnell.
 - **Kaufpreise in Europa:** steigen nur noch mit den eigenen Käufen, nicht mit denen der Mitspieler im Team.
 - Ureinwohner bleiben, wie sie sind.
+
+### Neu in 0.41
+
+**Neue Partie nötig**, alte Spielstände passen nicht mehr.
+
+- **Drei neue faire Karten:** Kleeblatt, Vier Inseln und Flussland, dazu die angepassten Streifen. Klein, Standard und Groß sind auf allen vieren für 2, 3 und 4 Spieler.
+- **Plätze und Team stellt das Spiel selbst ein**, sobald Karte und Größe gewählt sind. Wer beitritt, landet automatisch im Team des Gastgebers.
+- **Casual S, M und L spielen sich gleich**, nur verschieden lang. M bleibt, wie es war. S und L sind angeglichen: Wachstum, Lernen durch Arbeit, Startgold, Belohnungen aus Kronaufträgen und Meilensteinen, Hinweise im Lagebild.
+- **Absturz behoben:** Das Spiel konnte abstürzen, wenn eine automatische Einheit eine andere Gruppe auflöste, zum Beispiel beim Entladen.
+- **Späte Runden rechnen schneller:** Bei rund 800 Einheiten dauerte das Rundenende im Test 4 statt 17 Sekunden (drei Fenster auf einem PC).
 
 ### Neu in 0.40
 

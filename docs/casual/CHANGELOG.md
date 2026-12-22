@@ -577,3 +577,30 @@ Anlass: Rückmeldung zur Partie vom 21.12.2026 und der abgestimmte Plan „höch
 | Prüfung | casual-tools/units_check.py (neu) | – | meldet jede Stelle, die noch auf eine entfernte Einheit zeigt |
 | Build | CasualVersion.h | CASUAL_DLL_BUILD 1493 | 1500 |
 | Updater | Casual-Update.ps1 | neueste Version nach Nummer: 0.30 galt als neuer als 0.4 | nach Veröffentlichungsdatum. Zuerst als 0.4 veröffentlicht, wegen der Nummer durch 0.40 ersetzt (gleicher Spielstand) |
+
+### Version 0.41 (Build 1510): S, M und L gleich, vier faire Karten
+
+Casual M ist der Maßstab und unverändert, bis auf die genannten Fehlerbehebungen. „Skaliert“ heißt: Wert × 35/50 auf Casual S und × 75/50 auf Casual L.
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Wachstum auf Casual S | CIV4GameSpeedInfo.xml | iGrowthPercent 50 | 35 |
+| Startgold | CvPlayer.cpp, CasualEconomy::scaleToSpeed (neu) | überall 2000 | S 1400, M 2000, L 3000 |
+| Lernen durch Arbeit | CvCity.cpp (doLbD) | Grundchance je Runde überall gleich | S × 100/70, L × 100/150: gleicher Anteil der Partie |
+| Kronaufträge | CasualDynamics.cpp | Mindest- und Höchstmenge, Gold fest | skaliert |
+| Meilensteine | CasualDynamics.cpp, Texte | Gold und Werkzeuge fest | skaliert, der Text nennt die Zahl des Spieltempos |
+| Lagebild | CasualDashboard.py (speedTurns) | feste Runden für Hinweise und Checkliste, „Wachstum langsam“ ab 25 Runden | skaliert |
+| Fahrt nach Europa | CvPlayer.cpp, Europa-, Afrika-, Port-Royal-Bildschirm | konnte auf Casual S auf 0 Runden fallen | mindestens 1 Runde vor den Boni; nur Cabral macht daraus eine Sofortfahrt |
+| Aufstand durch Ereignis | CvCity.cpp | 2 Runden wurden auf Casual S zu 0 | mindestens 1 Runde |
+| Gründerväter auf den fairen Karten | CvTeam.cpp | Kosten nach Kartengröße | immer wie Größe Klein (120 %), weil die Größe dort nur die Spielerzahl angibt |
+| Plätze voreinstellen | CvInitCore.cpp/.h, CvInfos.cpp | von Hand | auf Karten „Casual_…“: 2, 3 oder 4 Kolonialmächte, je zwei Stämme als KI, Rest geschlossen. Neu belegt wird nur, wenn Karte oder Größe wechselt; beim Wechsel auf eine andere Karte kommen die alten Plätze zurück |
+| Gemeinsames Team | CvInitCore.cpp | jeder in eigener Fraktion | alle Menschen in Fraktion 1, auch wer später beitritt; danach frei wählbar |
+| Hinweisfenster | CvDLLButtonPopup.cpp | „keine KI-Kolonialmächte“ bei jeder Koop-Partie | auf den fairen Karten unterdrückt |
+| Gemeinsames Kartenmodul | Assets/Python/CasualMapCore.py (neu) | Code im Streifen-Skript | alle vier Karten; Prüfung auf Gleichheit und auf Wege per Schiff in PythonDbg.log („Casual map …“) |
+| Faire Streifen | PrivateMaps/Casual_Faire_Streifen.py | Optionen Streifengröße und Kolonialmächte | entfallen; immer 15 Reihen je Nation, höchstens 4 Nationen |
+| Kleeblatt, Vier Inseln | Casual_Kleeblatt.py, Casual_Inseln.py (neu) | – | 62 × 44 Felder, vier gespiegelte Stücke, Europa im Westen und Osten |
+| Flussland | Casual_Flussland.py (neu) | – | 37 × 15 Felder je Nation, drei Plätze, Kanäle 1 Feld breit |
+| Dorfplätze | CvPlayerAI.cpp (AI_createNativeCities) | bei gleich guten Feldern gewinnt das erste der Karte | auf den fairen Karten die Reihenfolge der Vorlage, sonst stünden Dörfer auf gespiegelten Stücken verschieden |
+| Absturz in der Einheitenschleife | CvPlayerAI.cpp (AI_unitUpdate) | las die nächste Gruppe auch, wenn sie gerade aufgelöst worden war (Absturz, mögliches OOS) | sucht sie über ihre Nummer neu |
+| Build | CasualVersion.h | CASUAL_DLL_BUILD 1500 | 1510 |
+| Rechenzeit der Wegsuche | CvInitCore.cpp (getWBMapScript) | bei jeder Frage „ist dieser Spieler spielbar?“ ein neuer Text und ein Aufruf der EXE, im Profil rund 70 % der Zeit einer späten Runde | Kartennamen ohne Punkt sind kein Szenario, Antwort ohne Text; Ergebnis gleich |

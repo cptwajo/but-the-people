@@ -56,7 +56,7 @@ Eine direkte Verbindung über IP-Adresse bietet Colonization nicht an (das Menü
 
 ## 7. Partie starten
 
-- **wajo (Gastgeber):** **Mehrspieler → LAN-Spiele → Neues Spiel**, Einstellungen nach dem Blatt „Einstellungen für die LAN (4 Spieler, Koop)“ in `MEHRSPIELER.md` (kurz: Karte „Casual_Faire_Streifen“, Streifengröße Mittel, Größe Klein, Casual M für einen langen Abend, Option „Kleineres Königliches Expeditionskorps“), Plätze für Mitspieler auf „Menschlich“, nicht gebrauchte Plätze auf „Geschlossen“. **Simultanrunden** unter den Mehrspieler-Optionen ankreuzen: Sie sind nicht voreingestellt.
+- **wajo (Gastgeber):** **Mehrspieler → LAN-Spiele → Neues Spiel**, Einstellungen nach dem Blatt „Einstellungen für die LAN (4 Spieler, Koop)“ in `MEHRSPIELER.md` (kurz: eine der Karten „Casual_…“, Größe Klein zu zweit, Standard zu dritt, Groß zu viert, Casual M für einen langen Abend, Option „Kleineres Königliches Expeditionskorps“). Die Plätze und das gemeinsame Team belegt das Spiel selbst. **Simultanrunden** unter den Mehrspieler-Optionen ankreuzen: Sie sind nicht voreingestellt.
 - **Du:** **Mehrspieler → LAN-Spiele**, das Spiel von wajo erscheint in der Liste → beitreten, Nation wählen, Schwierigkeit **„Casual (am leichtesten)“** selbst einstellen, **Bereit**.
 - Mit angekreuzten Simultanrunden zieht ihr gleichzeitig. Wer fertig ist, beendet die Runde; weiter geht es, wenn alle fertig sind.
 - Speichern macht der Gastgeber (Strg+S). Zum Weiterspielen lädt er unter **Mehrspieler → LAN-Spiele → Spiel laden**, die anderen treten bei.

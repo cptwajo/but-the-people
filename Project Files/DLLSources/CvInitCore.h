@@ -87,6 +87,11 @@ public:
 
 	DllExport CvWString getMapScriptName() const;
 	DllExport void setMapScriptName(const CvWString & szMapScriptName);
+
+	// Casual 0.41: the fair maps (map scripts "Casual_...") are made for 2, 3 or 4 colonial powers, chosen by the map size
+	bool isCasualMap() const;
+	static int getCasualNations(WorldSizeTypes eWorldSize);	// 2 up to small, 3 on standard, 4 from large on
+	static int getCasualTribes(WorldSizeTypes eWorldSize);	// two friendly tribes per colonial power
 	DllExport bool getWBMapScript() const;
 
 	bool getWBMapNoPlayers() const { return m_bWBMapNoPlayers; }
@@ -284,6 +289,8 @@ protected:
 	void write(CvSavegameWriter& writer, bool* pArray, T eLength);
 
 	void clearCustomMapOptions();
+	void casualPresetSlots();
+	void casualPresetSlot(PlayerTypes ePlayer, TeamTypes eTeam, SlotStatus eStatus, bool bSend);
 	void refreshCustomMapOptions();
 
 	void clearVictories();

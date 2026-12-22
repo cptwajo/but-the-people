@@ -336,7 +336,8 @@ public:
 		{
 			displayError(TEST_WETLAND);
 		}
-		if (CvGame::countCivPlayerEuropeanAI() == 0)
+		// Casual 0.41: the fair maps are meant for players without computer colonial powers
+		if (CvGame::countCivPlayerEuropeanAI() == 0 && !GC.getInitCore().isCasualMap())
 		{
 			displayError(TEST_AI_PLAYER);
 		}

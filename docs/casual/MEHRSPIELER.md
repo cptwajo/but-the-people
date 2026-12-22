@@ -34,8 +34,8 @@ Jeder doppelklickt `Casual-Pruefsumme.bat` im Mod-Ordner (`Mods\ButThePeople\`);
 
 1. Alle vier: Prüfsumme vergleichen (siehe oben).
 2. Bei allen Logging in `CivilizationIV.ini` an: `LoggingEnabled = 1`, `SynchLog = 1`, `RandLog = 1`.
-3. Einstellungsblatt (Abschnitt 3) Zeile für Zeile durchgehen; Platz 9 geschlossen, Simultanrunden ankreuzen.
-4. Alle vier Menschen in Team 1; die Schwierigkeit Casual stellt jeder selbst ein.
+3. Einstellungsblatt (Abschnitt 3) Zeile für Zeile durchgehen; Simultanrunden ankreuzen.
+4. Nachsehen, dass alle Menschen in Fraktion 1 stehen (seit 0.41 von selbst); die Schwierigkeit Casual stellt jeder selbst ein.
 5. Erste Runde beenden: Kommt kein OOS, sind die DLLs gleich.
 6. Alle 10 Runden speichern, Name mit Rundennummer (z. B. `Koop-R040`).
 7. Bei OOS: sofort speichern, Esc → „Generate OOS debug log“, dann von allen die Desync-Logs und den Ordner `Logs` einsammeln.
@@ -54,11 +54,11 @@ Bei Problemen: Windows-Firewall für `Colonization.exe` erlauben (privates Netz)
 
 ## 3. Spiel einrichten
 
-- Gastgeber: **LAN-Spiele → Neues Spiel**. Plätze auf „Menschlich“ (offen für Mitspieler), „KI“ oder „Geschlossen“ stellen. Für die Partie zu viert gilt das Einstellungsblatt unten.
+- Gastgeber: **LAN-Spiele → Neues Spiel**, eine der fairen Karten wählen, dann die Größe nach der Zahl der Spieler. Die Plätze belegt das Spiel seit 0.41 selbst. Für die ganze Partie gilt das Einstellungsblatt unten.
 - Empfohlen: Spielgeschwindigkeit **Casual M** (etwa 160 Runden, ein langer Abend; S etwa 110 Runden für einen Abend, L etwa 240 Runden für zwei Abende), Option **Kleineres Königliches Expeditionskorps**. Siehe `TESTPARTIE.md`.
-- Für faire Bedingungen: Karte **Casual_Faire_Streifen**; zu viert mit 4 Stämmen Größe **Klein** (Plätze 1–8 offen, Platz 9 geschlossen), mit 8 Stämmen Größe **Groß** und 12 Plätze offen; Streifengröße **Mittel** (mit 8 Stämmen auch Groß; siehe `KARTE-FAIRE-STREIFEN.md`).
+- Für faire Bedingungen: **Casual_Faire_Streifen**, **Casual_Kleeblatt**, **Casual_Inseln** oder **Casual_Flussland**. Zu zweit Größe **Klein**, zu dritt **Standard**, zu viert **Groß**; jede Nation hat dann zwei Stämme. Welche Karte was bietet, steht in `KARTE-FAIRE-STREIFEN.md`.
 - **Simultanrunden sind nicht voreingestellt:** Der Gastgeber muss sie unter den Mehrspieler-Optionen **selbst ankreuzen**. Dann ziehen alle gleichzeitig; wer fertig ist, beendet die Runde, und die Runde endet, wenn alle fertig sind.
-- Für Koop: alle vier Menschen in **dasselbe Team** stellen (Spalte „Team“ im Einrichtungsbildschirm), siehe nächster Abschnitt.
+- Für Koop stehen alle Menschen in **demselben Team** (Fraktion 1). Auf den fairen Karten stellt das Spiel das seit 0.41 selbst ein, auch für alle, die später beitreten; auf anderen Karten von Hand, siehe nächster Abschnitt.
 - Der Zeitsieg („Punktesieg nach Rundenlimit“) ist standardmäßig aus. Dann gibt es kein Rundenlimit: Die Partie läuft auch nach der letzten geplanten Runde der Spielgeschwindigkeit weiter, bis jemand die Unabhängigkeit gewinnt. Ist er angekreuzt, endet die Partie am Rundenlimit hart, auch mitten im Unabhängigkeitskrieg. Das Lagebild nennt in den ersten Runden abweichende Optionen und Siegbedingungen („Optionen prüfen (n)“, die Liste steht im Tooltip).
 
 ### Einstellungen für die LAN (4 Spieler, Koop)
@@ -69,12 +69,11 @@ Der Gastgeber geht das Blatt vor dem Start Zeile für Zeile durch; die Schwierig
 
 | Einstellung | Wert |
 | --- | --- |
-| Karte | **Casual_Faire_Streifen** |
-| Streifengröße (Kartenoption) | **Mittel** |
-| Größe | **Klein** (4 Stämme) |
-| Plätze 1–4 | **Menschlich**, alle in **Team 1** |
-| Plätze 5–8 | **KI**: Das Spiel macht daraus die 4 Stämme |
-| Platz 9 | **Geschlossen**. Bleibt er offen, kommt eine KI-Kolonialmacht dazu: ein fünfter Streifen, und die 4 Stämme lassen sich nicht mehr gleich verteilen |
+| Karte | **Casual_Faire_Streifen**, **Casual_Kleeblatt**, **Casual_Inseln** oder **Casual_Flussland** |
+| Größe | nach Spielern: 2 = **Klein**, 3 = **Standard**, 4 = **Groß** |
+| Plätze der Spieler | belegt das Spiel selbst: 2, 3 oder 4 mal **Offen**, alle in **Fraktion 1** |
+| Plätze der Stämme | belegt das Spiel selbst: 4, 6 oder 8 mal **KI**, zwei Stämme je Nation |
+| Übrige Plätze | **Geschlossen**, ebenfalls von selbst. Ein weiterer offener oder KI-Platz bringt die gleiche Verteilung durcheinander |
 | Spielgeschwindigkeit | **Casual M (mittel)**; nie die alte Voreinstellung stehen lassen |
 | Schwierigkeit | **Jeder Spieler** stellt selbst **„Casual (am leichtesten)“** ein. Wer auf „Kundschafter (Ausgewogen)“ bleibt, startet mit 0 Gold, ohne erfahrenen Späher und Pionier und mit einer doppelt so großen Königsarmee |
 | Fairer Start | an |

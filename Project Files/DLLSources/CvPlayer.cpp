@@ -314,7 +314,8 @@ void CvPlayer::initFreeState()
 	iStartingGold *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getStoragePercent();
 	iStartingGold /= 100;
 
-	changeGold(iStartingGold);
+	// Casual 0.41: units cost more on Casual L and less on Casual S: the start gold buys the same number everywhere
+	changeGold(CasualEconomy::scaleToSpeed(iStartingGold));
     // Barthoze : Time is the issue - END
 }
 
@@ -25897,6 +25898,8 @@ int CvPlayer::calculateEuropeTravelTime(EuropeTypes eEurope) const
 	int iTravelTime = GC.getEuropeInfo(eEurope).getTripLength();
 	iTravelTime *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getGrowthPercent();
 	iTravelTime /= 100;
+	// Casual 0.41: at least 1 turn on every speed; only the founding father Cabral makes it an immediate trip
+	iTravelTime = std::max(1, iTravelTime);
 
 	for (TraitTypes eTrait = FIRST_TRAIT; eTrait < NUM_TRAIT_TYPES; ++eTrait)
 	{

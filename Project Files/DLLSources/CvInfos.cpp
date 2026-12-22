@@ -11124,12 +11124,37 @@ m_iAIImmigrationModifier(0)	// TAC - AI More Immigrants - koma13
 CvWorldInfo::~CvWorldInfo()
 {
 }
+// Casual 0.41: on the fair maps the size decides about the number of colonial powers and tribes (setup screen of the EXE)
+static WorldSizeTypes casualWorldSizeOf(const CvWorldInfo* pInfo)
+{
+	if (GC.getInitCore().isCasualMap())
+	{
+		for (int i = 0; i < GC.getNumWorldInfos(); ++i)
+		{
+			if (&GC.getWorldInfo((WorldSizeTypes)i) == pInfo)
+			{
+				return (WorldSizeTypes)i;
+			}
+		}
+	}
+	return NO_WORLDSIZE;
+}
 int CvWorldInfo::getDefaultPlayers() const
 {
+	const WorldSizeTypes eCasualSize = casualWorldSizeOf(this);
+	if (eCasualSize != NO_WORLDSIZE)
+	{
+		return CvInitCore::getCasualNations(eCasualSize) + CvInitCore::getCasualTribes(eCasualSize);
+	}
 	return m_iDefaultPlayers;
 }
 int CvWorldInfo::getDefaultNativePlayers() const
 {
+	const WorldSizeTypes eCasualSize = casualWorldSizeOf(this);
+	if (eCasualSize != NO_WORLDSIZE)
+	{
+		return CvInitCore::getCasualTribes(eCasualSize);
+	}
 	return m_iDefaultNativePlayers;
 }
 int CvWorldInfo::getUnitNameModifier() const

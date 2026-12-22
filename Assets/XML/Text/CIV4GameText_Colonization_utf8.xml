@@ -230,60 +230,36 @@
 		<Spanish>%s1: unrest, %d2 more turn(s)</Spanish>
 	</TEXT>
 	<TEXT>
-		<Tag>TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_HUGE</Tag>
-		<English>Huge</English>
-		<French>Huge</French>
-		<German>Riesig</German>
-		<Italian>Huge</Italian>
-		<Spanish>Huge</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_LARGE</Tag>
-		<English>Large</English>
-		<French>Large</French>
-		<German>Groß</German>
-		<Italian>Large</Italian>
-		<Spanish>Large</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_MEDIUM</Tag>
-		<English>Medium</English>
-		<French>Medium</French>
-		<German>Mittel</German>
-		<Italian>Medium</Italian>
-		<Spanish>Medium</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE_SMALL</Tag>
-		<English>Small</English>
-		<French>Small</French>
-		<German>Klein</German>
-		<Italian>Small</Italian>
-		<Spanish>Small</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MAP_CASUAL_FAIR_STRIPS_SIZE</Tag>
-		<English>Strip size</English>
-		<French>Strip size</French>
-		<German>Streifengröße</German>
-		<Italian>Strip size</Italian>
-		<Spanish>Strip size</Spanish>
-	</TEXT>
-	<TEXT>
-		<Tag>TXT_KEY_MAP_CASUAL_FAIR_STRIPS_NATIONS</Tag>
-		<English>Colonial nations (if not detected)</English>
-		<French>Colonial nations (if not detected)</French>
-		<German>Kolonialmächte (falls nicht erkannt)</German>
-		<Italian>Colonial nations (if not detected)</Italian>
-		<Spanish>Colonial nations (if not detected)</Spanish>
-	</TEXT>
-	<TEXT>
 		<Tag>TXT_KEY_MAP_CASUAL_FAIR_STRIPS_DESCR</Tag>
-		<English>Fair strips (Casual): every colonial nation gets an identical strip of land with two prepared coastal sites, a silver deposit at the landing site, the same resources, rivers and lost city rumours and the same way to Europe. The map wraps north-south, so nobody sits at an edge. The natives live in the shared land in the west. Best with as many native tribes as colonial nations (or twice as many).</English>
-		<French>Fair strips (Casual): every colonial nation gets an identical strip of land with two prepared coastal sites, a silver deposit at the landing site, the same resources, rivers and lost city rumours and the same way to Europe. The map wraps north-south, so nobody sits at an edge. The natives live in the shared land in the west. Best with as many native tribes as colonial nations (or twice as many).</French>
-		<German>Faire Streifen (Casual): Jede Kolonialmacht bekommt einen gleichen Landstreifen mit zwei vorbereiteten Küstenplätzen, einem Silbervorkommen am Landeplatz, gleichen Ressourcen, Flüssen und Gerüchten und dem gleichen Weg nach Europa. Die Karte ist nach Norden und Süden verbunden, niemand sitzt am Rand. Die Ureinwohner leben im gemeinsamen Land im Westen. Am besten mit so vielen Ureinwohner-Stämmen wie Kolonialmächten (oder doppelt so vielen).</German>
-		<Italian>Fair strips (Casual): every colonial nation gets an identical strip of land with two prepared coastal sites, a silver deposit at the landing site, the same resources, rivers and lost city rumours and the same way to Europe. The map wraps north-south, so nobody sits at an edge. The natives live in the shared land in the west. Best with as many native tribes as colonial nations (or twice as many).</Italian>
-		<Spanish>Fair strips (Casual): every colonial nation gets an identical strip of land with two prepared coastal sites, a silver deposit at the landing site, the same resources, rivers and lost city rumours and the same way to Europe. The map wraps north-south, so nobody sits at an edge. The natives live in the shared land in the west. Best with as many native tribes as colonial nations (or twice as many).</Spanish>
+		<English>Fair strips (Casual): every colonial nation gets the same strip of land with two prepared coastal sites, silver at the landing site, the same resources, rivers and lost city rumours and the same way to Europe. The map wraps north-south, so nobody sits at an edge. The natives live in the west. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</English>
+		<French>Fair strips (Casual): every colonial nation gets the same strip of land with two prepared coastal sites, silver at the landing site, the same resources, rivers and lost city rumours and the same way to Europe. The map wraps north-south, so nobody sits at an edge. The natives live in the west. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</French>
+		<German>Faire Streifen (Casual): Jede Kolonialmacht bekommt den gleichen Landstreifen mit zwei vorbereiteten Küstenplätzen, Silber am Landeplatz, gleichen Ressourcen, Flüssen und Gerüchten und dem gleichen Weg nach Europa. Die Karte ist nach Norden und Süden verbunden, niemand sitzt am Rand. Die Ureinwohner leben im Westen. Die Kartengröße bestimmt die Spielerzahl: Klein 2, Standard 3, Groß 4, je Spieler zwei Stämme.</German>
+		<Italian>Fair strips (Casual): every colonial nation gets the same strip of land with two prepared coastal sites, silver at the landing site, the same resources, rivers and lost city rumours and the same way to Europe. The map wraps north-south, so nobody sits at an edge. The natives live in the west. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</Italian>
+		<Spanish>Fair strips (Casual): every colonial nation gets the same strip of land with two prepared coastal sites, silver at the landing site, the same resources, rivers and lost city rumours and the same way to Europe. The map wraps north-south, so nobody sits at an edge. The natives live in the west. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_CASUAL_CLOVER_DESCR</Tag>
+		<English>Clover (Casual): four equal leaves whose stems meet in the middle of the map. Every colonial nation has its own leaf with two coastal sites, silver, a full start kit and two tribes. Ships reach Europe, Africa and Port Royal at the west and the east edge. The map size sets the players: small 2, standard 3, large 4. Leaves without a player stay free, without tribes and silver.</English>
+		<French>Clover (Casual): four equal leaves whose stems meet in the middle of the map. Every colonial nation has its own leaf with two coastal sites, silver, a full start kit and two tribes. Ships reach Europe, Africa and Port Royal at the west and the east edge. The map size sets the players: small 2, standard 3, large 4. Leaves without a player stay free, without tribes and silver.</French>
+		<German>Kleeblatt (Casual): vier gleiche Blätter, deren Stiele sich in der Kartenmitte treffen. Jede Kolonialmacht hat ihr eigenes Blatt mit zwei Küstenplätzen, Silber, voller Startausstattung und zwei Stämmen. Europa, Afrika und Port Royal sind am linken und am rechten Kartenrand erreichbar. Die Kartengröße bestimmt die Spielerzahl: Klein 2, Standard 3, Groß 4. Blätter ohne Spieler bleiben frei, ohne Stämme und Silber.</German>
+		<Italian>Clover (Casual): four equal leaves whose stems meet in the middle of the map. Every colonial nation has its own leaf with two coastal sites, silver, a full start kit and two tribes. Ships reach Europe, Africa and Port Royal at the west and the east edge. The map size sets the players: small 2, standard 3, large 4. Leaves without a player stay free, without tribes and silver.</Italian>
+		<Spanish>Clover (Casual): four equal leaves whose stems meet in the middle of the map. Every colonial nation has its own leaf with two coastal sites, silver, a full start kit and two tribes. Ships reach Europe, Africa and Port Royal at the west and the east edge. The map size sets the players: small 2, standard 3, large 4. Leaves without a player stay free, without tribes and silver.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_CASUAL_ISLANDS_DESCR</Tag>
+		<English>Four islands (Casual): four equal round islands with open sea between them. Every colonial nation has its own island with two coastal sites, silver, a full start kit and two tribes; the others are reached only by ship. Europe, Africa and Port Royal lie at the west and the east edge. The map size sets the players: small 2, standard 3, large 4. Islands without a player stay free, without tribes and silver.</English>
+		<French>Four islands (Casual): four equal round islands with open sea between them. Every colonial nation has its own island with two coastal sites, silver, a full start kit and two tribes; the others are reached only by ship. Europe, Africa and Port Royal lie at the west and the east edge. The map size sets the players: small 2, standard 3, large 4. Islands without a player stay free, without tribes and silver.</French>
+		<German>Vier Inseln (Casual): vier gleiche runde Inseln mit offener See dazwischen. Jede Kolonialmacht hat ihre eigene Insel mit zwei Küstenplätzen, Silber, voller Startausstattung und zwei Stämmen; zu den anderen geht es nur per Schiff. Europa, Afrika und Port Royal liegen am linken und am rechten Kartenrand. Die Kartengröße bestimmt die Spielerzahl: Klein 2, Standard 3, Groß 4. Inseln ohne Spieler bleiben frei, ohne Stämme und Silber.</German>
+		<Italian>Four islands (Casual): four equal round islands with open sea between them. Every colonial nation has its own island with two coastal sites, silver, a full start kit and two tribes; the others are reached only by ship. Europe, Africa and Port Royal lie at the west and the east edge. The map size sets the players: small 2, standard 3, large 4. Islands without a player stay free, without tribes and silver.</Italian>
+		<Spanish>Four islands (Casual): four equal round islands with open sea between them. Every colonial nation has its own island with two coastal sites, silver, a full start kit and two tribes; the others are reached only by ship. Europe, Africa and Port Royal lie at the west and the east edge. The map size sets the players: small 2, standard 3, large 4. Islands without a player stay free, without tribes and silver.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_CASUAL_RIVERS_DESCR</Tag>
+		<English>River land (Casual): every colonial nation has the same strip of land with a branched river. Ships sail up the river to both inland sites; the site with the full start kit and the silver lies on the coast next to the mouth. The map wraps north-south, the natives live in the west. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</English>
+		<French>River land (Casual): every colonial nation has the same strip of land with a branched river. Ships sail up the river to both inland sites; the site with the full start kit and the silver lies on the coast next to the mouth. The map wraps north-south, the natives live in the west. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</French>
+		<German>Flussland (Casual): Jede Kolonialmacht hat den gleichen Landstreifen mit einem verzweigten Fluss. Schiffe fahren den Fluss hinauf bis zu beiden Stadtplätzen im Landesinneren; der Platz mit der vollen Startausstattung und dem Silber liegt an der Küste neben der Mündung. Die Karte ist nach Norden und Süden verbunden, die Ureinwohner leben im Westen. Die Kartengröße bestimmt die Spielerzahl: Klein 2, Standard 3, Groß 4, je Spieler zwei Stämme.</German>
+		<Italian>River land (Casual): every colonial nation has the same strip of land with a branched river. Ships sail up the river to both inland sites; the site with the full start kit and the silver lies on the coast next to the mouth. The map wraps north-south, the natives live in the west. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</Italian>
+		<Spanish>River land (Casual): every colonial nation has the same strip of land with a branched river. Ships sail up the river to both inland sites; the site with the full start kit and the silver lies on the coast next to the mouth. The map wraps north-south, the natives live in the west. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_KPI_TOGGLE_HELP</Tag>

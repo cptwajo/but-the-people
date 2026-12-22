@@ -9,6 +9,7 @@
 #include "CvTeamAI.h"
 #include "CvPlayerAI.h"
 #include "CvGameAI.h"
+#include "CvInitCore.h"
 #include "CvMap.h"
 #include "CvPlot.h"
 #include "CvTeam.h"
@@ -1701,7 +1702,10 @@ int CvTeam::getFatherCostModifier() const
 	iCostModifier *= GC.getHandicapInfo(getHandicapType()).getFatherPercent();
 	iCostModifier /= 100;
 
-	iCostModifier *= GC.getWorldInfo(GC.getMap().getWorldSize()).getFatherPercent();
+	// Casual 0.41: on the fair maps the size only stands for the number of players; founding fathers cost there what they
+	// cost on the small map the strips were always played on
+	const WorldSizeTypes eWorldSize = GC.getInitCore().isCasualMap() ? WORLDSIZE_SMALL : GC.getMap().getWorldSize();
+	iCostModifier *= GC.getWorldInfo(eWorldSize).getFatherPercent();
 	iCostModifier /= 100;
 
 	iCostModifier *= GC.getGameSpeedInfo(GC.getGameINLINE().getGameSpeedType()).getFatherPercent();

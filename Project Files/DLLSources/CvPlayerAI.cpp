@@ -767,6 +767,18 @@ static void casualResetPathFinder(CvSelectionGroup* pGroup)
 	}
 }
 
+// Casual 0.41: while a group acts, other groups may end (an automatic ship unloads, units join) and their list nodes are
+// freed. So the loop in AI_unitUpdate remembers the number of the next group and looks its node up again
+static CLLNode<int>* casualFindGroupNode(const CvPlayer& kPlayer, int iGroup)
+{
+	CLLNode<int>* pNode = kPlayer.headGroupCycleNode();
+	while (pNode != NULL && pNode->m_data != iGroup)
+	{
+		pNode = kPlayer.nextGroupCycleNode(pNode);
+	}
+	return pNode;
+}
+
 void CvPlayerAI::AI_unitUpdate()
 {
 	PROFILE_FUNC();
@@ -907,11 +919,17 @@ void CvPlayerAI::AI_unitUpdate()
 			{
 				pLoopSelectionGroup = getSelectionGroup(pCurrUnitNode->m_data);
 				pCurrUnitNode = nextGroupCycleNode(pCurrUnitNode);
+				const int iNextGroup = (pCurrUnitNode != NULL) ? pCurrUnitNode->m_data : -1;
 
 				casualResetPathFinder(pLoopSelectionGroup);	// Casual 0.23
 				if (pLoopSelectionGroup == NULL || pLoopSelectionGroup->AI_update())
 				{
 					break; // pointers could become invalid...
+				}
+				if (iNextGroup != -1)
+				{
+					// NULL if that group is gone: the others follow in the next slice, as after the break above
+					pCurrUnitNode = casualFindGroupNode(*this, iNextGroup);
 				}
 			}
 		}
@@ -10303,6 +10321,18 @@ void CvPlayerAI::AI_createNativeCities()
 	}
 	s_bNativeVillagesByMap = !aiVillageAllowed.empty();
 
+	// Casual 0.41: the best plot is the first of several equal ones, so the order of the plots decides. On the mirrored maps
+	// (clover, islands) the script gives an order that is the same seen from every nation; otherwise the plot order
+	std::vector<int> aiVillageOrder;
+	if (s_bNativeVillagesByMap)
+	{
+		if (!gDLL->getPythonIFace()->callFunction(gDLL->getPythonIFace()->getMapScriptModule(), "getNativeVillageOrder", NULL, &aiVillageOrder)
+			|| (int)aiVillageOrder.size() != GC.getMap().numPlotsINLINE())
+		{
+			aiVillageOrder.clear();
+		}
+	}
+
 	// Casual 0.23: the villages the map script asks for (the near village of every strip) come second, so that the tribe's
 	// capital with its many braves stands further inland; the first village keeps away from their plots
 	bool bNearVillagesFounded = false;
@@ -10322,8 +10352,13 @@ void CvPlayerAI::AI_createNativeCities()
 	{
 		int iBestValue = 0;
 		CvPlot* pBestPlot = NULL;
-		for (int iI = 0; iI < GC.getMap().numPlotsINLINE(); iI++)
+		for (int iOrder = 0; iOrder < GC.getMap().numPlotsINLINE(); iOrder++)
 		{
+			const int iI = aiVillageOrder.empty() ? iOrder : aiVillageOrder[iOrder];
+			if (iI < 0 || iI >= GC.getMap().numPlotsINLINE())
+			{
+				continue;
+			}
 			if (!aiVillageAllowed.empty() && aiVillageAllowed[iI] == 0)
 			{
 				continue;

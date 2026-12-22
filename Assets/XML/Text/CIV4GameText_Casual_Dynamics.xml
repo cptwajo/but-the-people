@@ -195,11 +195,11 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_MILESTONE_0</Tag>
-		<English>%d1 colonies in total (200 gold for each player)</English>
-		<French>%d1 colonies in total (200 gold for each player)</French>
-		<German>%d1 Kolonien zusammen (200 Gold für jeden)</German>
-		<Italian>%d1 colonies in total (200 gold for each player)</Italian>
-		<Spanish>%d1 colonies in total (200 gold for each player)</Spanish>
+		<English>%d1 colonies in total (%d2 gold for each player)</English>
+		<French>%d1 colonies in total (%d2 gold for each player)</French>
+		<German>%d1 Kolonien zusammen (%d2 Gold für jeden)</German>
+		<Italian>%d1 colonies in total (%d2 gold for each player)</Italian>
+		<Spanish>%d1 colonies in total (%d2 gold for each player)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_MILESTONE_1</Tag>
@@ -211,19 +211,19 @@
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_MILESTONE_2</Tag>
-		<English>%d1 goods sold in Europe (300 gold for each player)</English>
-		<French>%d1 goods sold in Europe (300 gold for each player)</French>
-		<German>%d1 Waren in Europa verkauft (300 Gold für jeden)</German>
-		<Italian>%d1 goods sold in Europe (300 gold for each player)</Italian>
-		<Spanish>%d1 goods sold in Europe (300 gold for each player)</Spanish>
+		<English>%d1 goods sold in Europe (%d2 gold for each player)</English>
+		<French>%d1 goods sold in Europe (%d2 gold for each player)</French>
+		<German>%d1 Waren in Europa verkauft (%d2 Gold für jeden)</German>
+		<Italian>%d1 goods sold in Europe (%d2 gold for each player)</Italian>
+		<Spanish>%d1 goods sold in Europe (%d2 gold for each player)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_MILESTONE_3</Tag>
-		<English>%d1 different goods sold in Europe (50 tools for each capital)</English>
-		<French>%d1 different goods sold in Europe (50 tools for each capital)</French>
-		<German>%d1 verschiedene Waren in Europa verkauft (50 Eisenwaren für jede Hauptstadt)</German>
-		<Italian>%d1 different goods sold in Europe (50 tools for each capital)</Italian>
-		<Spanish>%d1 different goods sold in Europe (50 tools for each capital)</Spanish>
+		<English>%d1 different goods sold in Europe (%d2 tools for each capital)</English>
+		<French>%d1 different goods sold in Europe (%d2 tools for each capital)</French>
+		<German>%d1 verschiedene Waren in Europa verkauft (%d2 Eisenwaren für jede Hauptstadt)</German>
+		<Italian>%d1 different goods sold in Europe (%d2 tools for each capital)</Italian>
+		<Spanish>%d1 different goods sold in Europe (%d2 tools for each capital)</Spanish>
 	</TEXT>
 	<TEXT>
 		<Tag>TXT_KEY_CASUAL_MILESTONE_4</Tag>

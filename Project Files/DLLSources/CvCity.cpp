@@ -8722,6 +8722,11 @@ void CvCity::applyEvent(EventTypes eEvent, const EventTriggeredData& kTriggeredD
 			int iRevoltTurns = kEvent.getRevoltTurns();
 			iRevoltTurns  *= iGrowthPercent;
 			iRevoltTurns /= 100;
+			// Casual 0.41: a revolt of 2 turns lasts 1 turn on Casual M and must not vanish on Casual S (35 percent)
+			if (iRevoltTurns == 0 && kEvent.getRevoltTurns() >= 2)
+			{
+				iRevoltTurns = 1;
+			}
 			changeCultureUpdateTimer(iRevoltTurns);
 			changeOccupationTimer(iRevoltTurns);
 		}
@@ -13515,6 +13520,18 @@ void CvCity::doLbD()
 		{
 			chance_increase_expert = chance_increase_expert * 100 / CASUAL_LBD_TIME_PERCENT;
 		}
+	}
+
+	// Casual 0.41: the chance per turn follows the speed too (the lead-in above already does), so that learning by working
+	// takes the same share of the game on Casual S, M and L
+	const int iSpeedPercent = std::max(1, CasualEconomy::scaleToSpeed(100));
+	if (base_chance_expert > 0)
+	{
+		base_chance_expert = base_chance_expert * 100 / iSpeedPercent;
+	}
+	if (base_chance_free > 0)
+	{
+		base_chance_free = base_chance_free * 100 / iSpeedPercent;
 	}
 
 	// loop through units
