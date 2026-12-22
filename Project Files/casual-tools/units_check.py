@@ -1,5 +1,5 @@
 # units_check.py [MOD_ROOT]
-# Casual 0.4: proves that nothing can bring back a unit or profession that units_apply.py merged:
+# Casual 0.40: proves that nothing can bring back a unit or profession that units_apply.py merged:
 # civilizations, start units, prices, immigration, fathers, traits, goodies, events, achievements, defines,
 # promotions, DLL and Python code, pedia lists and links in the texts. Exit code 1 if anything is found.
 import sys, os, re, glob

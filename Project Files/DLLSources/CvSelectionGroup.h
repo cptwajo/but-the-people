@@ -111,7 +111,7 @@ public:
 	bool groupAttack(AssertCallerData assertData, int iX, int iY, int iFlags, bool& bFailedAlreadyFighting);
 	void groupMove(CvPlot* pPlot, bool bCombat, CvUnit* pCombatUnit = NULL, bool bEndMove = false);
 	bool groupPathTo(int iX, int iY, int iFlags);
-	bool isRouteGoldMissing(const CvPlot* pPlot, RouteTypes ePreferredRoute) const; // Casual 0.4
+	bool isRouteGoldMissing(const CvPlot* pPlot, RouteTypes ePreferredRoute) const; // Casual 0.40
 	bool groupRouteTo(int iX, int iY, int iFlags, RouteTypes ePreferredRoute = ROUTE_PLASTERED_ROAD);
 	bool groupBuild(BuildTypes eBuild);
 	void setTransportUnit(CvUnit* pTransportUnit);

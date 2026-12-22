@@ -27,7 +27,7 @@ Alle Kürzel gibt es schon in BTP. Diese Liste ist aus `Assets/XML/Units/CIV4Con
 | Siedlung gründen (Siedlungsgründer) / Anschluss an Siedlung (in der Kolonie) | `B` |
 | Pionier: Modernisierungen automatisch bauen | `A` |
 | Pionier: Felder rings um die nächste Kolonie modernisieren | `Strg`+`Shift`+`C` |
-| Pionier: Landstraße bis zu einem gewählten Feld bauen (seit 0.4) | `Strg`+`Shift`+`R`, dann Ziel anklicken |
+| Pionier: Landstraße bis zu einem gewählten Feld bauen (seit 0.40) | `Strg`+`Shift`+`R`, dann Ziel anklicken |
 | Erkunden (Späher, Schiff) | `E` |
 | Mit dem Häuptling sprechen (Späher am Dorf) | `I` |
 | Im Dorf lernen | `Alt`+`L` |

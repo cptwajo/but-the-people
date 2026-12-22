@@ -155,7 +155,7 @@ Außerdem:
 - **Kaufpreise in Europa:** steigen nur noch mit den eigenen Käufen, nicht mit denen der Mitspieler im Team.
 - Ureinwohner bleiben, wie sie sind.
 
-### Neu in 0.4
+### Neu in 0.40
 
 **Neue Partie nötig**, alte Spielstände passen nicht mehr.
 
@@ -189,4 +189,4 @@ Außerdem:
 
 ## 3. Was gleich bleibt
 
-Regeln, Gründerväter, KI und Unabhängigkeitskrieg sind im Kern die von BTP; die Zahl der Einheiten ist seit 0.4 kleiner. Casual ändert vor allem Tempo, Startbedingungen und Bedienung, nicht das Spielprinzip.
+Regeln, Gründerväter, KI und Unabhängigkeitskrieg sind im Kern die von BTP; die Zahl der Einheiten ist seit 0.40 kleiner. Casual ändert vor allem Tempo, Startbedingungen und Bedienung, nicht das Spielprinzip.

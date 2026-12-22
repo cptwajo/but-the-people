@@ -151,7 +151,7 @@ Alle Waren, Berufe, kaufbaren oder baubaren Einheiten und Gebäude, die es nach 
 | `SMUGGLING_SHIP` | Smuggling Ship:Smuggling Ships | Schmugglerschiff:Schmugglerschiffe |
 | `FRIGATE` | Frigate:Frigates | Fregatte:Fregatten |
 
-## Einheiten seit 0.4
+## Einheiten seit 0.40
 
 Rund die Hälfte der Personen und Soldaten ist zusammengelegt (`casual-tools/units_apply.py`, geprüft von `units_check.py`). Die alten Typen bleiben im XML, weil die DLL ihre Nummern kennt, sind aber nirgends mehr erreichbar.
 

@@ -13209,7 +13209,7 @@ bool CvCity::LbD_try_get_free(CvUnit* convUnit, int base, int increase, int pre_
 		GeneratedUnitType = owner.getUnitType(GLOBAL_DEFINE_UNITCLASS_FREED_SLAVE);
 	}
 
-	// Casual 0.4: one kind of slave (freed: free colonist)
+	// Casual 0.40: one kind of slave (freed: free colonist)
 
 	//default case is servant (and potential others to be configured)
 	else
@@ -13373,7 +13373,7 @@ bool CvCity::LbD_try_revolt(CvUnit* convUnit, int base, int mod_crim, int mod_sl
 		mod = mod_slave;
 		GeneratedUnitType = owner.getUnitType(GLOBAL_DEFINE_UNITCLASS_REVOLTING_SLAVE);
 	}
-	// Casual 0.4: one kind of slave, captured soldiers are criminals
+	// Casual 0.40: one kind of slave, captured soldiers are criminals
 	//default case is Criminal - also if we ever have something else
 	else
 	{
@@ -13815,7 +13815,7 @@ void CvCity::doExtraCityDefenseAttacks()
 
 			if (pLoopUnit != NULL)
 			{
-				// Casual 0.4: the class checks (Hessians, continental guard) are gone, these are veterans with a profession now
+				// Casual 0.40: the class checks (Hessians, continental guard) are gone, these are veterans with a profession now
 				bool isInfanteryType = pLoopUnit->getProfession() != NO_PROFESSION && GC.getProfessionInfo(pLoopUnit->getProfession()).isCityDefender() && !GC.getProfessionInfo(pLoopUnit->getProfession()).isUnarmed();
 
 				if (isInfanteryType && pLoopUnit->getOwnerINLINE() == getOwnerINLINE())

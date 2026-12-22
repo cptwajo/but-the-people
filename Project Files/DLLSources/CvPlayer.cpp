@@ -4083,7 +4083,7 @@ void CvPlayer::handleDiploEvent(DiploEventTypes eDiploEvent, PlayerTypes ePlayer
 
 				if (locationToAppear != NULL)
 				{
-					// Casual 0.4: mercenaries and rangers are gone, the natives get armed braves of their own people
+					// Casual 0.40: mercenaries and rangers are gone, the natives get armed braves of their own people
 					const UnitTypes Colonial_Intervention_Unit1 = kNativePlayer.getUnitType(GLOBAL_DEFINE_DEFAULT_POPULATION_UNIT);
 					const UnitTypes Colonial_Intervention_Unit3 = GC.getCivilizationInfo(kNativePlayer.getCivilizationType()).getCivilizationUnits(UNITCLASS_GREAT_GENERAL);
 
@@ -14098,7 +14098,7 @@ void CvPlayer::createGreatAdmiral(UnitTypes eGreatAdmirallUnit, bool bIncrementE
 // R&R, ray, Great Admirals - END
 void CvPlayer::createBraveLieutenant(UnitTypes eBraveLieutentantUnit, const Coordinates coord)
 {
-	// Casual 0.4: merged into the great general and admiral
+	// Casual 0.40: merged into the great general and admiral
 	if (eBraveLieutentantUnit == NO_UNIT)
 	{
 		return;
@@ -14149,7 +14149,7 @@ void CvPlayer::createBraveLieutenant(UnitTypes eBraveLieutentantUnit, const Coor
 
 void CvPlayer::createCapableCaptain(UnitTypes eCapableCaptainUnit, const Coordinates coord)
 {
-	// Casual 0.4: merged into the great general and admiral
+	// Casual 0.40: merged into the great general and admiral
 	if (eCapableCaptainUnit == NO_UNIT)
 	{
 		return;
@@ -22156,7 +22156,7 @@ void CvPlayer::checkForBishop()
 		return;
 	}
 
-	// Casual 0.4: all missionaries are one unit now, so the limit is higher
+	// Casual 0.40: all missionaries are one unit now, so the limit is higher
 	if (2 * getNumCities() <= getUnitClassCount(UNITCLASS_CHRISTIAN_MISSIONARY))
 	{
 		return;
@@ -22716,7 +22716,7 @@ void CvPlayer::checkForRangers()
 		return;
 	}
 
-	// Casual 0.4: rangers are veterans now, so the limit counts all colonies
+	// Casual 0.40: rangers are veterans now, so the limit counts all colonies
 	if (getNumCities() <= countNumCoastalCities() || 2 * getNumCities() <= getUnitClassCount(UNITCLASS_VETERAN))
 	{
 		return;
@@ -23589,7 +23589,7 @@ void CvPlayer::checkForContinentalGuard()
 
 	// check if enough Palaces
 	int countPalaces = getBuildingClassCount((BuildingClassTypes)GC.getDefineINT("BUILDINGCLASS_PALACE"));
-	// Casual 0.4: the offer brings veterans now, so one palace and fewer veterans than colonies
+	// Casual 0.40: the offer brings veterans now, so one palace and fewer veterans than colonies
 	if (countPalaces <= 0 || getNumCities() <= getUnitClassCount(UNITCLASS_VETERAN))
 	{
 		return;
@@ -23727,7 +23727,7 @@ void CvPlayer::checkForMortar()
 		}
 	}
 
-	// Casual 0.4: mortars are veteran artillery now
+	// Casual 0.40: mortars are veteran artillery now
 	if (countPrereqBuildings <= 0 || getNumCities() <= getUnitClassCount(UNITCLASS_HEAVY_ARTILLERY))
 	{
 		return;
@@ -23799,7 +23799,7 @@ void CvPlayer::checkForMilitiaOrUnrest()
 	int minCitySize = GC.getMIN_CITY_SIZE_MILITIA_OR_UNREST();
 	int chanceForMilitia = GC.getCHANCE_MILITIA();
 	int chanceForUnrest = GC.getCHANCE_UNREST();
-	// Casual 0.4: the militia are free colonists with muskets
+	// Casual 0.40: the militia are free colonists with muskets
 	const UnitTypes MilitiaType = getUnitType(UNITCLASS_COLONIST);
 
 	int iLoop;
@@ -23839,7 +23839,7 @@ void CvPlayer::checkForMilitiaOrUnrest()
 						//create the Militia
 						OOS_LOG_3("Creating militia", CvString(pLoopCity->getName()).c_str(), getTypeStr(MilitiaType));
 						CvUnit* MilitiaUnit = initUnit(MilitiaType, PROFESSION_COLONIAL_MILITIA, pLoopCity->getX_INLINE(), pLoopCity->getY_INLINE(), NO_UNITAI);
-						// Casual 0.4: the muskets come from the store if there are any, otherwise each levy would bring 50 for free
+						// Casual 0.40: the muskets come from the store if there are any, otherwise each levy would bring 50 for free
 						pLoopCity->changeYieldStored(YIELD_MUSKETS, -std::min(pLoopCity->getYieldStored(YIELD_MUSKETS), getYieldEquipmentAmount(PROFESSION_COLONIAL_MILITIA, YIELD_MUSKETS)));
 						//pay
 						OOS_LOG("CvPlayer::checkForMilitiaOrUnrest Human get militia", pricetopay);
@@ -23871,7 +23871,7 @@ void CvPlayer::checkForMilitiaOrUnrest()
 					{
 						//create the Militia
 						CvUnit* MilitiaUnit = initUnit(MilitiaType, PROFESSION_COLONIAL_MILITIA, pLoopCity->coord(), NO_UNITAI);
-						// Casual 0.4: the muskets come from the store if there are any, otherwise each levy would bring 50 for free
+						// Casual 0.40: the muskets come from the store if there are any, otherwise each levy would bring 50 for free
 						pLoopCity->changeYieldStored(YIELD_MUSKETS, -std::min(pLoopCity->getYieldStored(YIELD_MUSKETS), getYieldEquipmentAmount(PROFESSION_COLONIAL_MILITIA, YIELD_MUSKETS)));
 						//pay
 						OOS_LOG("CvPlayer::checkForMilitiaOrUnrest AI get militia", pricetopay);

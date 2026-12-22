@@ -542,7 +542,7 @@ Anlass: Rückmeldung zur Partie vom 21.12.2026: Schiffe sollen alles laden, Fehl
 | Texte | XML_AUTO_UTF8_UnitInfo.xml, XML_AUTO_UTF8_ConceptInfo.xml, Hinweise, CvGameTextMgr.cpp | „nur Waren“, „nur Waren und Sklaven“ usw. | an die neuen Regeln angepasst |
 | Build | CasualVersion.h | CASUAL_DLL_BUILD 1492 | 1493 |
 
-### Version 0.4 (Build 1500): weniger Einheiten
+### Version 0.40 (Build 1500): weniger Einheiten
 
 Anlass: Rückmeldung zur Partie vom 21.12.2026 und der abgestimmte Plan „höchstens zwei Einheiten je Art“. Viele Personen und Soldaten unterschieden sich nur in kleinen Zahlen. **Neue Partie nötig:** Spielstände aus 0.30 und älter enthalten entfernte Einheiten.
 
@@ -576,4 +576,4 @@ Anlass: Rückmeldung zur Partie vom 21.12.2026 und der abgestimmte Plan „höch
 | Texte | Assets/XML/Text | – | Deutsch und Englisch an die neuen Einheiten angepasst |
 | Prüfung | casual-tools/units_check.py (neu) | – | meldet jede Stelle, die noch auf eine entfernte Einheit zeigt |
 | Build | CasualVersion.h | CASUAL_DLL_BUILD 1493 | 1500 |
-| Updater (nach dem Paket 0.4 behoben) | Casual-Update.ps1 | neueste Version nach Nummer: 0.30 galt als neuer als 0.4 | nach Veröffentlichungsdatum; bis dahin `Casual-Update.bat -Version 0.4` |
+| Updater | Casual-Update.ps1 | neueste Version nach Nummer: 0.30 galt als neuer als 0.4 | nach Veröffentlichungsdatum. Zuerst als 0.4 veröffentlicht, wegen der Nummer durch 0.40 ersetzt (gleicher Spielstand) |

@@ -1,5 +1,5 @@
 # units_apply.py [MOD_ROOT]
-# Casual 0.4: fewer units (docs/casual/NAMEN.md, table "Einheiten seit 0.4").
+# Casual 0.40: fewer units (docs/casual/NAMEN.md, table "Einheiten seit 0.40").
 # About half of the person units and most soldier professions only differed in small numbers. They are merged:
 # every place that gives, sells, requires or modifies a removed unit now names the unit that took over.
 # The DLL has the type lists compiled in, so the XML entries stay, but nothing can reach them any more:

@@ -115,8 +115,8 @@ enum ProfessionTypes
 
 	// Colonization Casual: fair start
 	PROFESSION_DRAGOON,
-	PROFESSION_COLONIAL_MILITIA, // Casual 0.4: militia is a colonist with muskets
-	PROFESSION_ARMED_BRAVE, // Casual 0.4: colonial intervention
+	PROFESSION_COLONIAL_MILITIA, // Casual 0.40: militia is a colonist with muskets
+	PROFESSION_ARMED_BRAVE, // Casual 0.40: colonial intervention
 	PROFESSION_SETTLER,
 };
 
@@ -132,7 +132,7 @@ enum UnitClassTypes
 	UNITCLASS_BISHOP,
 	UNITCLASS_BRAVE_LIEUTENANT,
 	UNITCLASS_CAPABLE_CAPTAIN,
-	UNITCLASS_CHRISTIAN_MISSIONARY, // Casual 0.4: merged units
+	UNITCLASS_CHRISTIAN_MISSIONARY, // Casual 0.40: merged units
 	UNITCLASS_CRIMINAL,
 	UNITCLASS_HEAVY_ARTILLERY,
 	UNITCLASS_STATESMAN,

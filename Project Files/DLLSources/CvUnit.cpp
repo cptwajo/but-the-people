@@ -1835,7 +1835,7 @@ void CvUnit::updateCombat(bool bQuick)
 				//a POW, as that POW would ALWAYS be generated on the defender's plot, no matter what.
 				if (bCreatePOW)
 				{
-					const UnitTypes eCapturedPrisonerOfWar = kOwner.getUnitType(UNITCLASS_CRIMINAL); // Casual 0.4: captured soldiers are criminals
+					const UnitTypes eCapturedPrisonerOfWar = kOwner.getUnitType(UNITCLASS_CRIMINAL); // Casual 0.40: captured soldiers are criminals
 
 					CvUnit* PrisonerOfWarUnit = eCapturedPrisonerOfWar == NO_UNIT ? NULL : kOwner.initUnit(eCapturedPrisonerOfWar, GC.getUnitInfo(eCapturedPrisonerOfWar).getDefaultProfession(), this->plot()->coord(), NO_UNITAI);
 					// WTP, ray, Prisoners of War should also get some damage and a Negative Promotion
@@ -1884,7 +1884,7 @@ void CvUnit::updateCombat(bool bQuick)
 			{
 				if (bCreatePOW)
 				{
-					const UnitTypes eCapturedPrisonerOfWar = kOwner.getUnitType(UNITCLASS_CRIMINAL); // Casual 0.4: captured soldiers are criminals
+					const UnitTypes eCapturedPrisonerOfWar = kOwner.getUnitType(UNITCLASS_CRIMINAL); // Casual 0.40: captured soldiers are criminals
 
 					CvUnit* PrisonerOfWarUnit = eCapturedPrisonerOfWar == NO_UNIT ? NULL : kOwner.initUnit(eCapturedPrisonerOfWar, GC.getUnitInfo(eCapturedPrisonerOfWar).getDefaultProfession(), pDefender->plot()->coord(), NO_UNITAI);
 					// WTP, ray, Prisoners of War should also get some damage and a Negative Promotion
@@ -7680,7 +7680,7 @@ bool CvUnit::doFound(bool bBuyLand)
 		int iFreeUnitRand = GC.getGameINLINE().getSorenRandNum(10, "Pick Free Unit");
 		UnitTypes eFreeDefender = NO_UNIT;
 
-		// Casual 0.4: militia, veterans and light artillery were merged: veteran infantry or artillery
+		// Casual 0.40: militia, veterans and light artillery were merged: veteran infantry or artillery
 		if (iFreeUnitRand <= 7)
 		{
 			eFreeDefender = kPlayer.getUnitType(UNITCLASS_VETERAN);
@@ -7994,7 +7994,7 @@ bool CvUnit::canPromote(PromotionTypes ePromotion, int iLeaderUnitId) const
 
 		// WTP, ray, Lieutenants and Captains - START
 		bool bAlradyHasLeader = false;
-		// Casual 0.4: no lieutenants and captains any more; a class without a unit is skipped
+		// Casual 0.40: no lieutenants and captains any more; a class without a unit is skipped
 		const UnitClassTypes aeLeaderClasses[] = { UNITCLASS_GREAT_GENERAL, UNITCLASS_GREAT_ADMIRAL };
 
 		for (int i = 0; i < 2; ++i)

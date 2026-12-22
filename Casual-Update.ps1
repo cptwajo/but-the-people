@@ -49,7 +49,7 @@ try {
 		if ($a) { $aVersions += [pscustomobject]@{ Tag = $r.tag_name; Date = [datetime]$r.published_at; Url = $a.browser_download_url; Size = $a.size } }
 	}
 	if ($aVersions.Count -eq 0) { Stop-Update "Keine feste Version auf GitHub gefunden." }
-	# Nach Datum, nicht nach Nummer: 0.4 kam nach 0.30.
+	# Nach Datum, nicht nach Nummer: 0.4 kam nach 0.30 (jetzt 0.40).
 	$aVersions = @($aVersions | Sort-Object Date -Descending)
 	Write-Host ("Verfuegbar: " + (($aVersions | ForEach-Object { $_.Tag }) -join ", "))
 

@@ -1294,7 +1294,7 @@ void CvSelectionGroup::continueMission(int iSteps)
 			case MISSION_ROUTE_TO_COUNTRY_ROAD:
 				if (at(headMissionQueueNode()->m_data.iData1, headMissionQueueNode()->m_data.iData2))
 				{
-					// Casual 0.4: a bare plot needs the path first, so ask for any step up to the country road
+					// Casual 0.40: a bare plot needs the path first, so ask for any step up to the country road
 					if (getBestBuildRouteBuild(plot(), ROUTE_COUNTRY_ROAD) == NO_BUILD && !isRouteGoldMissing(plot(), ROUTE_COUNTRY_ROAD))
 					{
 						bDone = true;
@@ -3050,7 +3050,7 @@ bool CvSelectionGroup::groupPathTo(int iX, int iY, int iFlags)
 }
 
 
-// Casual 0.4: true if the group would build a route up to ePreferredRoute here, but the player lacks the gold
+// Casual 0.40: true if the group would build a route up to ePreferredRoute here, but the player lacks the gold
 bool CvSelectionGroup::isRouteGoldMissing(const CvPlot* pPlot, RouteTypes ePreferredRoute) const
 {
 	const CvPlayer& kOwner = GET_PLAYER(getOwnerINLINE());
@@ -3095,7 +3095,7 @@ bool CvSelectionGroup::groupRouteTo(int iX, int iY, int iFlags, RouteTypes ePref
 			groupBuild(eBestBuild);
 			return true;
 		}
-		// Casual 0.4: a road to a target must not get gaps: without gold the pioneers of a human player stop and report
+		// Casual 0.40: a road to a target must not get gaps: without gold the pioneers of a human player stop and report
 		if (isHuman() && !isAutomated() && isRouteGoldMissing(pPlot, ePreferredRoute))
 		{
 			const CvUnit* pHeadUnit = getHeadUnit();
