@@ -1,6 +1,9 @@
 # Faire Karten (Casual)
 
-Vier Kartenskripte für faire Partien unter Freunden (seit 0.41; vorher nur „Faire Streifen“). Jede Partie ist neu gewürfelt, aber für alle Kolonialmächte gleich: Das Skript baut ein Stück Land und kopiert es für jede Nation, mit gleicher Küste, gleichem Gelände, gleichen Wäldern, Flüssen, Ressourcen und Gerüchten (verlorene Städte).
+Acht Kartenskripte für faire Partien unter Freunden (vier seit 0.41, vier neue seit 0.42). Jede Karte gibt es in zwei Varianten, Auswahl im Raum über **„Variante“**:
+
+- **Fair (gleiches Land)**, Voreinstellung: Das Skript baut in jeder Partie ein neues Stück Land und kopiert es für jede Nation, mit gleicher Küste, gleichem Gelände, gleichen Wäldern, Flüssen, Ressourcen und Gerüchten (verlorene Städte).
+- **Zufall (ähnliches Land)**, seit 0.42: Jede Nation bekommt anderes Land aus denselben Bausteinen. Siehe „Die Variante Zufall“.
 
 | Karte | Form | Kolonieplätze je Nation | Europa |
 |---|---|---|---|
@@ -8,6 +11,26 @@ Vier Kartenskripte für faire Partien unter Freunden (seit 0.41; vorher nur „F
 | **Casual_Kleeblatt** | vier Blätter, die Stiele treffen sich in der Mitte (Landweg) | 2 an der Außenküste | im Westen und im Osten |
 | **Casual_Inseln** | vier rundliche Inseln, dazwischen Meer: zum Nachbarn nur per Schiff | 2 an der Außenküste | im Westen und im Osten |
 | **Casual_Flussland** | je Nation ein Flussnetz mit Kanälen, ein Feld breit | 3, alle per Schiff erreichbar: 1 an der Küste, 2 im Landesinneren | im Osten |
+| **Casual_Gebirge** (0.42) | schmale Küste, dahinter eine Bergkette mit zwei Pässen je Nation, dann Hochland mit weiterem Silber | 2 an der Küste | im Osten |
+| **Casual_Karibik** (0.42) | je Nation eine Heimatinsel, eine zweite Insel und Inselchen; im Westen Festland für alle | 1 auf jeder der beiden Inseln | im Osten |
+| **Casual_Landenge** (0.42) | Land von Meer zu Meer, Ureinwohner in der Mitte | Hauptstadtplatz im Osten, zweiter Platz im Westen | im Osten; im Westen auch, aber doppelt so lange Fahrt |
+| **Casual_Binnenmeer** (0.42) | Ring aus Land um ein Meer, jeder Nachbar auch zu Lande erreichbar | 2 am Binnenmeer | in der Kartenmitte |
+
+## Die Variante Zufall
+
+| Für alle gleich | Je Nation anders |
+|---|---|
+| Lage der Kolonieplätze, Weg nach Europa, Pässe | Küstenlinie zwischen den Plätzen |
+| Startausstattung am Hauptstadtplatz, Nahrung an den Plätzen (selten 1 bis 3 Unterschied) | welche Nahrungsressource (Mais, Weizen, Kartoffeln, Bohnen) |
+| Zahl der Hügel, Berge, Wälder, Flusskanten, Ressourcen und Gerüchte | wo sie liegen |
+| Zahl der Dörfer und ihre Plätze | – |
+| Zahl der Handelsressourcen | **Leitware:** Tabak, Baumwolle, Zucker oder Pelze, mit passendem Gelände |
+
+- Die Landfläche weicht um höchstens 8 von rund 230 bis 340 Feldern ab.
+- **Leitware:** Zwei von drei Handelsressourcen außerhalb der Hauptstadt sind die Leitware der Nation, der Rest mischt sich aus den anderen. Bei Zucker ist es nur jede zweite, weil Rum in Europa etwa 2 Gold mehr bringt als Zigarren, Tuch und Mäntel.
+- Die Pelz-Nation hat am Hauptstadtplatz zwei Pelzvorkommen (Hirsch) statt Pelz und Handelsressource.
+- Hat ein Gerücht bei einer Nation keinen Platz, fällt es bei allen weg.
+- Direkt neben den Kolonieplätzen liegt bei niemandem ein Gerücht.
 
 ## Die Größe bestimmt die Zahl der Spieler
 
@@ -24,12 +47,14 @@ Vier Kartenskripte für faire Partien unter Freunden (seit 0.41; vorher nur „F
 - **Fehlt ein Mitspieler**, kann der Gastgeber dessen Platz auf „KI“ stellen: Die KI spielt dann als Kolonialmacht mit. Sie steht wie die Menschen in Fraktion 1, ist also Teammitglied. Soll sie Gegner sein, gebt ihr eine andere Fraktion.
 - Einen freien Platz ohne Mitspieler schließt das Spiel beim Start. Dann gibt es eine Kolonialmacht weniger; ihre beiden Stämme verteilen sich reihum auf die anderen.
 - Wechselt der Gastgeber auf eine andere Karte, stehen die Plätze wieder wie vorher.
-- **Kleeblatt und Inseln haben immer vier Stücke Land.** Zu dritt bleibt eines frei, zu zweit bleiben zwei frei: dort gibt es weder Stämme noch Silber noch Startausstattung. Zu dritt liegt das freie Stück nicht für alle gleich nah.
+- **Kleeblatt, Inseln und Binnenmeer haben immer vier Stücke Land.** Zu dritt bleibt eines frei, zu zweit bleiben zwei frei: dort gibt es weder Stämme noch Silber noch Startausstattung. Zu dritt liegt das freie Stück nicht für alle gleich nah.
 - Mehr als vier Kolonialmächte gehen auf diesen Karten nicht mehr. Die Kartenoptionen „Streifengröße“ und „Kolonialmächte“ sind entfallen; ein Streifen ist immer 15 Reihen hoch (bis 0.40 „Mittel“).
 
 ## So ist das Land gebaut
 
-- **Europa ist für alle gleich weit:** von den Kolonieplätzen an der Küste 7 Felder, von den beiden Plätzen im Flussland 14. Afrika und Port Royal erreicht man aus jeder Europa-Zone. Die Fahrzeit ist im Westen und Osten gleich.
+Gilt für beide Varianten, wenn nichts anderes dabeisteht.
+
+- **Europa ist für alle gleich weit:** von den Kolonieplätzen an der Küste 7 Felder, von den beiden Plätzen im Flussland 14. Afrika und Port Royal erreicht man aus jeder Europa-Zone. Die Fahrzeit ist überall gleich, außer an der Westküste der Landenge: dort dauert sie für jede Nation doppelt so lange.
 - **Vorbereitete Plätze**, mindestens 6 Reihen auseinander; vor dem Hauptstadtplatz starten die Schiffe. Jeder Platz hat
   - flaches, fruchtbares Land (Grasland oder fruchtbare Ebene) direkt am Wasser,
   - daneben 2 fruchtbare Ebenen und 2 Grasland ohne Wald, dazu einen bewaldeten Hügel (erst Holz, später Erz),
@@ -37,10 +62,13 @@ Vier Kartenskripte für faire Partien unter Freunden (seit 0.41; vorher nur „F
   - eine Nahrungsressource im Wasser und eine an Land (wo das Gelände es erlaubt),
   - keinen Sumpf und keine Berge in der Nähe.
 - **Silber am Hauptstadtplatz** (seit 0.28): Am Hauptstadtplatz liegt im Stadtradius, zwei Felder landeinwärts, immer ein Hügel mit Silbervorkommen. Jede Nation kann also mit ihrer ersten Stadt Silber schürfen.
-- **Startausstattung am Hauptstadtplatz** (seit 0.29): Im Stadtradius liegen immer 2 Fische, eine Nahrungsressource an Land, Holz (Bauholz-Ressource im Wald), Erz (Eisen am Hügel, sonst Erzgestein), Pelze (Hirsch im Wald, sonst Dickhornschaf) und genau eine Handelsressource: Tabak oder Zuckerrohr, nie beides (Zuckerrohr braucht Savanne, daher meist Tabak). Wo das Gelände nicht passt, macht die Karte ein Feld im äußeren Ring passend (Grasland, Wald), bei allen Nationen gleich.
+- **Startausstattung am Hauptstadtplatz** (seit 0.29): Im Stadtradius liegen immer 2 Fische, eine Nahrungsressource an Land, Holz (Bauholz-Ressource im Wald), Erz (Eisen am Hügel, sonst Erzgestein), Pelze (Hirsch im Wald, sonst Dickhornschaf) und genau eine Handelsressource: Tabak oder Zuckerrohr, nie beides (Zuckerrohr braucht Savanne, daher meist Tabak). In der Variante Zufall ist es die Leitware der Nation. Wo das Gelände nicht passt, macht die Karte ein Feld im äußeren Ring passend (Grasland, Wald), bei allen Nationen gleich.
 - **Ureinwohner im Hinterland:** Jede Nation hat ihre beiden Stämme mit eigenem Land hinter sich. Dörfer entstehen ohne Würfel, bei allen an denselben Stellen: das erste Dorf 6 Felder von einem Kolonieplatz, die anderen mindestens 2 Spalten vom Kolonistenland entfernt.
-- **Streifen und Flussland** haben oben und unten keinen Rand: Niemand sitzt in einer Ecke. **Kleeblatt und Inseln** sind an beiden Mittelachsen gespiegelt.
+- **Streifen und Flussland** haben oben und unten keinen Rand: Niemand sitzt in einer Ecke. Das gilt auch für Gebirge, Karibik und Landenge. **Kleeblatt, Inseln und Binnenmeer** sind an beiden Mittelachsen gespiegelt.
 - **Flussland:** Die Kanäle sind Küstengewässer, dort fährt jedes Schiff. Im Westen bleibt das Land zusammenhängend, Wagen kommen also überall hin.
+- **Gebirge:** Die Kette ist geschlossen bis auf zwei Pässe je Nation, Reihe 6 und 12 des Streifens, auf Höhe der beiden Kolonieplätze. Im Hochland liegt mindestens ein weiteres Silbervorkommen.
+- **Karibik:** Ein Stamm lebt auf der Heimatinsel, der andere auf dem Festland, also nur per Schiff erreichbar.
+- **Landenge:** Der Siedlungsplan sucht nur im Umkreis von 12 Feldern um die Hauptstadt und schlägt den Platz an der Westküste deshalb nicht vor. Im Unabhängigkeitskrieg können die Königstruppen aus beiden Meeren kommen, bei allen Nationen gleich.
 - **Arbeitsradius:** Städte bewirtschaften immer 2 Felder rund um sich (24 Felder). Die vorbereiteten Plätze liegen so weit auseinander, dass sich Nachbarstädte kein Feld teilen.
 
 ## Einstellungen für die Partie
@@ -59,6 +87,22 @@ Vier Kartenskripte für faire Partien unter Freunden (seit 0.41; vorher nur „F
 - Spätere Ereignisse und Würfe im Spiel sind für jeden anders.
 
 ## Im Spiel getestet
+
+Stand 0.42 (Build 1520), Casual S, drei Fenster auf einem PC im LAN-Modus, wie bei 0.41 mit einer Prüf-DLL:
+
+| Karte | Variante | Größe | Kolonialmächte | Runden | Abweichungen |
+| --- | --- | --- | --- | --- | --- |
+| Karibik | Zufall | Groß | 3 Menschen, 1 KI | 101 | keine |
+| Landenge (noch 3 Felder schmaler) | Zufall | Groß | 3 Menschen | 101 | keine |
+| Binnenmeer | Zufall | Standard | 3 Menschen | 101 | keine |
+| Gebirge | Zufall | Standard | 3 Menschen | 136 | keine |
+| Landenge | Fair | Standard | 3 Menschen | 101 | keine |
+
+- Die ersten drei Läufe nutzten Zwischenstände der Karten. Danach kamen gleiche Dorfplätze bei Zufall, die breitere Landenge und andere Stammeszentren am Binnenmeer dazu. Gebirge und Landenge (Fair) liefen mit dem Endstand.
+- Karibik, Gebirge und Binnenmeer in Fair mit dem Endstand nur gestartet: alle Stücke gleich, Dörfer jeder Nation an gleicher Stelle, keine Python-Fehler.
+- Ohne Spiel gerechnet: 1200 Karten (8 Karten × 2 Varianten × 2, 3 und 4 Nationen × 25 Zufallswerte), 1199 ohne Beanstandung. Auf einer Landenge (Zufall) hatte ein Hauptstadtplatz 3 statt 4 Waldfelder. Fair auf den vier alten Karten ist gleich wie in 0.41, außer auf 3 von 120 Karten, auf denen das Erz fehlte.
+- Dorfwahl des Spiels nachgerechnet: bei Zufall gleich viele Dörfer je Nation in 384 von 384 Partien, in 2 davon ein Dorf an anderer Stelle.
+- Nicht geprüft: mehrere echte PCs, ganze Partien, der Unabhängigkeitskrieg auf den neuen Karten, Zufall auf den vier alten Karten im Spiel.
 
 Stand 0.41 (Build 1510), Casual S, drei Fenster auf einem PC im LAN-Modus. Eine Prüf-DLL spielt selbst, schickt zufällige Spielerbefehle und vergleicht jede Runde den ganzen Spielzustand der drei Fenster.
 
@@ -102,6 +146,7 @@ Bei Koop ohne Krieg bis zur Unabhängigkeit zählen Einwanderung, Wachstum, Prod
 
 Das Skript schreibt beim Kartenbau in `PythonDbg.log` (Ordner `Eigene Dateien\My Games\civilization iv colonization\Logs`):
 
-- „0 plots differ between the bands“: alle Streifen sind gleich;
+- Variante Fair: „0 plots differ between the pieces“, alle Stücke sind gleich;
+- Variante Zufall: Zeilen „parts: …“ mit dem Vorrat jeder Nation (Land, Hügel, Wälder, Ressourcen, Nahrung an den Plätzen). Liegt etwas mehr als 10 % auseinander, steht dort „WARNING“;
 - je Platz die Nahrung im Umkreis und die Entfernung nach Europa;
 - wie viele Felder für Dörfer frei sind.

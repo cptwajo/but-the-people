@@ -604,3 +604,19 @@ Casual M ist der Maßstab und unverändert, bis auf die genannten Fehlerbehebung
 | Absturz in der Einheitenschleife | CvPlayerAI.cpp (AI_unitUpdate) | las die nächste Gruppe auch, wenn sie gerade aufgelöst worden war (Absturz, mögliches OOS) | sucht sie über ihre Nummer neu |
 | Build | CasualVersion.h | CASUAL_DLL_BUILD 1500 | 1510 |
 | Rechenzeit der Wegsuche | CvInitCore.cpp (getWBMapScript) | bei jeder Frage „ist dieser Spieler spielbar?“ ein neuer Text und ein Aufruf der EXE, im Profil rund 70 % der Zeit einer späten Runde | Kartennamen ohne Punkt sind kein Szenario, Antwort ohne Text; Ergebnis gleich |
+
+### Version 0.42 (Build 1520): vier neue Karten, zwei Varianten
+
+An den Spielregeln und an der DLL ändert sich nichts; nur die Buildnummer steigt, damit gemischte Versionen in Runde 1 auffallen.
+
+| Punkt | Datei | Alt | Neu |
+| --- | --- | --- | --- |
+| Vier neue Karten | PrivateMaps/Casual_Gebirge.py, Casual_Karibik.py, Casual_Landenge.py, Casual_Binnenmeer.py (neu), Assets/Python/CasualMapCore.py | vier faire Karten | acht; gleiche Regeln für Größe, Plätze, Startausstattung und Stämme |
+| Kartenoption „Variante“ | CasualMapCore.py (getNumCustomMapOptions …) | – | Fair (Voreinstellung) oder Zufall, auf allen acht Karten |
+| Variante Zufall | CasualMapCore.py (buildRandomPieces, matchRivers, dressRandomPieces, layRandomBonuses, balanceFood, layRandomGoodies) | – | eigenes Land je Nation; je Zone gleich viele Hügel, Berge, Wälder und Ressourcen, je Nation gleich viele Flusskanten und Gerüchte, gleiche Nahrung an den Plätzen; je Nation eine andere Leitware. Vergleich im Log („parts: …“) |
+| Dörfer in der Variante Zufall | CasualMapCore.py (villageSpots, openVillageSpots, villageSite, getNativeVillagePlots) | – | Dorfplätze um die Stammeszentren sind in jedem Stück Land gleich gut; erlaubt ist ein Platz nur, wenn ihn das Spiel bei allen Nationen gleich bewertet |
+| Flussenden | CasualMapCore.py (removeDeadRivers) | Flüsse konnten an der Naht zweier Stücke auf trockenem Land enden | solche Flusskanten fallen weg: auf den vier neuen Karten und überall bei Zufall; Fair auf den alten Karten bleibt wie in 0.41 |
+| Europa im Westen | CasualMapCore.py (europeAt) | nur EUROPE_EAST | auf der Landenge zusätzlich EUROPE_WEST (Fahrt doppelt so lange) |
+| Erz am Hauptstadtplatz | CasualMapCore.py (ensureStartKit) | fehlte auf seltenen Karten (Kleeblatt), wenn ein zweites Silbervorkommen den einzigen freien Hügel belegte | das zweite Silber weicht dem Erz |
+| Texte | CIV4GameText_Colonization_utf8.xml | – | vier Kartenbeschreibungen, „Variante“, „Fair“, „Zufall“ (Deutsch, Englisch; andere Sprachen Englisch) |
+| Buildnummer | CasualVersion.h | 1510 | 1520 |

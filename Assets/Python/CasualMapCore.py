@@ -1,30 +1,46 @@
 #
-# Colonization Casual: shared core of the fair maps (Casual 0.41)
+# Colonization Casual: shared core of the fair maps (Casual 0.42)
 #
-# The scripts in PrivateMaps (Casual_Faire_Streifen, Casual_Kleeblatt, Casual_Inseln, Casual_Flussland) only name
-# their shape; everything else is here. One template piece of land is generated and copied for every colonial
-# nation, so all nations get the same coast, the same prepared colony sites, the same rivers, forests, resources
-# and lost city rumours, and the same distance to Europe.
+# The scripts in PrivateMaps (Casual_...) only name their shape; everything else is here. One template piece of land
+# is generated and copied for every colonial nation, so all nations get the same coast, the same prepared colony
+# sites, the same rivers, forests, resources and lost city rumours, and the same distance to Europe.
+#
+# Map option "variant" (Casual 0.42):
+# - fair: as above, every piece is a copy of the template
+# - random: every piece has its own land, but made of the same parts: the sites, the way to Europe and the start kit are
+#   the same, and in every zone of a piece (zoneOf) the number of hills, peaks, terrains, forests and resources of the
+#   template is kept; only their places differ. Every nation has another main good (LEADS)
 #
 # Shapes:
-# - strips and rivers: a band of rows per nation, copied north; the map wraps north-south, so nobody sits at an edge
-# - clover and islands: four pieces in 2x2, mirrored at both middle axes; Europe lies at the west and the east edge.
+# - strips, rivers, mountains, caribbean and isthmus: a band of rows per nation, copied north; the map wraps
+#   north-south, so nobody sits at an edge
+# - clover, islands and inland sea: four pieces in 2x2, mirrored at both middle axes; Europe lies at the west and the
+#   east edge (inland sea: in the middle of the map).
 #   With two or three nations the other pieces stay free: no tribe, no silver and no start kit there
 #
 # Template coordinates: x grows towards the open sea (the coast with the sites), y is the row inside the piece.
 # realPlot(k, x, y) is the map plot of a template plot in copy k; copy 0 always belongs to a nation.
-# This module stays loaded and is shared by the four scripts: getGridSize (called first for every new map) names the
+# This module stays loaded and is shared by all these scripts: getGridSize (called first for every new map) names the
 # shape and forgets the map before.
 #
 
 from CvPythonExtensions import *
 
 gc = CyGlobalContext()
+localText = CyTranslator()
 
 SHAPE_STRIPS = "strips"
 SHAPE_CLOVER = "clover"
 SHAPE_ISLANDS = "islands"
 SHAPE_RIVERS = "rivers"
+SHAPE_MOUNTAINS = "mountains"
+SHAPE_CARIBBEAN = "caribbean"
+SHAPE_ISTHMUS = "isthmus"
+SHAPE_INLAND = "inland sea"
+BAND_SHAPES = (SHAPE_STRIPS, SHAPE_RIVERS, SHAPE_MOUNTAINS, SHAPE_CARIBBEAN, SHAPE_ISTHMUS)
+
+VARIANT_FAIR = 0	# values of the map option
+VARIANT_RANDOM = 1
 
 # Casual 0.41: one size for every map; the world size decides only about the number of nations (small 2, standard 3,
 # large 4; CvInitCore::getCasualNations), so Casual S, M and L are played on the same land
@@ -36,6 +52,19 @@ LEAF_W = 31			# clover and islands: columns and rows of a quarter of the map
 LEAF_H = 22
 LEAF_COAST = 19
 LEAF_COLONIST = 6
+MOUNTAIN_COLONIST = 8	# mountains: columns between the coast and the chain
+MOUNTAIN_PASSES = (6, 12)	# rows where the chain is open
+CARIB_ROWS = 18		# caribbean: rows of a band: second island, home island and the water between
+CARIB_MAINLAND = 8	# width of the shared mainland in the west
+CARIB_HOME_WEST = 12	# first column of the home island
+CARIB_NATIVE = 16	# columns below this one are native land (the mainland and the west of the home island)
+VILLAGE_POOR = 16	# at most so many of the 25 plots around a village may give neither food nor furs (a rule of the game)
+ISTHMUS_NATIVE = 15	# isthmus: width of the native land between both coasts: both tribes need room side by side
+ISTHMUS_COLONIST = 6
+INLAND_W = 24		# inland sea: columns and rows of a quarter of the map
+INLAND_H = 22
+INLAND_COAST = 12
+INLAND_ARM = 4		# land rows at the north and the south edge that close the ring
 
 CHANNEL = 3		# water rows between two bands (on the colonist side)
 BRIDGE = 3		# land columns in the far west that link the bands
@@ -73,6 +102,16 @@ KIT_FUR = ["BONUS_DEER", "BONUS_BIG_HORN"]
 KIT_CASH = ["BONUS_TOBACCO", "BONUS_SUGAR"]
 LUMBER_FEATURES = ["FEATURE_FOREST", "FEATURE_FOREST_EVERGREEN", "FEATURE_DENSE_FOREST", "FEATURE_JUNGLE",
 	"FEATURE_TROPICAL_GROVES", "FEATURE_FOREST_TUNDRA", "FEATURE_ANCIENT_FOREST"]
+
+# Casual 0.42, variant random: main good of a nation: (resource, terrain that takes the place of the grassland).
+# Grassland (tobacco), plains (cotton) and savannah (sugar) give the same food and the same 3 of their good.
+# Furs: no terrain of its own, the three kinds are mixed evenly and there is a second fur resource in the start kit
+LEADS = [("BONUS_TOBACCO", "TERRAIN_GRASS"), ("BONUS_COTTON", "TERRAIN_PLAINS"), ("BONUS_SUGAR", "TERRAIN_SAVANNAH"),
+	("BONUS_DEER", None)]
+CASH_BONUS = ["BONUS_TOBACCO", "BONUS_COTTON", "BONUS_SUGAR"]
+FIELD_TERRAIN = ["TERRAIN_GRASS", "TERRAIN_PLAINS", "TERRAIN_SAVANNAH"]
+KIT_FUR_RANDOM = ["BONUS_DEER"]	# one kind only: the others give more furs
+RIVER_MIN = 8	# variant random: with fewer river edges in a piece all pieces get the rivers of the richest one
 
 # geometry and template, filled in by getGridSize() and setup()
 G = {}
@@ -153,7 +192,15 @@ def countNations(iWorldSize):
 	return min(4, max(2, int(iWorldSize) + 1))
 
 def isBands():
-	return G["shape"] in (SHAPE_STRIPS, SHAPE_RIVERS)
+	return G["shape"] in BAND_SHAPES
+
+def isRandomVariant():
+	return G.get("variant", VARIANT_FAIR) == VARIANT_RANDOM
+
+def bandRows():
+	if G["shape"] == SHAPE_CARIBBEAN:
+		return CARIB_ROWS
+	return STRIP_ROWS
 
 def say(szText):
 	print "Casual map (%s): %s" % (G.get("shape", "?"), szText)
@@ -168,8 +215,8 @@ def ringPlots(x, y, iRadius):
 	return aPlots
 
 def templatePlot(x, y):
-	"the map plot of a template plot in copy 0"
-	return gc.getMap().plotByIndex(G["real"][0][y * G["tw"] + x])
+	"the map plot of a template plot in the piece at work: copy 0, in the variant random each copy in turn (selectPiece)"
+	return gc.getMap().plotByIndex(G["real"][G["piece"]][y * G["tw"] + x])
 
 def realPlot(k, x, y):
 	return gc.getMap().plotByIndex(G["real"][k][y * G["tw"] + x])
@@ -188,7 +235,24 @@ def isSeaLevelMap():
 	return False
 
 def getNumCustomMapOptions():
-	return 0
+	return 1
+
+def getCustomMapOptionName(argsList):
+	return localText.getText("TXT_KEY_MAP_CASUAL_VARIANT", ())
+
+def getNumCustomMapOptionValues(argsList):
+	return 2
+
+def getCustomMapOptionDescAt(argsList):
+	if argsList[1] == VARIANT_RANDOM:
+		return localText.getText("TXT_KEY_MAP_CASUAL_VARIANT_RANDOM", ())
+	return localText.getText("TXT_KEY_MAP_CASUAL_VARIANT_FAIR", ())
+
+def getCustomMapOptionDefault(argsList):
+	return VARIANT_FAIR
+
+def isRandomCustomMapOption(argsList):
+	return False
 
 def getWrapX():
 	return False
@@ -213,12 +277,11 @@ def shapeGridSize(szShape, argsList):
 	G["shape"] = szShape
 	iNations = countNations(argsList[0])
 	if isBands():
-		iWidth = WEST_SEA + STRIP_NATIVE + SEA_GAP + EUROPE_W
-		if szShape == SHAPE_STRIPS:
-			iWidth += STRIP_COLONIST
-		else:
-			iWidth += RIVER_COLONIST
-		iHeight = iNations * STRIP_ROWS
+		iWidth = coastColumn() + 1 + SEA_GAP + EUROPE_W
+		iHeight = iNations * bandRows()
+	elif szShape == SHAPE_INLAND:
+		iWidth = 2 * INLAND_W
+		iHeight = 2 * INLAND_H
 	else:
 		iWidth = 2 * LEAF_W
 		iHeight = 2 * LEAF_H
@@ -229,6 +292,52 @@ def shapeGridSize(szShape, argsList):
 # geometry
 #
 
+def coastColumn():
+	"the column of the colony sites at the coast"
+	szShape = G["shape"]
+	if szShape == SHAPE_STRIPS:
+		return WEST_SEA + STRIP_NATIVE + STRIP_COLONIST - 1
+	if szShape == SHAPE_RIVERS:
+		return WEST_SEA + STRIP_NATIVE + RIVER_COLONIST - 1
+	if szShape == SHAPE_MOUNTAINS:
+		# one more column for the chain itself
+		return WEST_SEA + STRIP_NATIVE + MOUNTAIN_COLONIST
+	if szShape == SHAPE_CARIBBEAN:
+		return 25
+	if szShape == SHAPE_ISTHMUS:
+		return EUROPE_W + SEA_GAP + 2 * ISTHMUS_COLONIST + ISTHMUS_NATIVE - 1
+	if szShape == SHAPE_INLAND:
+		return INLAND_COAST
+	return LEAF_COAST
+
+def isNativeLand(x, y):
+	"land of the tribes: its own terrain mix, and villages may stand there"
+	if G["shape"] == SHAPE_ISTHMUS and x < EUROPE_W + SEA_GAP + ISTHMUS_COLONIST:
+		return False
+	return x < G["nativeEnd"]
+
+def siteSide(sx, sy):
+	"on which side of the site the sea lies: 1 east, -1 west (the second coast of the isthmus)"
+	if G["shape"] == SHAPE_ISTHMUS and sx < G["coast"]:
+		return -1
+	return 1
+
+def europeAt(x, y):
+	"the Europe zone of a template plot"
+	if x >= G["europe"]:
+		if G["shape"] == SHAPE_INLAND and y < INLAND_ARM + 5:
+			return EuropeTypes.NO_EUROPE
+		return EuropeTypes.EUROPE_EAST
+	if G["shape"] == SHAPE_ISTHMUS and x < EUROPE_W:
+		# the ocean in the west: the way to Europe takes longer there, for every nation
+		return EuropeTypes.EUROPE_WEST
+	return EuropeTypes.NO_EUROPE
+
+def selectPiece(k):
+	"variant random: the piece the functions with templatePlot work on"
+	G["piece"] = k
+	G["silver"] = G["silvers"][k]
+
 def setup():
 	mmap = gc.getMap()
 	iWidth = mmap.getGridWidth()
@@ -236,23 +345,39 @@ def setup():
 	aColonial, aNative = classifyPlayers()
 	G["W"] = iWidth
 	G["H"] = iHeight
+	G["piece"] = 0
+	G["variant"] = VARIANT_FAIR
+	if mmap.getCustomMapOption(0) == VARIANT_RANDOM:
+		G["variant"] = VARIANT_RANDOM
 	# copies: (column of x = 0, step per x, row of y = 0, step per y)
 	if isBands():
 		G["tw"] = iWidth
-		G["th"] = STRIP_ROWS
-		iCopies = max(1, iHeight // STRIP_ROWS)
-		G["copies"] = [(0, 1, k * STRIP_ROWS, 1) for k in range(iCopies)]
+		iRows = bandRows()
+		G["th"] = iRows
+		iCopies = max(1, iHeight // iRows)
+		G["copies"] = [(0, 1, k * iRows, 1) for k in range(iCopies)]
 		G["homes"] = range(iCopies)
 		G["nativeEnd"] = WEST_SEA + STRIP_NATIVE
-		if G["shape"] == SHAPE_STRIPS:
-			G["coast"] = G["nativeEnd"] + STRIP_COLONIST - 1
+		G["coast"] = coastColumn()
+		if G["shape"] == SHAPE_RIVERS:
+			setupRivers()
+		elif G["shape"] == SHAPE_CARIBBEAN:
+			# the second site on its own island in the south of the band, the capital on the home island
+			G["nativeEnd"] = CARIB_NATIVE
+			G["sites"] = [(G["coast"], 4), (G["coast"], 12)]
+			G["seaSites"] = G["sites"]
+			G["nearSpots"] = [(G["coast"] - NEAR_VILLAGE, 12)]
+		elif G["shape"] == SHAPE_ISTHMUS:
+			iWest = EUROPE_W + SEA_GAP
+			G["nativeEnd"] = iWest + ISTHMUS_COLONIST + ISTHMUS_NATIVE
+			G["sites"] = [(iWest, 6), (G["coast"], 11)]
+			G["seaSites"] = G["sites"]
+			G["nearSpots"] = [(G["coast"] - NEAR_VILLAGE, 11)]
+		else:
 			# cities work a radius of two plots (option TWO_PLOT_CITY_RADIUS, always on): sites at least 5 rows apart,
 			# so neighbouring colonies never share a plot. Casual 0.28: two sites, centred on the land rows
 			G["sites"] = [(G["coast"], 6), (G["coast"], 12)]
 			G["seaSites"] = G["sites"]
-		else:
-			G["coast"] = G["nativeEnd"] + RIVER_COLONIST - 1
-			setupRivers()
 	else:
 		G["tw"] = LEAF_W
 		G["th"] = LEAF_H
@@ -262,9 +387,17 @@ def setup():
 		if iNations == 0:
 			iNations = countNations(mmap.getWorldSize())
 		G["homes"] = range(max(2, min(4, iNations)))
-		G["coast"] = LEAF_COAST
-		G["nativeEnd"] = LEAF_COAST - LEAF_COLONIST + 1
-		G["sites"] = [(LEAF_COAST, 7), (LEAF_COAST, 13)]
+		G["coast"] = coastColumn()
+		if G["shape"] == SHAPE_INLAND:
+			# the coast faces the middle of the map
+			G["tw"] = INLAND_W
+			G["th"] = INLAND_H
+			G["copies"] = [(0, 1, 0, 1), (iWidth - 1, -1, 0, 1), (0, 1, iHeight - 1, -1), (iWidth - 1, -1, iHeight - 1, -1)]
+			G["nativeEnd"] = INLAND_COAST - LEAF_COLONIST + 1
+			G["sites"] = [(INLAND_COAST, 16), (INLAND_COAST, 10)]
+		else:
+			G["nativeEnd"] = LEAF_COAST - LEAF_COLONIST + 1
+			G["sites"] = [(LEAF_COAST, 7), (LEAF_COAST, 13)]
 		G["seaSites"] = G["sites"]
 	G["europe"] = G["tw"] - EUROPE_W
 	if not G.has_key("nearSpots"):
@@ -273,12 +406,14 @@ def setup():
 		G["nearSpots"] = [(sx - NEAR_VILLAGE, sy) for (sx, sy) in aSites]
 	G["real"] = []
 	G["source"] = [0] * (iWidth * iHeight)
+	G["copyOf"] = [0] * (iWidth * iHeight)
 	for (iColumn, iStepX, iRow, iStepY) in G["copies"]:
 		aReal = []
 		for y in range(G["th"]):
 			for x in range(G["tw"]):
 				iPlot = (iRow + iStepY * y) * iWidth + iColumn + iStepX * x
 				G["source"][iPlot] = len(aReal)
+				G["copyOf"][iPlot] = len(G["real"])
 				aReal.append(iPlot)
 		G["real"].append(aReal)
 	G["tribes"] = (len(aNative) + len(G["homes"]) - 1) // len(G["homes"])
@@ -322,6 +457,13 @@ def warnUneven(iColonial, iTribes):
 def nativeSpots(iPerHome):
 	"positions of the tribe centres inside the template"
 	iPerHome = max(1, iPerHome)
+	if G["shape"] == SHAPE_INLAND:
+		if iPerHome == 1:
+			return [(3, 10)]
+		return [(3, 16), (3, 6), (3, 3), (2, 13)][:iPerHome]
+	if G["shape"] == SHAPE_CARIBBEAN:
+		# one tribe on the home island, the others on the mainland
+		return [(CARIB_HOME_WEST + 2, 12), (5, 8), (5, 14), (5, 2)][:iPerHome]
 	if not isBands():
 		if iPerHome == 1:
 			return [(8, 10)]
@@ -337,6 +479,13 @@ def nativeSpots(iPerHome):
 		y = CHANNEL + (2 * iRow + 1) * iLand // (2 * iRows)
 		# Casual 0.29: centred in the land villages may use (NATIVE_GAP columns less, see getNativeVillagePlots)
 		x = WEST_SEA + (2 * iCol + 1) * (STRIP_NATIVE - NATIVE_GAP) // (2 * iCols)
+		if G["shape"] == SHAPE_ISTHMUS:
+			# as far apart as the village land allows, so that their territories are sure (getNativeVillagePlots)
+			iFirst = G["nativeEnd"] - ISTHMUS_NATIVE + NATIVE_GAP + 1
+			iLast = G["nativeEnd"] - NATIVE_GAP - 2
+			x = (iFirst + iLast) // 2
+			if iCols > 1:
+				x = iFirst + iCol * (iLast - iFirst) // (iCols - 1)
 		aSpots.append((x, y))
 	return aSpots
 
@@ -379,6 +528,101 @@ def bandLand():
 				aRow[x] = x < WEST_SEA + BRIDGE
 		aLand.append(aRow)
 	return aLand
+
+def isthmusLand():
+	"isthmus: land from ocean to ocean; the bands are linked by a bridge in the middle"
+	iWest = EUROPE_W + SEA_GAP
+	iEast = G["coast"]
+	iBridge = (iWest + iEast) // 2 - 1
+	aLand = []
+	iW = 0
+	iE = 0
+	for y in range(STRIP_ROWS):
+		aRow = [False] * G["tw"]
+		iW = max(0, min(2, iW + rand(3) - 1))
+		iE = max(0, min(2, iE + rand(3) - 1))
+		(x0, x1) = (iWest + iW, iEast - iE)
+		if abs(y - G["sites"][0][1]) <= 1:
+			x0 = iWest
+		if abs(y - G["sites"][1][1]) <= 1:
+			x1 = iEast
+		if y < CHANNEL:
+			(x0, x1) = (iBridge, iBridge + 3)
+		for x in range(x0, x1 + 1):
+			aRow[x] = True
+		aLand.append(aRow)
+	return aLand
+
+def caribbeanLand():
+	"caribbean: the shared mainland in the west, the home island, a second island and a few islets"
+	iRows = bandRows()
+	iCoast = G["coast"]
+	aLand = []
+	iShore = 0
+	for y in range(iRows):
+		aRow = [False] * G["tw"]
+		iShore = max(-1, min(0, iShore + rand(3) - 1))
+		for x in range(WEST_SEA, WEST_SEA + CARIB_MAINLAND + iShore):
+			aRow[x] = True
+		aLand.append(aRow)
+	# (centre row, half height, first column) of both islands; the sites lie at the middle of the east coast
+	for (cy, iHalf, x0) in ((12, 4, CARIB_HOME_WEST), (4, 2, 17)):
+		iMid = (x0 + iCoast) // 2
+		fRadius = (iCoast - x0) / 2.0
+		for y in range(cy - iHalf, cy + iHalf + 1):
+			fWidth = fRadius * (1.0 - (abs(y - cy) / (iHalf + 0.6)) ** 2) ** 0.5
+			iLeft = max(x0, int(iMid - fWidth + 0.5) + rand(2))
+			iRight = min(iCoast, int(iMid + fWidth + 1.5) - rand(2))
+			if abs(y - cy) <= 1:
+				(iLeft, iRight) = (x0, iCoast)
+			for x in range(iLeft, iRight + 1):
+				aLand[y][x] = True
+	# islets, one or two plots, never next to the islands: rows 7 and 0 are open water between them
+	aSpots = shuffled([(12, 5), (13, 2), (14, 0), (27, 0), (27, 8), (22, 0)])
+	for i in range(3):
+		(x, y) = aSpots[i]
+		aLand[y][x] = True
+		if x < 20 and rand(2) == 0:
+			aLand[y][x + 1] = True
+	return aLand
+
+def inlandLand():
+	"inland sea: a ring of land around the sea; the arm in the south of the piece meets the next piece"
+	iCoast = G["coast"]
+	aLand = []
+	iShore = 0
+	aArm = []
+	iArm = 0
+	for x in range(G["tw"]):
+		iArm = max(-1, min(0, iArm + rand(3) - 1))
+		aArm.append(INLAND_ARM + iArm)
+	for y in range(G["th"]):
+		iShore = max(-1, min(1, iShore + rand(3) - 1))
+		bFixed = False
+		for (sx, sy) in G["sites"]:
+			if abs(sy - y) <= 1:
+				bFixed = True
+		iEnd = iCoast + iShore
+		if bFixed:
+			iEnd = iCoast
+		# the round corner of the sea
+		iEnd += max(0, (INLAND_ARM + 3 - y) * 2)
+		aRow = [False] * G["tw"]
+		for x in range(G["tw"]):
+			aRow[x] = x <= iEnd or y < aArm[x]
+		aLand.append(aRow)
+	return aLand
+
+def chainPlots(aLand):
+	"mountains: the closed chain between coast and highland, open only at the passes; a second column here and there"
+	x = G["nativeEnd"]
+	aChain = {}
+	aRows = [y for y in range(CHANNEL, STRIP_ROWS) if y not in MOUNTAIN_PASSES]
+	for y in aRows:
+		aChain[(x, y)] = True
+	for y in shuffled(aRows)[:5]:
+		aChain[(x - 1, y)] = True
+	return aChain
 
 def leafLand():
 	"""land of a clover leaf or a round island. The rows of the sites keep their coast, the rest of the shore varies by one
@@ -423,7 +667,8 @@ def isWaterAt(aPlot, iReal):
 	return aPlot[iSource // G["tw"]][iSource % G["tw"]] == PlotTypes.PLOT_OCEAN
 
 def touchesLand(aPlot, x, y, bLand):
-	"a neighbour of the template plot is land (or water, if bLand is False); looks across the border of the piece"
+	"""a neighbour of the template plot is land (or water, if bLand is False); looks across the border of the piece,
+	as if the neighbours were copies of it"""
 	iReal = G["real"][0][y * G["tw"] + x]
 	for (xx, yy) in ringPlots(iReal % G["W"], iReal // G["W"], 1):
 		if xx < 0 or xx >= G["W"]:
@@ -437,6 +682,7 @@ def touchesLand(aPlot, x, y, bLand):
 	return False
 
 def buildTemplate():
+	"fills G plot, terrain and silver for one piece of land"
 	iW = G["tw"]
 	iH = G["th"]
 	PLOT_OCEAN = PlotTypes.PLOT_OCEAN
@@ -445,20 +691,28 @@ def buildTemplate():
 	for y in range(iH):
 		aPlot.append([PLOT_OCEAN] * iW)
 		aTerrain.append(["TERRAIN_OCEAN"] * iW)
-	if isBands():
+	aChain = {}
+	if G["shape"] == SHAPE_ISTHMUS:
+		aLand = isthmusLand()
+	elif G["shape"] == SHAPE_CARIBBEAN:
+		aLand = caribbeanLand()
+	elif G["shape"] == SHAPE_INLAND:
+		aLand = inlandLand()
+	elif isBands():
 		aLand = bandLand()
+		if G["shape"] == SHAPE_MOUNTAINS:
+			aChain = chainPlots(aLand)
 	else:
 		aLand = leafLand()
 
-	iNativeEnd = G["nativeEnd"]
 	for y in range(iH):
 		for x in range(iW):
 			if not aLand[y][x]:
 				continue
 			aPlot[y][x] = PlotTypes.PLOT_LAND
-			bNative = x < iNativeEnd
+			bNative = isNativeLand(x, y)
 			# clumps: half of the plots take the terrain of the plot to the west
-			if x > 0 and aPlot[y][x - 1] == PlotTypes.PLOT_LAND and rand(2) == 0 and (x - 1 < iNativeEnd) == bNative:
+			if x > 0 and aPlot[y][x - 1] == PlotTypes.PLOT_LAND and rand(2) == 0 and isNativeLand(x - 1, y) == bNative:
 				aTerrain[y][x] = aTerrain[y][x - 1]
 			elif bNative:
 				aTerrain[y][x] = pickWeighted(NATIVE_TERRAIN)
@@ -481,6 +735,18 @@ def buildTemplate():
 		for x in range(iW):
 			if aPlot[y][x] == PlotTypes.PLOT_PEAK and (touchesLand(aPlot, x, y, False) or (isBands() and y < CHANNEL)):
 				aPlot[y][x] = PlotTypes.PLOT_LAND
+	# mountains: the chain; no other peaks next to it, so that both passes stay open
+	for (x, y) in aChain.keys():
+		for (xx, yy) in ringPlots(x, y, 1):
+			if yy >= 0 and yy < iH and aPlot[yy][xx] == PlotTypes.PLOT_PEAK:
+				aPlot[yy][xx] = PlotTypes.PLOT_LAND
+	for (x, y) in aChain.keys():
+		aPlot[y][x] = PlotTypes.PLOT_PEAK
+	if len(aChain) > 0:
+		for y in MOUNTAIN_PASSES:
+			for x in (G["nativeEnd"] - 1, G["nativeEnd"]):
+				aPlot[y][x] = PlotTypes.PLOT_LAND
+	G["chain"] = aChain
 
 	# the prepared colony sites
 	for iSite in range(len(G["sites"])):
@@ -494,7 +760,7 @@ def buildTemplate():
 		aTerrain[sy][sx] = SITE_TERRAIN[iSite % len(SITE_TERRAIN)]
 		aRing = []
 		for (x, y) in ringPlots(sx, sy, 1):
-			if x > sx and (sx, sy) in G["seaSites"]:
+			if (x - sx) * siteSide(sx, sy) > 0 and (sx, sy) in G["seaSites"]:
 				aPlot[y][x] = PLOT_OCEAN
 				aTerrain[y][x] = "TERRAIN_OCEAN"
 			elif aPlot[y][x] != PLOT_OCEAN:
@@ -549,23 +815,43 @@ def buildTemplate():
 	G["plot"] = aPlot
 	G["terrain"] = aTerrain
 
+def pieceValues(szKey):
+	"a value per map plot from the values of the pieces"
+	iW = G["tw"]
+	aPieces = G[szKey]
+	aResult = []
+	for iPlot in range(len(G["source"])):
+		i = G["source"][iPlot]
+		aResult.append(aPieces[G["copyOf"][iPlot]][i // iW][i % iW])
+	return aResult
+
+def buildPieces():
+	"the land of all pieces: copies of the template, in the variant random a piece of its own for each"
+	iCopies = len(G["copies"])
+	buildTemplate()
+	if not isRandomVariant():
+		G["plots"] = [G["plot"]] * iCopies
+		G["terrains"] = [G["terrain"]] * iCopies
+		G["silvers"] = [G["silver"]] * iCopies
+		return
+	buildRandomPieces()
+
 def generatePlotTypes():
 	global g_starts
 	g_starts = None
 	if G.has_key("villages"):
 		del G["villages"]
 	setup()
-	buildTemplate()
-	return [G["plot"][i // G["tw"]][i % G["tw"]] for i in G["source"]]
+	buildPieces()
+	return pieceValues("plots")
 
 def generateTerrainTypes():
 	if not G.has_key("terrain"):
 		setup()
-		buildTemplate()
+		buildPieces()
 	aCache = {}
 	aResult = []
-	for i in G["source"]:
-		szType = G["terrain"][i // G["tw"]][i % G["tw"]]
+	for szType in pieceValues("terrains"):
 		if not aCache.has_key(szType):
 			aCache[szType] = info(szType)
 		aResult.append(aCache[szType])
@@ -645,6 +931,9 @@ def copyRivers():
 				if iStepY < 0:
 					eNS = opposite(eNS)
 				pEast.setWOfRiver(True, eNS)
+	if G["shape"] not in (SHAPE_STRIPS, SHAPE_RIVERS, SHAPE_CLOVER, SHAPE_ISLANDS):
+		# Casual 0.42: only on the new maps, the four old ones stay as they were
+		removeDeadRivers()
 
 def copyBonus(pSrc, pDst):
 	pDst.setBonusType(pSrc.getBonusType())
@@ -701,18 +990,25 @@ def tidySites():
 			say("site (%d, %d) has only %d forest plots" % (sx, sy, iForest))
 
 def setEurope():
-	"the outer columns: in the clover and on the islands that is the west and the east edge of the map"
+	"""the outer columns: in the clover and on the islands that is the west and the east edge of the map, around the inland
+	sea the middle; the isthmus has a second zone in the west (europeAt)"""
 	mmap = gc.getMap()
 	for iPlot in range(G["W"] * G["H"]):
 		pPlot = mmap.plotByIndex(iPlot)
-		if pPlot.isWater() and G["source"][iPlot] % G["tw"] >= G["europe"]:
-			pPlot.setEurope(EuropeTypes.EUROPE_EAST)
+		eEurope = europeAt(G["source"][iPlot] % G["tw"], G["source"][iPlot] // G["tw"])
+		if pPlot.isWater() and eEurope != EuropeTypes.NO_EUROPE:
+			pPlot.setEurope(eEurope)
 		else:
 			pPlot.setEurope(EuropeTypes.NO_EUROPE)
 
 def afterGeneration():
 	if not G.has_key("plot"):
 		setup()
+	if isRandomVariant():
+		dressRandomPieces()
+		openVillageSpots()
+		setEurope()
+		return
 	tidySites()
 	for (x, y) in G["nearSpots"]:
 		templatePlot(x, y).setFeatureType(FeatureTypes.NO_FEATURE, 0)
@@ -726,6 +1022,8 @@ def feedSites():
 	works straight from the city."""
 	aSea = [bonusType(szType) for szType in SEA_FOOD]
 	aLand = [bonusType(szType) for szType in LAND_FOOD]
+	if isRandomVariant():
+		aLand = shuffled(aLand)
 	for iSite in range(len(G["sites"])):
 		(sx, sy) = G["sites"][iSite]
 		templatePlot(sx, sy).setBonusType(BonusTypes.NO_BONUS)
@@ -781,6 +1079,10 @@ def addBonuses():
 	g_bDefault = True
 	CyMapGenerator().addBonuses()
 	g_bDefault = False
+	if isRandomVariant():
+		layRandomBonuses()
+		clearFreePieces()
+		return
 	feedSites()
 	# Casual 0.23: no resource under the near village; before ensureSilver, so the template keeps its silver
 	for (x, y) in G["nearSpots"]:
@@ -821,6 +1123,8 @@ def ensureSilver():
 			say("silver deposit at the capital site, %d,%d for every nation" % (x, y))
 		else:
 			say("WARNING no silver deposit possible at %d,%d" % (x, y))
+	if G["shape"] == SHAPE_MOUNTAINS and not isRandomVariant():
+		highlandSilver()
 	# Casual 0.16: silver anywhere in band 0 counts (not only on hills and peaks)
 	for y in range(G["th"]):
 		for x in range(G["tw"]):
@@ -828,7 +1132,6 @@ def ensureSilver():
 				return
 	aColonist = []
 	aOther = []
-	iNativeEnd = G["nativeEnd"]
 	for y in range(G["th"]):
 		for x in range(G["tw"]):
 			pPlot = templatePlot(x, y)
@@ -838,7 +1141,7 @@ def ensureSilver():
 				continue
 			if not pPlot.canHaveBonus(eSilver, True):
 				continue
-			if x >= iNativeEnd:
+			if not isNativeLand(x, y):
 				aColonist.append((x, y))
 			else:
 				aOther.append((x, y))
@@ -851,6 +1154,33 @@ def ensureSilver():
 	(x, y) = aPlots[rand(len(aPlots))]
 	templatePlot(x, y).setBonusType(eSilver)
 	say("silver deposit added at %d,%d for every nation" % (x, y))
+
+def highlandSilver():
+	"mountains: one more silver deposit on a hill behind the chain, the reward for the way over the passes"
+	eSilver = bonusType(SILVER_BONUS)
+	aHills = []
+	aFlat = []
+	for y in range(CHANNEL + 1, G["th"] - 1):
+		for x in range(WEST_SEA + 1, G["nativeEnd"] - 1):
+			pPlot = templatePlot(x, y)
+			if pPlot.isPeak() or pPlot.isWater() or (x, y) in G["nearSpots"] or (x, y) in nativeSpots(G["tribes"]):
+				continue
+			if pPlot.getBonusType() == eSilver:
+				return
+			if pPlot.isHills():
+				aHills.append((x, y))
+			else:
+				aFlat.append((x, y))
+	for (x, y) in shuffled(aHills) + shuffled(aFlat):
+		pPlot = templatePlot(x, y)
+		eOld = pPlot.getBonusType()
+		pPlot.setBonusType(BonusTypes.NO_BONUS)
+		if pPlot.canHaveBonus(eSilver, True):
+			pPlot.setBonusType(eSilver)
+			say("silver deposit in the highland at %d,%d" % (x, y))
+			return
+		pPlot.setBonusType(eOld)
+	say("no plot for silver in the highland")
 
 def ensureStartKit():
 	"""Casual 0.29: the capital site always has within its work radius: two fish and a
@@ -873,7 +1203,8 @@ def ensureStartKit():
 
 	def place(aTypes, bHills, szForce):
 		"""the first fitting free plot; else one with a resource the kit does not need; else (szForce) a
-		plot made to fit: "forest" puts a forest on flat grassland, "grass" turns flat land into grassland"""
+		plot made to fit: "forest" puts a forest on flat grassland, "grass" turns flat land into grassland,
+		"lead" into the terrain of the main good (variant random)"""
 		aBonus = [bonusType(szType) for szType in aTypes]
 		aBonus = [e for e in aBonus if e >= 0]
 		if len(aBonus) == 0:
@@ -917,6 +1248,9 @@ def ensureStartKit():
 			elif szForce == "grass":
 				pPlot.setTerrainType(eGrass, False, False)
 				pPlot.setFeatureType(FeatureTypes.NO_FEATURE, 0)
+			elif szForce == "lead":
+				pPlot.setTerrainType(info(szLeadTerrain), False, False)
+				pPlot.setFeatureType(FeatureTypes.NO_FEATURE, 0)
 			for eBonus in aBonus:
 				if pPlot.canHaveBonus(eBonus, True):
 					pPlot.setBonusType(eBonus)
@@ -934,13 +1268,29 @@ def ensureStartKit():
 		if templatePlot(x, y).getBonusType() in aKeep:
 			aTaken.append((x, y))
 	aMissing = []
-	if not place(KIT_ORE, True, None):
+	bOre = place(KIT_ORE, True, None)
+	if not bOre:
+		# Casual 0.42: a second silver deposit took the only other hill
+		for (x, y) in aLand:
+			if templatePlot(x, y).getBonusType() == eSilver and templatePlot(x, y).isHills():
+				templatePlot(x, y).setBonusType(BonusTypes.NO_BONUS)
+				if (x, y) in aTaken:
+					aTaken.remove((x, y))
+		bOre = place(KIT_ORE, True, None)
+	if not bOre:
 		aMissing.append("ore")
 	if not place(KIT_TIMBER, None, "forest"):
 		aMissing.append("timber")
-	if not place(KIT_FUR, None, "forest"):
+	aFur = KIT_FUR
+	if isRandomVariant():
+		aFur = KIT_FUR_RANDOM
+	if not place(aFur, None, "forest"):
 		aMissing.append("furs")
 	aCash = list(KIT_CASH)
+	szLead = None
+	if isRandomVariant():
+		(szLead, szLeadTerrain) = G["leads"][G["piece"]]
+		aCash = [szLead]
 	if rand(2) == 1:
 		aCash.reverse()
 	bCash = False
@@ -948,10 +1298,19 @@ def ensureStartKit():
 		if place([szType], False, None):
 			bCash = True
 			break
-	if not bCash and not place(["BONUS_TOBACCO"], False, "grass"):
+	if szLead == LEADS[-1][0]:
+		# the fur nation: a second fur resource; a plot with trees first
+		bCash = bCash or place([szLead], None, "forest")
+	elif szLead is not None:
+		bCash = bCash or place([szLead], False, "lead")
+	else:
+		bCash = bCash or place(["BONUS_TOBACCO"], False, "grass")
+	if not bCash:
 		aMissing.append("tobacco/sugar")
 	# exactly one of them: the other (and a second one of the same) goes
 	aCashBonus = [bonusType(szType) for szType in KIT_CASH]
+	if isRandomVariant():
+		aCashBonus = []		# the zone was empty before the kit
 	for (x, y) in aLand:
 		pPlot = templatePlot(x, y)
 		if pPlot.getBonusType() in aCashBonus and (x, y) not in aTaken:
@@ -965,6 +1324,8 @@ def ensureStartKit():
 	if not bFood and not place(LAND_FOOD, False, "grass"):
 		aMissing.append("food")
 	for (x, y) in aChanged:
+		if isRandomVariant():
+			break
 		pSrc = templatePlot(x, y)
 		for k in range(1, len(G["copies"])):
 			pDst = realPlot(k, x, y)
@@ -990,6 +1351,14 @@ def addGoodies():
 	g_bDefault = True
 	CyMapGenerator().addGoodies()
 	g_bDefault = False
+	if isRandomVariant():
+		layRandomGoodies()
+		checkParts()
+		for k in range(len(G["copies"])):
+			selectPiece(k)
+			checkSeaways()
+		selectPiece(0)
+		return
 	for (x, y) in G["nearSpots"]:
 		templatePlot(x, y).setImprovementType(ImprovementTypes.NO_IMPROVEMENT)
 	forEachCopy(copyImprovement)
@@ -1024,13 +1393,25 @@ def checkSymmetry():
 				iWater += 1
 			if pPlot.getBonusType() != BonusTypes.NO_BONUS:
 				iBonus += 1
-		say("site %d,%d food %d, water %d, resources %d, Europe in %d plots" % (sx, sy, iFood, iWater, iBonus, G["europe"] - sx))
+		say("site %d,%d food %d, water %d, resources %d, Europe in %d plots" % (sx, sy, iFood, iWater, iBonus, europeDistance(sx, sy)))
+
+def europeDistance(sx, sy):
+	iBest = G["tw"]
+	for y in range(G["th"]):
+		for x in range(G["tw"]):
+			if europeAt(x, y) != EuropeTypes.NO_EUROPE:
+				iBest = min(iBest, max(abs(x - sx), abs(y - sy)))
+	return iBest
 
 def checkSeaways():
 	"log only: every prepared site has a water plot at its side from which ships reach Europe without a diagonal step"
 	iW = G["tw"]
 	aSeen = {}
-	aOpen = [(G["europe"], y) for y in range(G["th"])]
+	aOpen = []
+	for y in range(G["th"]):
+		for x in range(iW):
+			if europeAt(x, y) != EuropeTypes.NO_EUROPE:
+				aOpen.append((x, y))
 	while len(aOpen) > 0:
 		(x, y) = aOpen.pop()
 		if x < 0 or x >= iW or y < 0 or y >= G["th"] or aSeen.has_key((x, y)) or not templatePlot(x, y).isWater():
@@ -1039,9 +1420,713 @@ def checkSeaways():
 		aOpen += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
 	iReached = 0
 	for (x, y) in G["sites"]:
-		if aSeen.has_key((x + 1, y)):
+		if aSeen.has_key((x + siteSide(x, y), y)):
 			iReached += 1
 	say("ships reach %d of %d sites" % (iReached, len(G["sites"])))
+
+#
+# variant random (Casual 0.42): every piece has land of its own, made of the same parts
+#
+
+ZONE_CAPITAL = 0	# within 2 plots of the capital site: only the start kit lies here
+ZONE_SITE = 1		# within 2 plots of another prepared site
+ZONE_COLONIST = 2
+ZONE_NATIVE = 3
+ZONE_SITE_2 = 4		# river land: the third site
+ZONES = (ZONE_CAPITAL, ZONE_SITE, ZONE_COLONIST, ZONE_NATIVE, ZONE_SITE_2)
+
+def zoneOf(x, y):
+	(cx, cy) = G["sites"][CAPITAL_SITE]
+	if max(abs(x - cx), abs(y - cy)) <= 2:
+		return ZONE_CAPITAL
+	(cx, cy) = G["sites"][0]
+	if max(abs(x - cx), abs(y - cy)) <= 2:
+		return ZONE_SITE
+	if isSiteArea(x, y, 2):
+		return ZONE_SITE_2
+	if isNativeLand(x, y):
+		return ZONE_NATIVE
+	return ZONE_COLONIST
+
+def villageSpots():
+	"""a grid of plots around every tribe centre, three rows apart, as villages stand. In every piece they are flat fields
+	without a resource, so that the villages of all nations find the same places (getNativeVillagePlots)."""
+	aSpots = []
+	# where the tribes live side by side, only the plots on the far side of the centres surely belong to them
+	iStep = 3
+	if G["shape"] in (SHAPE_STRIPS, SHAPE_RIVERS, SHAPE_MOUNTAINS):
+		iStep = 2
+	elif isBands():
+		iStep = 1
+	for (cx, cy) in nativeSpots(G["tribes"]):
+		for dy in (-3, 0, 3):
+			for dx in (-iStep, 0, iStep):
+				(x, y) = (cx + dx, cy + dy)
+				if x >= 0 and y >= 0 and x < G["tw"] and y < G["th"] and isVillageLand(x, y) and (x, y) not in aSpots:
+					aSpots.append((x, y))
+	return aSpots
+
+def clearVillageSpots(aPlot, aTerrain):
+	for (x, y) in villageSpots():
+		if aPlot[y][x] != PlotTypes.PLOT_OCEAN:
+			aPlot[y][x] = PlotTypes.PLOT_LAND
+			aTerrain[y][x] = "TERRAIN_GRASS"
+
+def keptPlots(bPasses):
+	"template plots that stay as buildTemplate made them: the sites with their first ring, villages, tribe centres, passes"
+	aKept = {}
+	for (sx, sy) in G["sites"]:
+		aKept[(sx, sy)] = True
+		for spot in ringPlots(sx, sy, 1):
+			aKept[spot] = True
+	for spot in list(G["nearSpots"]) + nativeSpots(G["tribes"]):
+		aKept[spot] = True
+	if G["shape"] == SHAPE_MOUNTAINS and bPasses:
+		for y in range(CHANNEL, STRIP_ROWS):
+			for x in range(G["nativeEnd"] - 2, G["nativeEnd"] + 2):
+				aKept[(x, y)] = True
+	return aKept
+
+def zonePlots(aPlot):
+	"the land plots of a piece by zone"
+	aZones = {}
+	for iZone in ZONES:
+		aZones[iZone] = []
+	for y in range(G["th"]):
+		for x in range(G["tw"]):
+			if aPlot[y][x] != PlotTypes.PLOT_OCEAN:
+				aZones[zoneOf(x, y)].append((x, y))
+	return aZones
+
+def countValues(aSpots, aValues):
+	aCount = {}
+	for (x, y) in aSpots:
+		aCount[aValues[y][x]] = aCount.get(aValues[y][x], 0) + 1
+	return aCount
+
+def matchValues(aSpots, aFree, aValues, aTarget, aAllowed, filler):
+	"""changes values on free plots until every value stands as often on aSpots as in aTarget. A larger or smaller piece
+	makes up the difference with the value filler. Only the values in aAllowed are touched."""
+	aCount = countValues(aSpots, aValues)
+	aFree = shuffled(aFree)
+	aMissing = []
+	for value in aAllowed:
+		if value == filler:
+			continue
+		aMissing += [value] * max(0, aTarget.get(value, 0) - aCount.get(value, 0))
+	for value in shuffled(aMissing):
+		for (x, y) in aFree:
+			old = aValues[y][x]
+			if old in aAllowed and old != value and (old == filler or aCount.get(old, 0) > aTarget.get(old, 0)):
+				aValues[y][x] = value
+				aCount[old] -= 1
+				aCount[value] = aCount.get(value, 0) + 1
+				break
+	for (x, y) in aFree:
+		old = aValues[y][x]
+		if old in aAllowed and old != filler and aCount[old] > aTarget.get(old, 0):
+			aValues[y][x] = filler
+			aCount[old] -= 1
+
+def buildRandomPieces():
+	"""the first piece is the template; for the others buildTemplate runs again with new dice. The best of some tries (as
+	much land in every zone as the template) then gets the hills, peaks and terrains of the template, zone by zone."""
+	iCopies = len(G["copies"])
+	PLOT_OCEAN = PlotTypes.PLOT_OCEAN
+	G["plots"] = [G["plot"]]
+	G["terrains"] = [G["terrain"]]
+	G["silvers"] = [G["silver"]]
+	clearVillageSpots(G["plot"], G["terrain"])
+	aBase = zonePlots(G["plot"])
+	aKept = keptPlots(True)
+	for spot in villageSpots():
+		aKept[spot] = True
+	for k in range(1, iCopies):
+		aBest = None
+		for iTry in range(15):
+			buildTemplate()
+			aZones = zonePlots(G["plot"])
+			iDiff = 0
+			for iZone in ZONES:
+				iDiff += abs(len(aZones[iZone]) - len(aBase[iZone]))
+			if aBest is None or iDiff < aBest[0]:
+				aBest = (iDiff, G["plot"], G["terrain"], G["silver"], aZones)
+			if iDiff <= 2:
+				break
+		(iDiff, aPlot, aTerrain, silver, aZones) = aBest
+		clearVillageSpots(aPlot, aTerrain)
+		for iZone in ZONES:
+			aSpots = aZones[iZone]
+			aFree = [spot for spot in aSpots if spot not in aKept and spot != silver]
+			aInner = []
+			for (x, y) in aFree:
+				if not touchesLand(aPlot, x, y, False) and not (isBands() and y < CHANNEL):
+					aInner.append((x, y))
+			# peaks first (they must not cut off land at the coast), then hills
+			aTarget = countValues(aBase[iZone], G["plots"][0])
+			matchValues(aSpots, aInner, aPlot, aTarget, [PlotTypes.PLOT_PEAK, PlotTypes.PLOT_LAND], PlotTypes.PLOT_LAND)
+			matchValues(aSpots, aFree, aPlot, aTarget, [PlotTypes.PLOT_LAND, PlotTypes.PLOT_HILLS], PlotTypes.PLOT_LAND)
+			aTarget = countValues(aBase[iZone], G["terrains"][0])
+			aKinds = list(aTarget.keys())
+			for szType in countValues(aSpots, aTerrain).keys():
+				if szType not in aKinds:
+					aKinds.append(szType)
+			# sorted: the order of a dictionary must not decide anything
+			aKinds.sort()
+			matchValues(aSpots, aFree, aTerrain, aTarget, aKinds, "TERRAIN_GRASS")
+		G["plots"].append(aPlot)
+		G["terrains"].append(aTerrain)
+		G["silvers"].append(silver)
+	# the main goods: another one for every nation, by swapping the grassland with the terrain of the good
+	G["leads"] = shuffled(LEADS)
+	while len(G["leads"]) < iCopies:
+		G["leads"].append(LEADS[len(G["leads"]) % len(LEADS)])
+	for k in range(iCopies):
+		(szBonus, szTerrain) = G["leads"][k]
+		aTerrain = G["terrains"][k]
+		aZones = zonePlots(G["plots"][k])
+		for iZone in ZONES:
+			iField = 0
+			for (x, y) in shuffled(aZones[iZone]):
+				if G["plots"][k][y][x] == PlotTypes.PLOT_HILLS:
+					# hills keep their terrain: savannah gives less ore
+					continue
+				if szTerrain is None:
+					# furs: grassland, plains and savannah in turn
+					if aTerrain[y][x] in FIELD_TERRAIN:
+						aTerrain[y][x] = FIELD_TERRAIN[iField % len(FIELD_TERRAIN)]
+						iField += 1
+				elif aTerrain[y][x] == szTerrain:
+					aTerrain[y][x] = "TERRAIN_GRASS"
+				elif aTerrain[y][x] == "TERRAIN_GRASS":
+					aTerrain[y][x] = szTerrain
+	# the pieces meet with different coasts: coast and ocean for the whole map
+	iMapW = G["W"]
+	iMapH = G["H"]
+	aAll = pieceValues("plots")
+	for iPlot in range(len(aAll)):
+		if aAll[iPlot] != PLOT_OCEAN:
+			continue
+		szType = "TERRAIN_OCEAN"
+		for (xx, yy) in ringPlots(iPlot % iMapW, iPlot // iMapW, 1):
+			if isBands():
+				yy = yy % iMapH
+			if xx >= 0 and xx < iMapW and yy >= 0 and yy < iMapH and aAll[yy * iMapW + xx] != PLOT_OCEAN:
+				szType = "TERRAIN_COAST"
+		i = G["source"][iPlot]
+		G["terrains"][G["copyOf"][iPlot]][i // G["tw"]][i % G["tw"]] = szType
+	selectPiece(0)
+
+#
+# rivers of the variant random
+#
+
+def riverEdges(aPieces):
+	"""the river edges of each piece: (map plot, True for the south edge, start corner, end corner). A corner (x, y) is the
+	south west corner of the plot (x, y)."""
+	mmap = gc.getMap()
+	aResult = {}
+	for k in aPieces:
+		aEdges = []
+		for iPlot in G["real"][k]:
+			pPlot = mmap.plotByIndex(iPlot)
+			x = iPlot % G["W"]
+			y = iPlot // G["W"]
+			iNorth = y + 1
+			if isBands():
+				iNorth = iNorth % G["H"]
+			if pPlot.isNOfRiver():
+				(a, b) = ((x, y), (x + 1, y))
+				if pPlot.getRiverWEDirection() == CardinalDirectionTypes.CARDINALDIRECTION_WEST:
+					(a, b) = (b, a)
+				aEdges.append((iPlot, True, a, b))
+			if pPlot.isWOfRiver():
+				(a, b) = ((x + 1, y), (x + 1, iNorth))
+				if pPlot.getRiverNSDirection() == CardinalDirectionTypes.CARDINALDIRECTION_SOUTH:
+					(a, b) = (b, a)
+				aEdges.append((iPlot, False, a, b))
+		aResult[k] = aEdges
+	return aResult
+
+def eraseEdge(iPlot, bSouth):
+	pPlot = gc.getMap().plotByIndex(iPlot)
+	if bSouth:
+		pPlot.setNOfRiver(False, CardinalDirectionTypes.NO_CARDINALDIRECTION)
+	else:
+		pPlot.setWOfRiver(False, CardinalDirectionTypes.NO_CARDINALDIRECTION)
+
+def copyRandomRivers(kFrom):
+	"all pieces get the rivers of one piece, but only where the land lies on both sides"
+	mmap = gc.getMap()
+	aAll = pieceValues("plots")
+	aRivers = []
+	for y in range(G["th"]):
+		for x in range(G["tw"]):
+			(pSouth, pEast) = riverTargets(kFrom, x, y)
+			if pSouth is not None and pSouth.isNOfRiver():
+				aRivers.append((x, y, True, pSouth.getRiverWEDirection()))
+			if pEast is not None and pEast.isWOfRiver():
+				aRivers.append((x, y, False, pEast.getRiverNSDirection()))
+	(iColumn, iFromX, iRow, iFromY) = G["copies"][kFrom]
+	for k in range(len(G["copies"])):
+		if k == kFrom:
+			continue
+		for iPlot in G["real"][k]:
+			eraseEdge(iPlot, True)
+			eraseEdge(iPlot, False)
+	for k in range(len(G["copies"])):
+		if k == kFrom:
+			continue
+		(iColumn, iStepX, iRow, iStepY) = G["copies"][k]
+		for (x, y, bSouth, eFlow) in aRivers:
+			(pSouth, pEast) = riverTargets(k, x, y)
+			if bSouth and pSouth is not None:
+				iBelow = pSouth.getY() - 1
+				if isBands():
+					iBelow = iBelow % G["H"]
+				if pSouth.isWater() or iBelow < 0 or mmap.plot(pSouth.getX(), iBelow).isWater():
+					continue
+				if iStepX != iFromX:
+					eFlow = opposite(eFlow)
+				pSouth.setNOfRiver(True, eFlow)
+			elif not bSouth and pEast is not None:
+				if pEast.isWater() or pEast.getX() + 1 >= G["W"] or mmap.plot(pEast.getX() + 1, pEast.getY()).isWater():
+					continue
+				if iStepY != iFromY:
+					eFlow = opposite(eFlow)
+				pEast.setWOfRiver(True, eFlow)
+
+def removeDeadRivers():
+	"""takes away river edges that end on dry land, from the end up: where two pieces meet, a copied river can stop or two
+	can run against each other. A river may end in water or in another river."""
+	mmap = gc.getMap()
+	iMapW = G["W"]
+	iMapH = G["H"]
+	aEdges = []
+	for aPiece in riverEdges(range(len(G["copies"]))).values():
+		aEdges += aPiece
+	aEdges.sort()
+	iAll = len(aEdges)
+	while True:
+		aStart = {}
+		for (iPlot, bSouth, a, b) in aEdges:
+			aStart[a] = True
+		aKeep = []
+		for edge in aEdges:
+			(x, y) = edge[3]
+			bEnd = aStart.has_key(edge[3])
+			for (xx, yy) in ((x - 1, y - 1), (x, y - 1), (x - 1, y), (x, y)):
+				if isBands():
+					yy = yy % iMapH
+				if xx >= 0 and xx < iMapW and yy >= 0 and yy < iMapH and mmap.plot(xx, yy).isWater():
+					bEnd = True
+			if bEnd:
+				aKeep.append(edge)
+			else:
+				eraseEdge(edge[0], edge[1])
+		if len(aKeep) == len(aEdges):
+			break
+		aEdges = aKeep
+	say("%d of %d river edges taken away: they ended on dry land" % (iAll - len(aEdges), iAll))
+
+def matchRivers():
+	"""the game lays the rivers with its own dice. The pieces with more river edges lose them from the springs down, until
+	all have as many as the poorest; if that one has almost none, all get the rivers of the richest piece first."""
+	aHomes = list(G["homes"])
+	removeDeadRivers()
+	aEdges = riverEdges(aHomes)
+	aCounts = [(len(aEdges[k]), k) for k in aHomes]
+	if min(aCounts)[0] < RIVER_MIN and max(aCounts)[0] >= RIVER_MIN:
+		copyRandomRivers(max(aCounts)[1])
+		removeDeadRivers()
+		aEdges = riverEdges(aHomes)
+		aCounts = [(len(aEdges[k]), k) for k in aHomes]
+	iTarget = min(aCounts)[0]
+	for k in aHomes:
+		aHere = aEdges[k]
+		while len(aHere) > iTarget:
+			aFed = {}
+			for aOther in aEdges.values():
+				for (iPlot, bSouth, a, b) in aOther:
+					aFed[b] = True
+			aSprings = [edge for edge in aHere if not aFed.has_key(edge[2])]
+			if len(aSprings) == 0:
+				aSprings = aHere
+			edge = aSprings[rand(len(aSprings))]
+			eraseEdge(edge[0], edge[1])
+			aHere.remove(edge)
+	say("%d river edges per nation" % iTarget)
+
+#
+# forests, resources and lost city rumours of the variant random
+#
+
+def dressRandomPieces():
+	"the sites, the rivers, and in every zone the same forests and other features as in the first piece"
+	NO_FEATURE = FeatureTypes.NO_FEATURE
+	matchRivers()
+	for k in range(len(G["copies"])):
+		selectPiece(k)
+		tidySites()
+		for (x, y) in G["nearSpots"]:
+			templatePlot(x, y).setFeatureType(NO_FEATURE, 0)
+	aLumber = [featureType(szType) for szType in LUMBER_FEATURES]
+	eForest = featureType("FEATURE_FOREST")
+	aKept = keptPlots(False)
+	aBase = zonePlots(G["plots"][0])
+	for k in range(1, len(G["copies"])):
+		aZones = zonePlots(G["plots"][k])
+		for iZone in ZONES:
+			# what the first piece has, less what stands on the kept plots of this one
+			aParts = []
+			for (x, y) in aBase[iZone]:
+				pPlot = realPlot(0, x, y)
+				if pPlot.getFeatureType() != NO_FEATURE:
+					aParts.append((pPlot.getFeatureType(), pPlot.getFeatureVariety()))
+			aSpots = []
+			for (x, y) in aZones[iZone]:
+				pPlot = realPlot(k, x, y)
+				if (x, y) not in aKept:
+					pPlot.setFeatureType(NO_FEATURE, 0)
+					if not pPlot.isPeak():
+						aSpots.append((x, y))
+				elif pPlot.getFeatureType() != NO_FEATURE:
+					for part in aParts:
+						if part[0] == pPlot.getFeatureType():
+							aParts.remove(part)
+							break
+			aSpots = shuffled(aSpots)
+			for (eFeature, iVariety) in shuffled(aParts):
+				aTry = [(eFeature, iVariety)]
+				if eFeature in aLumber:
+					aTry.append((eForest, 0))
+				bDone = False
+				for (eTry, iTry) in aTry:
+					for spot in aSpots:
+						pPlot = realPlot(k, spot[0], spot[1])
+						if pPlot.canHaveFeature(eTry):
+							pPlot.setFeatureType(eTry, iTry)
+							aSpots.remove(spot)
+							bDone = True
+							break
+					if bDone:
+						break
+	selectPiece(0)
+
+def openVillageSpots():
+	"""the game founds no village where most of the land around is poor (villageSite). There a piece moves forests to the
+	other land, so that the number of forests stays the same."""
+	NO_FEATURE = FeatureTypes.NO_FEATURE
+	aSpots = villageSpots()
+	aKept = keptPlots(True)
+	for k in range(len(G["copies"])):
+		aFar = []
+		for iZone in (ZONE_NATIVE, ZONE_COLONIST):
+			for (x, y) in zonePlots(G["plots"][k])[iZone]:
+				bFar = (x, y) not in aKept
+				for (sx, sy) in aSpots:
+					if abs(sx - x) <= 2 and abs(sy - y) <= 2:
+						bFar = False
+				if bFar:
+					aFar.append((x, y))
+		aFar = shuffled(aFar)
+		for (sx, sy) in aSpots:
+			aRing = [spot for spot in ringPlots(sx, sy, 2) if spot[0] >= 0 and spot[1] >= 0 and spot[0] < G["tw"] and spot[1] < G["th"]]
+			aPoor = [(x, y) for (x, y) in aRing if isPoorPlot(realPlot(k, x, y))]
+			# two spare: a resource may still bring a forest
+			iMove = len(aPoor) - VILLAGE_POOR + 2
+			for (x, y) in shuffled(aPoor):
+				if iMove <= 0:
+					break
+				pPlot = realPlot(k, x, y)
+				(eFeature, iVariety) = (pPlot.getFeatureType(), pPlot.getFeatureVariety())
+				if eFeature == NO_FEATURE or pPlot.isWater() or pPlot.isPeak() or (x, y) in aKept or isSiteArea(x, y, 2):
+					continue
+				pPlot.setFeatureType(NO_FEATURE, 0)
+				bMoved = False
+				if not isPoorPlot(pPlot):
+					for (xx, yy) in aFar:
+						pFar = realPlot(k, xx, yy)
+						if pFar.getFeatureType() == NO_FEATURE and not pFar.isPeak() and pFar.canHaveFeature(eFeature):
+							pFar.setFeatureType(eFeature, iVariety)
+							bMoved = True
+							break
+				if bMoved:
+					iMove -= 1
+				else:
+					pPlot.setFeatureType(eFeature, iVariety)
+
+def siteFood(k, sx, sy):
+	iFood = 0
+	for (x, y) in ringPlots(sx, sy, 2):
+		iFood += realPlot(k, x, y).calculateNatureYield(YieldTypes.YIELD_FOOD, TeamTypes.NO_TEAM, False)
+	return iFood
+
+def fitsFeature(pPlot):
+	"the forest or other feature on the plot may stand on its terrain"
+	eFeature = pPlot.getFeatureType()
+	if eFeature == FeatureTypes.NO_FEATURE:
+		return True
+	iVariety = pPlot.getFeatureVariety()
+	pPlot.setFeatureType(FeatureTypes.NO_FEATURE, 0)
+	bFits = pPlot.canHaveFeature(eFeature)
+	pPlot.setFeatureType(eFeature, iVariety)
+	return bFits
+
+def shiftFood(k, sx, sy, iTarget):
+	"brings the food around a site of one piece to the target, as far as its terrain allows"
+	eFertile = info("TERRAIN_PLAINS_FERTILE")
+	aField = [info(szType) for szType in FIELD_TERRAIN]
+	iFood = siteFood(k, sx, sy)
+	aSpots = shuffled(ringPlots(sx, sy, 2))
+	# twice: only when no fertile plains are left, a field becomes shrubland (1 food)
+	for iSpot in range(2 * len(aSpots)):
+		(x, y) = aSpots[iSpot % len(aSpots)]
+		if iFood == iTarget:
+			break
+		pPlot = realPlot(k, x, y)
+		if pPlot.isWater() or pPlot.isPeak() or pPlot.getBonusType() != BonusTypes.NO_BONUS or (x, y) in G["sites"]:
+			continue
+		eOld = pPlot.getTerrainType()
+		if iFood < iTarget and eOld in aField:
+			eNew = eFertile
+		elif iFood > iTarget and eOld == eFertile:
+			eNew = info(G["leads"][k][1] or "TERRAIN_GRASS")
+		elif iFood > iTarget and eOld in aField and iSpot >= len(aSpots) and not isSiteArea(x, y, 1):
+			eNew = info("TERRAIN_SHRUBLAND")
+		else:
+			continue
+		pPlot.setTerrainType(eNew, False, False)
+		iNow = siteFood(k, sx, sy)
+		if abs(iNow - iTarget) >= abs(iFood - iTarget) or not fitsFeature(pPlot):
+			pPlot.setTerrainType(eOld, False, False)
+		else:
+			iFood = iNow
+	return iFood
+
+def balanceFood():
+	"""every site gets the average food of all nations: grassland, plains and savannah (2) change with fertile plains (3).
+	Where a piece cannot reach it, the others come to meet it."""
+	aHomes = G["homes"]
+	for (sx, sy) in G["sites"]:
+		aFood = [siteFood(k, sx, sy) for k in aHomes]
+		iTarget = (sum(aFood) + len(aHomes) // 2) // len(aHomes)
+		for iTry in range(6):
+			aFood = [shiftFood(k, sx, sy, iTarget) for k in aHomes]
+			if min(aFood) == max(aFood):
+				break
+			iTarget = max([(abs(iFood - iTarget), iFood) for iFood in aFood])[1]
+
+def layBonus(eBonus, aSpots, bForce):
+	"""the resource on the first fitting free plot; bForce: else a flat plot is made to fit (grassland, plains and savannah
+	give the same food)"""
+	for (x, y) in aSpots:
+		pPlot = templatePlot(x, y)
+		if pPlot.getBonusType() == BonusTypes.NO_BONUS and pPlot.canHaveBonus(eBonus, True):
+			pPlot.setBonusType(eBonus)
+			return True
+	if not bForce:
+		return False
+	eForest = featureType("FEATURE_FOREST")
+	for (x, y) in aSpots:
+		pPlot = templatePlot(x, y)
+		if pPlot.isWater() or pPlot.isPeak() or pPlot.getBonusType() != BonusTypes.NO_BONUS:
+			continue
+		eTerrain = pPlot.getTerrainType()
+		eFeature = pPlot.getFeatureType()
+		iVariety = pPlot.getFeatureVariety()
+		if eTerrain not in [info(szType) for szType in FIELD_TERRAIN]:
+			continue
+		for szType in FIELD_TERRAIN:
+			pPlot.setTerrainType(info(szType), False, False)
+			for eTry in (eFeature, FeatureTypes.NO_FEATURE, eForest):
+				pPlot.setFeatureType(eTry, 0)
+				if fitsFeature(pPlot) and pPlot.canHaveBonus(eBonus, True):
+					pPlot.setBonusType(eBonus)
+					return True
+		pPlot.setTerrainType(eTerrain, False, False)
+		pPlot.setFeatureType(eFeature, iVariety)
+	return False
+
+def layRandomBonuses():
+	"""the resources the game gave the first piece, laid out anew in every piece: the same number per zone. Tobacco, cotton
+	and sugar become the main good of the nation (one in three another of them, for sugar one in two), wheat, corn, potatoes and beans change
+	among each other. The capital zone holds only the start kit."""
+	NO_BONUS = BonusTypes.NO_BONUS
+	aCash = [bonusType(szType) for szType in CASH_BONUS]
+	aFood = [bonusType(szType) for szType in LAND_FOOD]
+	aParts = []
+	for y in range(G["th"]):
+		for x in range(G["tw"]):
+			pPlot = realPlot(0, x, y)
+			eBonus = pPlot.getBonusType()
+			if eBonus == NO_BONUS:
+				continue
+			if pPlot.isWater():
+				if not isSiteArea(x, y, 2):
+					aParts.append((-1, eBonus))
+			elif zoneOf(x, y) != ZONE_CAPITAL:
+				aParts.append((zoneOf(x, y), eBonus))
+	if G["shape"] == SHAPE_MOUNTAINS and (ZONE_NATIVE, bonusType(SILVER_BONUS)) not in aParts:
+		aParts.append((ZONE_NATIVE, bonusType(SILVER_BONUS)))
+	# the rare ones first, while there is room: silver, then in the order of the first piece
+	aParts = [part for part in aParts if part[1] == bonusType(SILVER_BONUS)] + [part for part in aParts if part[1] != bonusType(SILVER_BONUS)]
+	iLost = 0
+	for k in range(len(G["copies"])):
+		selectPiece(k)
+		aSea = []
+		for y in range(G["th"]):
+			for x in range(G["tw"]):
+				pPlot = templatePlot(x, y)
+				pPlot.setBonusType(NO_BONUS)
+				if pPlot.isWater() and not isSiteArea(x, y, 2):
+					aSea.append((x, y))
+		feedSites()
+		ensureSilver()
+		ensureStartKit()
+		aBlocked = list(G["nearSpots"]) + list(G["sites"]) + villageSpots()
+		aZones = zonePlots(G["plots"][k])
+		eLead = bonusType(G["leads"][k][0])
+		iCash = 0
+		for (iZone, eBonus) in aParts:
+			if iZone == -1:
+				if not layBonus(eBonus, shuffled(aSea), False):
+					iLost += 1
+				continue
+			if eBonus in aCash:
+				iOther = 3
+				if G["leads"][k][0] == "BONUS_SUGAR":
+					# rum sells for about 2 gold more than cigars, cloth and coats: every second one instead of every third
+					iOther = 2
+				if iCash % iOther != iOther - 1:
+					eBonus = eLead
+				else:
+					aOther = [e for e in aCash if e != eLead]
+					eBonus = aOther[rand(len(aOther))]
+				iCash += 1
+			elif eBonus in aFood:
+				eBonus = aFood[rand(len(aFood))]
+			aSpots = shuffled([spot for spot in aZones[iZone] if spot not in aBlocked])
+			if layBonus(eBonus, aSpots, True):
+				continue
+			# no room in this zone: anywhere else but the capital zone
+			aSpots = []
+			for iOther in (ZONE_COLONIST, ZONE_NATIVE):
+				aSpots += [spot for spot in aZones[iOther] if spot not in aBlocked]
+			if not layBonus(eBonus, shuffled(aSpots), False):
+				iLost += 1
+				layBonus(eLead, shuffled(aSpots), True)
+	selectPiece(0)
+	balanceFood()
+	aNames = [G["leads"][k][0] for k in G["homes"]]
+	say("main goods %s, %d resources per nation outside the start kit, %d without room or replaced by the main good" % (str(aNames), len(aParts), iLost))
+
+def layRandomGoodies():
+	"every piece gets as many lost city rumours of each kind as the game gave the first one, land and sea apart"
+	NO_IMPROVEMENT = ImprovementTypes.NO_IMPROVEMENT
+	aParts = []
+	aFirst = []
+	for y in range(G["th"]):
+		for x in range(G["tw"]):
+			pPlot = realPlot(0, x, y)
+			if isSiteArea(x, y, 1):
+				# no rumour next to a colony site, for nobody
+				pPlot.setImprovementType(NO_IMPROVEMENT)
+			if pPlot.getImprovementType() != NO_IMPROVEMENT and (x, y) not in G["nearSpots"]:
+				aParts.append((pPlot.isWater(), pPlot.getImprovementType()))
+				aFirst.append((x, y))
+	kGenerator = CyMapGenerator()
+	# rumours keep a distance from each other: several tries, the one with the fewest left over stays
+	aLaid = []
+	for k in range(1, len(G["copies"])):
+		selectPiece(k)
+		aSpots = []
+		for y in range(G["th"]):
+			for x in range(G["tw"]):
+				templatePlot(x, y).setImprovementType(NO_IMPROVEMENT)
+				if (x, y) not in G["nearSpots"] and not isSiteArea(x, y, 1):
+					aSpots.append((x, y))
+		aBest = None
+		for iTry in range(12):
+			aDone = {}
+			for iPart in shuffled(range(len(aParts))):
+				(bWater, eImprovement) = aParts[iPart]
+				for (x, y) in shuffled(aSpots):
+					pPlot = templatePlot(x, y)
+					if pPlot.isWater() == bWater and kGenerator.canPlaceGoodyAt(eImprovement, pPlot.getX(), pPlot.getY()):
+						pPlot.setImprovementType(eImprovement)
+						aDone[iPart] = (x, y)
+						break
+			for (x, y) in aDone.values():
+				templatePlot(x, y).setImprovementType(NO_IMPROVEMENT)
+			if aBest is None or len(aDone) > len(aBest):
+				aBest = aDone
+			if len(aBest) == len(aParts):
+				break
+		for iPart in aBest.keys():
+			(x, y) = aBest[iPart]
+			templatePlot(x, y).setImprovementType(aParts[iPart][1])
+		aLaid.append((k, aBest))
+	selectPiece(0)
+	# what has no room in one piece goes from all the others too
+	iLost = 0
+	for iPart in range(len(aParts)):
+		bAll = True
+		for (k, aDone) in aLaid:
+			if not aDone.has_key(iPart):
+				bAll = False
+		if bAll:
+			continue
+		iLost += 1
+		(x, y) = aFirst[iPart]
+		realPlot(0, x, y).setImprovementType(NO_IMPROVEMENT)
+		for (k, aDone) in aLaid:
+			if aDone.has_key(iPart):
+				(x, y) = aDone[iPart]
+				realPlot(k, x, y).setImprovementType(NO_IMPROVEMENT)
+	for (x, y) in G["nearSpots"]:
+		templatePlot(x, y).setImprovementType(NO_IMPROVEMENT)
+	say("%d rumours per nation, %d taken away everywhere for lack of room" % (len(aParts) - iLost, iLost))
+
+def pieceParts(k):
+	"what a nation has: land, good land, hills, peaks, forests, river edges, resources, rumours, food at both sites"
+	aGood = [info(szType) for szType in FIELD_TERRAIN + ["TERRAIN_PLAINS_FERTILE"]]
+	aLumber = [featureType(szType) for szType in LUMBER_FEATURES]
+	aCount = [0] * 8
+	for iPlot in G["real"][k]:
+		pPlot = gc.getMap().plotByIndex(iPlot)
+		if pPlot.getBonusType() != BonusTypes.NO_BONUS:
+			aCount[6] += 1
+		if pPlot.getImprovementType() != ImprovementTypes.NO_IMPROVEMENT:
+			aCount[7] += 1
+		if pPlot.isWater():
+			continue
+		aCount[0] += 1
+		if pPlot.getTerrainType() in aGood:
+			aCount[1] += 1
+		if pPlot.isHills():
+			aCount[2] += 1
+		if pPlot.isPeak():
+			aCount[3] += 1
+		if pPlot.getFeatureType() >= 0 and pPlot.getFeatureType() in aLumber:
+			aCount[4] += 1
+		if pPlot.isNOfRiver():
+			aCount[5] += 1
+		if pPlot.isWOfRiver():
+			aCount[5] += 1
+	for (sx, sy) in (G["sites"][CAPITAL_SITE], G["sites"][0]):
+		aCount.append(siteFood(k, sx, sy))
+	return aCount
+
+def checkParts():
+	"log only: the parts of every nation, and how far they lie apart"
+	aAll = [pieceParts(k) for k in G["homes"]]
+	aNames = ["land", "good land", "hills", "peaks", "forests", "rivers", "resources", "rumours", "food capital", "food site"]
+	for i in range(len(aNames)):
+		aValues = [aCount[i] for aCount in aAll]
+		say("parts: %s %s" % (aNames[i], str(aValues)))
+		if (max(aValues) - min(aValues)) * 10 > max(aValues) and max(aValues) - min(aValues) > 2:
+			say("WARNING more than 10 percent apart: %s" % aNames[i])
 
 #
 # starting plots
@@ -1063,6 +2148,9 @@ def computeStarts():
 	my = sy
 	if isBands():
 		my = max((STRIP_ROWS - 1) // 2, min(sy, (STRIP_ROWS + 2 * CHANNEL - 1) // 2))
+		if G["shape"] == SHAPE_CARIBBEAN:
+			# half a band to the north and to the south lies the open water between the islands of two nations
+			my = 8
 	# more colonial nations than homes (the map size was fixed before all players were known): they share
 	# a home, one plot further out to sea each, never into the Europe columns
 	for i in range(len(aColonial)):
@@ -1106,7 +2194,58 @@ def plotDistance(x1, y1, x2, y2):
 def isVillageLand(x, y):
 	"""template plots for normal villages. Casual 0.29: NATIVE_GAP columns free, so that a village's territory (radius 2)
 	and the city distance of 3 leave the colonist land free"""
+	if G["shape"] == SHAPE_CARIBBEAN:
+		return x < G["nativeEnd"] - 1
+	if G["shape"] == SHAPE_ISTHMUS and x < G["nativeEnd"] - ISTHMUS_NATIVE + NATIVE_GAP:
+		return False
 	return x < G["nativeEnd"] - NATIVE_GAP and not (isBands() and y < CHANNEL)
+
+def isPoorPlot(pPlot):
+	"gives neither food nor furs"
+	if pPlot.isImpassable():
+		return True
+	eNoTeam = TeamTypes.NO_TEAM
+	return pPlot.calculateNatureYield(YieldTypes.YIELD_FOOD, eNoTeam, False) < 1 and pPlot.calculateNatureYield(YieldTypes.YIELD_FUR, eNoTeam, False) < 2
+
+def villageSite(k, x, y):
+	"""how the game sees a village on this plot of a piece (CvPlayerAI::AI_foundValueNative): 0 = none possible,
+	1 = at the coast (only for a tribe without any other place), 2 = with sea within two plots (counts only a quarter),
+	3 = inland"""
+	pPlot = realPlot(k, x, y)
+	if pPlot.isWater() or pPlot.isPeak() or pPlot.isImpassable() or pPlot.getBonusType() != BonusTypes.NO_BONUS:
+		return 0
+	if pPlot.getFeatureType() != FeatureTypes.NO_FEATURE and gc.getFeatureInfo(pPlot.getFeatureType()).isNoCity():
+		return 0
+	iYields = 0
+	for iYield in range(YieldTypes.NUM_YIELD_TYPES):
+		if iYield != YieldTypes.YIELD_FOOD:
+			iYields += pPlot.getYield(YieldTypes(iYield))
+	if iYields == 0:
+		return 0
+	mmap = gc.getMap()
+	iResult = 3
+	iPoor = 0
+	iSea = 0
+	for dy in range(-2, 3):
+		yy = pPlot.getY() + dy
+		if isBands():
+			yy = yy % G["H"]
+		for dx in range(-2, 3):
+			xx = pPlot.getX() + dx
+			if xx < 0 or xx >= G["W"] or yy < 0 or yy >= G["H"]:
+				continue
+			pNear = mmap.plot(xx, yy)
+			if isPoorPlot(pNear):
+				iPoor += 1
+			if pNear.isWater() and not pNear.isLake():
+				iResult = min(iResult, 2)
+				if abs(dx) <= 1 and abs(dy) <= 1:
+					iSea += 1
+					iResult = 1
+	if iPoor > VILLAGE_POOR or iSea > 4:
+		# more than two thirds of the 25 plots around it give neither food nor furs, or it is almost an island
+		return 0
+	return iResult
 
 def getNativeVillagePlots(argsList):
 	"""2 where a village stands for sure (Casual 0.23: the near village, one per nation, founded first by the
@@ -1151,15 +2290,40 @@ def getNativeVillagePlots(argsList):
 		for k in G["homes"]:
 			aSure[G["real"][k][i]] = iSure
 	# plots of the pieces with a nation where a village may stand at all
+	# Casual 0.42: land in every piece (the coasts differ in the variant random)
+	aDry = {}
+	for y in range(G["th"]):
+		for x in range(G["tw"]):
+			bDry = True
+			for k in G["homes"]:
+				if realPlot(k, x, y).isWater():
+					bDry = False
+			if bDry and isRandomVariant():
+				# the game judges the plot itself: it has to be equally good for every nation
+				iSite = villageSite(G["homes"][0], x, y)
+				bDry = iSite > 0
+				for k in G["homes"]:
+					if villageSite(k, x, y) != iSite:
+						bDry = False
+			if bDry:
+				aDry[(x, y)] = True
 	aCandidates = []
 	for k in G["homes"]:
 		for y in range(G["th"]):
 			for x in range(G["tw"]):
-				if isVillageLand(x, y) and not realPlot(k, x, y).isWater():
+				if isVillageLand(x, y) and (x, y) in aDry:
 					iPlot = G["real"][k][y * G["tw"] + x]
 					aCandidates.append((iPlot % iW, iPlot // iW))
+	iEnough = 6
+	if isRandomVariant():
+		# fewer plots are equally good for every nation, but they lie three apart (villageSpots)
+		iEnough = 1
 	# the widest safety margin that still leaves every tribe room for some villages
-	for iRadius in (3, 2, 1, 0):
+	aMargins = (3, 2, 1, 0)
+	if isRandomVariant():
+		# rather no second village for a tribe than one that the territory dice give to some nations only
+		aMargins = (3, 2, 3)
+	for iRadius in aMargins:
 		aResult = [0] * (iW * iH)
 		aPerTribe = [0] * max(1, len(aCentres))
 		for (x, y) in aCandidates:
@@ -1182,7 +2346,7 @@ def getNativeVillagePlots(argsList):
 					aPerTribe[aOwner[y * iW + x]] += 1
 		# Casual 0.29: 6 instead of 12 sure plots per tribe are enough: with NATIVE_GAP the land is narrower, and a
 		# smaller margin would let the territory dice decide (homes no longer equal with two tribes each)
-		if min(aPerTribe) >= 6:
+		if min(aPerTribe) >= iEnough:
 			break
 	iCount = 0
 	for i in aResult:

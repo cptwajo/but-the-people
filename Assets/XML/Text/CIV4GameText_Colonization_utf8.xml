@@ -262,6 +262,62 @@
 		<Spanish>River land (Casual): every colonial nation has the same strip of land with a branched river. Ships sail up the river to both inland sites; the site with the full start kit and the silver lies on the coast next to the mouth. The map wraps north-south, the natives live in the west. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</Spanish>
 	</TEXT>
 	<TEXT>
+		<Tag>TXT_KEY_MAP_CASUAL_MOUNTAINS_DESCR</Tag>
+		<English>Mountains (Casual): every colonial nation has a narrow coast with two sites; behind it lies a mountain chain with two passes, then the highland with the natives and more silver. The map wraps north-south. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</English>
+		<French>Mountains (Casual): every colonial nation has a narrow coast with two sites; behind it lies a mountain chain with two passes, then the highland with the natives and more silver. The map wraps north-south. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</French>
+		<German>Gebirge (Casual): Jede Kolonialmacht hat eine schmale Küste mit zwei Plätzen. Dahinter liegt eine Bergkette mit zwei Pässen, dann das Hochland mit den Ureinwohnern und weiterem Silber. Die Karte ist nach Norden und Süden verbunden. Die Kartengröße bestimmt die Spielerzahl: Klein 2, Standard 3, Groß 4, je Spieler zwei Stämme.</German>
+		<Italian>Mountains (Casual): every colonial nation has a narrow coast with two sites; behind it lies a mountain chain with two passes, then the highland with the natives and more silver. The map wraps north-south. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</Italian>
+		<Spanish>Mountains (Casual): every colonial nation has a narrow coast with two sites; behind it lies a mountain chain with two passes, then the highland with the natives and more silver. The map wraps north-south. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_CASUAL_CARIBBEAN_DESCR</Tag>
+		<English>Caribbean (Casual): every colonial nation has a home island with the capital site, a second island with another site and a few islets. All share the mainland in the west. One tribe lives on the home island, the other on the mainland. The map wraps north-south. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</English>
+		<French>Caribbean (Casual): every colonial nation has a home island with the capital site, a second island with another site and a few islets. All share the mainland in the west. One tribe lives on the home island, the other on the mainland. The map wraps north-south. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</French>
+		<German>Karibik (Casual): Jede Kolonialmacht hat eine Heimatinsel mit dem Hauptstadtplatz, eine zweite Insel mit einem weiteren Platz und ein paar Inselchen. Das Festland im Westen teilen sich alle. Ein Stamm lebt auf der Heimatinsel, der andere auf dem Festland. Die Karte ist nach Norden und Süden verbunden. Die Kartengröße bestimmt die Spielerzahl: Klein 2, Standard 3, Groß 4, je Spieler zwei Stämme.</German>
+		<Italian>Caribbean (Casual): every colonial nation has a home island with the capital site, a second island with another site and a few islets. All share the mainland in the west. One tribe lives on the home island, the other on the mainland. The map wraps north-south. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</Italian>
+		<Spanish>Caribbean (Casual): every colonial nation has a home island with the capital site, a second island with another site and a few islets. All share the mainland in the west. One tribe lives on the home island, the other on the mainland. The map wraps north-south. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_CASUAL_ISTHMUS_DESCR</Tag>
+		<English>Isthmus (Casual): the land of every colonial nation reaches from ocean to ocean, with the capital site in the east and a second site in the west; the natives live in between. The voyage to Europe takes twice as long from the west coast. The map wraps north-south. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</English>
+		<French>Isthmus (Casual): the land of every colonial nation reaches from ocean to ocean, with the capital site in the east and a second site in the west; the natives live in between. The voyage to Europe takes twice as long from the west coast. The map wraps north-south. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</French>
+		<German>Landenge (Casual): Das Land jeder Kolonialmacht reicht von Meer zu Meer, mit dem Hauptstadtplatz im Osten und einem zweiten Platz im Westen; dazwischen leben die Ureinwohner. Von der Westküste dauert die Fahrt nach Europa doppelt so lange. Die Karte ist nach Norden und Süden verbunden. Die Kartengröße bestimmt die Spielerzahl: Klein 2, Standard 3, Groß 4, je Spieler zwei Stämme.</German>
+		<Italian>Isthmus (Casual): the land of every colonial nation reaches from ocean to ocean, with the capital site in the east and a second site in the west; the natives live in between. The voyage to Europe takes twice as long from the west coast. The map wraps north-south. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</Italian>
+		<Spanish>Isthmus (Casual): the land of every colonial nation reaches from ocean to ocean, with the capital site in the east and a second site in the west; the natives live in between. The voyage to Europe takes twice as long from the west coast. The map wraps north-south. The map size sets the players: small 2, standard 3, large 4, with two tribes each.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_CASUAL_INLAND_DESCR</Tag>
+		<English>Inland sea (Casual): a ring of land around a sea; Europe, Africa and Port Royal lie in the middle of the map. All ports face each other, and every neighbor can be reached by land. The map size sets the players: small 2, standard 3, large 4. Quarters without a player stay free, without tribes and silver.</English>
+		<French>Inland sea (Casual): a ring of land around a sea; Europe, Africa and Port Royal lie in the middle of the map. All ports face each other, and every neighbor can be reached by land. The map size sets the players: small 2, standard 3, large 4. Quarters without a player stay free, without tribes and silver.</French>
+		<German>Binnenmeer (Casual): ein Ring aus Land um ein Meer; Europa, Afrika und Port Royal liegen in der Kartenmitte. Alle Häfen liegen sich gegenüber, und jeder Nachbar ist auch zu Lande erreichbar. Die Kartengröße bestimmt die Spielerzahl: Klein 2, Standard 3, Groß 4. Viertel ohne Spieler bleiben frei, ohne Stämme und Silber.</German>
+		<Italian>Inland sea (Casual): a ring of land around a sea; Europe, Africa and Port Royal lie in the middle of the map. All ports face each other, and every neighbor can be reached by land. The map size sets the players: small 2, standard 3, large 4. Quarters without a player stay free, without tribes and silver.</Italian>
+		<Spanish>Inland sea (Casual): a ring of land around a sea; Europe, Africa and Port Royal lie in the middle of the map. All ports face each other, and every neighbor can be reached by land. The map size sets the players: small 2, standard 3, large 4. Quarters without a player stay free, without tribes and silver.</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_CASUAL_VARIANT</Tag>
+		<English>Variant</English>
+		<French>Variant</French>
+		<German>Variante</German>
+		<Italian>Variant</Italian>
+		<Spanish>Variant</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_CASUAL_VARIANT_FAIR</Tag>
+		<English>Fair (same land)</English>
+		<French>Fair (same land)</French>
+		<German>Fair (gleiches Land)</German>
+		<Italian>Fair (same land)</Italian>
+		<Spanish>Fair (same land)</Spanish>
+	</TEXT>
+	<TEXT>
+		<Tag>TXT_KEY_MAP_CASUAL_VARIANT_RANDOM</Tag>
+		<English>Random (similar land)</English>
+		<French>Random (similar land)</French>
+		<German>Zufall (ähnliches Land)</German>
+		<Italian>Random (similar land)</Italian>
+		<Spanish>Random (similar land)</Spanish>
+	</TEXT>
+	<TEXT>
 		<Tag>TXT_KEY_CASUAL_KPI_TOGGLE_HELP</Tag>
 		<English>Show or hide the comparison of the colonial powers, independence and the royal army. While hidden, the panel is narrow and shows each note in one line; the advice appears in the tooltip.</English>
 		<French>Show or hide the comparison of the colonial powers, independence and the royal army. While hidden, the panel is narrow and shows each note in one line; the advice appears in the tooltip.</French>

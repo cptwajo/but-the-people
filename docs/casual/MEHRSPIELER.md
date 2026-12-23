@@ -69,7 +69,8 @@ Der Gastgeber geht das Blatt vor dem Start Zeile für Zeile durch; die Schwierig
 
 | Einstellung | Wert |
 | --- | --- |
-| Karte | **Casual_Faire_Streifen**, **Casual_Kleeblatt**, **Casual_Inseln** oder **Casual_Flussland** |
+| Karte | eine der acht „Casual_…“-Karten (Übersicht in `KARTE-FAIRE-STREIFEN.md`) |
+| Variante | *Fair* (alle dasselbe Land) oder *Zufall* (gleichwertiges, anderes Land) |
 | Größe | nach Spielern: 2 = **Klein**, 3 = **Standard**, 4 = **Groß** |
 | Plätze der Spieler | belegt das Spiel selbst: 2, 3 oder 4 mal **Offen**, alle in **Fraktion 1** |
 | Plätze der Stämme | belegt das Spiel selbst: 4, 6 oder 8 mal **KI**, zwei Stämme je Nation |

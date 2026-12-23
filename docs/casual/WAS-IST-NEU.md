@@ -36,7 +36,8 @@ Im Spiel steht eine Kurzfassung in der Zivilopädie unter **Konzepte → Casual:
 
 ### Faire Karten für Partien unter Freunden
 
-- Vier Karten (seit 0.41): **Casual_Faire_Streifen**, **Casual_Kleeblatt** (vier Blätter, in der Mitte verbunden), **Casual_Inseln** (vier rundliche Inseln) und **Casual_Flussland** (Kanäle zu allen Kolonieplätzen). Jede Kolonialmacht bekommt das gleiche Stück Land mit vorbereiteten Plätzen, gleichen Ressourcen, gleichem Weg nach Europa und zwei Stämmen im eigenen Hinterland. Siehe `KARTE-FAIRE-STREIFEN.md`.
+- Acht Karten: **Casual_Faire_Streifen**, **Casual_Kleeblatt** (vier Blätter, in der Mitte verbunden), **Casual_Inseln** (vier rundliche Inseln), **Casual_Flussland** (Kanäle zu allen Kolonieplätzen), dazu seit 0.42 **Casual_Gebirge** (Bergkette mit Pässen), **Casual_Karibik** (zwei Inseln je Nation, gemeinsames Festland), **Casual_Landenge** (Land von Meer zu Meer) und **Casual_Binnenmeer** (Ring um ein Meer). Jede Kolonialmacht bekommt das gleiche Stück Land mit vorbereiteten Plätzen, gleichen Ressourcen, gleichem Weg nach Europa und zwei Stämmen im eigenen Hinterland. Siehe `KARTE-FAIRE-STREIFEN.md`.
+- **Zwei Varianten** (seit 0.42), Auswahl im Raum: *Fair* gibt allen genau dasselbe Land, *Zufall* gibt jedem anderes, gleichwertiges Land mit eigener Leitware (Tabak, Baumwolle, Zucker oder Pelze).
 - **Größe wählen genügt** (seit 0.41): Klein, Standard und Groß sind für 2, 3 und 4 Spieler. Das Spiel öffnet die passenden Plätze, setzt die Stämme und stellt alle Menschen in ein Team.
 
 ### Hilfen auf der Karte
@@ -155,6 +156,14 @@ Außerdem:
 - **Missionen:** bekehren doppelt so schnell.
 - **Kaufpreise in Europa:** steigen nur noch mit den eigenen Käufen, nicht mit denen der Mitspieler im Team.
 - Ureinwohner bleiben, wie sie sind.
+
+### Neu in 0.42
+
+**Neue Partie nötig**, damit die neuen Karten da sind. An den Spielregeln ändert sich nichts.
+
+- **Vier neue Karten:** Gebirge, Karibik, Landenge und Binnenmeer, wie die alten für 2, 3 und 4 Spieler.
+- **Variante „Fair“ oder „Zufall“** auf allen acht Karten. *Fair* ist voreingestellt und wie bisher. Bei *Zufall* hat jeder anderes Land mit gleich vielen Hügeln, Bergen, Wäldern, Flüssen und Ressourcen und einer eigenen Leitware.
+- **Erz am Hauptstadtplatz:** Auf seltenen Kleeblatt-Karten fehlte es, jetzt ist es immer da.
 
 ### Neu in 0.41
 
